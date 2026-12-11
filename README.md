@@ -1,22 +1,31 @@
 # M4F
 
-M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player platform. This repository is the clean implementation foundation for the agreed product documentation.
+M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player-improvement platform.
 
-## Product direction
+## Product documentation
+The current product and prototype baseline is maintained in this repository:
+- [Product overview](./docs/product/product-overview.md)
+- [Domain model and invariants](./docs/domain/domain-model.md)
+- [Prototype wireframe and interaction flows](./docs/specifications/prototype-wireframe.md)
+- [Prototype delivery scope](./docs/delivery/prototype-scope.md)
 
-- Build from the current product documentation, not the legacy M4F implementation.
-- Treat the existing Store implementation as a reference for proven business capabilities only; rebuild its UI and adapt its contracts to shared identity and Benefits-driven pricing.
-- Keep expertise, contribution reputation, engagement progression, and team membership as distinct concepts.
-- Reputation penalties require authorized human review. Community feedback is a signal, not an automatic verdict.
-- Build coherent vertical slices with real domain behavior and testable rules. External integrations may be simulated behind explicit interfaces.
-- Arabic/RTL and English/LTR are first-class; support light, dark, and system themes.
+The broader product documentation is also published at https://m4f.drolez-apps.cloud/docs.
 
-## Product requirements
+## Repository boundaries
+- This repository, lawaty/M4F, is the active prototype and implementation foundation.
+- The former Store/mobile funnel repository is now lawaty/moba-4fun-legacy. Treat it as legacy/reference material only.
+- Do not inherit the legacy M4F implementation or architecture.
+- Reuse proven Store backend capabilities selectively only after shared Identity and Benefits contracts are defined. Rebuild Store UI and customer journeys.
 
-https://m4f.drolez-apps.cloud/docs
+## Product rules
+- Expertise, contribution reputation, engagement progression, and approved team membership are distinct.
+- M4F Expert Team Member is an approved organizational role; expertise eligibility alone is not acceptance.
+- Official guides are distinct from community posts and governed by team permissions.
+- Benefits are centralized and consumed by Store, Coaching, and future features.
+- Reputation penalties require authorized human review; no automated penalties.
+- Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
 
 ## Development
-
 ```bash
 npm install
 npm run dev
