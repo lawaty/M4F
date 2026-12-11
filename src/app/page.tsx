@@ -1,0 +1,53 @@
+const highlights = [
+  { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "نقاشات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق." },
+  { label: "التطوير", title: "طوّر مستواك بخطوات واضحة", description: "اكتشف خبرات اللاعبين والمدربين واستفد من المعرفة العملية." },
+  { label: "المتجر", title: "كل احتياجاتك في مكان واحد", description: "تجربة شحن منظمة مرتبطة بحسابك ومزايا عضويتك." },
+];
+
+const feed = [
+  { category: "تحليل", title: "إمتى تختار تلعب حول الـ Gold Lane؟", author: "Kairo", meta: "نقاش تكتيكي · منذ ١٥ دقيقة", replies: "١٨ رد" },
+  { category: "نقاش", title: "إيه أكتر قرار بيضيع الـ Turtle في أول ٨ دقائق؟", author: "M7md", meta: "اللعب التنافسي · منذ ساعة", replies: "٣٢ رد" },
+  { category: "دليل", title: "أساسيات الـ Rotation للـ Roam في الموسم الحالي", author: "Nero", meta: "دليل لاعبين · منذ ٣ ساعات", replies: "١٢ رد" },
+];
+
+export default function HomePage() {
+  return (
+    <main className="page-shell">
+      <header className="topbar">
+        <a className="brand" href="#" aria-label="M4F home"><span className="brand-mark">M</span><span>M4F</span></a>
+        <nav className="desktop-nav" aria-label="التنقل الرئيسي">
+          <a className="active" href="#community">المجتمع</a>
+          <a href="#coaching">التدريب</a>
+          <a href="#store">المتجر</a>
+        </nav>
+        <div className="top-actions"><button className="icon-button" aria-label="تغيير اللغة">ع</button><a className="login-link" href="#login">تسجيل الدخول</a><a className="primary-button small" href="#join">انضم للمجتمع</a></div>
+      </header>
+
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="eyebrow"><span className="status-dot" /> مجتمع لاعبي Mobile Legends</span>
+          <h1>اللعب بيجمعنا.<br /><span>والتطور بيبدأ هنا.</span></h1>
+          <p>مساحة للاعبين اللي عايزين يفهموا اللعبة أكتر، يشاركوا خبراتهم، ويتطوروا مع مجتمع بيحب المنافسة.</p>
+          <div className="hero-actions"><a className="primary-button" href="#join">ابدأ رحلتك <span aria-hidden="true">←</span></a><a className="text-button" href="#community">استكشف المجتمع</a></div>
+          <div className="hero-proof"><div className="avatar-stack"><span>م</span><span>س</span><span>ع</span><span>+</span></div><span>مكانك وسط لاعبين بيساعدوا بعض</span></div>
+        </div>
+        <div className="hero-art" aria-label="M4F player community graphic">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+          <div className="hero-emblem"><span className="emblem-top">MOBILE LEGENDS</span><strong>M4F</strong><span className="emblem-bottom">PLAY · LEARN · IMPROVE</span></div>
+          <span className="floating-tag tag-one">KNOWLEDGE <b>↗</b></span><span className="floating-tag tag-two">TEAM PLAY <b>✦</b></span><span className="floating-tag tag-three">LEVEL UP <b>↑</b></span>
+        </div>
+      </section>
+
+      <section className="highlights" aria-label="مميزات المنصة">
+        {highlights.map((item, index) => <article className="highlight-card" key={item.label}><span className="card-index">0{index + 1} / {item.label}</span><h2>{item.title}</h2><p>{item.description}</p><span className="card-arrow">↗</span></article>)}
+      </section>
+
+      <section className="community-section" id="community">
+        <div className="section-heading"><div><span className="eyebrow">من قلب المجتمع</span><h2>المعرفة بتكبر <span>بالمشاركة.</span></h2></div><a className="text-button" href="#community">كل النقاشات <span aria-hidden="true">←</span></a></div>
+        <div className="feed-list">{feed.map((item) => <article className="feed-item" key={item.title}><div className="feed-category">{item.category}</div><div className="feed-main"><h3>{item.title}</h3><p>{item.author} <span>·</span> {item.meta}</p></div><span className="feed-replies">{item.replies}</span><span className="feed-arrow">↗</span></article>)}</div>
+      </section>
+
+      <footer className="footer"><a className="brand" href="#"><span className="brand-mark">M</span><span>M4F</span></a><span>مجتمع اللاعبين. مساحة للتطور.</span><span>© M4F</span></footer>
+    </main>
+  );
+}
