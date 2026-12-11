@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const highlights = [
   { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "نقاشات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق." },
   { label: "التطوير", title: "طوّر مستواك بخطوات واضحة", description: "اكتشف خبرات اللاعبين والمدربين واستفد من المعرفة العملية." },
@@ -14,9 +16,9 @@ export default function HomePage() {
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="M4F home"><span className="brand-mark">M</span><span>M4F</span></a>
+        <Link className="brand" href="/" aria-label="M4F home"><span className="brand-mark">M</span><span>M4F</span></Link>
         <nav className="desktop-nav" aria-label="التنقل الرئيسي">
-          <a className="active" href="/community">المجتمع</a>
+          <Link className="active" href="/community">المجتمع</Link>
           <span className="nav-upcoming">التدريب <small>قريباً</small></span>
           <span className="nav-upcoming">المتجر <small>قريباً</small></span>
         </nav>
@@ -28,7 +30,7 @@ export default function HomePage() {
           <span className="eyebrow"><span className="status-dot" /> مجتمع لاعبي Mobile Legends</span>
           <h1>اللعب بيجمعنا.<br /><span>والتطور بيبدأ هنا.</span></h1>
           <p>مساحة للاعبين اللي عايزين يفهموا اللعبة أكتر، يشاركوا خبراتهم، ويتطوروا مع مجتمع بيحب المنافسة.</p>
-          <div className="hero-actions"><a className="primary-button" href="/community">ابدأ رحلتك <span aria-hidden="true">←</span></a><a className="text-button" href="/community">استكشف المجتمع</a></div>
+          <div className="hero-actions"><Link className="primary-button" href="/community">ابدأ رحلتك <span aria-hidden="true">←</span></Link><Link className="text-button" href="/community">استكشف المجتمع</Link></div>
           <div className="hero-proof"><div className="avatar-stack"><span>م</span><span>س</span><span>ع</span><span>+</span></div><span>مكانك وسط لاعبين بيساعدوا بعض</span></div>
         </div>
         <div className="hero-art" aria-label="M4F player community graphic">
@@ -43,11 +45,11 @@ export default function HomePage() {
       </section>
 
       <section className="community-section" id="community">
-        <div className="section-heading"><div><span className="eyebrow">من قلب المجتمع</span><h2>المعرفة بتكبر <span>بالمشاركة.</span></h2></div><a className="text-button" href="/community">كل النقاشات <span aria-hidden="true">←</span></a></div>
+        <div className="section-heading"><div><span className="eyebrow">من قلب المجتمع</span><h2>المعرفة بتكبر <span>بالمشاركة.</span></h2></div><Link className="text-button" href="/community">كل النقاشات <span aria-hidden="true">←</span></Link></div>
         <div className="feed-list">{feed.map((item) => <article className="feed-item" key={item.title}><div className="feed-category">{item.category}</div><div className="feed-main"><h3>{item.title}</h3><p>{item.author} <span>·</span> {item.meta}</p></div><span className="feed-replies">{item.replies}</span><span className="feed-arrow">↗</span></article>)}</div>
       </section>
 
-      <footer className="footer"><a className="brand" href="/"><span className="brand-mark">M</span><span>M4F</span></a><span>مجتمع اللاعبين. مساحة للتطور.</span><span>© M4F</span></footer>
+      <footer className="footer"><Link className="brand" href="/"><span className="brand-mark">M</span><span>M4F</span></Link><span>مجتمع اللاعبين. مساحة للتطور.</span><span>© M4F</span></footer>
     </main>
   );
 }
