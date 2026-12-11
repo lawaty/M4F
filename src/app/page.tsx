@@ -1,13 +1,13 @@
 import Link from "next/link";
 
 const highlights = [
-  { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "نقاشات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق." },
+  { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "منشورات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق." },
   { label: "التطوير", title: "طوّر مستواك بخطوات واضحة", description: "اكتشف خبرات اللاعبين والمدربين واستفد من المعرفة العملية." },
   { label: "المتجر", title: "كل احتياجاتك في مكان واحد", description: "تجربة شحن منظمة مرتبطة بحسابك ومزايا عضويتك." },
 ];
 
 const feed = [
-  { category: "تحليل", title: "إمتى تختار تلعب حول الـ Gold Lane؟", author: "Kairo", meta: "نقاش تكتيكي · منذ ١٥ دقيقة", replies: "١٨ رد" },
+  { category: "تحليل", title: "إمتى تختار تلعب حول الـ Gold Lane؟", author: "Kairo", meta: "تحليل تكتيكي · منذ ١٥ دقيقة", replies: "١٨ رد" },
   { category: "نقاش", title: "إيه أكتر قرار بيضيع الـ Turtle في أول ٨ دقائق؟", author: "M7md", meta: "اللعب التنافسي · منذ ساعة", replies: "٣٢ رد" },
   { category: "دليل", title: "أساسيات الـ Rotation للـ Roam في الموسم الحالي", author: "Nero", meta: "دليل لاعبين · منذ ٣ ساعات", replies: "١٢ رد" },
 ];
@@ -45,8 +45,8 @@ export default function HomePage() {
       </section>
 
       <section className="community-section" id="community">
-        <div className="section-heading"><div><span className="eyebrow">من قلب المجتمع</span><h2>المعرفة بتكبر <span>بالمشاركة.</span></h2></div><Link className="text-button" href="/community">كل النقاشات <span aria-hidden="true">←</span></Link></div>
-        <div className="feed-list">{feed.map((item) => <article className="feed-item" key={item.title}><div className="feed-category">{item.category}</div><div className="feed-main"><h3>{item.title}</h3><p>{item.author} <span>·</span> {item.meta}</p></div><span className="feed-replies">{item.replies}</span><span className="feed-arrow">↗</span></article>)}</div>
+        <div className="section-heading"><div><span className="eyebrow">لقطة من المجتمع</span><h2>المعرفة بتكبر <span>بالمشاركة.</span></h2></div><Link className="text-button" href="/community">كل المنشورات <span aria-hidden="true">←</span></Link></div>
+        <p className="feed-preview-note">معاينة توضيحية — افتح المجتمع لمشاهدة المنشورات والتفاعلات الفعلية في النسخة التجريبية.</p><div className="feed-list">{feed.map((item) => <article className="feed-item" key={item.title}><div className="feed-category">{item.category}</div><div className="feed-main"><h3>{item.title}</h3><p>{item.author} <span>·</span> {item.meta}</p></div><span className="feed-replies">{item.replies}</span><span className="feed-arrow">↗</span></article>)}</div>
       </section>
 
       <footer className="footer"><Link className="brand" href="/"><span className="brand-mark">M</span><span>M4F</span></Link><span>مجتمع اللاعبين. مساحة للتطور.</span><span>© M4F</span></footer>
