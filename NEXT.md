@@ -1,17 +1,20 @@
 # Next task
 
-Implement the first functional vertical slice: community discussions.
+Verify the current foundation locally, then implement the first persistent data adapter for community discussions.
 
-## Expected behavior
-- Render a discussion list from a typed application-level query, not hard-coded JSX content.
-- Support opening a discussion detail and creating a discussion with validated title/body/category.
-- Keep domain rules outside React components.
-- Start with a small in-memory repository behind an interface if persistence is not configured; make the boundary replaceable.
-- Add focused tests for validation and core behavior.
-- Keep sample/demo data clearly identified as seed data.
+## Verification
+- Install dependencies.
+- Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
+- Fix failures before expanding the feature set.
+- Manually verify create/list/detail behavior and mobile layout.
+
+## Follow-up
+- Choose the initial database and persistence approach from the current architecture documentation.
+- Replace the browser-local demo repository with a server-side adapter without moving domain rules into UI.
+- Add server-side validation and authenticated identity before treating discussion creation as a real user operation.
 
 ## Constraints
-- Follow the product documentation in https://m4f.drolez-apps.cloud/docs.
+- Product requirements: https://m4f.drolez-apps.cloud/docs
 - Do not inherit old M4F source architecture.
-- Do not begin the Store migration yet; finish a coherent first community slice first.
-- Update STATUS.md and this file when the slice is complete.
+- Do not begin Store migration before identity and Benefits contracts are defined.
+- Keep this a coherent working prototype, not a disconnected screen collection.
