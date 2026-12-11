@@ -30,7 +30,7 @@ export default function HomePage() {
           <span className="eyebrow"><span className="status-dot" /> مجتمع لاعبي Mobile Legends</span>
           <h1>اللعب بيجمعنا.<br /><span>والتطور بيبدأ هنا.</span></h1>
           <p>مساحة للاعبين اللي عايزين يفهموا اللعبة أكتر، يشاركوا خبراتهم، ويتطوروا مع مجتمع بيحب المنافسة.</p>
-          <div className="hero-actions"><Link className="primary-button" href="/community">ابدأ رحلتك <span aria-hidden="true">←</span></Link><Link className="text-button" href="/community">استكشف المجتمع</Link></div>
+          <div className="hero-actions"><Link className="primary-button" href="/community">ابدأ رحلتك <span aria-hidden="true">←</span></Link><Link className="text-button" href="/community">استكشف المجتمع</Link><Link className="text-button" href="/prototype">معاينة الواجهات ↗</Link></div>
           <div className="hero-proof"><div className="avatar-stack"><span>م</span><span>س</span><span>ع</span><span>+</span></div><span>مكانك وسط لاعبين بيساعدوا بعض</span></div>
         </div>
         <div className="hero-art" aria-label="M4F player community graphic">
