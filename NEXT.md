@@ -2,6 +2,11 @@
 
 Implement against the agreed product flows in docs/specifications/prototype-wireframe.md. Do not improvise additional screens or product behavior without updating the specification.
 
+## Current UI design progress
+- Added `/prototype`, an interactive high-fidelity RTL workspace with responsive desktop/mobile shell and first-pass screens for Community, Official Guides, Benefits, Coaching, Store, Team, and Profile.
+- This is a visual foundation, not completion of the documented journeys. Next: replace illustrative values with domain-backed demo data, implement actual route-specific screens and interactions, and add registration/sign-in/onboarding plus team application/review flows.
+- Run install, typecheck, lint, tests, and build in the local checkout before treating the implementation as verified.
+
 ## Immediate sequence
 1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding.
 2. Reconcile Community domain/UI with the documented intents: general, question, discussion, analysis_request, analysis_share. Remove official guide as a community post type if present.
