@@ -1,36 +1,37 @@
 # Decisions
 
 ## D-001 — Fresh implementation
-**Decision:** Build the new M4F platform in this repository without inheriting the old M4F implementation or architecture.
+**Decision:** Build the platform in lawaty/M4F without inheriting the old M4F implementation or architecture.
+**Reason:** Current product documentation is the source of truth; legacy implementation is not a reliable design basis.
 
-**Reason:** Current product documentation is the source of truth; the legacy implementation is not a reliable design basis.
-
-## D-002 — Selective Store preservation
-**Decision:** Preserve proven Store business capabilities selectively, while rebuilding its UI and adapting contracts to shared identity and Benefits-driven pricing.
-
-**Reason:** Existing Store functionality has value, but old customer identity, pricing, and UI assumptions do not define the new platform.
+## D-002 — Legacy Store boundary
+**Decision:** The former Store/mobile funnel repository is lawaty/moba-4fun-legacy. Treat it as a selective reference for proven backend capabilities only. Rebuild Store UI and customer journeys.
+**Reason:** Old identity, pricing, UI, and architecture assumptions do not define the new platform.
 
 ## D-003 — Vertical slices
-**Decision:** Implement product capabilities end-to-end rather than building disconnected screens first.
-
-**Reason:** The prototype is the working foundation for the concrete solution. Core behavior must be coherent and testable.
+**Decision:** Implement end-to-end product capabilities with real domain behavior and testable rules.
+**Reason:** The prototype is the working foundation, not a disconnected screen demo.
 
 ## D-004 — Human-reviewed reputation penalties
-**Decision:** Community feedback is an input for review, not an automatic reputation penalty. Only authorized reviewers can issue penalties after manual review.
+**Decision:** Feedback is an input for review, not an automatic penalty. Only authorized reviewers may issue penalties after manual review.
+**Reason:** Disagreement, criticism, controversial opinions, and debate are not inherently harmful contributions.
 
-**Reason:** Disagreement and criticism are not inherently harmful contributions.
+## D-005 — Separate expertise, reputation, progression, and team membership
+**Decision:** Expertise is a capability/eligibility assessment; reputation reflects contribution; engagement level reflects progression; M4F Expert Team Member is an approved organizational role with scoped authority.
+**Reason:** These concepts represent different things. Expertise alone does not grant team membership or benefits.
 
-## D-005 — Separate progression concepts
-**Decision:** Expertise, contribution reputation, engagement level, and team membership are separate domain concepts. Expertise does not automatically award reputation or benefits; team membership requires eligibility and manual approval.
+## D-006 — Centralized Benefits
+**Decision:** Benefits resolves platform-wide entitlements consumed by Store, Coaching, and future capabilities. Approved team members receive maximum applicable benefits.
+**Reason:** Avoid duplicated entitlement and pricing rules.
 
-**Reason:** They represent different things: capability, contribution, participation progression, and organizational authority.
+## D-007 — Community content and official guides are distinct
+**Decision:** Community posts support general, question, discussion, analysis request, and analysis share intents. Official M4F guides are separate governed resources created/reviewed/published under team permissions.
+**Reason:** Official knowledge needs authorship, review, patch relevance, and revision history that ordinary posts do not provide.
 
-## D-006 — Centralized benefits
-**Decision:** Benefits are calculated centrally and consumed by Store, Coaching, and future platform capabilities. Team members receive maximum applicable benefits.
+## D-008 — Canonical topics
+**Decision:** Posts and guides reference curated canonical topics; members can suggest additions and follow topics.
+**Reason:** Structured topic relationships enable reliable discovery and future recommendation without uncontrolled duplicate hashtags.
 
-**Reason:** Avoid duplicated entitlement rules and inconsistent pricing across modules.
-
-## D-007 — Social posts as the community primitive
-**Decision:** Use one social post model as the primary community experience. A post may be general, a question, a discussion, an analysis, or a guide; it may include media and threaded conversation through comments.
-
-**Reason:** A single feed model supports short social updates and knowledge-rich contributions without maintaining a separate forum and social network.
+## D-009 — Conditional response tracking
+**Decision:** Questions use Open/Answered/Resolved with accepted-answer semantics. Analysis requests use Open for analysis/Analysis received/Concluded without accepted answers. Other posts have no response status.
+**Reason:** The lifecycle must reflect the kind of response the author is seeking.
