@@ -1,18 +1,19 @@
 # Project status
 
-**Status:** Initial repository and presentation shell committed; first functional product slice remains next.
+**Status:** Initial foundation and first interactive community slice committed. Local verification still pending.
 
 ## Established
-- This is a fresh implementation in `lawaty/M4F`.
-- Product requirements come from the current M4F documentation.
+- Fresh implementation in `lawaty/M4F`; current product documentation is the requirements source.
 - Legacy M4F code and architecture are not a foundation.
-- The old Store is a selective reference for verified business capabilities, not a UI, contract, or architecture template.
-- The initial home shell is Arabic/RTL-first.
+- Old Store is a selective reference for proven capabilities, not a UI, contract, or architecture template.
+- Arabic/RTL-first responsive home page.
+- Community discussions: domain validation, create use case, repository port, browser-local demo adapter, list/create/detail UI, and focused domain tests.
 
 ## Not yet verified
-- Dependencies have not been installed; no build, lint, typecheck, or browser test has run.
-- The homepage contains sample content and links; it is not connected to domain behavior.
-- No database, authentication, or persistent storage is configured yet.
+- Dependencies have not been installed; build, lint, typecheck, tests, and browser behavior have not run.
+- Demo discussions are stored in browser localStorage only. This is not production persistence, authentication, or multi-user behavior.
+- Discussion author is a demo identity. Replies, reactions, reporting, moderation, and reputation effects are not implemented.
+- Light/dark/system theme and English locale switching are not implemented yet.
 
 ## Current slice
-Responsive landing shell and initial community preview. Next: implement a real community discussion slice (typed domain model, use cases, persistence boundary, UI interactions, and tests) before moving on to other modules.
+The community prototype can list seeded discussions, create a discussion, and open its detail page. The next step is local verification, then replacing the browser-only demo adapter with the chosen persistence approach.
