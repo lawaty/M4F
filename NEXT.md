@@ -1,20 +1,23 @@
 # Next task
 
-Verify the current foundation locally, then implement the first persistent data adapter for community discussions.
+Verify the new social feed locally and fix any issues before expanding the product.
 
 ## Verification
 - Install dependencies.
 - Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
-- Fix failures before expanding the feature set.
-- Manually verify create/list/detail behavior and mobile layout.
+- Manually test create post, optional image URL, reaction toggle, comments, refresh persistence, and mobile layout.
+- Check browser console and image loading.
 
-## Follow-up
-- Choose the initial database and persistence approach from the current architecture documentation.
-- Replace the browser-local demo repository with a server-side adapter without moving domain rules into UI.
-- Add server-side validation and authenticated identity before treating discussion creation as a real user operation.
+## After verification
+- Replace the localStorage adapter with server-side persistence once the initial database choice is made.
+- Introduce authenticated author identity before enabling real multi-user interactions.
+- Add managed media upload/storage behind a media-storage interface.
+- Decide whether to remove the old discussion-specific files after confirming no remaining imports.
+- Add post-specific detail/permalink and sharing behavior when needed.
 
 ## Constraints
 - Product requirements: https://m4f.drolez-apps.cloud/docs
 - Do not inherit old M4F source architecture.
 - Do not begin Store migration before identity and Benefits contracts are defined.
-- Keep this a coherent working prototype, not a disconnected screen collection.
+- Keep one coherent community post model; do not create a separate parallel forum.
+- No GitHub Actions workflow unless explicitly requested.
