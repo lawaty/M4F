@@ -1,180 +1,669 @@
-# M4F Prototype Wireframe & Interaction Specification
+# M4F Prototype Wireframe — Complete Screen & Interaction Blueprint
 
-**Status:** Prototype baseline. This document defines screen structure and behavior so the builder does not need to invent product flows. Visual styling can evolve; information architecture and state transitions should follow this specification.
+**Status:** Accepted prototype UI baseline  
+**Audience:** Product builder, designer, frontend implementer  
+**Purpose:** Define what appears on each screen, where it appears, what actions are available, and how the UI changes by state and permission. This is a buildable low-fidelity wireframe contract, not a visual-brand guide. A builder should not invent missing page structure or product flows.
 
-## 0. Global application frame
-**Desktop:** header with logo, Feed, Guides, Coaching, Store, Benefits, search, locale, theme, notifications, avatar. Main content uses a centered primary column with optional contextual sidebar. Team/admin destinations appear only for authorized users.
+This document supersedes the earlier route-and-feature checklist. It describes layouts in text so they can be translated directly into components. Use the named regions and order as the default composition. Responsive behavior is specified per screen. If a state or value is not configured, show an explicit unavailable/coming-soon state; do not invent product policy or numeric benefits.
 
-**Mobile:** compact header with logo, search, notifications, avatar; bottom navigation for Feed, Guides, Coaching, Store, Profile. Benefits is reachable from Profile and relevant service screens. No essential action may depend on hover.
+## 1. Global design and application frame
 
-**Global behavior:** Arabic default with RTL; English with LTR. Language switch preserves route where possible. Theme options are Light, Dark, System. Every route needs loading, empty, error, validation, and permission-denied states. Use reusable components for post cards, topic chips, profile headers, guide cards, benefit cards, forms, status indicators, dialogs, and navigation.
+### 1.1 Direction, language, and visual system
+- Arabic is the default locale and uses RTL throughout: navigation order, breadcrumbs, forms, cards, dialogs, tables, icons with directional meaning, and pagination.
+- English uses LTR. Switching locale preserves the current route and query state where possible.
+- Theme control offers Light, Dark, and System. Persist the preference for the signed-in user; use local preference in the prototype.
+- Use a restrained competitive-gaming/community visual language. Content readability takes priority over decorative effects.
+- Establish reusable tokens for spacing, typography, surfaces, borders, focus, status, and semantic colors. Do not assign meaning through color alone; pair status colors with text/icons.
+- Provide visible keyboard focus, accessible labels, validation messages, and adequate touch targets.
 
-## 1. Public landing and authentication
-### Landing /
-- Header: logo, public Feed/Guides links, locale/theme, Sign in, Create account.
-- Hero: clear MLBB player-improvement value proposition; primary Create account, secondary Explore community.
-- Feature sections: Community, Official guides, Coaching, Store, Benefits.
-- Public preview content must be labelled sample if not live.
-- Footer: About, Help, Terms, Privacy.
+### 1.2 Desktop shell
+**Authenticated desktop layout**
+1. Top application bar: M4F mark; primary destinations Feed, Guides, Coaching, Store, Benefits; global search; locale; theme; notifications with unread indicator; profile/avatar menu.
+2. Optional contextual left navigation only inside workspace areas (for example Team workspace).
+3. Main content column with page title, subtitle/breadcrumb where relevant, primary action aligned consistently, then page content.
+4. Optional right rail for context-specific content: followed topics, related guides, benefit summary, or helpful links. The rail must not contain essential actions unavailable elsewhere.
 
-### Registration /register
-Fields: display name, email, password, confirmation, terms/privacy acceptance. Referral code only if enabled.
-Validate fields and uniqueness. Submit creates account then routes to verification. Do not collect full game profile or team application in registration. Link existing users to Sign in.
+**Public desktop layout**
+- Header: M4F mark, Explore community, Guides, Sign in, Create account, locale/theme.
+- No signed-in-only destinations or private data.
+- Footer: About, Help, Terms, Privacy, contact/support destination.
 
-### Contact verification /verify
-Show masked email, code entry, resend action/cooldown, change email. Success activates account and routes to onboarding. Invalid/expired code has retry behavior. Prototype may simulate delivery, but must label it and isolate it behind a replaceable adapter.
+**Authenticated mobile layout**
+- Compact top bar: M4F mark, search, notifications, avatar/menu.
+- Bottom navigation: Feed, Guides, Coaching, Store, Profile.
+- Benefits is reachable from Profile and contextual benefit summaries in Store/Coaching.
+- Team workspace is reachable from the profile menu for authorized team members.
+- Bottom navigation highlights the active destination. Do not rely on hover.
 
-### Sign in /login
-Email, password, sign in, forgot password, create account. States: submitting, invalid credentials, locked/rate-limited, success.
+### 1.3 Shared page patterns
+- **Page header:** title, one-line purpose, optional breadcrumbs, primary CTA.
+- **Tabs:** horizontally scrollable on narrow screens; selected state is explicit.
+- **Filter row:** search/filter controls above results; active filters appear as removable chips; provide Clear all.
+- **List state:** loading skeleton, populated list, empty state with a useful next action, recoverable error with Retry.
+- **Form:** grouped sections, persistent values after validation failure, inline field errors, clear required/optional labels, submit progress, success destination.
+- **Destructive confirmation:** explain what will be affected; Cancel and explicit confirm.
+- **Permission denied:** explain that the current account lacks access; do not expose private content or controls.
+- **Unavailable feature:** clearly label as not available in this prototype; do not show a dead interactive control.
+- **Demo simulation:** identify simulated email delivery, game verification, booking, payment, fulfilment, or notifications in the UI.
 
-### Password recovery /forgot-password and /reset-password
-Request reset with neutral confirmation that does not reveal account existence. Reset token + new password + confirmation. Expired token returns to request flow.
+### 1.4 Shared reusable components
+ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, FilterBar, TopicChip, TopicPicker, HeroChip, RoleChip, MemberIdentity, TeamMemberBadge, Avatar, PostCard, GuideCard, BenefitCard, ProgressSummary, StatusBadge, EmptyState, ErrorState, LoadingSkeleton, FormField, PasswordField, VerificationCodeInput, FileOrLinkEvidenceInput, ConfirmationDialog, Toast/InlineNotice, Pagination/LoadMore, ReportDialog, and ActivityTimeline.
 
-## 2. Resumable onboarding /onboarding
-Show step progress, Back/Continue, save progress after each step, allow exit/resume. Skip only optional steps.
+### 1.5 Shared content rules
+- Team badge appears only for active approved M4F Expert Team Members. A badge never implies every team permission.
+- Show expertise claims as self-described unless a configured review process has explicitly approved them. Do not invent a separate public “Verified Expert” role.
+- Community posts and official guides are visually distinct. Only published Official Guides carry the official guide treatment.
+- Topics are canonical selectable entities, not arbitrary free-form hashtags. Display localized topic names.
+- Community feedback is a signal, never an automatic reputation verdict.
+- Store and Coaching display entitlements/prices returned by their owning service. The UI does not calculate discounts from reputation.
+- Never display made-up rank, player verification, benefit amount, reputation score, coaching availability, stock, payment status, or order completion.
 
-1. **Player identity:** display name, optional avatar/bio, preferred language, visibility explanation.
-2. **MLBB profile:** player ID/server, main roles, main heroes, optional rank. Explain linked vs verified; never show verified without provider confirmation. Allow skip if not required.
-3. **Goals and interests:** improve mechanics, learn heroes, drafting, macro/rotation, team play, find coaching, share knowledge; select topics/heroes/roles to follow. These seed discovery only.
-4. **Experience (optional):** self-described experience/rank and preferred roles. Explicitly state this is not official expertise verification and does not grant team status.
-5. **Review and finish:** summary, edit steps, complete → Feed.
+## 2. Public entry, authentication, and account lifecycle
 
-After onboarding show a non-blocking welcome panel: follow topics, explore guides, or create a first post. Do not force a post, purchase, coaching request, or team application. Incomplete optional fields can be completed later.
+### 2.1 Landing page — `/`
+**Desktop composition**
+- Header as described in Public desktop layout.
+- Hero block: headline about improving at MLBB through shared knowledge and trusted guidance; concise supporting text; primary Create account CTA; secondary Explore community CTA. Hero artwork/illustration occupies the opposite column but must not obscure the message.
+- Product paths section: four cards in a grid — Community, Official Guides, Coaching, Store. Each has short explanation and destination CTA.
+- “How M4F works” strip: Join → Learn and contribute → Progress and unlock benefits.
+- Community preview: 2–3 clearly labelled sample cards. Include “Illustrative preview” when not connected to live data.
+- Official guide preview: sample guide cards with hero/topic and patch metadata; label samples.
+- Benefits preview: explain benefit categories without promising unconfigured amounts.
+- Footer.
 
-## 3. Community
-### Feed /community
-Tabs: For You, Following, Latest. Filters: All, Questions, Discussions, Analysis. For You initially uses selected/followed topics and recency; Following uses explicit follows; Latest is chronological.
+**Mobile order:** header, hero, primary CTA, product-path cards stacked, how-it-works, community preview, guide preview, benefits preview, footer.
 
-Post card: author/avatar, team badge only for active approved membership, timestamp, intent, content/media preview, canonical topic chips, response status only when eligible, reaction and answer/comment counts, save/share, overflow menu. Overflow supports edit/delete own post, report, copy permalink.
+**Actions:** Create account → /register; Sign in → /login; Explore community → public /community; Guides → /guides. If a visitor tries a member-only action, preserve the intended destination and route to sign-in/register.
 
-Empty states: new member → follow topics/explore guides; no followed content → topic suggestions; no filter results → clear filter. Never describe simple rules as advanced AI personalization.
+### 2.2 Registration — `/register`
+- Public shell; centered narrow form panel.
+- Title and short explanation.
+- Fields in order: display name, email, password, confirm password, terms/privacy acceptance checkbox.
+- Optional referral code appears only when referral program is enabled.
+- Primary Create account button; secondary Sign in link.
+- Password requirements shown before submission, not only after error.
+- Inline validation for required fields, invalid email, password mismatch/weakness, unavailable display name/email, and terms not accepted.
+- Submit state disables duplicate submission.
+- Success routes to /verify and shows masked email.
+- Do not request MLBB ID, rank, heroes, or team application details here.
 
-### Create post /community/new
-Intent selector: General, Question, Discussion, Request analysis, Share analysis. Fields: title (required for Question), body, media attachment (URL-only demo if applicable), canonical topic selector, optional visibility defaulting public.
+### 2.3 Contact verification — `/verify`
+- Public shell with progress indicator “Account setup”.
+- Message: verification code sent to masked email; explicitly label delivery as simulated in prototype.
+- Six-digit code input (or one accessible code field), Verify button, resend action with visible cooldown, Change email link.
+- Invalid/expired code remains on page with explanation and retry.
+- Resend shows confirmation and restarts cooldown.
+- Successful verification activates account and routes to /onboarding.
+- “Use demo code” may appear only in clearly marked prototype/demo mode.
 
-Conditional explanation:
-- Question: members can submit answers; author may accept one. Initial status Open.
-- Request analysis: members contribute analysis; initial status Open for analysis.
-- Other intents: no response status.
-Do not offer Official Guide as a community post intent. Link guide proposals to Request a guide.
+### 2.4 Sign in — `/login`
+- Centered form panel: email, password, show/hide password, remember-me only if supported, Sign in.
+- Links: Forgot password, Create account.
+- Inline invalid credentials; generic account/security response where account existence must not be revealed; rate-limited/temporarily locked state; loading state.
+- Success routes to originally requested destination or Feed.
+- Do not show social login buttons unless implemented.
 
-Validation: body or valid media required. Require at least one topic for Question and Request analysis. Other intents may omit topic in early prototype. Validate media and preserve values on error.
+### 2.5 Forgot password — `/forgot-password`
+- Single email field, Send reset link, Back to sign in.
+- Confirmation is neutral and does not reveal whether an account exists.
+- Prototype explicitly labels email sending as simulated.
 
-### Post detail /community/posts/:postId
-Show full post, author, topics, media, related topics/guides, and eligible response status.
+### 2.6 Reset password — `/reset-password`
+- New password and confirmation fields; password rules; Reset password.
+- Invalid/expired token state with CTA to request another link.
+- Success confirmation and Go to sign in.
 
-Question: answer submission; question author accepts one answer, resolves, or reopens. Accepted answer is visually distinct. Only author or authorized moderator can perform status actions. Comments are not answers.
+## 3. First-run onboarding and profile
 
-Analysis request: members add analysis contributions/comments. Author can mark Analysis received when a qualifying analysis exists, then Concluded; can reopen. No accepted-answer action. Ordinary discussion comments do not automatically change status.
+### 3.1 Onboarding frame — `/onboarding`
+- Authenticated, full-width focused setup layout without the full content navigation competing for attention.
+- Top: M4F mark, “Set up your player profile”, step count/progress, Exit and resume-later action.
+- Main: one step card; Back and Continue at bottom; Save progress automatically after each successful step.
+- Side panel on desktop: preview of profile completeness and explanation that optional answers can be changed later.
+- Mobile: single column; sticky bottom Back/Continue controls.
+- Re-entry resumes at the last incomplete step. Completed steps can be revisited.
 
-Other posts: reactions and comments only; no response status.
+**Step 1 — Player identity**
+- Display name (pre-filled from registration), avatar picker (optional), short bio (optional), preferred language.
+- Visibility helper explains what appears on public profile.
+- Continue validates display name.
 
-All posts: react/unreact, save/unsave, copy/share permalink, report with reason and confirmation, edit/delete own content with confirmation. Moderation state is separate from response state.
+**Step 2 — MLBB player profile**
+- Player ID and server/zone fields; main roles multi-select; main heroes multi-select; current rank optional.
+- Link status shown as Not linked / Linked / Verification pending / Verified only when provider state exists.
+- If prototype only captures text, label it “Self-reported — not verified”.
+- Skip is allowed unless a later feature explicitly requires game linkage.
 
-### Topic page /topics/:slug
-Topic name/description/category, follow/unfollow, related topics, tabs Posts/Questions/Official guides, filters Latest/Unanswered (questions only)/Analysis requested. Provide Suggest topic if canonical topic is missing.
+**Step 3 — Goals and interests**
+- Select goals: improve mechanics, learn heroes, drafting, macro/rotation, team play, find coaching, share knowledge.
+- Select topics, roles, and heroes to follow. Searchable grouped picker.
+- Show selected chips and selection count; allow clear/remove.
+- Explain these choices tune initial discovery and do not affect reputation or benefits.
 
-### Search /search
-Search posts, topics, heroes, published guides, members. Grouped tabs All/Posts/Topics/Guides/Members. Filters by hero, role, intent, patch for guides. Empty state and clear recent-search action.
+**Step 4 — Experience (optional)**
+- Self-described experience/rank, preferred roles, confidence areas.
+- Explicit notice: self-reported experience is not official expertise approval and does not grant team membership or special benefits.
+- Skip allowed.
 
-## 4. Official guides
-### Guide library /guides
-Search and filter by hero, role, topic/category, patch/version, recently reviewed. Cards show title, summary, topic chips, author/team attribution, patch compatibility, last-reviewed date, review-needed/outdated state. Public visitors can read published guides.
+**Step 5 — Review**
+- Summary cards for identity, game profile, goals/follows, experience.
+- Edit link on each card returns to that step.
+- Finish setup → Feed.
+- If optional details were skipped, show them as “Not added”, not as errors.
 
-### Guide detail /guides/:slug
-Title, summary, author and reviewer, patch/version, last-reviewed date, structured sections, media, related topics/heroes/roles, related community discussions. Save, report, suggest correction. Review-needed/outdated guides show a caution banner. Show revision history where appropriate.
+### 3.2 Welcome panel — first visit to Feed
+- Non-blocking welcome card at top of feed with greeting and three suggested next actions: Follow topics, Explore official guides, Create a post.
+- Dismiss action; dismissal persists.
+- Never force a post, purchase, coaching request, or team application.
 
-### Request guide /guides/request and correction suggestion
-Member selects topic/hero/role, describes gap/correction, optionally supplies evidence/link, submits and sees confirmation/status. This does not grant editing or publishing access.
+### 3.3 Own profile — `/profile`
+- Profile header: avatar, display name, optional bio, team badge if active, edit profile action.
+- Player identity row: game ID/server and linkage/verification state only if available; roles/heroes.
+- Progress summary: engagement level and progress to next level only if configured; contribution/reputation summary only if policy defines display.
+- Benefits summary card with View benefits.
+- Tabs: Posts; Answers & contributions; Saved guides; Activity.
+- Empty states per tab with relevant CTA.
+- Team application status card appears only when an application exists.
+- Mobile: header and summary stacked; tabs horizontally scroll.
 
-### Team guide workspace /team/guides
-Visible only to team members with guide permissions. List filters: Draft, In review, Published, Review needed, Archived. Editor fields: title, summary, structured sections, topic/hero/role links, patch/version, references, preview. Actions: save draft, submit for review. Reviewer can compare revisions, comment/request changes, approve/publish, or reject with reason. Published edits create a new revision and review cycle. Enforce permissions in application/domain logic, not only by hiding controls.
+### 3.4 Public member profile — `/members/:username`
+- Same public header and public identity details.
+- No Edit button; no private account details, email, application evidence, or reviewer notes.
+- Tabs show public posts/contributions and public activity only.
+- Message/contact action only if a real messaging feature is implemented; otherwise omit.
 
-## 5. Profile
-### Own profile /profile
-Header/edit, MLBB identity and verification state, roles/heroes/interests, contribution/reputation summary, engagement level, benefits summary, tabs Posts, Answers/Contributions, Saved guides, Activity. Show team application status or active team badge.
+### 3.5 Edit profile — `/settings/profile`
+- Form grouped into Profile (name/avatar/bio), MLBB profile (ID/server/link status), Roles & heroes, Interests & followed topics.
+- Save and Cancel actions; unsaved-change confirmation on navigation.
+- Show verification state read-only if provider-controlled.
+- Explain changes to interests affect discovery, not historical reputation.
 
-### Public profile /members/:username
-Public fields only, active team badge where applicable, public contributions/posts. Never expose email, private application evidence, or security data.
+## 4. Community and topic discovery
 
-### Edit profile /settings/profile
-Edit display name, avatar, bio, locale, roles/heroes/interests, and game-link state. Save/cancel with validation. Preference changes affect discovery, not historical reputation.
+### 4.1 Community feed — `/community`
+**Desktop**
+- Page header “Community” and Create post primary CTA.
+- Main column: tabs For You / Following / Latest.
+- Filter chips: All, Questions, Discussions, Analysis requests, Analysis shares.
+- Post composer teaser at top (“Share something with the community…”).
+- Feed list of PostCards.
+- Right rail: followed topics, suggested topics, popular/recent official guides.
+
+**Mobile**
+- Page header and compact Create post action.
+- Tabs horizontally scroll; filters in horizontal chips or filter sheet.
+- Composer teaser, then feed. Right-rail content moves to a “Discover” section, not lost.
+
+**PostCard anatomy**
+1. Author avatar/name/team badge and timestamp; overflow menu.
+2. Intent label (Question, Discussion, Analysis request, etc.).
+3. Title where applicable, body excerpt/full text according to card design.
+4. Media preview with safe aspect ratio.
+5. Canonical topic chips.
+6. Conditional response status and counts only for eligible posts.
+7. Actions: React, Comment/Answers count, Save, Share.
+8. If content is edited, show edited marker.
+
+**Feed tabs**
+- For You: explainable initial ranking from onboarding interests/followed topics and recency.
+- Following: content from followed topics/members, with clear empty state and Follow topics CTA.
+- Latest: chronological.
+- No “AI-powered” claim until such ranking exists.
+
+**States:** first-use empty feed; no followed content; no filter results; loading; retryable error; signed-out visitor preview with interaction gates.
+
+### 4.2 Create post — `/community/new`
+- Page header “Create a post”; Back to feed.
+- Form panel:
+  1. Intent selector cards: General post, Question, Discussion, Request analysis, Share analysis. Each includes one-line explanation.
+  2. Title field appears and is required for Question; optional title for other intents.
+  3. Body rich-text/plain-text editor with character guidance.
+  4. Add media control; prototype may accept image URL only and must label this limitation.
+  5. Topic picker with searchable categories (Heroes, Roles, Game concepts, Strategies); selected topics as removable chips.
+  6. Visibility control only if more than public visibility is implemented; otherwise display Public label.
+  7. Conditional response explanation: Question supports answers and accepted answer; Request analysis invites analysis contributions but has no accepted-answer mechanic. Other intents show no response-status control.
+- Right help panel on desktop: posting guidance, topic selection explanation, community rules.
+- Actions: Publish post (primary), Cancel (secondary).
+- Validation: body or valid media required; title required for Question; at least one topic required for Question and Request analysis. Preserve entered data after errors.
+- Success routes to post detail and displays confirmation.
+
+### 4.3 Post detail — `/community/posts/:postId`
+- Breadcrumb Community / Post.
+- Main column begins with full PostCard content (no truncation), author, topics, media, timestamp, edit marker, overflow actions.
+- Context panel shows related topics and related published guides.
+- Response section depends on intent:
+
+**Question detail**
+- Status banner: Open / Answered / Resolved.
+- Answer composer for signed-in members.
+- Answers listed separately from comments; each answer has author, body, timestamp, reactions, and comments if supported.
+- Question author sees “Accept answer” on each answer; accepted answer is visually highlighted.
+- Author/moderator status controls: Resolve and Reopen. Resolve requires an accepted answer. Reopen clears accepted answer in prototype and returns to Open.
+- Other members cannot accept or resolve.
+
+**Analysis request detail**
+- Status banner: Open for analysis / Analysis received / Concluded.
+- Analysis contribution composer/list (may use structured contribution cards; do not label ordinary comments as accepted answers).
+- Author can mark Analysis received only when at least one qualifying analysis contribution exists; then Conclude. Author can Reopen.
+- No accepted-answer control.
+
+**General/discussion/analysis-share detail**
+- Comments thread and comment composer only. No response-status banner or answer acceptance.
+- Reactions and reply counts.
+
+**Shared controls**
+- React/unreact, save/unsave, copy link/share, report with reason, edit/delete own content.
+- Delete uses confirmation; moderation status is separate from response status.
+- Empty answer/comment states explain how to contribute.
+- Deleted, hidden, locked, or inaccessible content has explicit state.
+
+### 4.4 Topic directory — `/topics`
+- Page header “Explore topics”; search field.
+- Category cards/sections: Heroes, Roles, Game concepts, Strategies.
+- Each topic item shows localized name, brief description, content count only if available, Follow/Following button.
+- Suggested topics section based on onboarding interests.
+- Suggest a topic CTA opens request dialog/form.
+- Empty search state with clear search.
+
+### 4.5 Topic detail — `/topics/:slug`
+- Topic header: localized name, category, description, Follow/Following.
+- Related topics row.
+- Tabs: Posts, Questions, Official guides.
+- Filters: Latest; Unanswered available only in Questions; Analysis requested available where relevant.
+- Feed cards reuse PostCard and GuideCard.
+- Topic suggestion/correction action if allowed.
+- If topic is archived/merged, show destination topic notice.
+
+### 4.6 Search — `/search`
+- Global search field with query preserved.
+- Tabs All, Posts, Topics, Guides, Members.
+- Filter panel changes by tab: intent/topic for posts; hero/role/patch for guides; category for topics.
+- Results grouped in All view with “See all” per group.
+- Search result cards show enough context to identify relevance.
+- Empty state suggests alternate terms and topic browsing.
+- No results should not fabricate recommendations.
+
+### 4.7 Saved content
+- Accessible from profile menu/profile tab at `/profile/saved`.
+- Tabs Posts and Guides.
+- Remove saved item action; empty states link to Feed or Guides.
+- Saving is private; do not expose a member’s saved list publicly.
+
+## 5. Official M4F Guides
+
+### 5.1 Guide library — `/guides`
+- Page header “Official M4F Guides” with short description that guides are maintained by the M4F Expert Team.
+- Search field.
+- Featured/recommended guides row only when configured.
+- Filter row: Category, Hero, Role, Patch/version, Review status (public users see current/outdated only).
+- Category navigation: Heroes, Roles, Drafting, Strategies, Fundamentals.
+- Guide cards show title, summary, hero/topic chips, patch compatibility, author attribution, reviewer attribution where appropriate, last-reviewed date, and outdated/review-needed notice.
+- Public visitor can read published guides; Save prompts sign-in.
+- Empty state offers topic browse and Request a guide.
+
+### 5.2 Guide detail — `/guides/:slug`
+- Breadcrumb Guides / Category.
+- Header: title, summary, topic/hero/role chips, author and reviewer attribution, patch/version, published/last-reviewed date.
+- If outdated/review-needed: visible caution banner explaining that game balance may have changed; do not imply guide is false.
+- Main article body: table of contents on desktop; structured sections with headings, text, images/media, build/draft examples, and references.
+- Side rail: related guides, related topics, relevant community questions/discussions.
+- Actions: Save guide, Share, Report issue, Suggest correction.
+- Revision history expandable section; show current published revision by default.
+- Visitors may read; gated actions route to authentication.
+- Archived/unpublished guide route shows unavailable message, not draft content.
+
+### 5.3 Request a guide — `/guides/request`
+- Form: topic/hero/role, what the player wants explained, optional context and evidence/reference link.
+- Submit request; confirmation includes request reference/status if supported.
+- User can view own requests from profile activity.
+- Request does not grant authoring permissions.
+
+### 5.4 Suggest guide correction
+- Accessible from Guide detail.
+- Dialog/form: section affected, correction/suggestion, optional evidence link.
+- Submit and confirmation.
+- User cannot directly edit published guide.
+
+### 5.5 Team guide workspace — `/team/guides`
+- Permission-gated Team shell with side navigation: Overview, Guide drafts, Review queue (review permission), Community review (moderation permission), Applications (application-review permission), Members/settings (admin permission).
+- Main page tabs: My drafts, In review, Published, Review needed, Archived.
+- Table/list rows: title, author, status, patch, updated date, assigned reviewer, row actions.
+- Primary action “New guide” only for guide-author permission.
+- Unauthorized user sees Permission denied.
+
+### 5.6 Guide editor — `/team/guides/new` and `/team/guides/:id/edit`
+- Header: New guide/Edit guide, status, Save draft.
+- Form sections:
+  1. Title and summary.
+  2. Category.
+  3. Hero/role/topic associations using canonical pickers.
+  4. Patch/version compatibility and review date.
+  5. Structured content builder: reorderable sections, heading, body, media/reference fields.
+  6. References and supporting links.
+  7. Preview.
+- Sticky footer: Save draft; Submit for review. Published guide edits create a new revision, not silent overwrite.
+- Validation highlights missing title/category/topics/required sections.
+- Editor autosave status only if autosave actually exists.
+
+### 5.7 Guide review screen — `/team/guides/review/:id`
+- Two-column desktop: guide preview/content on left; review panel on right.
+- Review panel: metadata, revision summary, author, patch, checklist, reviewer comments.
+- Actions: Request changes (requires comment), Approve & publish (confirmation), Reject (requires reason).
+- Review decision and actor/time are recorded.
+- Author sees requested changes and can submit a revised draft.
+- Only users with guide-review permission see decision controls.
 
 ## 6. Benefits and progression
-### Benefits /benefits
-Show current engagement level and progress to next configured level; benefit groups Store, Coaching, Platform/Community, and future tools only when configured. Each benefit shows value/limit, eligibility, expiry/usage details, and why it is available. Team members see team membership as the source of maximum applicable benefits; progression remains visible but cannot exceed the ceiling. Never invent discounts, quotas, thresholds, or values.
 
-### Progression detail
-Explain contribution-based progression. Show eligible contribution history where policy permits. Explain that expertise/popularity alone do not determine reputation and negative feedback does not automatically penalize. Any manual penalty notice must identify the decision and offer review/appeal only if that process is configured.
+### 6.1 Benefits overview — `/benefits`
+- Page header “Your benefits”; explanation that benefits are resolved centrally across M4F.
+- Top summary card: current source(s) of eligibility (engagement level, team membership), current level, progress to next level if configured.
+- Benefits grouped into cards/sections: Store, Coaching, Community/Platform, Tools (only show categories actually configured).
+- Each benefit card shows: benefit name, plain-language description, current value/limit if configured, eligibility state, expiry/usage if applicable, and “Why you have this” explanation.
+- Team members see “M4F Expert Team Member benefits” as a grant source and maximum applicable entitlements. Do not imply additional progression raises benefits beyond cap.
+- Unconfigured categories are omitted or shown as “Not available yet”; no invented discounts, allowances, or quotas.
+- CTA links to relevant service (Store/Coaching) only when available.
 
-Store and Coaching display the entitlement and final price/allowance returned by their owning service. The frontend must not calculate prices from reputation.
+### 6.2 Progression detail — `/benefits/progression`
+- Progress summary and next configured milestone.
+- Explanation of contribution-based progression; list eligible contribution history only if policy supports it.
+- Separate labels for Expertise, Reputation, Engagement level, and Team membership.
+- Clear note: expertise alone does not increase contribution reputation; popularity/negative feedback do not automatically change reputation.
+- If a manual moderation decision affected reputation, show decision summary and reason only to the affected member; appeal control only if appeal process is configured.
+- No public leaderboard unless explicitly approved as a product feature.
+
+### 6.3 Benefit usage detail
+- From a benefit card, show usage/expiry/eligibility details and where it can be redeemed.
+- If no usage data exists in prototype, state “Usage tracking is simulated/not connected” rather than showing fabricated history.
 
 ## 7. Coaching
-### Discovery /coaching
-Explain personalized coaching. Browse configured team/member offerings; filter by role, hero, topic, language, availability. Show provider, format, availability, price only when actual data exists, and applicable benefits.
 
-### Detail/request
-Show objective, provider, format, duration, availability, price/benefit. Request form: goal, role/hero/topic, preferred slot if scheduling exists, notes. Confirmation shows request/booking state. Simulated booking/payment must be labelled and must not claim an external booking occurred.
+### 7.1 Coaching discovery — `/coaching`
+- Page header: “Personal coaching” and concise explanation that this is personalized tutoring, not a generic course catalogue.
+- Intro banner describing available coaching formats only when configured.
+- Filter row: role, hero, topic, language, coach/provider, availability.
+- Offering cards show coach/team identity, focus areas, format, duration, availability summary, price only when configured, and applicable benefit label if returned by Benefits.
+- CTA View details.
+- Empty state: no current offerings; link to request interest/notify only if that feature exists.
 
-### My coaching /coaching/my
-Pending/upcoming/completed requests or sessions. Detail and cancellation/reschedule only when policy supports them.
+### 7.2 Coaching offering detail — `/coaching/:slug`
+- Header: offering title, coach/provider identity, focus tags.
+- Main column: learning objective, who it suits, session format, duration, language, what learner should prepare.
+- Side card: availability/booking options, price/benefit resolution, Request session CTA.
+- Do not show booking CTA if provider is unavailable or offering inactive.
+- Benefits are displayed as resolved by Benefits service, not calculated in UI.
 
-## 8. Store
-### Store /store
-Catalogue, categories, search/filters, supported product/game details, service-provided price, confirmed applicable benefit.
+### 7.3 Request coaching — `/coaching/:slug/request`
+- Step form:
+  1. Goal and current challenge.
+  2. Role/hero/topic focus.
+  3. Preferred slot only if scheduling data exists.
+  4. Additional notes.
+  5. Review request: provider, format, duration, price, benefit applied.
+- Submit request; confirmation shows Pending/Requested, not Booked unless a booking is actually confirmed.
+- Payment is separate and clearly simulated if shown.
 
-### Order flow
-1. Select product/denomination.
-2. Enter required game recipient details.
-3. Review recipient, product, price, applied benefit.
-4. Confirm order.
-5. Payment step (simulated adapter in prototype, labelled).
-6. Order status: pending/payment/fulfilment/completed/failed/refunded as supported.
-7. Order history/detail from account.
+### 7.4 My coaching — `/coaching/my`
+- Tabs: Requests, Upcoming, Completed, Cancelled.
+- Rows/cards show provider, focus, scheduled time if confirmed, status, next action.
+- Detail page shows request/session history.
+- Cancel/reschedule controls appear only when supported by policy and state.
+- Empty states link to discovery.
 
-Rebuild the Store UI and customer journey. Reuse legacy business capabilities selectively only after Identity and Benefits contracts are agreed.
+## 8. Store and orders
 
-## 9. Notifications
-Notification center supports read/unread and destination links. Potential types: post reply/answer, accepted answer/status change, followed-topic content, guide published/updated, coaching update, Store order/payment/fulfilment, team application, governance notice. Do not display a channel as active until implemented.
+### 8.1 Store home — `/store`
+- Page header “M4F Store”; search; category navigation; supported game/service categories only.
+- Product grid cards: product name, denomination/description, availability, price from Store service, benefit-applied indicator where confirmed.
+- Filters: category, availability, denomination range only if useful/configured.
+- Side/top notice explains eligible benefits are applied at review/checkout; do not calculate in frontend.
+- Empty/error states with retry or clear filters.
 
-## 10. Team application and governance
-### Team information /team
-Explain responsibilities, expectations, team work, and benefits. State clearly that expertise eligibility does not guarantee acceptance. Apply CTA only when applications are open and user is eligible.
+### 8.2 Product detail — `/store/products/:id`
+- Product title, description, denomination/options, availability, service-provided price.
+- Required recipient fields explained before adding to order (for example player ID/server when required).
+- Benefit summary from Benefits/Store quote.
+- Quantity control only if product rules permit.
+- CTA Continue/Buy now.
+- Unavailable product has disabled purchase action and explanation.
 
-### Application /team/apply
-Sections: motivation/expected contribution; roles/heroes/expertise areas; experience/evidence/links; existing M4F contributions; availability/areas (guides, coaching, review, community support); declaration/consent. Save draft, validate, submit, show status timeline.
+### 8.3 Checkout — `/store/checkout`
+**Step 1: Recipient**
+- Enter required game recipient/account fields.
+- Inline format validation and clear reminder to verify recipient details.
 
-### Application status /team/application
-States Draft, Submitted, Under review, Needs information, Approved, Rejected. Show date, status, safe explanation, next action. Private reviewer notes remain private. Needs information allows applicant response. Rejection may show reapplication guidance.
+**Step 2: Review**
+- Product, recipient, quantity, subtotal, applied benefit, final quoted amount, terms.
+- Price and benefit values come from Store/Benefits response. Show quote expiry if provided.
 
-### Approved team onboarding /team/welcome
-Welcome, assigned role/permissions, code of conduct and responsibilities acceptance, participation areas, guide workflow, workspace entry. Team benefits activate according to membership activation rules.
+**Step 3: Confirm**
+- Explicit confirmation of recipient and order details.
+- Place order button; duplicate submission prevented.
 
-### Team workspace /team
-Permission-based areas: overview/tasks, guide management, guide review queue, community reports/review queue (authorized reviewers), applications (authorized reviewers/admins), member/permission management (admins). Unauthorized users receive a permission-denied state.
+**Step 4: Payment**
+- Payment method list only for configured methods.
+- Prototype payment simulation clearly labelled. Never claim real money was charged.
+- Show Pending/Failed/Cancelled states and retry only when allowed.
 
-### Review case
-Show content/context and feedback signals as evidence, not verdict. Reviewer records rationale and decision. Reputation penalty is explicit manual action by authorized reviewer. Audit reviewer, time, decision, reason. Disagreement or controversial opinion alone is not a violation.
+**Step 5: Result**
+- Order reference, current state, product/recipient summary, next expected step.
+- “Go to order” and “Back to Store”.
+- Do not show Completed until fulfilment state confirms it.
 
-## 11. Settings
-- /settings/account: email, password, sessions/security.
-- /settings/preferences: locale, theme, notifications, followed topics.
-- /settings/privacy: visibility and data controls.
-- /settings/connected-accounts: game account linkage state.
-Destructive account actions require explicit confirmation and clear consequences.
+### 8.4 Order history — `/store/orders`
+- Tabs/filters: All, Pending, Processing, Completed, Failed/Cancelled, Refunded where supported.
+- Order rows: reference, date, product, amount, status.
+- Search by order reference if supported.
+- Empty state links to Store.
 
-## 12. Implementation order
-Build vertical slices:
-1. App shell, locale/direction/theme, visitor/member navigation.
-2. Registration, sign-in, verification simulation, resumable onboarding, profile.
-3. Community feed, canonical topics/follows, post creation/detail.
-4. Question answer/accept/resolve/reopen and analysis-request lifecycle.
-5. Official guide discovery/detail and team author/review/publish workflow.
-6. Benefits overview with configured demo entitlements and progression explanation.
-7. Team application, manual approval simulation, team onboarding and scoped permissions.
-8. Coaching discovery/request using Benefits boundary.
-9. Store catalogue/order using Benefits boundary and simulated payment/fulfilment.
-10. Notifications, settings, reviewer/admin queues and polish.
+### 8.5 Order detail — `/store/orders/:id`
+- Status timeline: Created → Payment → Fulfilment → Completed or terminal failure/refund path as applicable.
+- Order summary and recipient details (masked where appropriate).
+- Payment/fulfilment events visible to customer in safe language.
+- Support/report issue action only if support workflow exists.
+- No internal distributor credentials, cost, treasury, or staff-only notes.
 
-## 13. Prototype honesty
-Demo data is labelled. Simulated verification, payment, notification, game-account verification, and booking are labelled. Local-only storage is never described as multi-user persistence. No action claims success before the operation succeeds. No invented final benefit values. Community posts never receive the official-guide badge.
+## 9. Team application, membership, and governance
+
+### 9.1 Team information — `/team` (public information view)
+- Public shell for visitors/members without active team membership.
+- Intro: what the M4F Expert Team does, expectations, responsibilities, collaboration areas, and membership benefits.
+- Explain criteria: expertise and evidence make an applicant eligible for consideration; acceptance is manual and not guaranteed.
+- Areas of contribution cards: official guides, coaching, content review, community support, knowledge curation (only roles actually needed).
+- CTA Apply to join when applications are open and member is eligible; otherwise show application closed or eligibility guidance.
+- Existing applicant sees View application status instead of Apply.
+
+### 9.2 Team application — `/team/apply`
+- Stepper form with Save draft, Back, Continue:
+  1. Motivation and why the applicant wants to contribute.
+  2. Expertise areas: roles, heroes, game concepts.
+  3. Experience and evidence: links/examples, relevant history, optional attachments only if upload exists.
+  4. M4F contributions: existing posts/guides/helpful activity where available.
+  5. Intended team contribution: guides, coaching, review, community support; availability.
+  6. Declaration: accuracy, code of conduct, consent.
+- Side panel: application expectations and privacy note; evidence is visible only to authorized reviewers.
+- Submit review screen shows all answers and Edit links.
+- Submit confirmation routes to application status.
+- Duplicate active application prevented.
+
+### 9.3 Application status — `/team/application`
+- Header “Your team application”.
+- Status timeline: Draft, Submitted, Under review, Needs information, Approved, Rejected.
+- Main card: current status, submitted/updated date, applicant-facing explanation, next action.
+- Needs information state shows reviewer request and response form with deadline only if configured.
+- Rejected state shows applicant-facing reason/reapplication guidance only if supplied; private reviewer notes never shown.
+- Approved state links to Team onboarding.
+- No reviewer decision controls on applicant view.
+
+### 9.4 Reviewer application queue — `/team/applications`
+- Permission-gated.
+- Filters: Submitted, Under review, Needs information, Approved, Rejected.
+- Table rows: applicant, expertise areas, submission date, status, assigned reviewer.
+- Search/sort; opening a row enters review detail.
+- No public access.
+
+### 9.5 Application review detail — `/team/applications/:id`
+- Applicant profile and submitted evidence in main column.
+- Review panel: checklist against configured criteria, internal notes, request-more-information, approve, reject.
+- Approve/reject requires confirmation and rationale; request information requires applicant-facing question.
+- Show audit history of status changes, reviewer, and timestamp.
+- Keep internal notes distinct from applicant-visible feedback.
+- Only assigned/authorized reviewers see controls.
+
+### 9.6 Approved member onboarding — `/team/welcome`
+- Welcome panel confirming approved active membership only after activation.
+- Display assigned team role/permissions and responsibilities.
+- Code of conduct and team expectations acceptance.
+- Select contribution areas/preferences; explain assigned permissions cannot be self-granted.
+- Guide workflow orientation and link to Team workspace.
+- Team benefits shown after membership activation according to Benefits result.
+- If approval exists but activation steps remain, show Pending activation, not active team badge.
+
+### 9.7 Team workspace — `/team/workspace`
+- Team shell with left sidebar on desktop; mobile uses menu.
+- Overview dashboard: assigned tasks, guide drafts/reviews, community cases, applications only when permitted.
+- Work queues show count only when available.
+- Navigation items are permission-scoped:
+  - Guides: author/review/publish permissions.
+  - Community review: authorized moderation reviewers.
+  - Applications: application reviewers.
+  - Members & permissions: administrators only.
+  - Team settings: designated administrators.
+- Each queue has filters, empty/loading/error states, and detail navigation.
+- Team membership alone does not automatically grant every queue permission.
+
+### 9.8 Community review case — `/team/reviews/:id`
+- Content and surrounding context on left; report/feedback signals and review history on right.
+- Signals are evidence for review, not a verdict.
+- Reviewer actions: dismiss/no action, request clarification, apply configured moderation action, reputation penalty only if explicitly authorized and policy allows.
+- Penalty action requires reason and confirmation; audit reviewer, time, decision, reason.
+- Disagreement, controversial opinion, criticism, or negative reaction alone is not a violation.
+- No automatic penalty from reports/downvotes/reactions.
+
+## 10. Notifications
+
+### 10.1 Notification center — `/notifications`
+- Page header with Mark all as read.
+- Tabs/filters: All, Unread.
+- Notification row: icon/type, concise message, timestamp, read state, destination.
+- Potential event categories only when implemented: answer/comment, accepted answer, followed topic content, guide published/updated, coaching request/session, Store order, team application, governance decision.
+- Clicking navigates to the relevant destination and marks read.
+- Empty states for no notifications/unread notifications.
+- Do not show simulated notifications as real delivery.
+
+### 10.2 Notification preferences — `/settings/notifications`
+- Group toggles by event category and delivery channel.
+- Show only channels actually supported; if only in-app exists, do not show email/push controls as active.
+- Save state and explain when changes take effect.
+
+## 11. Settings and account management
+
+### 11.1 Settings layout
+- Desktop settings navigation: Profile, Account & security, Preferences, Privacy, Connected accounts, Notifications.
+- Mobile: settings index list; each section opens a dedicated page with back navigation.
+
+### 11.2 Account & security — `/settings/account`
+- Email with verification status and change-email flow.
+- Change password form.
+- Active sessions/devices only if supported.
+- Sign out action.
+- Sensitive changes require re-authentication only if implemented.
+
+### 11.3 Preferences — `/settings/preferences`
+- Language selector Arabic/English.
+- Theme selector Light/Dark/System.
+- Content preferences and followed topics shortcut.
+- Save immediately or explicit Save button consistently; indicate saved state.
+
+### 11.4 Privacy — `/settings/privacy`
+- Profile visibility and available content visibility controls only if supported.
+- Data export/delete actions only if implemented; otherwise do not render dead controls.
+- Explain public profile fields.
+
+### 11.5 Connected accounts — `/settings/connected-accounts`
+- MLBB account card with linked/unlinked/verification state.
+- Link/unlink controls only if integration exists.
+- If prototype uses self-reported player ID, label as unverified and do not show a fake verification badge.
+
+### 11.6 Account deletion
+- Entry point from Account settings only when supported.
+- Explain consequences, require explicit confirmation, and provide Cancel.
+- Do not simulate deletion as success unless account state is actually changed.
+
+## 12. Cross-screen states and behavior matrix
+
+| Concern | Required UI behavior |
+|---|---|
+| Loading | Skeletons preserve expected layout; prevent duplicate submit |
+| Empty | Explain why empty and offer a relevant next action |
+| Error | Human-readable message, Retry where safe; preserve form data |
+| Validation | Inline field error plus summary for long forms; focus first invalid field |
+| Permission | Hide unauthorized data/actions and show permission-denied state on direct URL |
+| Signed-out action | Preserve destination, request sign-in, return after authentication |
+| Outdated guide | Caution banner with last-reviewed/patch context |
+| Unanswered question | Status filter and visible Open/Answered/Resolved state |
+| Analysis request | Own lifecycle; never show accepted-answer UI |
+| Moderation | Separate content moderation state from response lifecycle |
+| Benefits | Show resolved source/value; omit unconfigured values |
+| External simulation | Persistent “Demo” label near the simulated action and result |
+| RTL/LTR | Mirror directional layout and navigation; preserve media/content order where semantic |
+| Mobile | No hover-only actions; dialogs become sheets/pages; controls remain reachable |
+
+## 13. Navigation and route inventory
+
+| Destination | Visitor | Member | Team member | Reviewer/Admin |
+|---|---:|---:|---:|---:|
+| Landing, public feed, guide library/detail | Read | Yes | Yes | Yes |
+| Register/login/verification | Yes | — | — | — |
+| Onboarding/profile/settings | — | Own account | Own account | Own account |
+| Create/interact with community | Sign-in gate | Yes | Yes | Yes |
+| Topic directory/detail/search | Read | Yes | Yes | Yes |
+| Request guide/correction | Sign-in gate | Yes | Yes | Yes |
+| Team guide workspace | No | No | With permission | With permission |
+| Benefits/progression | No | Own | Own/team grant | Own |
+| Coaching | Browse configured | Request/use | Request/use | Request/use |
+| Store/orders | Browse configured | Purchase/history | Purchase/history | Purchase/history |
+| Team information/application | Read | Apply if eligible/open | Membership view | Review if permission |
+| Team workspace | No | No | With permission | With permission |
+| Governance review | No | No | Only if assigned | Only if authorized |
+| Notifications | No | Own | Own | Own |
+
+**Route access is not the security boundary.** Every protected action and data query must enforce authorization in application/domain logic.
+
+## 14. Explicitly deferred or configuration-dependent
+Do not design fake controls for:
+- Exact reputation formula, level thresholds, discount values, coaching prices, quotas, or benefit caps.
+- Automated recommendation ranking beyond explainable topic/recency rules.
+- Real email/SMS delivery, push notifications, game-account verification, payment, distributor fulfilment, or coaching calendar integrations.
+- Live chat/direct messaging, public leaderboards, social login, arbitrary private communities, or advanced media editing unless separately agreed.
+- Any moderation penalty automation.
+
+When a deferred capability is essential to a flow, show a clearly labelled demo simulation or an unavailable state. Do not imply production integration.
+
+## 15. Builder implementation guidance
+
+### 15.1 Build order
+1. Global shell, RTL/LTR, theme, public/authenticated navigation, reusable page states.
+2. Registration, sign-in, contact-verification simulation, resumable onboarding, profile.
+3. Community feed, post composer/detail, topics, follows, search.
+4. Question answers/accept/resolve/reopen and analysis-request lifecycle.
+5. Official guide library/detail and team author/review/publish.
+6. Benefits overview and progression with configured demo entitlements.
+7. Team application, reviewer queue, approval simulation, team onboarding, scoped workspace.
+8. Coaching discovery/request/my coaching.
+9. Store catalogue/product/checkout/order history/detail.
+10. Notifications, settings, cross-screen polish and responsive verification.
+
+### 15.2 Definition of done for each screen
+- Layout follows the regions and order defined here.
+- Primary and secondary actions have defined destinations and state transitions.
+- Loading, empty, error, validation, and permission states are designed.
+- Responsive desktop and mobile behavior is covered.
+- Arabic RTL and English LTR are both checked.
+- Domain rules are enforced outside presentation components.
+- Demo-only integrations are visibly labelled.
+- Tests cover important state transitions and authorization rules.
+- Update this document when a product decision changes; do not silently invent a new flow.
+
+### 15.3 Known product decisions not to invent
+The following require later product configuration/decisions and are intentionally not specified numerically: contribution scoring/reputation formula, engagement thresholds, exact benefit values/limits, coaching packaging/pricing, team eligibility scoring/evidence thresholds, review SLAs, patch data source, and notification channels.
