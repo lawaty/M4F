@@ -25,6 +25,9 @@ The broader product documentation is also published at https://m4f.drolez-apps.c
 - Reputation penalties require authorized human review; no automated penalties.
 - Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
 
+## UI prototype
+A high-fidelity, interactive UI workspace is available at `/prototype`. It currently demonstrates the authenticated application shell and first-pass screens for Community, Official Guides, Benefits, Coaching, Store, Team, and Profile. It is a visual prototype: demo figures and simulated actions are explicitly illustrative and are not production integrations.
+
 ## Development
 ```bash
 npm install
