@@ -29,3 +29,8 @@
 **Decision:** Benefits are calculated centrally and consumed by Store, Coaching, and future platform capabilities. Team members receive maximum applicable benefits.
 
 **Reason:** Avoid duplicated entitlement rules and inconsistent pricing across modules.
+
+## D-007 — Social posts as the community primitive
+**Decision:** Use one social post model as the primary community experience. A post may be general, a question, a discussion, an analysis, or a guide; it may include media and threaded conversation through comments.
+
+**Reason:** A single feed model supports short social updates and knowledge-rich contributions without maintaining a separate forum and social network.
