@@ -1,7 +1,7 @@
 const highlights = [
-  { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "نقاشات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق.", href: "/community" },
-  { label: "التطوير", title: "طوّر مستواك بخطوات واضحة", description: "اكتشف خبرات اللاعبين والمدربين واستفد من المعرفة العملية.", href: "#coaching" },
-  { label: "المتجر", title: "كل احتياجاتك في مكان واحد", description: "تجربة شحن منظمة مرتبطة بحسابك ومزايا عضويتك.", href: "#store" },
+  { label: "المجتمع", title: "اتعلم من لاعبين شبهك", description: "نقاشات، تجارب، وتحليلات تساعدك تفهم اللعبة بشكل أعمق." },
+  { label: "التطوير", title: "طوّر مستواك بخطوات واضحة", description: "اكتشف خبرات اللاعبين والمدربين واستفد من المعرفة العملية." },
+  { label: "المتجر", title: "كل احتياجاتك في مكان واحد", description: "تجربة شحن منظمة مرتبطة بحسابك ومزايا عضويتك." },
 ];
 
 const feed = [
@@ -17,10 +17,10 @@ export default function HomePage() {
         <a className="brand" href="/" aria-label="M4F home"><span className="brand-mark">M</span><span>M4F</span></a>
         <nav className="desktop-nav" aria-label="التنقل الرئيسي">
           <a className="active" href="/community">المجتمع</a>
-          <a href="#coaching">التدريب</a>
-          <a href="#store">المتجر</a>
+          <span className="nav-upcoming">التدريب <small>قريباً</small></span>
+          <span className="nav-upcoming">المتجر <small>قريباً</small></span>
         </nav>
-        <div className="top-actions"><button className="icon-button" aria-label="تغيير اللغة">ع</button><a className="login-link" href="#login">تسجيل الدخول</a><a className="primary-button small" href="#join">انضم للمجتمع</a></div>
+        <div className="top-actions"><button className="icon-button" aria-label="تغيير اللغة" disabled>ع</button><span className="login-link">تسجيل الدخول · قريباً</span><span className="primary-button small upcoming-button">الانضمام قريباً</span></div>
       </header>
 
       <section className="hero">
@@ -39,7 +39,7 @@ export default function HomePage() {
       </section>
 
       <section className="highlights" aria-label="مميزات المنصة">
-        {highlights.map((item, index) => <a className="highlight-card" href={item.href} key={item.label}><span className="card-index">0{index + 1} / {item.label}</span><h2>{item.title}</h2><p>{item.description}</p><span className="card-arrow">↗</span></a>)}
+        {highlights.map((item, index) => <article className="highlight-card" key={item.label}><span className="card-index">0{index + 1} / {item.label}</span><h2>{item.title}</h2><p>{item.description}</p><span className="card-arrow">↗</span></article>)}
       </section>
 
       <section className="community-section" id="community">
