@@ -7,7 +7,7 @@ Current branch: `main`. UX and workflow refinements have been committed directly
 1. Pull the latest `main`.
 2. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
 3. Fix every failure before accepting the prototype as runnable.
-4. Add UI/component and browser journey tests for the critical paths: register → verify → onboarding → feed; publish → comment/answer → notification; guide request → review → publish; team application → request information → resubmit → decision; coaching request → provider schedule → completion; store quote → accepted order → simulated payment → fulfillment; report → moderation decision.
+4. Add UI/component and browser journey tests for the critical paths: register (including duplicate email) → verify (wrong/expired/resend/change email) → onboarding (skip/resume/review/edit) → feed; publish → comment/answer → notification; guide request → review → publish; team application → request information → resubmit → decision; coaching request → provider schedule → completion; store quote → accepted order → simulated payment → fulfillment; report → moderation decision.
 5. Review Arabic RTL, responsive layouts, keyboard access, privacy boundaries, and every loading/empty/error/permission state.
 6. Complete the remaining product-spec gaps: English/LTR parity and language switching; notification preferences; full team application detail and multi-member membership administration; guide library detail and multi-guide authoring; coaching offering detail and member request history; Store recipient/checkout/order history/detail flows; search and public profile completeness.
 7. Add deterministic fake-adapter outcomes for delayed, empty, recoverable-error, permission-denied, conflict, and partial-data cases, then cover those states in UI/journey tests.
@@ -19,7 +19,7 @@ Current branch: `main`. UX and workflow refinements have been committed directly
 - English LTR parity and full accessibility verification remain unfinished.
 - Search is limited to loaded demo content; a real index/member directory is future backend work.
 - Moderation, team, guide, coaching, Store, and notification data are browser-local demo state; they are not shared across accounts/devices.
-- UI/E2E tests are not yet implemented. Domain/adapter test files have been authored but have not been executed.
+- UI/E2E tests are not yet implemented. Domain/adapter test files have been authored but have not been executed. Recent onboarding recovery/skip rules and duplicate-registration validation have added unit coverage; randomized verification codes and email correction are implemented in the demo UI but still need browser verification.
 
 ## Architecture constraints
 
