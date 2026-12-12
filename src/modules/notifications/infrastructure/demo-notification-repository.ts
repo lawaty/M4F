@@ -5,8 +5,25 @@ const seed: M4FNotification[] = [
  {id:"n2",memberId:"demo-member",kind:"guide_update",title:"دليل جديد متاح",body:"تم نشر دليل جديد في مكتبة M4F.",createdAt:"منذ ساعة",readAt:null},
  {id:"n3",memberId:"demo-member",kind:"team_application",title:"تذكير بملفك",body:"يمكنك متابعة حالة طلب فريق M4F من صفحة الفريق.",createdAt:"أمس",readAt:"أمس"},
 ];
+const storageKey=(memberId:string)=>`m4f:notifications:${memberId}:v1`;
 export class DemoNotificationRepository implements NotificationRepository {
  private items = structuredClone(seed);
- async list(memberId:string){return structuredClone(this.items.filter(item=>item.memberId===memberId));}
- async save(items:M4FNotification[]){this.items=structuredClone(items);}
+ async list(memberId:string):Promise<M4FNotification[]> {
+  if(typeof window!=="undefined"){
+   try{const raw=localStorage.getItem(storageKey(memberId));if(raw)return structuredClone(JSON.parse(raw) as M4FNotification[]);}catch{/* use in-memory demo state */}
+  }
+  return structuredClone(this.items.filter(item=>item.memberId===memberId));
+ }
+ async save(items:M4FNotification[]):Promise<void> {
+  const memberIds=[...new Set(items.map(item=>item.memberId))];
+  this.items=[...this.items.filter(item=>!memberIds.includes(item.memberId)),...structuredClone(items)];
+  if(typeof window!=="undefined") for(const memberId of memberIds){localStorage.setItem(storageKey(memberId),JSON.stringify(items.filter(item=>item.memberId===memberId)));}
+ }
+ async add(notification:M4FNotification):Promise<void> {
+  const current=await this.list(notification.memberId);
+  if(current.some(item=>item.id===notification.id))throw new Error("duplicate_notification_id");
+  const next=[notification,...current];
+  this.items=[...this.items.filter(item=>item.memberId!==notification.memberId),...structuredClone(next)];
+  if(typeof window!=="undefined")localStorage.setItem(storageKey(notification.memberId),JSON.stringify(next));
+ }
 }
