@@ -105,3 +105,8 @@
 - Explore has All/Posts/Topics/Guides/Members tabs. Posts filter by intent/topic, Topics by category, and Guides by hero/role/patch version; member search is limited to visible public profiles.
 - Official guide draft and immutable revision metadata now include optional hero and role in addition to category, topics, and patch version. Public guide library/detail display configured values.
 - No dedicated Explore component test yet; guide metadata domain snapshot test covers hero/role. Tests are authored, not run.
+
+
+## Published guide delivery and revision lineage
+- Published authoring drafts are projected into the public guide library/detail reader using the browser-local workspace repository. A new revision uses a separate draft ID and a stable public lineage ID; the old published version stays visible until replacement publication. Retiring the lineage removes it from the public library.
+- `createGuideRevisionDraft` is covered by domain tests; publication projection is wired in GuidesPage but has no component integration test yet. Tests are authored, not run.
