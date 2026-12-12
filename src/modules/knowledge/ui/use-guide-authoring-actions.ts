@@ -116,13 +116,15 @@ export function useGuideAuthoringActions({
   function submitDraft(): void {
     if (hasConflict || !selectedDraft) return;
     try {
-      const prepared = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
+      const prepared = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), hero, role, patchVersion });
       const updated = submitGuide(prepared, new Date().toISOString());
       replaceDraft(updated);
       setTitle(updated.title);
       setBody(updated.body);
       setCategory(updated.category || "General");
       setTopics((updated.topics || []).join(", "));
+      setHero(updated.hero || "");
+      setRole(updated.role || "");
       setPatchVersion(updated.patchVersion || "");
       onMessage("تم إرسال الإصدار للمراجعة.");
     } catch (error) {
