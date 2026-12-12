@@ -81,3 +81,41 @@ Next.js route
 - Keep responsive behavior in shared tokens/components; do not fork the entire screen for mobile.
 - No feature should grow into one giant page component. Extract feature components as behavior becomes real.
 - Avoid generic abstractions until at least two real use cases need them.
+
+
+## Module boundaries and implementation status
+
+The repository is moving toward the dependency rules in [Coding Standards](./coding-standards.md). This is an incremental refactor, not a claim that every existing screen has already reached the target.
+
+### Current implementation
+
+- Feature repository ports now exist for guide requests, coaching requests, and Store workflows. Their demo implementations live in each feature's infrastructure layer and are injected through the demo composition provider.
+- Identity directory reads are provided by the identity provider contract; Explore and public profiles no longer import the seeded directory fixture directly.
+- Public member profile persistence is behind the `MemberProfileRepository` application port. Its browser adapter owns local profile data, hidden-content filtering, following state, and compatibility with the legacy following key. The page delegates orchestration to a UI hook and keeps rendering in the screen component.
+- Benefits loading/retry state is handled by a feature UI hook; the screen component focuses on rendering the explicit loading, error, empty, and populated states.
+- UI modules should not import concrete infrastructure adapters. A source review before this update found no such imports in the scanned UI files.
+
+### Known transitional debt
+
+- `platform/demo/demo-workflows.tsx` remains a large cross-feature provider. It still coordinates team application, guide governance, moderation, membership, notification side effects, and repository composition. The next architectural step is to split these into feature-scoped application services/providers and a small composition root. Do not add new unrelated workflows to this provider.
+- Some older UI flows still own browser persistence or combine data orchestration with presentation. Migrate them feature by feature behind application ports; do not perform broad mechanical rewrites that risk changing user journeys.
+- The top-level data provider currently exposes read models, while demo workflow repositories cover several mutation paths. These are distinct boundaries and should not be collapsed into one universal provider.
+- ESLint import restrictions establish initial domain/application/UI boundaries, but they have not been run or validated in this implementation session. Treat them as guardrails pending the product owner's local lint run.
+
+### Target composition
+
+```text
+app/layout.tsx
+  -> platform composition root
+      -> feature application services / workflow providers
+          -> application ports
+              <- infrastructure adapters (demo now, backend later)
+
+route
+  -> feature screen
+      -> feature UI hook (React state/effects)
+          -> application/provider contract
+      -> presentational components
+```
+
+The UI hook is a React presentation adapter, not the application layer. Domain code remains framework-independent. Browser APIs and persistence remain infrastructure concerns. No backend is introduced by this architecture work.
