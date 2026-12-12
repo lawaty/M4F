@@ -40,8 +40,12 @@ export function TeamPage() {
  const [membershipReason,setMembershipReason]=useState("");
  const [membershipAudit,setMembershipAudit]=useState<MembershipAudit|null>(null);
  const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
+ const [governanceReady,setGovernanceReady]=useState(false);
  useEffect(()=>{let live=true;team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[team]);
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
+ useEffect(()=>{try{const raw=localStorage.getItem("m4f:team-governance:v1");if(raw){const saved=JSON.parse(raw) as {membership?:TeamMembership;membershipAudit?:MembershipAudit|null;reputationDecision?:ReputationDecision|null};if(saved.membership?.memberId==="demo-expert")setMembership(saved.membership);setMembershipAudit(saved.membershipAudit||null);setReputationDecision(saved.reputationDecision||null);}}catch{try{localStorage.removeItem("m4f:team-governance:v1");}catch{}}setGovernanceReady(true);},[]);
+ useEffect(()=>{if(!governanceReady)return;try{localStorage.setItem("m4f:team-governance:v1",JSON.stringify({membership,membershipAudit,reputationDecision}));}catch{setMessage("تعذر حفظ سجل الحوكمة محلياً.");}},[governanceReady,membership,membershipAudit,reputationDecision]);
+
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
  function review(action:"approve"|"reject"|"request_information"){try{decide(action,reason);setMessage("تم تسجيل القرار التجريبي مع اسم المراجع والسبب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}
  return <>
