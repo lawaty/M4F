@@ -201,3 +201,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Added domain coverage for rejection/publish guard and metadata snapshot normalization. Tests remain unrun.
 
 - Corrected question governance: moderators with the explicit content-moderation capability can accept answers and resolve questions, while ordinary members remain denied and reopening remains owned by the question author. Added positive/negative domain coverage.
+
+- Identity journey now uses a neutral credential error for unknown accounts and incorrect passwords, with a persisted five-failure / one-minute demo lockout. This is only a browser-local prototype throttle, not a security boundary.
+- Verification links now carry safe return destinations and VerifyPage persists them, allowing onboarding completion to resume the original protected journey.
