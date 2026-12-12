@@ -1,3 +1,5 @@
+import type { LoginThrottleState } from "../domain/login-throttle";
+
 export interface DemoAccountRecord {
   email: string;
   displayName: string;
@@ -26,7 +28,7 @@ export interface PasswordResetChallenge {
 }
 
 export interface IdentityAuthRepository {
-  loginThrottle(): import("../domain/login-throttle").LoginThrottleState;
+  loginThrottle(): LoginThrottleState;
   saveLoginThrottle(state: import("../domain/login-throttle").LoginThrottleState): void;
   clearLoginThrottle(): void;
   account(): DemoAccountRecord | null;
