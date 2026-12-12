@@ -86,12 +86,11 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
     return {
       liked: read("liked"),
       saved: read("saved"),
-      following: read("following"),
     };
   }
 
   saveMemberInteractions(memberId: string, interactions: MemberCommunityInteractions): void {
-    for (const kind of ["liked", "saved", "following"] as const) {
+    for (const kind of ["liked", "saved"] as const) {
       this.storage.set(
         `m4f:community:${kind === "liked" ? "likes" : kind}:${memberId}:v1`,
         JSON.stringify(interactions[kind]),
