@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { createSocialPost } from "../domain/social-post";
+import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
@@ -12,6 +13,7 @@ type FeedMode="for-you"|"following"|"latest";
 const mediaKey="m4f:community:posts:v2";
 export function CommunityPage(){
  const {community}=useM4FData();
+ const {socialPosts}=useDemoWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [loading,setLoading]=useState(true);
  const [loadError,setLoadError]=useState(false);
@@ -35,11 +37,12 @@ export function CommunityPage(){
  useEffect(()=>{let live=true;community.feed().then(data=>{if(!live)return;try{const stored=localStorage.getItem(mediaKey);const own=stored?JSON.parse(stored) as CommunityFeedItem[]:[];setItems([...own,...data]);}catch{setItems(data);}setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community]);
  useEffect(()=>{if(ready)localStorage.setItem(mediaKey,JSON.stringify(items.filter(item=>item.author.id==="demo-member")));},[items,ready]);
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].reverse();return result;},[filter,items,feedMode,following]);
- function publish(){
+ async function publish(){
   setError("");
   const domainCategory=contentType==="guide"?"guide_tip":contentType;
   const result=createSocialPost({authorId:"demo-member",caption:body,category:domainCategory as "funny"|"gameplay"|"highlight"|"guide_tip"|"general",intent,media:mediaUrl.trim()?[{kind:mediaKind,url:mediaUrl.trim(),alt:"محتوى MLBB مشارك من المجتمع"}]:[]},crypto.randomUUID(),new Date().toISOString());
   if(!result.ok){setError(result.error==="invalid_media_url"?"رابط الصورة أو الفيديو غير صالح.":result.error==="caption_too_long"?"النص أطول من المسموح.":"أضف نصاً أو صورة أو فيديو قبل النشر.");return;}
+  await socialPosts.save(result.post);
   const item:CommunityFeedItem={id:result.post.id,intent:result.post.intent,contentType,title:body.trim().slice(0,90)||typeLabels[contentType],excerpt:result.post.caption,author:{id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو جديد"},topic:result.post.topics[0]||"Community",publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:result.post.media[0]?.url,isVideo:result.post.media[0]?.kind==="video"};
   setItems(current=>[item,...current]);setBody("");setMediaUrl("");setMediaKind("image");setComposerOpen(false);setFilter("all");setFeedMode("for-you");
  }
