@@ -11,7 +11,7 @@ import {WorkspaceError} from "@/platform/ui/workspace-error";
 
 const scenarioLabels:Record<DemoScenario,string>={
  visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
- "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
+ "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة",
  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",
  coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
 };
@@ -48,8 +48,8 @@ export function CoachingPage(){
   try{const request=createCoachingRequest({id:crypto.randomUUID(),memberId:principal.memberId,goal,role,heroes:heroes.split(",").map(x=>x.trim()).filter(Boolean),availability});setRequests(v=>[request,...v]);setMessage("تم تسجيل طلبك محلياً. لم يتم إرسال الطلب إلى مدرب فعلي.");setOpen(false);setGoal("");setHeroes("");setAvailability("");}
   catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}
  }
- function transition(request:CoachingRequest,next:CoachingRequest["status"],actor:"member"|"provider"){
-  try{const updated=transitionCoachingRequest(request,next,actor);setRequests(current=>current.map(item=>item.id===request.id?updated:item));if(actor==="provider")void notifications.add({id:crypto.randomUUID(),memberId:request.memberId,kind:"system",title:"تحديث طلب التدريب",body:next==="scheduled"&&updated.scheduledAt?`تم تحديد موعد جلستك: ${new Date(updated.scheduledAt).toLocaleString("ar-EG")}`:({accepted:"تم قبول طلبك.",scheduled:"تم تحديد موعد لجلستك.",completed:"تم إكمال جلسة التدريب.",declined:"تعذر قبول طلب التدريب."} as const)[next as "accepted"|"scheduled"|"completed"|"declined"],createdAt:new Date().toISOString(),readAt:null});setMessage("تم تحديث حالة طلب التدريب.");}
+ function transition(request:CoachingRequest,next:CoachingRequest["status"],actor:"member"|"provider",scheduledAt?:string){
+  try{const updated=transitionCoachingRequest(request,next,actor,scheduledAt);setRequests(current=>current.map(item=>item.id===request.id?updated:item));if(actor==="provider")void notifications.add({id:crypto.randomUUID(),memberId:request.memberId,kind:"system",title:"تحديث طلب التدريب",body:next==="scheduled"&&updated.scheduledAt?`تم تحديد موعد جلستك: ${new Date(updated.scheduledAt).toLocaleString("ar-EG")}`:({accepted:"تم قبول طلبك.",scheduled:"تم تحديد موعد لجلستك.",completed:"تم إكمال جلسة التدريب.",declined:"تعذر قبول طلب التدريب."} as const)[next as "accepted"|"scheduled"|"completed"|"declined"],createdAt:new Date().toISOString(),readAt:null});setMessage("تم تحديث حالة طلب التدريب.");}
   catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث الطلب.");}
  }
  const visibleRequests=requests.filter(request=>manager||request.memberId===principal.memberId);
