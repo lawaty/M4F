@@ -1,4 +1,3 @@
-import type { CommunityFeedItem } from "@/platform/data/contracts";
 import {
   defaultProfilePrivacy,
   normalizeProfilePrivacy,
@@ -8,9 +7,6 @@ import type {
   MemberProfileRepository,
   PublicMemberProfile,
 } from "../application/member-profile-repository";
-
-const OWN_POSTS_KEY = "m4f:community:posts:v2";
-const HIDDEN_CONTENT_KEY = "m4f:moderation:hidden-content:v1";
 
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -23,27 +19,6 @@ function readJson<T>(key: string, fallback: T): T {
 }
 
 export class BrowserMemberProfileRepository implements MemberProfileRepository {
-  ownPosts(): CommunityFeedItem[] {
-    const posts = readJson<unknown>(OWN_POSTS_KEY, []);
-    return Array.isArray(posts) ? (posts as CommunityFeedItem[]) : [];
-  }
-
-  hiddenPostIds(): string[] {
-    const ids = readJson<unknown>(HIDDEN_CONTENT_KEY, []);
-    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
-  }
-
-  hideContent(contentId: string): void {
-    if (typeof window === "undefined" || !contentId) return;
-    const hidden = new Set(this.hiddenPostIds());
-    hidden.add(contentId);
-    try {
-      localStorage.setItem(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
-    } catch {
-      // Moderation visibility is best-effort in the browser-only prototype.
-    }
-  }
-
   publicProfile(memberId: string): PublicMemberProfile | null {
     return readJson<PublicMemberProfile | null>(`m4f:public-profile:${memberId}:v1`, null);
   }
