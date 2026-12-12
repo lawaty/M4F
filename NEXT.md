@@ -51,3 +51,12 @@ Current branch: `main`. The product owner will run and verify the source locally
 4. **Validate architecture boundaries locally:** ESLint domain/application/UI import restrictions and coding standards are authored but have not been executed. Review any boundary false positives, then run the product owner's local lint/typecheck when requested. No source change in this pass is considered build-verified.
 
 New standards: `docs/architecture/coding-standards.md`. Architecture progress and transitional debt: `docs/architecture/ui-architecture.md`.
+
+
+## Architecture migration — next batch
+
+1. Split `demo-workflows.tsx` into focused contexts/services for team applications and membership, guide governance, and moderation. Keep a small composition root and migrate feature screens to narrower hooks; avoid a single all-purpose context.
+2. Extract application-level use cases for team/guide/moderation actions. The provider should compose use cases and expose state, not implement workflows inline.
+3. Continue decomposing dense UI files (`community-page`, `social-post-detail`, `guides-page`, `team-page`, `profile-page`) into focused presentation components and feature hooks. Keep page components as composition layers.
+4. Move remaining cross-screen browser persistence into feature-owned repositories. The generic browser-storage provider is a platform adapter, not a substitute for domain-specific repositories.
+5. Apply consistent formatting and accessible component conventions. Do not claim full code-quality compliance until local lint/typecheck and user-run journeys pass.
