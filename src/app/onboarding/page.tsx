@@ -1,0 +1,52 @@
+"use client";
+
+import {useEffect,useState} from "react";
+import {useRouter} from "next/navigation";
+
+type SetupData={displayName:string;bio:string;language:"ar"|"en";playerId:string;server:string;roles:string[];heroes:string[];rank:string;goals:string[];topics:string[];experience:string;confidence:string};
+const empty:SetupData={displayName:"",bio:"",language:"ar",playerId:"",server:"",roles:[],heroes:[],rank:"",goals:[],topics:[],experience:"",confidence:""};
+const steps=["هويتك كلاعب","حساب Mobile Legends","أهدافك واهتماماتك","خبرتك","راجع بياناتك"];
+const roles=["Jungler","Mid Lane","Gold Lane","EXP Lane","Roamer"];
+const heroes=["Fanny","Ling","Lancelot","Joy","Fredrinn","Valentina","Beatrix","Mathilda","Chou","Tigreal"];
+const goals=["تحسين الميكانيكس","تعلم أبطال جدد","فهم الـ Draft","تطوير الـ Macro والـ Rotation","اللعب ضمن فريق","الحصول على Coaching","مشاركة خبرتي"];
+const topics=["Jungle","Mid Lane","Gold Lane","EXP Lane","Roam","Draft","Macro","Ranked","Team Play","Esports"];
+
+export default function OnboardingPage(){
+ const router=useRouter();
+ const [step,setStep]=useState(0);
+ const [data,setData]=useState<SetupData>(empty);
+ const [ready,setReady]=useState(false);
+ useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");if(saved){const parsed=JSON.parse(saved) as {step?:number;data?:SetupData};if(parsed.data)setData({...empty,...parsed.data});if(typeof parsed.step==="number")setStep(Math.min(4,Math.max(0,parsed.step)));}}catch{}setReady(true);},[]);
+ useEffect(()=>{if(ready)localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));},[step,data,ready]);
+ function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>({...current,[key]:value}));}
+ function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
+ function next(){if(step===0&&!data.displayName.trim())return;setStep(value=>Math.min(4,value+1));}
+ function finish(){localStorage.setItem("m4f:onboarding-complete",JSON.stringify({...data,completedAt:new Date().toISOString()}));localStorage.removeItem("m4f:onboarding");router.push("/");}
+ if(!ready)return <div className="onboarding-frame"><p>جاري استعادة تقدمك...</p></div>;
+ return <main className="onboarding-frame">
+  <header className="onboarding-top"><div className="onboarding-brand"><span>M</span>M4F</div><button className="onboarding-skip" onClick={()=>router.push("/")}>الخروج والحفظ للمتابعة لاحقاً</button></header>
+  <div className="workspace-eyebrow">إعداد حساب اللاعب · الخطوة {step+1} من 5</div><div className="onboarding-progress"><span style={{width:(((step+1)/5)*100)+"%"}}/></div>
+  <div className="onboarding-layout"><section className="onboarding-panel">
+   {step===0&&<><h1>خلّي المجتمع يعرفك.</h1><p>ابدأ بالأساسيات. تقدر تعدّل بياناتك في أي وقت.</p>
+    <div className="onboarding-field"><label htmlFor="displayName">اسم العرض *</label><input id="displayName" value={data.displayName} onChange={e=>update("displayName",e.target.value)} placeholder="الاسم اللي هيظهر للاعبين"/></div>
+    <div className="onboarding-field"><label htmlFor="bio">نبذة قصيرة (اختياري)</label><textarea id="bio" value={data.bio} onChange={e=>update("bio",e.target.value)} placeholder="بتحب تلعب إيه؟ وإيه اللي يميز أسلوبك؟"/></div>
+    <div className="onboarding-field"><label>لغة المحتوى المفضلة</label><div className="onboarding-options"><button className={data.language==="ar"?"onboarding-option active":"onboarding-option"} onClick={()=>update("language","ar")}>العربية</button><button className={data.language==="en"?"onboarding-option active":"onboarding-option"} onClick={()=>update("language","en")}>English</button></div></div><p className="workspace-muted">اسم العرض والنبذة يظهران في ملفك العام. لا تشارك بيانات شخصية حساسة.</p></>}
+   {step===1&&<><h1>عرّفنا على حسابك في MLBB.</h1><p>الخطوة دي اختيارية. البيانات المدخلة هنا تعريف ذاتي وليست إثبات ملكية أو توثيقاً للحساب.</p>
+    <div className="onboarding-field"><label>Player ID</label><input value={data.playerId} onChange={e=>update("playerId",e.target.value)} placeholder="مثال: 123456789"/></div><div className="onboarding-field"><label>Server / Zone ID</label><input value={data.server} onChange={e=>update("server",e.target.value)} placeholder="مثال: 1234"/></div>
+    <div className="onboarding-field"><label>أدوارك الأساسية</label><div className="onboarding-options">{roles.map(x=><button key={x} className={data.roles.includes(x)?"onboarding-option active":"onboarding-option"} onClick={()=>toggle("roles",x)}>{x}</button>)}</div></div>
+    <div className="onboarding-field"><label>الأبطال اللي بتلعب بيهم</label><div className="onboarding-options">{heroes.map(x=><button key={x} className={data.heroes.includes(x)?"onboarding-option active":"onboarding-option"} onClick={()=>toggle("heroes",x)}>{x}</button>)}</div></div>
+    <div className="onboarding-field"><label>الرتبة الحالية (اختياري)</label><select value={data.rank} onChange={e=>update("rank",e.target.value)}><option value="">لم أحدد</option>{["Warrior","Elite","Master","Grandmaster","Epic","Legend","Mythic","Mythical Honor","Mythical Glory","Mythical Immortal"].map(x=><option key={x}>{x}</option>)}</select></div><p className="workspace-muted">الحالة: بيانات ذاتية غير موثّقة. لا يوجد ربط أو تحقق فعلي من Moonton في هذه النسخة.</p></>}
+   {step===2&&<><h1>إيه اللي حابب تطوره؟</h1><p>اختياراتك تساعدنا نعرض لك محتوى أقرب لاهتماماتك. مش بتأثر على السمعة أو المزايا.</p>
+    <div className="onboarding-field"><label>أهدافك</label><div className="onboarding-options">{goals.map(x=><button key={x} className={data.goals.includes(x)?"onboarding-option active":"onboarding-option"} onClick={()=>toggle("goals",x)}>{x}</button>)}</div></div>
+    <div className="onboarding-field"><label>مواضيع تهمك تتابعها</label><div className="onboarding-options">{topics.map(x=><button key={x} className={data.topics.includes(x)?"onboarding-option active":"onboarding-option"} onClick={()=>toggle("topics",x)}>{x}</button>)}</div></div></>}
+   {step===3&&<><h1>شاركنا خبرتك — لو حابب.</h1><p>المعلومات دي اختيارية وتساعد في فهم اهتماماتك فقط. الرتبة أو الخبرة المعلنة لا تمنح اعتماداً أو عضوية في فريق M4F.</p>
+    <div className="onboarding-field"><label>مستوى خبرتك (اختياري)</label><select value={data.experience} onChange={e=>update("experience",e.target.value)}><option value="">أفضل عدم التحديد</option><option>لسه بتعلم</option><option>بلعب بشكل منتظم</option><option>لاعب Ranked متمرس</option><option>تنافسي / فريق</option></select></div><div className="onboarding-field"><label>إيه الجوانب اللي واثق فيها؟</label><textarea value={data.confidence} onChange={e=>update("confidence",e.target.value)} placeholder="مثلاً: Jungle pathing، Draft، Shot calling..."/></div></>}
+   {step===4&&<><h1>راجع ملفك قبل ما تبدأ.</h1><p>تقدر تعدّل كل البيانات دي لاحقاً من ملفك الشخصي.</p><div className="onboarding-review">
+    <div><b>هويتك</b><p>{data.displayName||"لم تضف اسم عرض"} · {data.language==="ar"?"العربية":"English"}</p><button onClick={()=>setStep(0)}>تعديل</button></div>
+    <div><b>حساب اللعبة</b><p>{data.playerId?"ID: "+data.playerId+" · Server: "+(data.server||"غير محدد"):"لم تتم إضافة بيانات اللعبة"}</p><p>{[...data.roles,...data.heroes].join(" · ")||"لم تحدد أدواراً أو أبطالاً"}</p><button onClick={()=>setStep(1)}>تعديل</button></div>
+    <div><b>أهدافك واهتماماتك</b><p>{[...data.goals,...data.topics].join(" · ")||"لم تحدد اهتمامات بعد"}</p><button onClick={()=>setStep(2)}>تعديل</button></div>
+    <div><b>خبرتك</b><p>{data.experience||"لم تضف معلومات خبرة"}</p><button onClick={()=>setStep(3)}>تعديل</button></div></div><p className="workspace-muted">يمكنك إنهاء الإعداد الآن حتى لو تركت بعض الحقول الاختيارية فارغة.</p></>}
+   <div className="onboarding-footer"><button className="onboarding-skip" onClick={()=>step===0?router.push("/"):setStep(v=>Math.max(0,v-1))}>{step===0?"إلغاء":"رجوع"}</button>{step===4?<button className="workspace-button" onClick={finish} disabled={!data.displayName.trim()}>إنهاء والانتقال للمجتمع</button>:<div style={{display:"flex",gap:10}}>{(step===1||step===3)&&<button className="onboarding-skip" onClick={()=>setStep(v=>v+1)}>تخطي الخطوة</button>}<button className="workspace-button" onClick={next} disabled={step===0&&!data.displayName.trim()}>متابعة ←</button></div>}</div>
+  </section><aside className="onboarding-aside"><h3>ملفك بيتكوّن خطوة بخطوة</h3><p>تقدر تتخطى المعلومات الاختيارية وترجع لها بعدين.</p><ul className="onboarding-step-list">{steps.map((x,i)=><li key={x} className={i===step?"active":i<step?"done":""}>{i<step?"✓":i+1} · {x}</li>)}</ul><p>البيانات الذاتية لا تعني توثيق حساب اللعبة أو اعتماد الخبرة أو القبول في فريق M4F.</p></aside></div>
+ </main>;
+}
