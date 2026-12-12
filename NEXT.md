@@ -87,3 +87,7 @@ New standards: `docs/architecture/coding-standards.md`. Architecture progress an
 - Store page: scenario, principal, selectScenario, notifications, store repository.
 
 Add feature-scoped contexts for these consumers, then remove the aggregate compatibility hook once no feature screen imports it. The team console still combines team and moderation concerns; split that UI before narrowing its context further.
+
+
+## Aggregate context removal
+All 14 feature UI TSX files have been migrated away from `useDemoWorkflows`. The aggregate context is now unused by feature screens and should be removed from the composition root after a source-wide import scan confirms there are no non-UI consumers. Continue by extracting Community interactions into repositories and decomposing the largest screens.
