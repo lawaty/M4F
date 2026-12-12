@@ -78,7 +78,7 @@ describe("community feed interaction gates", () => {
       capabilities: [],
     });
 
-    expect(html).toContain('href="/verify"');
+    expect(html).toContain('href="/verify?next=%2Fposts%2Fp1"');
     expect(html).toContain("تأكيد الحساب للتعليق");
     expect(html).toContain("تأكيد الحساب للحفظ");
   });
