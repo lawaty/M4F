@@ -66,7 +66,7 @@ export interface DemoWorkflowShape {
   discoveryPreferences: DiscoveryPreferencesRepository;
 }
 
-type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
+export type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "scenario" | "principal" | "selectScenario"
   | "application" | "applications" | "submit" | "decide" | "reviewApplication"
   | "addReviewerNote" | "resubmit" | "withdraw"
@@ -74,18 +74,18 @@ type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
   | "teamGovernance"
 >;
-type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
+export type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "scenario" | "principal" | "selectScenario" | "guide" | "saveGuideDraft" | "submitGuideDraft"
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
   | "guideRequests" | "guideWorkspace" | "notifications"
 >;
-type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications">;
-type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles">;
-type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications">;
-type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
-type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
-type CommunityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
-type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
+export type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications">;
+export type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles">;
+export type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications">;
+export type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
+export type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
+export type CommunityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
+export type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
 
 export const TeamWorkflowContext = createContext<TeamDemoWorkflowShape | null>(null);
 export const GuideWorkflowContext = createContext<GuideDemoWorkflowShape | null>(null);
