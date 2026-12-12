@@ -1,6 +1,15 @@
 import type { BrowserStorage } from "./storage";
 
 export class LocalBrowserStorage implements BrowserStorage {
+  assertAvailable(): void {
+    if (typeof window === "undefined") return;
+    try {
+      void window.localStorage.length;
+    } catch {
+      throw new Error("browser_storage_unavailable");
+    }
+  }
+
   get(key: string): string | null {
     if (typeof window === "undefined") return null;
     try {
