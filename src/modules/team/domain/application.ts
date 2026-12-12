@@ -17,3 +17,15 @@ export function decideApplication(application: TeamApplication, principal: Princ
 export function canViewTeamApplication(application: TeamApplication, principal: Principal): boolean {
   return principal.authenticated && (principal.memberId === application.applicantId || can(principal, "application:review"));
 }
+
+export function reviseApplication(application: TeamApplication, principal: Principal, evidence: string[]): TeamApplication {
+  if (!principal.authenticated || principal.memberId !== application.applicantId) throw new Error("application_owner_required");
+  if (application.status !== "more_information" || evidence.length === 0) throw new Error("application_revision_not_allowed");
+  return { ...application, evidence: evidence.filter(item => item.trim()).map(item => item.trim()), status: "pending", decisionReason: undefined, reviewedBy: undefined };
+}
+
+export function withdrawApplication(application: TeamApplication, principal: Principal): TeamApplication {
+  if (!principal.authenticated || principal.memberId !== application.applicantId) throw new Error("application_owner_required");
+  if (application.status !== "pending" && application.status !== "more_information") throw new Error("application_not_withdrawable");
+  return { ...application, status: "withdrawn" };
+}
