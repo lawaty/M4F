@@ -30,6 +30,7 @@ const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
   const [hydrated, setHydrated] = useState(false);
+  const [repositories] = useState(() => createDemoRepositories());
   useEffect(() => { const sync = () => setScenario(repositories.session.hasActiveSession() ? "member" : "visitor"); sync(); window.addEventListener("m4f:session-changed", sync); return () => window.removeEventListener("m4f:session-changed", sync); }, [repositories.session]);
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
   const [applications, setApplications] = useState<TeamApplication[]>([
@@ -38,7 +39,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     { id: "demo-application-3", applicantId: "demo-applicant-03", evidence: ["مجموعة أدلة تعليمية", "مراجعات لمحتوى لاعبين جدد"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-03", createdAt: "2026-12-10T09:30:00.000Z" }] },
   ]);
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-expert", title: "", body: "", status: "draft", revision: 0 });
-  const [repositories] = useState(() => createDemoRepositories());
   const moderationRepository = repositories.moderation;
   const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
   const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(() => moderationRepository.listDecisions());
