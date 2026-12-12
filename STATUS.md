@@ -196,3 +196,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Corrected protected action entry points across Community, discovery, public member profiles, and Team applications. Visitors are sent to registration/login with a safe return destination; unverified actors are sent to verification. Feed and post-detail comment, answer, analysis, like, save, and follow actions no longer silently appear disabled.
 - Added server-rendered UI coverage for Community feed actor gates and the shared actor switcher; Vitest configuration now includes TSX test files. These tests are authored but unrun.
 - Topic and public-member follow persistence failures now produce visible errors instead of silently changing UI state.
+
+- Completed guide-governance gaps: explicit final rejection is now a separate reviewed status from requesting changes; authoring supports category, canonical topic tags, and optional patch version; submitted revisions preserve this metadata; reviewer previews and public readers expose configured metadata and outdated-guide caution.
+- Added domain coverage for rejection/publish guard and metadata snapshot normalization. Tests remain unrun.
