@@ -1,0 +1,5 @@
+"use client";
+import {useEffect,useState} from "react";
+import {useM4FData} from "@/platform/data/provider-context";
+import type {TeamPath} from "@/platform/data/contracts";
+export function TeamPage(){const {team}=useM4FData();const [items,setItems]=useState<TeamPath[]|null>(null);useEffect(()=>{let live=true;team.contributionPaths().then(x=>{if(live)setItems(x)});return()=>{live=false}},[team]);return <><header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>فريق معتمد يساهم في جودة المعرفة وتجربة المجتمع.</p></div><button className="workspace-button">قدّم طلب انضمام</button></header><section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية.</p></section><h2 style={{fontSize:14}}>مسارات المساهمة</h2>{items===null?<div className="workspace-empty">جاري تحميل المسارات...</div>:items.map(item=><article className="workspace-card" key={item.id}><h2>{item.title}</h2><p>{item.description}</p></article>)}</>}
