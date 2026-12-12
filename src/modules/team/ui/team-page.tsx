@@ -29,7 +29,7 @@ const scenarioLabels: Record<DemoScenario,string> = {
 };
 export function TeamPage() {
  const { team } = useM4FData();
- const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, membershipAudits, changeMembership, changeTeamCapability, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
+ const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
