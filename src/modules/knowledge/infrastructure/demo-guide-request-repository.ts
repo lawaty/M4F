@@ -1,22 +1,19 @@
+import type { BrowserStorage } from "@/platform/data/storage";
 import type { GuideRequest } from "../domain/guide-request";
 import type { GuideRequestRepository } from "../application/guide-request-repository";
 
+const STORAGE_KEY = "m4f:guide-requests:v1";
 export class DemoGuideRequestRepository implements GuideRequestRepository {
   private requests: GuideRequest[] = [];
+  constructor(private readonly storage: BrowserStorage) {}
   list(): GuideRequest[] {
-    if (typeof window !== "undefined") {
-      try {
-        const raw = localStorage.getItem("m4f:guide-requests:v1");
-        if (raw) this.requests = JSON.parse(raw) as GuideRequest[];
-      } catch { /* retain in-memory demo state */ }
-    }
+    try { const raw = this.storage.get(STORAGE_KEY); if (raw) this.requests = JSON.parse(raw) as GuideRequest[]; }
+    catch { /* retain in-memory demo state */ }
     return this.requests.map(item => ({ ...item }));
   }
   save(requests: GuideRequest[]): void {
     this.requests = requests.map(item => ({ ...item }));
-    if (typeof window !== "undefined") {
-      try { localStorage.setItem("m4f:guide-requests:v1", JSON.stringify(this.requests)); }
-      catch { throw new Error("guide_request_storage_unavailable"); }
-    }
+    try { this.storage.set(STORAGE_KEY, JSON.stringify(this.requests)); }
+    catch { throw new Error("guide_request_storage_unavailable"); }
   }
 }
