@@ -91,3 +91,22 @@
 .community-post-actions button{font-size:13px}
 .onboarding-panel h1{font-size:27px}
 .onboarding-panel>p,.onboarding-field label{font-size:14px}
+
+/* Journey implementation controls */
+.community-story{cursor:pointer;text-align:start;color:var(--w-text);font:inherit}
+.community-feed-modes{display:flex;gap:18px;border-bottom:1px solid var(--w-line);margin-top:16px}
+.community-feed-modes button{border:0;border-bottom:2px solid transparent;background:none;color:var(--w-muted);padding:12px 5px;font:600 14px 'Cairo';cursor:pointer}
+.community-feed-modes button.selected{color:var(--w-accent);border-color:var(--w-accent)}
+.composer-fields label{display:flex;flex-direction:column;gap:6px;color:#aeb9af;font-size:12px}
+.composer-fields input,.composer-fields select{width:100%;font-size:13px}
+.composer-fields .composer-media-url{grid-column:span 2}
+.community-follow{border:1px solid var(--w-line);background:transparent;color:var(--w-accent);border-radius:18px;padding:5px 9px;font:12px 'Cairo';cursor:pointer}
+.community-media-fallback{width:100%;min-height:180px;display:grid;place-items:center;color:var(--w-muted);font-size:13px;background:#0b100d}
+.community-comment-box{display:flex;gap:8px;margin-top:12px}
+.community-comment-box input{flex:1;min-width:0;background:#0c120e;border:1px solid var(--w-line);border-radius:8px;padding:10px;color:var(--w-text);font:13px 'Cairo'}
+.community-inline-comment{font-size:12px;color:#c1cbc0;background:#0d130f;border-radius:7px;padding:8px 10px;margin:7px 0}
+.workspace-review-panel{margin-top:16px;border-top:1px solid var(--w-line);padding-top:14px}
+.workspace-review-actions{display:flex;gap:8px;flex-wrap:wrap}
+.workspace-button.secondary{background:#39483a;color:#e1ebdd}
+.workspace-button.danger{background:#542c28;color:#ffe0da}
+@media(max-width:680px){.composer-fields .composer-media-url{grid-column:auto}.community-follow{font-size:10px;padding:4px 7px}.community-feed-modes{gap:10px}.community-feed-modes button{font-size:13px}}
