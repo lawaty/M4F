@@ -12,6 +12,8 @@ import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/bro
 import { BrowserDemoSessionRepository } from "@/modules/identity/infrastructure/browser-demo-session-repository";
 import { BrowserGuideWorkflowRepository } from "@/modules/knowledge/infrastructure/browser-guide-workflow-repository";
 import { BrowserModerationWorkflowRepository } from "@/modules/community/infrastructure/browser-moderation-workflow-repository";
+import { BrowserContentVisibilityRepository } from "@/modules/community/infrastructure/browser-content-visibility-repository";
+import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 
 export function createDemoRepositories() {
   return {
@@ -24,6 +26,7 @@ export function createDemoRepositories() {
     coachingRequests: new DemoCoachingRequestRepository(),
     storeRepository: new DemoStoreRepository(),
     memberProfiles: new BrowserMemberProfileRepository(),
+    contentVisibility: new BrowserContentVisibilityRepository(new LocalBrowserStorage()),
     teamWorkflows: new BrowserTeamWorkflowRepository(),
     guideWorkflows: new BrowserGuideWorkflowRepository(),
     moderationWorkflows: new BrowserModerationWorkflowRepository(),
