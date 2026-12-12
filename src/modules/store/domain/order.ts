@@ -54,3 +54,10 @@ export function setOrderFulfillment(order: DemoOrder, manager: Principal, status
   requireCapability(manager, "store:manage");
   return updateFulfillment(order, status);
 }
+
+export function calculateOrderTotal(order: Pick<DemoOrder, "quantity" | "unitPrice">): number {
+  if (!Number.isInteger(order.quantity) || order.quantity < 1 || !Number.isFinite(order.unitPrice) || order.unitPrice < 0) {
+    throw new Error("invalid_order_amount");
+  }
+  return Number((order.quantity * order.unitPrice).toFixed(2));
+}
