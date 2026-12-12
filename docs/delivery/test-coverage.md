@@ -21,7 +21,7 @@
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish demo UI | Partial |
 | US-F05 Guide requests | — | Not implemented | Not started |
-| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` | Demo submission/review flow; no durable adapter tests | Partial |
+| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission + applicant/reviewer visibility cases authored; not run) | Applicant and authorized reviewer can view application details; other members are hidden in Team UI; no component test or durable adapter | Partial |
 | US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` | Capability-aware review and membership controls; no UI tests | Partial |
 | US-H01 Reputation progress | — | Numeric policy intentionally not invented | Not started |
 | US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts` (report authorization cases authored; not run) | Verified-member report form on post detail; manual moderation panel still uses a single in-memory report | Partial |
