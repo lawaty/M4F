@@ -10,6 +10,7 @@ import type { Topic } from "@/modules/discovery/domain/topic";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import type { SocialPostRepository } from "../application/social-post-repository";
 import type { CommunityInteractionRepository } from "../application/community-interaction-repository";
+import type { MemberFollowRepository } from "../application/member-follow-repository";
 import type { ContentVisibilityRepository } from "../application/content-visibility-repository";
 import type { CommunityComment } from "../domain/comment";
 import type { SocialPost } from "../domain/social-post";
@@ -20,6 +21,7 @@ interface UseCommunityFeedStateInput {
   topics: TopicRepository;
   principal: Principal;
   interactions: CommunityInteractionRepository;
+  memberFollows: MemberFollowRepository;
   visibility: ContentVisibilityRepository;
   toFeedItem(post: SocialPost): CommunityFeedItem;
   onError(message: string): void;
@@ -31,6 +33,7 @@ export function useCommunityFeedState({
   topics,
   principal,
   interactions,
+  memberFollows,
   visibility,
   toFeedItem,
   onError,
@@ -79,7 +82,8 @@ export function useCommunityFeedState({
     try {
       interactions.saveOwnPosts(items.filter(item => item.id.startsWith("demo:")));
       if (interactionLoadedFor !== principal.memberId) return;
-      interactions.saveMemberInteractions(principal.memberId, { liked, saved, following });
+      interactions.saveMemberInteractions(principal.memberId, { liked, saved });
+      memberFollows.saveFollowing(principal.memberId, following);
       interactions.saveComments(comments);
     } catch {
       onError("مساحة التخزين التجريبية ممتلئة؛ تعذر حفظ بعض التغييرات.");
@@ -94,6 +98,7 @@ export function useCommunityFeedState({
     interactionLoadedFor,
     principal.memberId,
     interactions,
+    memberFollows,
     onError,
   ]);
 
@@ -103,7 +108,7 @@ export function useCommunityFeedState({
       const memberInteractions = interactions.memberInteractions(principal.memberId);
       setLiked(memberInteractions.liked);
       setSaved(memberInteractions.saved);
-      setFollowing(memberInteractions.following);
+      setFollowing(memberFollows.following(principal.memberId));
       setComments(interactions.comments());
     } catch {
       setLiked([]);
@@ -112,7 +117,7 @@ export function useCommunityFeedState({
       setComments({});
     }
     setInteractionLoadedFor(principal.memberId);
-  }, [principal.memberId, interactions]);
+  }, [principal.memberId, interactions, memberFollows]);
 
   return {
     items,
