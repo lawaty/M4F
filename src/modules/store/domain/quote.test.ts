@@ -20,6 +20,8 @@ describe("store quote lifecycle [US-I04]", () => {
   it("requires a store manager to issue a non-invented quote", () => {
     expect(() => issueStoreQuote(request, member, 10, "USD", "now")).toThrow("permission_denied");
     expect(() => issueStoreQuote(request, manager, -1, "USD", "now")).toThrow("invalid_store_quote");
+    expect(() => issueStoreQuote(request, manager, 10, "US", "now")).toThrow("invalid_store_quote");
+    expect(() => issueStoreQuote({ ...request, recipient: undefined } as unknown as typeof request, manager, 10, "USD", "now")).toThrow("invalid_store_quote");
     expect(issueStoreQuote(request, manager, 10, "usd", "now")).toMatchObject({ status: "quoted", unitPrice: 10, currency: "USD", quotedBy: "manager" });
   });
   it("allows only the quote owner to accept or decline a live quote", () => {
