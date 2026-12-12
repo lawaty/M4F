@@ -27,7 +27,7 @@ export function issueStoreQuote(quote: StoreQuote, manager: Principal, unitPrice
 }
 
 export function acceptStoreQuote(quote: StoreQuote, member: Principal): StoreQuote {
-  if (!member.authenticated || member.memberId !== quote.memberId) throw new Error("quote_owner_required");
+  if (!member.authenticated || member.verified === false || member.memberId !== quote.memberId) throw new Error("quote_owner_required");
   if (quote.status !== "quoted" || quote.unitPrice === null || !quote.currency) throw new Error("quote_not_available");
   return { ...quote, status: "accepted" };
 }
