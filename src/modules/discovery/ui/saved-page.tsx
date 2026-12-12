@@ -10,7 +10,7 @@ const savedPostsKey=(memberId:string)=>`m4f:community:saved:${memberId}:v1`;
 const savedGuidesKey=(memberId:string)=>`m4f:guides:saved:${memberId}:v1`;
 
 export function SavedPage(){
- const {community,guides}=useM4FData();
+ const {community,guides, storage } = useM4FData();
  const {principal}=useDemoWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [savedPosts,setSavedPosts]=useState<string[]>([]);
@@ -23,17 +23,17 @@ export function SavedPage(){
  useEffect(()=>{
   let live=true;setLoading(true);setError(false);setSavedPosts([]);setSavedGuides([]);
   try{
-   const oldPosts=principal.memberId==="demo-member"?localStorage.getItem("m4f:community:saved:v1"):null;
-   setSavedPosts(JSON.parse(localStorage.getItem(savedPostsKey(principal.memberId))||oldPosts||"[]"));
-   setSavedGuides(JSON.parse(localStorage.getItem(savedGuidesKey(principal.memberId))||"[]"));
+   const oldPosts=principal.memberId==="demo-member"?storage.get("m4f:community:saved:v1"):null;
+   setSavedPosts(JSON.parse(storage.get(savedPostsKey(principal.memberId))||oldPosts||"[]"));
+   setSavedGuides(JSON.parse(storage.get(savedGuidesKey(principal.memberId))||"[]"));
   }catch{setSavedPosts([]);setSavedGuides([]);}
   Promise.all([
    community.feed(),
-   Promise.resolve().then(()=>JSON.parse(localStorage.getItem("m4f:community:posts:v2")||"[]") as CommunityFeedItem[]),
+   Promise.resolve().then(()=>JSON.parse(storage.get("m4f:community:posts:v2")||"[]") as CommunityFeedItem[]),
    guides.publishedGuides()
   ]).then(([feed,own,published])=>{
    if(!live)return;
-   let hidden:string[]=[];try{hidden=JSON.parse(localStorage.getItem("m4f:moderation:hidden-content:v1")||"[]");}catch{}
+   let hidden:string[]=[];try{hidden=JSON.parse(storage.get("m4f:moderation:hidden-content:v1")||"[]");}catch{}
    const removed=new Set(hidden);
    setItems([...own,...feed].filter(item=>!removed.has(item.id)));
    setGuideItems(published);
@@ -44,8 +44,8 @@ export function SavedPage(){
 
  const visiblePosts=items.filter(item=>savedPosts.includes(item.id));
  const visibleGuides=guideItems.filter(item=>savedGuides.includes(item.id));
- function removePost(id:string){const next=savedPosts.filter(item=>item!==id);setSavedPosts(next);localStorage.setItem(savedPostsKey(principal.memberId),JSON.stringify(next));}
- function removeGuide(id:string){const next=savedGuides.filter(item=>item!==id);setSavedGuides(next);localStorage.setItem(savedGuidesKey(principal.memberId),JSON.stringify(next));}
+ function removePost(id:string){const next=savedPosts.filter(item=>item!==id);setSavedPosts(next);storage.set(savedPostsKey(principal.memberId),JSON.stringify(next));}
+ function removeGuide(id:string){const next=savedGuides.filter(item=>item!==id);setSavedGuides(next);storage.set(savedGuidesKey(principal.memberId),JSON.stringify(next));}
 
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض مكتبتك الخاصة. <Link href="/login?next=/saved">تسجيل الدخول</Link></div>;
  return <>
