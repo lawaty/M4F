@@ -1,5 +1,5 @@
 import { requireCapability, type Principal } from "../../team/domain/capabilities";
-export type GuideStatus = "draft" | "in_review" | "changes_requested" | "approved" | "published" | "retired";
+export type GuideStatus = "draft" | "in_review" | "changes_requested" | "approved" | "rejected" | "published" | "retired";
 export type GuideRevision = { revision: number; title: string; body: string; submittedBy: string; submittedAt: string | null };
 export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; revisions?: GuideRevision[]; reviewedBy?: string; reviewReason?: string };
 export function saveGuideDraft(guide: Guide, author: Principal, title: string, body: string): Guide {
@@ -16,11 +16,11 @@ export function submitGuide(guide: Guide, submittedAt: string | null = null): Gu
   const snapshot: GuideRevision = { revision, title: guide.title.trim(), body: guide.body.trim(), submittedBy: guide.authorId, submittedAt };
   return { ...guide, title: guide.title.trim(), body: guide.body.trim(), status: "in_review", revision, revisions: [...(guide.revisions ?? []), snapshot], reviewedBy: undefined, reviewReason: undefined };
 }
-export function reviewGuide(guide: Guide, reviewer: Principal, decision: "approve" | "request_changes", reason: string): Guide {
+export function reviewGuide(guide: Guide, reviewer: Principal, decision: "approve" | "request_changes" | "reject", reason: string): Guide {
   requireCapability(reviewer, "guide:review");
   if (reviewer.memberId === guide.authorId) throw new Error("self_review_not_allowed");
   if (guide.status !== "in_review" || !reason.trim()) throw new Error("invalid_review");
-  return { ...guide, status: decision === "approve" ? "approved" : "changes_requested", reviewedBy: reviewer.memberId, reviewReason: reason.trim() };
+  return { ...guide, status: decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "changes_requested", reviewedBy: reviewer.memberId, reviewReason: reason.trim() };
 }
 export function publishGuide(guide: Guide, publisher: Principal): Guide {
   requireCapability(publisher, "guide:publish");
