@@ -1,1 +1,2 @@
-import {TeamPage} from "@/modules/team/ui/team-page"; export default function Page(){return <TeamPage/>}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceRoute(){redirect("/team")}
