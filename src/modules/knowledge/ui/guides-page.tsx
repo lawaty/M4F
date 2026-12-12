@@ -11,7 +11,7 @@ import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 const scenarioNames: Record<DemoScenario,string> = {
   visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
-  "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
+  "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة",
   "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
 };
 export function GuidesPage(){
