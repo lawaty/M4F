@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useRouter } from "next/navigation";
 import type { MemberSummary } from "@/platform/data/contracts";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import {useIdentityWorkflows} from "@/platform/demo/demo-workflows";
 import { defaultProfilePrivacy, normalizeProfilePrivacy, type ProfilePrivacy } from "../domain/profile-privacy";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {defaultNotificationPreferences,normalizeNotificationPreferences,type NotificationPreferences} from "@/modules/notifications/domain/preferences";
@@ -13,7 +13,7 @@ const empty:ProfileDraft={displayName:"",bio:"",playerId:"",rank:""};
 export function ProfilePage(){
  const {identity, storage } = useM4FData();
  const router=useRouter();
- const {principal}=useDemoWorkflows();
+ const {principal}=useIdentityWorkflows();
  const [member,setMember]=useState<MemberSummary|null>(null);
  const [draft,setDraft]=useState<ProfileDraft>(empty);
  const [editing,setEditing]=useState(false);
