@@ -16,7 +16,7 @@ import {
 export function usePublicMemberProfile(memberId: string) {
   const { community, identity } = useM4FData();
   const { principal, memberProfiles } = useIdentityWorkflows();
-  const { contentVisibility } = useCommunityWorkflows();
+  const { contentVisibility, communityInteractions } = useCommunityWorkflows();
   const [posts, setPosts] = useState<CommunityFeedItem[]>([]);
   const [member, setMember] = useState<MemberSummary | null>(null);
   const [profileDetails, setProfileDetails] = useState<{
@@ -43,7 +43,7 @@ export function usePublicMemberProfile(memberId: string) {
         if (!active) return;
 
         const hidden = new Set(contentVisibility.hiddenContentIds());
-        const allPosts = [...memberProfiles.ownPosts(), ...feed].filter(
+        const allPosts = [...communityInteractions.ownPosts(), ...feed].filter(
           (post) => !hidden.has(post.id),
         );
         setPosts(allPosts.filter((post) => post.author.id === memberId));
@@ -92,7 +92,7 @@ export function usePublicMemberProfile(memberId: string) {
     return () => {
       active = false;
     };
-  }, [community, identity, memberId, memberProfiles, contentVisibility, principal.memberId, retry]);
+  }, [community, identity, memberId, memberProfiles, contentVisibility, communityInteractions, principal.memberId, retry]);
 
   const toggleFollow = useCallback(() => {
     if (!principal.authenticated || principal.verified === false) return;
