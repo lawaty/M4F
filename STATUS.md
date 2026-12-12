@@ -36,6 +36,11 @@
 
 - Team application demo scenarios include two sample applicants; reviewer notes are not included in applicant-facing application projections. Store recipients can be corrected by the owner until a quote is issued. Coaching scheduling passes the selected appointment into the domain transition and rejects invalid/past times.
 
+## Latest source-review fixes
+- Fixed a malformed duplicate `async` keyword in the Community publish handler discovered during static source review. This was not followed by a build or typecheck.
+- Saved profile display names now refresh the shared workspace identity and the author's visible local community posts; the composer uses the current display-name initial.
+- The media description entered during composition is now preserved as the media alternative text on the created post.
+
 ## Important limitations
 - No local typecheck, lint, test, build, or browser verification has been run on the current main head. Recent identity/onboarding changes are committed but remain unverified; some integration/type errors may remain, and authored tests are not passing evidence.
 - Demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
