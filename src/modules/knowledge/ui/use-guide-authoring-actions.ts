@@ -97,7 +97,7 @@ export function useGuideAuthoringActions({
   function submitDraft(): void {
     if (hasConflict || !selectedDraft) return;
     try {
-      const prepared = saveGuideDraft(selectedDraft, principal, title, body);
+      const prepared = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
       const updated = submitGuide(prepared, new Date().toISOString());
       replaceDraft(updated);
       onMessage("تم إرسال الإصدار للمراجعة.");
