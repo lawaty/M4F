@@ -11,6 +11,7 @@ const scenarioLabels: Record<DemoScenario,string> = {
   "team-member": "عضو فريق بدون صلاحيات خاصة",
   "guide-author": "عضو فريق — كاتب أدلة",
   "application-reviewer": "مراجع طلبات",
+  "guide-reviewer": "مراجع أدلة",
   "guide-publisher": "مسؤول نشر الأدلة",
   "reputation-reviewer": "مراجع السمعة",
   moderator: "مشرف محتوى",
