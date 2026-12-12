@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cancelGuideRequest, completeGuideRequest, createGuideRequest, reviewGuideRequest } from "./guide-request";
+import { cancelGuideRequest, completeGuideRequest, createGuideRequest, hasDuplicateGuideRequest, reviewGuideRequest } from "./guide-request";
 import type { Principal } from "@/modules/team/domain/capabilities";
 
 const request = createGuideRequest({ id: "gr1", requesterId: "member", title: "Draft strategy", description: "Help me understand draft decisions", category: "Draft", createdAt: "now" });
