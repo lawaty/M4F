@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { ModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import type { CommunityInteractionRepository } from "../application/community-interaction-repository";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
 import type { CommunityComment } from "../domain/comment";
