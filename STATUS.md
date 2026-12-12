@@ -102,3 +102,7 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - TeamPage still receives a small set of moderation operations because the current team console includes moderation/reputation review surfaces. This is an explicit cross-feature composition debt, not a claim that the screen is fully decomposed.
 - The aggregate context remains for other consumers, notably the community feed and several screens that need multiple repositories. Further migrations should be done feature-by-feature.
 - No build, lint, typecheck, test, CI, or browser validation was run.
+
+
+- Added a separately memoized Community workflow context and migrated CommunityPage. Community feed consumers now request only the social-post, topic, principal, and notification dependencies they use.
+- Completed the Community context provider wiring after source review; the aggregate compatibility context remains in place for screens not yet migrated.
