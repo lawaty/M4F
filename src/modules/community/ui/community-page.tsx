@@ -1,46 +1,67 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
-import {useM4FData} from "@/platform/data/provider-context";
-import type {CommunityContentType,CommunityFeedItem} from "@/platform/data/contracts";
+import { useEffect, useMemo, useState } from "react";
+import { useM4FData } from "@/platform/data/provider-context";
+import { createSocialPost } from "../domain/social-post";
+import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
-const filterLabels={all:"الكل",...typeLabels};
+const intentLabels:Record<CommunityIntent,string>={general:"مشاركة",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
 const contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide","general"];
-const intentLabels={general:"عام",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
-const filters:["all",...CommunityContentType[]]=["all",...contentTypes];
-
+const intents:CommunityIntent[]=["general","question","discussion","analysis_request","analysis_share"];
+type FeedMode="for-you"|"following"|"latest";
+const mediaKey="m4f:community:posts:v2";
 export function CommunityPage(){
  const {community}=useM4FData();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [loading,setLoading]=useState(true);
- const [filter,setFilter]=useState<(typeof filters)[number]>("all");
+ const [loadError,setLoadError]=useState(false);
+ const [filter,setFilter]=useState<"all"|CommunityContentType>("all");
+ const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
  const [composerOpen,setComposerOpen]=useState(false);
  const [body,setBody]=useState("");
  const [contentType,setContentType]=useState<CommunityContentType>("general");
+ const [intent,setIntent]=useState<CommunityIntent>("general");
  const [mediaUrl,setMediaUrl]=useState("");
  const [mediaKind,setMediaKind]=useState<"image"|"video">("image");
+ const [error,setError]=useState("");
  const [liked,setLiked]=useState<string[]>([]);
- useEffect(()=>{let live=true;community.feed().then(data=>{if(live){setItems(data);setLoading(false)}}).catch(()=>setLoading(false));return()=>{live=false}},[community]);
- const visible=useMemo(()=>filter==="all"?items:items.filter(item=>item.contentType===filter),[filter,items]);
+ const [saved,setSaved]=useState<string[]>([]);
+ const [following,setFollowing]=useState<string[]>([]);
+ const [commentingOn,setCommentingOn]=useState<string|null>(null);
+ const [commentDraft,setCommentDraft]=useState("");
+ const [comments,setComments]=useState<Record<string,string[]>>({});
+ const [failedMedia,setFailedMedia]=useState<string[]>([]);
+ const [ready,setReady]=useState(false);
+ useEffect(()=>{let live=true;community.feed().then(data=>{if(!live)return;try{const stored=localStorage.getItem(mediaKey);const own=stored?JSON.parse(stored) as CommunityFeedItem[]:[];setItems([...own,...data]);}catch{setItems(data);}setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community]);
+ useEffect(()=>{if(ready)localStorage.setItem(mediaKey,JSON.stringify(items.filter(item=>item.author.id==="demo-member")));},[items,ready]);
+ const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].reverse();return result;},[filter,items,feedMode,following]);
  function publish(){
-  if(!body.trim()&&!mediaUrl.trim())return;
-  const item:CommunityFeedItem={id:crypto.randomUUID(),intent:"general",contentType,title:body.trim().slice(0,90)||typeLabels[contentType],excerpt:body.trim(),author:{id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو جديد"},topic:"Community",publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:mediaUrl.trim()||undefined,isVideo:mediaUrl.trim()?mediaKind==="video":false};
-  setItems(current=>[item,...current]);setBody("");setMediaUrl("");setMediaKind("image");setComposerOpen(false);setFilter("all");
+  setError("");
+  const domainCategory=contentType==="guide"?"guide_tip":contentType;
+  const result=createSocialPost({authorId:"demo-member",caption:body,category:domainCategory as "funny"|"gameplay"|"highlight"|"guide_tip"|"general",intent,media:mediaUrl.trim()?[{kind:mediaKind,url:mediaUrl.trim(),alt:"محتوى MLBB مشارك من المجتمع"}]:[]},crypto.randomUUID(),new Date().toISOString());
+  if(!result.ok){setError(result.error==="invalid_media_url"?"رابط الصورة أو الفيديو غير صالح.":result.error==="caption_too_long"?"النص أطول من المسموح.":"أضف نصاً أو صورة أو فيديو قبل النشر.");return;}
+  const item:CommunityFeedItem={id:result.post.id,intent:result.post.intent,contentType,title:body.trim().slice(0,90)||typeLabels[contentType],excerpt:result.post.caption,author:{id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو جديد"},topic:result.post.topics[0]||"Community",publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:result.post.media[0]?.url,isVideo:result.post.media[0]?.kind==="video"};
+  setItems(current=>[item,...current]);setBody("");setMediaUrl("");setMediaKind("image");setComposerOpen(false);setFilter("all");setFeedMode("for-you");
  }
+ function addComment(postId:string){const value=commentDraft.trim();if(!value)return;setComments(current=>({...current,[postId]:[...(current[postId]||[]),value]}));setCommentDraft("");setCommentingOn(null);}
+ async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/community/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div><button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button></header>
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
-   <div className="community-story story-funny"><span>😂</span><b>ميمز وضحك</b></div><div className="community-story story-gameplay"><span>🎮</span><b>Gameplay</b></div><div className="community-story story-highlight"><span>🔥</span><b>Highlights</b></div><div className="community-story story-guides"><span>🧠</span><b>Tips & Guides</b></div>
+   <button className="community-story story-funny" onClick={()=>setFilter("funny")}><span>😂</span><b>ميمز وضحك</b></button><button className="community-story story-gameplay" onClick={()=>setFilter("gameplay")}><span>🎮</span><b>Gameplay</b></button><button className="community-story story-highlight" onClick={()=>setFilter("highlight")}><span>🔥</span><b>Highlights</b></button><button className="community-story story-guides" onClick={()=>setFilter("guide")}><span>🧠</span><b>Tips & Guides</b></button>
   </section>
-  {composerOpen&&<section className="workspace-card community-composer"><div className="composer-top"><span className="workspace-avatar">ل</span><b>شارك المجتمع لحظة من لعبك</b></div><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="إيه اللي حصل في الماتش؟ عندك لقطة جامدة؟ ميم تستاهل المشاركة؟" /><div className="composer-fields"><select value={contentType} onChange={e=>setContentType(e.target.value as CommunityContentType)}>{contentTypes.map(x=><option key={x} value={x}>{typeLabels[x]}</option>)}</select><input value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} placeholder="رابط صورة أو فيديو (اختياري)" /><select value={mediaKind} onChange={e=>setMediaKind(e.target.value as "image"|"video")}><option value="image">صورة</option><option value="video">فيديو MP4</option></select></div><div className="composer-actions"><span>النشر التجريبي محفوظ داخل الجلسة الحالية.</span><button className="workspace-button" onClick={publish} disabled={!body.trim()&&!mediaUrl.trim()}>نشر</button></div></section>}
-  <nav className="community-filters" aria-label="تصفية المنشورات">{filters.map(x=><button key={x} className={filter===x?"selected":""} onClick={()=>setFilter(x)}>{filterLabels[x]}</button>)}</nav>
-  <div className="community-feed-heading"><h2>من المجتمع</h2><span>محتوى من لاعبين M4F</span></div>
-  {loading?<div className="workspace-empty">جاري تحميل المنشورات...</div>:visible.length===0?<div className="workspace-empty">مفيش منشورات في التصنيف ده لسه. كن أول واحد يشارك.</div>:<div className="community-feed">{visible.map(item=><article className="community-post" key={item.id}>
-   <div className="community-post-head"><span className="workspace-avatar">{item.author.avatarInitials}</span><div className="community-author"><b>{item.author.displayName}</b><small>{item.author.membershipLabel} · {item.publishedAt}</small></div><span className="workspace-tag">{typeLabels[item.contentType]}</span></div>
+  {composerOpen&&<section className="workspace-card community-composer"><div className="composer-top"><span className="workspace-avatar">ل</span><b>شارك المجتمع لحظة من لعبك</b></div><textarea value={body} maxLength={5000} onChange={e=>setBody(e.target.value)} placeholder="إيه اللي حصل في الماتش؟ عندك لقطة جامدة؟ ميم تستاهل المشاركة؟"/><div className="composer-fields"><label>نوع المحتوى<select value={contentType} onChange={e=>setContentType(e.target.value as CommunityContentType)}>{contentTypes.map(x=><option key={x} value={x}>{typeLabels[x]}</option>)}</select></label><label>نوع المشاركة<select value={intent} onChange={e=>setIntent(e.target.value as CommunityIntent)}>{intents.map(x=><option key={x} value={x}>{intentLabels[x]}</option>)}</select></label><label className="composer-media-url">رابط صورة أو فيديو<input value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} placeholder="https://..."/></label><label>صيغة الوسائط<select value={mediaKind} onChange={e=>setMediaKind(e.target.value as "image"|"video")}><option value="image">صورة</option><option value="video">فيديو MP4</option></select></label></div>{error&&<p role="alert" className="auth-error">{error}</p>}<div className="composer-actions"><span>نشر تجريبي محلي · {body.length}/5000</span><button className="workspace-button" onClick={publish} disabled={!body.trim()&&!mediaUrl.trim()}>نشر</button></div></section>}
+  <nav className="community-feed-modes" aria-label="نوع الخلاصة">{([["for-you","لك"],["following","المتابَعون"],["latest","الأحدث"]] as [FeedMode,string][]).map(([key,label])=><button key={key} className={feedMode===key?"selected":""} onClick={()=>setFeedMode(key)}>{label}</button>)}</nav>
+  <nav className="community-filters" aria-label="تصفية المنشورات">{(["all",...contentTypes] as ("all"|CommunityContentType)[]).map(x=><button key={x} className={filter===x?"selected":""} onClick={()=>setFilter(x)}>{x==="all"?"الكل":typeLabels[x]}</button>)}</nav>
+  <div className="community-feed-heading"><h2>من المجتمع</h2><span>{visible.length} منشور</span></div>
+  {loading?<div className="workspace-empty">جاري تحميل المنشورات...</div>:loadError?<div className="workspace-empty">تعذر تحميل المنشورات. <button onClick={()=>{setLoading(true);setLoadError(false);community.feed().then(setItems).catch(()=>setLoadError(true)).finally(()=>setLoading(false));}}>إعادة المحاولة</button></div>:visible.length===0?<div className="workspace-empty">{feedMode==="following"?"لسه مش بتتابع أي لاعب ظاهر هنا. تابع صناع المحتوى من المنشورات.":"مفيش منشورات في التصنيف ده لسه. كن أول واحد يشارك."}<button className="workspace-button" onClick={()=>{setFilter("all");setFeedMode("for-you");}}>عرض كل المنشورات</button></div>:<div className="community-feed">{visible.map(item=><article className="community-post" key={item.id}>
+   <div className="community-post-head"><span className="workspace-avatar">{item.author.avatarInitials}</span><div className="community-author"><b>{item.author.displayName}</b><small>{item.author.membershipLabel} · {item.publishedAt}</small></div><span className="workspace-tag">{typeLabels[item.contentType]}</span>{item.author.id!=="demo-member"&&<button className="community-follow" onClick={()=>setFollowing(current=>current.includes(item.author.id)?current.filter(id=>id!==item.author.id):[...current,item.author.id])}>{following.includes(item.author.id)?"متابَع":"＋ متابعة"}</button>}</div>
    {item.title&&<h3>{item.title}</h3>}{item.excerpt&&<p className="community-post-copy">{item.excerpt}</p>}
-   {item.mediaUrl&&<div className="community-media">{item.isVideo?<video controls playsInline preload="metadata"><source src={item.mediaUrl}/></video>:<img src={item.mediaUrl} alt={item.mediaAlt||"محتوى مشارك من المجتمع"} loading="lazy"/>}</div>}
-   <div className="community-post-meta"><span>#{item.topic}</span>{item.hero&&<span>{item.hero}</span>}{item.rank&&<span>{item.rank}</span>}</div>
-   <div className="community-post-actions"><button onClick={()=>setLiked(v=>v.includes(item.id)?v.filter(id=>id!==item.id):[...v,item.id])}>{liked.includes(item.id)?"♥":"♡"} إعجاب · {item.likesCount+(liked.includes(item.id)?1:0)}</button><button>◯ تعليق · {item.responseCount}</button><button>↗ مشاركة</button><span>{intentLabels[item.intent]}</span></div>
+   {item.mediaUrl&&<div className="community-media">{failedMedia.includes(item.id)?<div className="community-media-fallback">تعذر تحميل الوسائط · المحتوى النصي ما زال متاحاً</div>:item.isVideo?<video controls playsInline preload="metadata" onError={()=>setFailedMedia(v=>[...v,item.id])}><source src={item.mediaUrl}/></video>:<img src={item.mediaUrl} alt={item.mediaAlt||"محتوى مشارك من المجتمع"} loading="lazy" onError={()=>setFailedMedia(v=>[...v,item.id])}/>}</div>}
+   <div className="community-post-meta"><span>#{item.topic}</span>{item.hero&&<span>{item.hero}</span>}{item.rank&&<span>{item.rank}</span>}<span>{intentLabels[item.intent]}</span></div>
+   <div className="community-post-actions"><button onClick={()=>setLiked(v=>v.includes(item.id)?v.filter(id=>id!==item.id):[...v,item.id])}>{liked.includes(item.id)?"♥":"♡"} إعجاب · {item.likesCount+(liked.includes(item.id)?1:0)}</button><button onClick={()=>setCommentingOn(commentingOn===item.id?null:item.id)}>◯ تعليق · {item.responseCount+(comments[item.id]?.length||0)}</button><button onClick={()=>setSaved(v=>v.includes(item.id)?v.filter(id=>id!==item.id):[...v,item.id])}>{saved.includes(item.id)?"★ محفوظ":"☆ حفظ"}</button><button onClick={()=>share(item)}>↗ مشاركة</button><span>{intentLabels[item.intent]}</span></div>
+   {commentingOn===item.id&&<div className="community-comment-box"><input value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} placeholder="اكتب تعليقك..." onKeyDown={e=>{if(e.key==="Enter")addComment(item.id)}}/><button className="workspace-button" onClick={()=>addComment(item.id)} disabled={!commentDraft.trim()}>إرسال</button></div>}
+   {(comments[item.id]||[]).map((comment,index)=><p className="community-inline-comment" key={index}><b>أنت:</b> {comment}</p>)}
   </article>)}</div>}
  </>;
 }
