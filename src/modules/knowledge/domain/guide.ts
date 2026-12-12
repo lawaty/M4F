@@ -1,12 +1,28 @@
 import { requireCapability, type Principal } from "../../team/domain/capabilities";
 export type GuideStatus = "draft" | "in_review" | "changes_requested" | "approved" | "rejected" | "published" | "retired";
 export type GuideRevision = { revision: number; title: string; body: string; category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string; submittedBy: string; submittedAt: string | null };
-export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string; revisions?: GuideRevision[]; reviewedBy?: string; reviewedAt?: string; reviewReason?: string };
+export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string; revisions?: GuideRevision[]; supersedesId?: string; reviewedBy?: string; reviewedAt?: string; reviewReason?: string };
 export function saveGuideDraft(guide: Guide, author: Principal, title: string, body: string, metadata?: { category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string }): Guide {
   requireCapability(author, "guide:author");
   if (author.memberId !== guide.authorId) throw new Error("guide_owner_required");
   if (guide.status !== "draft" && guide.status !== "changes_requested") throw new Error("guide_not_editable");
   return { ...guide, title: title.trim(), body, ...(metadata ? { category: metadata.category?.trim() || "General", topics: [...new Set((metadata.topics || []).map(topic => topic.trim()).filter(Boolean))], hero: metadata.hero?.trim() || undefined, role: metadata.role?.trim() || undefined, patchVersion: metadata.patchVersion?.trim() || undefined } : {}) };
+}
+
+export function createGuideRevisionDraft(guide: Guide, author: Principal, id: string): Guide {
+  requireCapability(author, "guide:author");
+  if (guide.status !== "published" || !id.trim()) throw new Error("published_guide_required");
+  return {
+    ...guide,
+    id,
+    authorId: author.memberId,
+    status: "draft",
+    supersedesId: guide.supersedesId || guide.id,
+    reviewedBy: undefined,
+    reviewedAt: undefined,
+    reviewReason: undefined,
+    revisions: [...(guide.revisions || [])],
+  };
 }
 
 export function submitGuide(guide: Guide, submittedAt: string | null = null): Guide {
