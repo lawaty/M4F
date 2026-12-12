@@ -7,7 +7,7 @@ import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo
 import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-import { publishGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
+import { publishGuide, retireGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
 import { createReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
 import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
 import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
@@ -32,7 +32,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
+  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   resubmit(evidence: string[]): void;
   withdraw(): void;
@@ -99,6 +99,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, scenarios[scenario], decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     publishApprovedGuide() { const published=publishGuide(guide, scenarios[scenario]); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
+    retirePublishedGuide() { setGuide(retireGuide(guide, scenarios[scenario])); },
     submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); if (application.applicantId !== scenarios[scenario].memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
     decide(decision, reason) { const updated=decideApplication(application, scenarios[scenario], decision, reason); setApplication(updated); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     resubmit(evidence) { setApplication(reviseApplication(application, scenarios[scenario], evidence)); },
