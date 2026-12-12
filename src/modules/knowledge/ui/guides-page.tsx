@@ -57,7 +57,7 @@ export function GuidesPage(){
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
  const publishedGuides=useMemo(()=>{
   if(!items)return [];
-  const merged=new Map(items.map(guide=>[guide.id,guide]));
+  const merged=new Map<string,OfficialGuide>(items.map(guide=>[guide.id,guide] as const));
   authoringGuides.filter(guide=>guide.status==="published").forEach(guide=>{
    merged.set(guide.id,{
     id:guide.id,
