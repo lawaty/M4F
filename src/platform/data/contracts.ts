@@ -1,3 +1,4 @@
+import type { BrowserStorage } from "./storage";
 export type MemberSummary = { id:string; displayName:string; handle:string; avatarInitials:string; membershipLabel:string };
 export type CommunityContentType = "funny"|"gameplay"|"highlight"|"guide"|"general";
 export type CommunityIntent = "general"|"question"|"discussion"|"analysis_request"|"analysis_share";
@@ -19,4 +20,4 @@ export interface BenefitsDataProvider { summary():Promise<BenefitSummary[]> }
 export interface CoachingDataProvider { offerings():Promise<CoachingOffering[]> }
 export interface StoreDataProvider { catalogue():Promise<StoreProduct[]> }
 export interface TeamDataProvider { contributionPaths():Promise<TeamPath[]> }
-export type M4FDataProviders = { identity:IdentityDataProvider; community:CommunityDataProvider; guides:GuidesDataProvider; benefits:BenefitsDataProvider; coaching:CoachingDataProvider; store:StoreDataProvider; team:TeamDataProvider };
+export type M4FDataProviders = { storage: BrowserStorage; identity:IdentityDataProvider; community:CommunityDataProvider; guides:GuidesDataProvider; benefits:BenefitsDataProvider; coaching:CoachingDataProvider; store:StoreDataProvider; team:TeamDataProvider };
