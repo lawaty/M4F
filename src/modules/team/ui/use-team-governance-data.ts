@@ -11,6 +11,7 @@ export function useTeamGovernanceData(
   onError(message: string): void,
 ) {
   const [reputationDecisions, setReputationDecisions] = useState<ReputationDecision[]>([]);
+  const [reputationReady, setReputationReady] = useState(false);
   const [roster, setRoster] = useState<TeamMembership[]>([]);
   const [rosterAudits, setRosterAudits] = useState<MembershipAudit[]>([]);
   const [rosterReady, setRosterReady] = useState(false);
@@ -22,15 +23,17 @@ export function useTeamGovernanceData(
     } catch {
       setReputationDecisions([]);
     }
+    setReputationReady(true);
   }, [repository]);
 
   useEffect(() => {
+    if (!reputationReady) return;
     try {
       repository.saveReputationDecisions(reputationDecisions);
     } catch {
       onError("تعذر حفظ سجل قرارات السمعة محلياً.");
     }
-  }, [reputationDecisions, repository, onError]);
+  }, [reputationDecisions, reputationReady, repository, onError]);
 
   useEffect(() => {
     if (rosterReady) {
