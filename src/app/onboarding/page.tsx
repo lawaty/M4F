@@ -3,6 +3,7 @@
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 import { completeOnboarding, moveOnboarding, restoreOnboardingProgress, updateOnboardingProfile } from "@/modules/identity/domain/onboarding";
+import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 
 type SetupData={displayName:string;bio:string;language:"ar"|"en";playerId:string;server:string;roles:string[];heroes:string[];rank:string;goals:string[];topics:string[];experience:string;confidence:string};
 const empty:SetupData={displayName:"",bio:"",language:"ar",playerId:"",server:"",roles:[],heroes:[],rank:"",goals:[],topics:[],experience:"",confidence:""};
@@ -14,11 +15,12 @@ const topics=["Jungle","Mid Lane","Gold Lane","EXP Lane","Roam","Draft","Macro",
 
 export default function OnboardingPage(){
  const router=useRouter();
+ const {onboarding}=useDemoWorkflows();
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
  useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");const restored=restoreOnboardingProgress(saved);setData({...empty,...restored.profile});setStep(restored.step);if(!saved){const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
- useEffect(()=>{if(ready)localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));},[step,data,ready]);
+ useEffect(()=>{if(ready){localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));void onboarding.save("demo-member",{step,profile:data,completedAt:null});}},[step,data,ready,onboarding]);
  function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>updateOnboardingProfile({step,profile:current,completedAt:null},{[key]:value}).profile);}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
  function next(){const next=moveOnboarding({step,profile:data,completedAt:null},"next");setStep(next.step);}
