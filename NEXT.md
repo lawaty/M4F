@@ -124,3 +124,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Added route-preserving verification links and stored their safe return destination so verified users resume the original Community, discovery, guide, Team, Coaching, or Store journey after onboarding.
 
 - Completed additional acceptance gaps in this pass: explicit guide rejection and metadata snapshots; provider session rescheduling; question moderation by explicit moderator capability; private-profile filtering in member search; protected-action auth gates and safe return destinations; neutral login errors and demo lockout.
+
+- Tightened the actual browser onboarding adapter (not just the UI): progress persists across repository instances, structurally incomplete records normalize safely, and malformed/inaccessible storage now rejects so the retry screen appears instead of silently resetting to a blank wizard. Added repository-level tests.
+- Added an optional strict storage-availability seam and used it in Onboarding, Store, and Coaching restore paths.
