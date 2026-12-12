@@ -119,3 +119,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Completed missing guide-governance branches: reviewers can now reject a submitted guide as a final decision (distinct from requesting changes), and authors/reviewers can work with category, topics, and optional patch metadata preserved in immutable revision snapshots. Public guide readers display configured freshness/version metadata and flag explicitly outdated guides.
 
 - Corrected the question lifecycle authorization branch: the question author or an explicitly authorized `content:moderate` actor may accept an answer and resolve the question; ordinary members remain denied. Reopen remains author-owned.
+
+- Hardened the demo sign-in journey: unknown-account and wrong-password responses are indistinguishable, and five consecutive failed attempts trigger a persisted one-minute local demo lockout. This is a prototype behavior, not production rate limiting.
+- Added route-preserving verification links and stored their safe return destination so verified users resume the original Community, discovery, guide, Team, Coaching, or Store journey after onboarding.
