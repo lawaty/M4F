@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from "react";
-import { can, type Principal, type TeamCapability } from "../domain/capabilities";
+import type { Principal, TeamCapability } from "../domain/capabilities";
 import {
   addTeamMember as addTeamMemberDomain,
   changeCapability as changeCapabilityDomain,
@@ -17,7 +17,6 @@ import {
 
 interface UseTeamGovernanceActionsInput {
   principal: Principal;
-  reputationDecisions: ReputationDecision[];
   setReputationDecisions: Dispatch<SetStateAction<ReputationDecision[]>>;
   roster: TeamMembership[];
   setRoster: Dispatch<SetStateAction<TeamMembership[]>>;
@@ -30,7 +29,6 @@ interface UseTeamGovernanceActionsInput {
 
 export function useTeamGovernanceActions({
   principal,
-  reputationDecisions,
   setReputationDecisions,
   roster,
   setRoster,
