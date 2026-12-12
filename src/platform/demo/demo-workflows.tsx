@@ -13,6 +13,7 @@ import {
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
 import type { ContentVisibilityRepository } from "@/modules/community/application/content-visibility-repository";
+import type { CommunityInteractionRepository } from "@/modules/community/application/community-interaction-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
@@ -109,6 +110,7 @@ interface WorkflowContextValue {
   storeRepository: StoreRepository;
   memberProfiles: MemberProfileRepository;
   contentVisibility: ContentVisibilityRepository;
+  communityInteractions: CommunityInteractionRepository;
 }
 
 type TeamWorkflowContextValue = Pick<WorkflowContextValue,
@@ -139,7 +141,7 @@ type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
 >;
 
 type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
-  | "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility"
+  | "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions"
 >;
 
 type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
@@ -239,6 +241,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     storeRepository,
     memberProfiles,
     contentVisibility,
+    communityInteractions,
   } = repositories;
 
   useEffect(() => {
@@ -391,6 +394,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     storeRepository,
     memberProfiles,
     contentVisibility,
+    communityInteractions,
     ...teamActions,
     ...guideActions,
     ...moderationActions,
@@ -415,6 +419,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     storeRepository,
     memberProfiles,
     contentVisibility,
+    communityInteractions,
     teamActions,
     guideActions,
     moderationActions,
@@ -495,7 +500,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     topics: value.topics,
     notifications: value.notifications,
     contentVisibility: value.contentVisibility,
-  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility]);
+    communityInteractions: value.communityInteractions,
+  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility, value.communityInteractions]);
 
   const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
     principal: value.principal,
