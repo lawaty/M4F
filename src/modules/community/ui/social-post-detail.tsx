@@ -5,14 +5,21 @@ import { useM4FData } from "@/platform/data/provider-context";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
 import { acceptAnswer, reopenQuestion, resolveQuestion, type Question } from "../domain/question";
 import { addAnalysisContribution, concludeAnalysis, reopenAnalysis, type AnalysisRequest } from "../domain/analysis-request";
-const commentsKey="m4f:community:comments:v1";\nconst workflowKey="m4f:community:workflows:v1";\ntype Answer={id:string;body:string};
+const commentsKey="m4f:community:comments:v1";
+const workflowKey="m4f:community:workflows:v1";
+type Answer={id:string;body:string};
 export function SocialPostDetail({postId}:{postId:string}){
  const {community}=useM4FData();
  const [post,setPost]=useState<CommunityFeedItem|null>(null);
  const [loading,setLoading]=useState(true);
  const [comment,setComment]=useState("");
  const [comments,setComments]=useState<string[]>([]);
- const [error,setError]=useState("");\n const [question,setQuestion]=useState<Question|null>(null);\n const [answers,setAnswers]=useState<Answer[]>([]);\n const [answerDraft,setAnswerDraft]=useState("");\n const [analysis,setAnalysis]=useState<AnalysisRequest|null>(null);\n const [analysisDraft,setAnalysisDraft]=useState("");
+ const [error,setError]=useState("");
+ const [question,setQuestion]=useState<Question|null>(null);
+ const [answers,setAnswers]=useState<Answer[]>([]);
+ const [answerDraft,setAnswerDraft]=useState("");
+ const [analysis,setAnalysis]=useState<AnalysisRequest|null>(null);
+ const [analysisDraft,setAnalysisDraft]=useState("");
  useEffect(()=>{let live=true;Promise.all([community.feed(),Promise.resolve().then(()=>{const raw=localStorage.getItem("m4f:community:posts:v2");return raw?JSON.parse(raw) as CommunityFeedItem[]:[];})]).then(([feed,own])=>{if(!live)return;const found=[...own,...feed].find(item=>item.id===postId)||null;setPost(found);try{const stored=JSON.parse(localStorage.getItem(commentsKey)||"{}") as Record<string,string[]>;setComments(stored[postId]||[]);const workflows=JSON.parse(localStorage.getItem(workflowKey)||"{}") as Record<string,{question?:Question;answers?:Answer[];analysis?:AnalysisRequest}>;const saved=workflows[postId];if(found?.intent==="question"){setQuestion(saved?.question||{id:postId,authorId:"demo-member",status:"open",acceptedAnswerId:null});setAnswers(saved?.answers||[]);}if(found?.intent==="analysis_request"){setAnalysis(saved?.analysis||{id:postId,authorId:"demo-member",status:"open",contributionIds:[]});}}catch{setComments([]);}setLoading(false);}).catch(()=>{if(live){setError("تعذر تحميل المنشور.");setLoading(false);}});return()=>{live=false}},[community,postId]);
  function persistWorkflow(next:{question?:Question;answers?:Answer[];analysis?:AnalysisRequest}){try{const stored=JSON.parse(localStorage.getItem(workflowKey)||"{}") as Record<string,unknown>;localStorage.setItem(workflowKey,JSON.stringify({...stored,[postId]:next}));}catch{setError("تعذر حفظ التغيير محلياً.");}}
  function addAnswer(){const body=answerDraft.trim();if(!body||!question)return;const answer={id:crypto.randomUUID(),body};const nextAnswers=[...answers,answer];setAnswers(nextAnswers);setAnswerDraft("");persistWorkflow({question,answers:nextAnswers});}
