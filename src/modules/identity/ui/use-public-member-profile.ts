@@ -98,11 +98,11 @@ export function usePublicMemberProfile(memberId: string) {
   const toggleFollow = useCallback(() => {
     if (!principal.authenticated || principal.verified === false) return;
 
-    const current = memberFollows.following(principal.memberId);
-    const next = current.includes(memberId)
-      ? current.filter((id) => id !== memberId)
-      : [...current, memberId];
     try {
+      const current = memberFollows.following(principal.memberId);
+      const next = current.includes(memberId)
+        ? current.filter((id) => id !== memberId)
+        : [...current, memberId];
       memberFollows.saveFollowing(principal.memberId, next);
       setFollowing(next);
       setActionError("");
