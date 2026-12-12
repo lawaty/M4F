@@ -55,3 +55,5 @@ The remaining UI debt is mostly presentation decomposition and further splitting
 
 
 - The demo composition coordinator was further reduced: Team, Guide, and Moderation state are owned by separate composition hooks; scoped context contracts/providers/hooks live in `demo-workflow-contexts.ts`. The root still composes scenario/principal and application actions and can be simplified further.
+
+- Completed the previously listed Identity profile/authentication and Notifications preferences persistence extraction: UI hooks now call feature repositories, and the workspace shell uses the AppearancePreferencesRepository. A latest scan of all 14 feature UI TSX files found no direct BrowserStorage key access, direct browser storage APIs, or aggregate workflow hook imports.
