@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import type { OfficialGuide } from "@/platform/data/contracts";
 
 type GuideReaderDialogProps = {
   guide: OfficialGuide;
   isSaved: boolean;
   canSave: boolean;
+  saveHref: string;
   onToggleSaved: () => void;
   onClose: () => void;
 };
@@ -15,6 +17,7 @@ export function GuideReaderDialog({
   guide,
   isSaved,
   canSave,
+  saveHref,
   onToggleSaved,
   onClose,
 }: GuideReaderDialogProps) {
@@ -95,9 +98,9 @@ export function GuideReaderDialog({
           <span>الإصدار {guide.revision || 1}</span>
         </div>
         <div className="workspace-review-actions">
-          <button className="workspace-button secondary" disabled={!canSave} onClick={onToggleSaved}>
+          {canSave ? <button className="workspace-button secondary" onClick={onToggleSaved}>
             {isSaved ? "إزالة من المحفوظات" : "حفظ الدليل"}
-          </button>
+          </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول للحفظ</Link>}
           <button className="workspace-button" onClick={onClose}>العودة للمكتبة</button>
         </div>
       </section>
