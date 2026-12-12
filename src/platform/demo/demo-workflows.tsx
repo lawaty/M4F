@@ -20,6 +20,8 @@ import type { GuideRequestRepository } from "@/modules/knowledge/application/gui
 import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
 import type { StoreRepository } from "@/modules/store/application/store-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
+import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
+import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "applicant-02" | "applicant-03" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "store-manager" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
@@ -40,7 +42,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
+  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
   changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
@@ -73,6 +75,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [guideRequests] = useState(() => new DemoGuideRequestRepository());
   const [coachingRequests] = useState(() => new DemoCoachingRequestRepository());
   const [storeRepository] = useState(() => new DemoStoreRepository());
+  const [memberProfiles] = useState(() => new BrowserMemberProfileRepository());
 
   useEffect(() => {
     try {
@@ -123,7 +126,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
   const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository,
+    scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles,
     completeTeamOnboarding(acceptedCodeOfConduct) { const activated=activateApprovedMembership(activeApplication,principal,acceptedCodeOfConduct);setTeamOnboardedMemberIds(current=>current.includes(activated.memberId)?current:[...current,activated.memberId]); },
     moderate(reportId, action, reason) { const report=moderationRepository.list().find(item=>item.id===reportId); const result=moderationRepository.decide(reportId, principal, action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); if(action==="remove"&&report){try{const hidden=JSON.parse(localStorage.getItem("m4f:moderation:hidden-content:v1")||"[]") as string[];if(!hidden.includes(report.targetId))localStorage.setItem("m4f:moderation:hidden-content:v1",JSON.stringify([...hidden,report.targetId]));}catch{}} if(report) void notifications.add({id:crypto.randomUUID(),memberId:report.reporterId,kind:"system",title:"تمت مراجعة بلاغك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); if(report?.authorId&&action!=="dismiss")void notifications.add({id:crypto.randomUUID(),memberId:report.authorId,kind:"system",title:action==="remove"?"تمت إزالة محتوى بعد مراجعته":"تمت مراجعة محتواك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); },
     submitReport(targetId, authorId, reason) {
@@ -144,7 +147,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     withdraw() { const updated=withdrawApplication(activeApplication, principal); if(updated.id==="demo-application")setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
     changeMembership(action, reason) { const result=changeTeamMembership(membership,principal,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث حالة عضوية فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
     changeTeamCapability(capability, action, reason) { const result=changeTeamCapability(membership,principal,capability,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث صلاحيات فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
-  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository]);
+  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
