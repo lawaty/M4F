@@ -68,7 +68,7 @@ export function CommunityPostCard({
   const isFollowing = following.includes(item.author.id);
   const canInteract = principal.authenticated && principal.verified !== false;
   const interactionGate = principal.authenticated
-    ? "/verify"
+    ? "/verify?next=" + encodeURIComponent("/posts/" + item.id)
     : "/login?next=" + encodeURIComponent("/posts/" + item.id);
 
   return (
