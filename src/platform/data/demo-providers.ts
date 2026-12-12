@@ -1,11 +1,12 @@
 import type { M4FDataProviders } from "./contracts";
-const member = {id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
-export const demoProviders:M4FDataProviders = {
+const member={id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
+export const demoProviders:M4FDataProviders={
  identity:{async currentMember(){return member}},
  community:{async feed(){return [
- {id:"p1",intent:"question",title:"إزاي أتعامل مع ضغط الـ Invade وأنا بلعب Jungle؟",excerpt:"بلاحظ إن الفريق المنافس بيضغط من أول دقيقة، وبخسر الـ Retribution قبل أول Turtle. إيه أفضل طريقة أقرأ بيها الوضع؟",author:{...member,displayName:"Omar Khaled",avatarInitials:"O"},topic:"Jungle",publishedAt:"منذ ١٢ دقيقة",responseCount:24},
- {id:"p2",intent:"analysis_share",title:"قراءة الخريطة أهم من سرعة تنفيذ الـ Rotation",excerpt:"٣ مواقف من ماتشات Ranked بتوضح إمتى نسيب الـ Lane وإمتى نكمل ضغط.",author:{...member,displayName:"Nero",avatarInitials:"N",membershipLabel:"M4F Expert Team Member"},topic:"Macro",publishedAt:"منذ ٤٥ دقيقة",responseCount:18},
- {id:"p3",intent:"discussion",title:"إيه أكتر قرار بيضيع الـ Turtle في أول ٨ دقائق؟",excerpt:"خلينا نقارن بين ضغط الـ Mid وتأمين الـ river قبل الهدف.",author:{...member,displayName:"M7md",avatarInitials:"M"},topic:"Ranked",publishedAt:"منذ ساعة",responseCount:32}
+ {id:"p1",intent:"general",contentType:"funny",title:"لما تقول للتيم آخر ماتش وبعدها تخسروا بالـ comeback 😂",excerpt:"الـ Lord كان في صفنا... تقريباً.",author:{...member,displayName:"Omar Khaled",avatarInitials:"O"},topic:"ميمز",publishedAt:"منذ ١٢ دقيقة",responseCount:24,likesCount:86,mediaUrl:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Gaming setup with colorful lighting"},
+ {id:"p2",intent:"general",contentType:"highlight",title:"الـ Savage دي كانت آخر حاجة متوقعة 🔥",excerpt:"توقيت الدخول مع الـ Retribution خلّى الفايت يتحسم في ثانية.",author:{...member,displayName:"Nero",avatarInitials:"N",membershipLabel:"M4F Expert Team Member"},topic:"Highlights",publishedAt:"منذ ٤٥ دقيقة",responseCount:18,likesCount:142,mediaUrl:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Esports arena and gaming stage",isVideo:false,hero:"Ling",rank:"Mythical Glory"},
+ {id:"p3",intent:"question",contentType:"gameplay",title:"محتاج رأيكم في الـ rotation دي",excerpt:"كنت بلعب Jungle وحاولت أسيب الـ Turtle عشان أضغط على الـ Gold Lane. القرار صح؟",author:{...member,displayName:"M7md",avatarInitials:"M"},topic:"Jungle",publishedAt:"منذ ساعة",responseCount:32,likesCount:47,mediaUrl:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Competitive gaming event",hero:"Fredrinn",rank:"Mythic"},
+ {id:"p4",intent:"analysis_share",contentType:"guide",title:"3 حاجات تراجعها قبل ما تبدأ Ranked",excerpt:"راجع الـ draft، اعرف win condition، ومتدخلش fight من غير ما تبص على minimap.",author:{...member,displayName:"M4F Academy",avatarInitials:"M"},topic:"Tips",publishedAt:"منذ ساعتين",responseCount:12,likesCount:65}
  ]}},
  guides:{async publishedGuides(){return [
  {id:"g1",title:"دليل الـ Jungle الشامل",summary:"من أول مسار للـ Clear لحد التحكم في أهداف الخريطة والـ Tempo.",category:"Jungle",readingMinutes:12,status:"published"},
