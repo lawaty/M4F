@@ -110,3 +110,8 @@
 .workspace-button.secondary{background:#39483a;color:#e1ebdd}
 .workspace-button.danger{background:#542c28;color:#ffe0da}
 @media(max-width:680px){.composer-fields .composer-media-url{grid-column:auto}.community-follow{font-size:10px;padding:4px 7px}.community-feed-modes{gap:10px}.community-feed-modes button{font-size:13px}}
+
+.community-back-link{display:inline-block;color:var(--w-accent);font-size:13px;margin:10px 0 14px}
+.community-detail-post h1{font-size:24px;line-height:1.6;margin:18px 0 8px}
+.community-detail-media{display:block;width:100%;max-height:680px;object-fit:contain;background:#080b09;border-radius:10px;margin:16px 0}
+@media(max-width:680px){.community-detail-post h1{font-size:20px}}
