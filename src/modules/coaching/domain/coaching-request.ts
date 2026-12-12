@@ -6,7 +6,7 @@ export function createCoachingRequest(input: Omit<CoachingRequest,"status">): Co
 }
 export function transitionCoachingRequest(request: CoachingRequest, next: CoachingRequestStatus, actor: "member"|"provider", scheduledAt?: string): CoachingRequest {
   const allowed: Record<CoachingRequestStatus, CoachingRequestStatus[]> = {
-    requested: ["accepted","declined","cancelled"], accepted: ["scheduled","cancelled"], scheduled: ["completed","cancelled"], completed: [], cancelled: [], declined: []
+    requested: ["accepted","declined","cancelled"], accepted: ["scheduled","cancelled"], scheduled: ["scheduled","completed","cancelled"], completed: [], cancelled: [], declined: []
   };
   if (!allowed[request.status].includes(next)) throw new Error("invalid_coaching_transition");
   if (next === "cancelled" && actor !== "member") throw new Error("permission_denied");
