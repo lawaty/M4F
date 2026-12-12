@@ -77,3 +77,13 @@ New standards: `docs/architecture/coding-standards.md`. Architecture progress an
 2. Split the Team console's moderation/reputation surfaces out so Team workflow context no longer exposes moderation actions.
 3. Extract community interactions (comments, Q&A, analysis contributions, saved/follow state) from page-owned local-storage orchestration into community-owned repositories.
 4. Continue decomposing oversized page components. Keep the aggregate context only as a temporary compatibility adapter, then remove it after all consumers migrate.
+
+
+## Remaining aggregate-context consumers
+
+- Coaching page: scenario, principal, selectScenario, notifications.
+- Profile page: principal.
+- Notifications popover: notifications, principal.
+- Store page: scenario, principal, selectScenario, notifications, store repository.
+
+Add feature-scoped contexts for these consumers, then remove the aggregate compatibility hook once no feature screen imports it. The team console still combines team and moderation concerns; split that UI before narrowing its context further.
