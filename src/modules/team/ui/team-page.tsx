@@ -8,6 +8,7 @@ import { canViewTeamApplication } from "../domain/application";
 import type { TeamCapability } from "../domain/capabilities";
 import type { TeamPath } from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
+import {WorkspaceError} from "@/platform/ui/workspace-error";
 const scenarioLabels: Record<DemoScenario,string> = {
   visitor: "زائر غير مسجّل",
   unverified: "حساب غير مؤكّد",
@@ -29,6 +30,8 @@ export function TeamPage() {
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const [items,setItems]=useState<TeamPath[]|null>(null);
+ const [loadError,setLoadError]=useState(false);
+ const [retry,setRetry]=useState(0);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
  const [message,setMessage]=useState("");
@@ -41,7 +44,7 @@ export function TeamPage() {
  const [membershipReason,setMembershipReason]=useState("");
  const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
  const [acceptedConduct,setAcceptedConduct]=useState(false);
- useEffect(()=>{let live=true;team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[team]);
+ useEffect(()=>{let live=true;setItems(null);setLoadError(false);team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[team,retry]);
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
  useEffect(()=>{try{const raw=localStorage.getItem("m4f:team-reputation:v1")||localStorage.getItem("m4f:team-governance:v1");if(raw){const saved=JSON.parse(raw) as {reputationDecisions?:ReputationDecision[];reputationDecision?:ReputationDecision|null};setReputationDecisions(saved.reputationDecisions||(saved.reputationDecision?[saved.reputationDecision]:[]));}}catch{setReputationDecisions([])}},[]);
  useEffect(()=>{try{localStorage.setItem("m4f:team-reputation:v1",JSON.stringify(reputationDecisions));}catch{setMessage("تعذر حفظ سجل قرارات السمعة محلياً.");}},[reputationDecisions]);
@@ -70,6 +73,6 @@ export function TeamPage() {
   {can(principal,"reputation:review")&&<section className="workspace-card"><h2>قرار سمعة بمراجعة بشرية</h2><p>لا توجد عقوبة تلقائية بسبب عدم الإعجاب أو الاختلاف. أي قرار يتطلب دليلاً وسبباً ومراجعاً مخولاً.</p><div className="workspace-form-field"><label htmlFor="reputation-member">معرّف العضو محل المراجعة</label><input id="reputation-member" value={reputationMemberId} onChange={e=>setReputationMemberId(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="reputation-evidence">الدليل</label><textarea id="reputation-evidence" value={reputationEvidence} onChange={e=>setReputationEvidence(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="reputation-reason">السبب</label><textarea id="reputation-reason" value={reputationReason} onChange={e=>setReputationReason(e.target.value)}/></div><button className="workspace-button danger" disabled={!reputationMemberId.trim()||!reputationEvidence.trim()||!reputationReason.trim()} onClick={()=>{try{setReputationDecisions(current=>[issueReputationPenalty({memberId:reputationMemberId.trim(),reviewer:principal,evidence:[reputationEvidence],reason:reputationReason,id:crypto.randomUUID(),createdAt:new Date().toISOString()}),...current]);setMessage("تم تسجيل قرار السمعة التجريبي.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}>تسجيل قرار يدوي</button>{reputationDecisions.length>0&&<div className="workspace-subsection"><h3>سجل قرارات السمعة</h3>{reputationDecisions.map(decision=><article className="workspace-list-item" key={decision.id}><div><b>العضو: {decision.memberId}</b><small>قرار بواسطة {decision.reviewerId}: {decision.reason}</small>{decision.reversedAt&&<small>تم عكسه بواسطة {decision.reversedBy}: {decision.reversalReason}</small>}</div>{!decision.reversedAt&&<div className="workspace-review-panel"><label htmlFor={"reputation-reversal-"+decision.id}>سبب عكس القرار</label><textarea id={"reputation-reversal-"+decision.id} value={reversalReason} onChange={e=>setReversalReason(e.target.value)}/><button className="workspace-button secondary" disabled={!reversalReason.trim()} onClick={()=>reverseDecision(decision)}>عكس القرار</button></div>}</article>)}</div>}</section>}
   {message&&<p role="status" className="workspace-notice">{message}</p>}
   <h2 style={{fontSize:16}}>مسارات المساهمة</h2>
-  {items===null?<WorkspaceSkeleton label="جاري تحميل المسارات..."/>:items.length===0?<div className="workspace-empty">لا توجد مسارات متاحة حالياً.</div>:items.map(item=><article className="workspace-card" key={item.id}><h2>{item.title}</h2><p>{item.description}</p></article>)}
+  {items===null?<WorkspaceSkeleton label="جاري تحميل المسارات..."/>:loadError?<WorkspaceError message="تعذر تحميل مسارات المساهمة." onRetry={()=>setRetry(value=>value+1)}/>:items.length===0?<div className="workspace-empty">لا توجد مسارات متاحة حالياً.</div>:items.map(item=><article className="workspace-card" key={item.id}><h2>{item.title}</h2><p>{item.description}</p></article>)}
  </>;
 }
