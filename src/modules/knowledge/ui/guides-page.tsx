@@ -8,7 +8,7 @@ import { cancelGuideRequest, completeGuideRequest, createGuideRequest, reviewGui
 const scenarioNames: Record<DemoScenario,string> = {
   visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
   "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
-  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",administrator:"مدير المنصة"
+  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
 };
 export function GuidesPage(){
  const {guides}=useM4FData();
