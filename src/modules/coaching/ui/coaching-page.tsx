@@ -16,7 +16,7 @@ const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:
 
 export function CoachingPage(){
  const {coaching}=useM4FData();
- const {scenario,principal,selectScenario}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications}=useDemoWorkflows();
  const [items,setItems]=useState<CoachingOffering[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [open,setOpen]=useState(false);
@@ -39,7 +39,7 @@ export function CoachingPage(){
   catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}
  }
  function transition(request:CoachingRequest,next:CoachingRequest["status"],actor:"member"|"provider"){
-  try{const updated=transitionCoachingRequest(request,next,actor);setRequests(current=>current.map(item=>item.id===request.id?updated:item));setMessage("تم تحديث حالة طلب التدريب.");}
+  try{const updated=transitionCoachingRequest(request,next,actor);setRequests(current=>current.map(item=>item.id===request.id?updated:item));if(actor==="provider")void notifications.add({id:crypto.randomUUID(),memberId:request.memberId,kind:"system",title:"تحديث طلب التدريب",body:({accepted:"تم قبول طلبك.",scheduled:"تم تحديد موعد لجلستك.",completed:"تم إكمال جلسة التدريب."} as const)[next as "accepted"|"scheduled"|"completed"],createdAt:new Date().toISOString(),readAt:null});setMessage("تم تحديث حالة طلب التدريب.");}
   catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث الطلب.");}
  }
  const visibleRequests=requests.filter(request=>manager||request.memberId===principal.memberId);
