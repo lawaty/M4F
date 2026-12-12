@@ -13,6 +13,7 @@ import { BrowserDemoSessionRepository } from "@/modules/identity/infrastructure/
 import { BrowserGuideWorkflowRepository } from "@/modules/knowledge/infrastructure/browser-guide-workflow-repository";
 import { BrowserModerationWorkflowRepository } from "@/modules/community/infrastructure/browser-moderation-workflow-repository";
 import { BrowserContentVisibilityRepository } from "@/modules/community/infrastructure/browser-content-visibility-repository";
+import { BrowserTeamGovernanceRepository } from "@/modules/team/infrastructure/browser-team-governance-repository";
 import { BrowserCommunityInteractionRepository } from "@/modules/community/infrastructure/browser-community-interaction-repository";
 import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 
@@ -30,6 +31,7 @@ export function createDemoRepositories() {
     contentVisibility: new BrowserContentVisibilityRepository(new LocalBrowserStorage()),
     communityInteractions: new BrowserCommunityInteractionRepository(new LocalBrowserStorage()),
     teamWorkflows: new BrowserTeamWorkflowRepository(),
+    teamGovernance: new BrowserTeamGovernanceRepository(new LocalBrowserStorage()),
     guideWorkflows: new BrowserGuideWorkflowRepository(),
     moderationWorkflows: new BrowserModerationWorkflowRepository(),
     moderation: new DemoModerationRepository([
