@@ -33,7 +33,7 @@
 - Feed interactions are demo/local-browser behavior, not isolated by real authenticated server identities. UI and journey tests are still missing.
 - Question and analysis workflows are now exposed on the post detail UI, but their UI/authorization journey tests and durable adapters are missing.
 - Search currently covers only the loaded demo feed, its authors, and seeded topics; it is not a full index or member directory. Saved guides, guide requests, notification event generation/delivery, and robust permission/error journeys remain incomplete.
-- Team application, guide, moderation, and membership workflows use in-memory demo state; durable repositories and comprehensive audit persistence are not implemented.
+- Team application evidence is now hidden from unrelated members by a domain visibility policy and Team UI guard; reviewer/applicant component tests are still missing. Team application, guide, moderation, and membership workflows use in-memory demo state; durable repositories and comprehensive audit persistence are not implemented.
 - Community post reporting is now reachable from post detail for verified members, with domain checks for authentication, verification, and self-report prevention. The demo moderation inbox still holds only one current report; it is not a durable multi-report queue.
 - Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
 - Benefits remain unconfigured; coaching requests are local simulations; Store checkout is disabled without verified prices and payment/fulfillment adapters.
