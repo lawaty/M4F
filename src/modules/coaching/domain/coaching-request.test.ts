@@ -10,6 +10,7 @@ describe("coaching request lifecycle [US-I02, US-I03]", () => {
   });
   it("rejects terminal-state transitions", () => expect(() => transitionCoachingRequest({ ...request, status: "completed" }, "scheduled", "provider")).toThrow("invalid_coaching_transition"));
   it("supports provider acceptance, scheduling, and completion", () => {
+    expect(transitionCoachingRequest(request, "declined", "provider").status).toBe("declined");
     const accepted = transitionCoachingRequest(request, "accepted", "provider");
     const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider");
     expect(scheduled.status).toBe("scheduled");
