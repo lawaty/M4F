@@ -19,6 +19,8 @@ describe("coaching request lifecycle [US-I02, US-I03]", () => {
   it("requires and stores an explicit schedule date", () => {
     const accepted = transitionCoachingRequest(request, "accepted", "provider");
     expect(() => transitionCoachingRequest(accepted, "scheduled", "provider")).toThrow("coaching_schedule_required");
+    expect(() => transitionCoachingRequest(accepted, "scheduled", "provider", "not-a-date")).toThrow("invalid_coaching_schedule");
+    expect(() => transitionCoachingRequest(accepted, "scheduled", "provider", "2020-01-01T00:00:00.000Z")).toThrow("invalid_coaching_schedule");
     expect(transitionCoachingRequest(accepted, "scheduled", "provider", "2027-01-15T18:00:00.000Z").scheduledAt).toBe("2027-01-15T18:00:00.000Z");
   });
   it("does not allow a provider to cancel or a member to complete", () => {
