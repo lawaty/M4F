@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
+import { readDemoDisplayName } from "@/platform/demo/member-profile";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import type { SocialPostRepository } from "../application/social-post-repository";
@@ -103,7 +104,7 @@ export function useCommunityComposer({
       excerpt: result.post.caption,
       author: {
         id: principal.memberId,
-        displayName: principal.memberId === "demo-member" ? "Lawaty" : principal.memberId,
+        displayName: readDemoDisplayName(principal.memberId, storage, principal.memberId === "demo-member" ? "Lawaty" : principal.memberId),
         handle: "@" + principal.memberId,
         avatarInitials: principal.memberId.slice(0, 1).toUpperCase(),
         membershipLabel: principal.teamMember ? "M4F Expert Team Member" : "عضو جديد",
