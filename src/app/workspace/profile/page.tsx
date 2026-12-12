@@ -1,1 +1,2 @@
-import {ProfilePage} from "@/modules/identity/ui/profile-page"; export default function Page(){return <ProfilePage/>}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceRoute(){redirect("/profile")}
