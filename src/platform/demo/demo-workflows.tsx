@@ -16,10 +16,9 @@ import { DemoNotificationRepository } from "@/modules/notifications/infrastructu
 import { DemoGuideRequestRepository } from "@/modules/knowledge/infrastructure/demo-guide-request-repository";
 import { DemoCoachingRequestRepository } from "@/modules/coaching/infrastructure/demo-coaching-request-repository";
 import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-repository";
-import type { GuideRequest } from "@/modules/knowledge/domain/guide-request";
-import type { CoachingRequest } from "@/modules/coaching/domain/coaching-request";
-import type { StoreQuote } from "@/modules/store/domain/quote";
-import type { DemoOrder } from "@/modules/store/domain/order";
+import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
+import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
+import type { StoreRepository } from "@/modules/store/application/store-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "applicant-02" | "applicant-03" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "store-manager" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
@@ -41,7 +40,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: DemoGuideRequestRepository; coachingRequests: DemoCoachingRequestRepository; storeRepository: DemoStoreRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
+  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
   changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
