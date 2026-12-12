@@ -17,6 +17,8 @@ export { type DemoScenario } from "./demo-scenarios";
 import { createDemoRepositories } from "./demo-repositories";
 import { demoScenarios, type DemoScenario } from "./demo-scenarios";
 import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
+import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
+import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -55,19 +57,12 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const storeRepository = repositories.storeRepository;
   const memberProfiles = repositories.memberProfiles;
 
-  useTeamWorkflowPersistence(repositories, {
+  useTeamWorkflowPersistence(repositories.teamWorkflows, {
     hydrated,
-    setHydrated,
     application,
     setApplication,
     applications,
     setApplications,
-    guide,
-    setGuide,
-    reports,
-    setReports,
-    moderationDecisions,
-    setModerationDecisions,
     membership,
     setMembership,
     membershipAudits,
@@ -75,6 +70,24 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     teamOnboardedMemberIds,
     setTeamOnboardedMemberIds,
   });
+  useGuideWorkflowPersistence(
+    repositories.guideWorkflows,
+    guide,
+    setGuide,
+    hydrated,
+  );
+  useModerationWorkflowPersistence(
+    repositories.moderationWorkflows,
+    moderationRepository,
+    reports,
+    setReports,
+    moderationDecisions,
+    setModerationDecisions,
+    hydrated,
+  );
+  useEffect(() => {
+    setHydrated(true);
+  }, [setHydrated]);
   const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
   const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
   const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
