@@ -128,3 +128,10 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Extracted feature hooks for Team governance and Guide workspace state. The large page components are not yet fully decomposed into presentation components; this remains outstanding.
 - The central demo provider no longer exposes an aggregate context, but it still builds an internal `DemoWorkflowState` object and remains a sizeable composition coordinator. Further decomposition should preserve feature-owned contexts and avoid recreating a universal context.
 - **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. Changes are committed but remain unverified. The product owner will validate locally.
+
+
+- Continued screen orchestration separation: Community feed loading/member-interaction hydration and persistence now live in `use-community-feed-state`; post-detail loading, Q&A/analysis/comment hydration and persistence live in `use-social-post-detail-data`.
+- Guide workspace state, external-draft conflict subscription, and saved-guide preferences now live in `use-guide-workspace-state`; Team roster/reputation hydration and persistence live in `use-team-governance-data`.
+- Profile settings orchestration (profile/preferences/privacy loading and updates, sign-out, local account-data closure) now lives in `use-profile-settings`.
+- Store catalogue loading, quote/order state, and quote/payment/fulfillment transitions now live in `use-store-workflow`. StorePage is now primarily a screen composition/presentation layer.
+- A fresh source scan still found no aggregate workflow hook imports or direct browser storage API calls in the 14 feature UI TSX files. This is a source scan only, not a build/typecheck.
