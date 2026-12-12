@@ -80,7 +80,7 @@ export type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "guideRequests" | "guideWorkspace" | "notifications"
 >;
 export type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications">;
-export type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles">;
+export type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles" | "onboarding">;
 export type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications">;
 export type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
 export type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
