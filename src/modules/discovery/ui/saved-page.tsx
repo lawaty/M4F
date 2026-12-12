@@ -41,6 +41,7 @@ export function SavedPage(){
  function removeGuide(id:string){const next=savedGuides.filter(item=>item!==id);setSavedGuides(next);guideWorkspace.saveSavedGuideIds(principal.memberId,next);}
 
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض مكتبتك الخاصة. <Link href="/login?next=/saved">تسجيل الدخول</Link></div>;
+ if(principal.verified===false)return <div className="workspace-empty">أكد حسابك قبل الوصول إلى مكتبتك الخاصة. <Link href="/verify">تأكيد الحساب</Link></div>;
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">YOUR LIBRARY</span><h1>المحفوظات</h1><p>منشورات وأدلة احتفظت بها للرجوع إليها لاحقاً.</p></div></header>
   {loading?<WorkspaceSkeleton label="جاري تحميل المحفوظات..."/>:error?<WorkspaceError message="تعذر تحميل المحفوظات." onRetry={()=>setRetry(value=>value+1)}/>:visiblePosts.length===0&&visibleGuides.length===0?<div className="workspace-empty">مكتبتك فارغة حالياً. احفظ منشورات من المجتمع أو أدلة من المكتبة الرسمية.<Link href="/">استكشف المجتمع ←</Link><Link href="/guides">تصفح الأدلة ←</Link></div>:<>
