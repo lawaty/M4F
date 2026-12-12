@@ -27,6 +27,7 @@ export function GuideLibrary({
               <small>{item.summary}</small>
             </div>
             <span className="workspace-tag">{item.category}</span>
+            {item.isOutdated && <span className="workspace-tag">يحتاج مراجعة</span>}
           </div>
           <div className="guide-meta-row">
             <span>◷ {item.readingMinutes} دقائق قراءة</span>
