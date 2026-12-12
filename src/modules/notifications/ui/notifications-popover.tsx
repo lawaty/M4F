@@ -21,8 +21,12 @@ export function NotificationsPopover(){
  const [items,setItems]=useState<M4FNotification[]>([]);
  const [loading,setLoading]=useState(false);
  const [error,setError]=useState(false);
+ const [filter,setFilter]=useState<"all"|"unread">("all");
+ const [reloadVersion,setReloadVersion]=useState(0);
  const root=useRef<HTMLDivElement>(null);
  const unread=items.filter(item=>!item.readAt).length;
+ const visibleItems=filter==="unread"?items.filter(item=>!item.readAt):items;
+ const destination=(item:M4FNotification)=>item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile";
  useEffect(()=>{
   if(!principal.authenticated){setItems([]);setLoading(false);return;}
   let active=true;
@@ -33,7 +37,7 @@ export function NotificationsPopover(){
   window.addEventListener("m4f:notifications-changed",load);
   window.addEventListener("storage",load);
   return()=>{active=false;window.removeEventListener("m4f:notifications-changed",load);window.removeEventListener("storage",load)};
- },[principal.authenticated,principal.memberId,notifications]);
+ },[principal.authenticated,principal.memberId,notifications,reloadVersion]);
  useEffect(()=>{
   if(!open)return;
   const outside=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)};
@@ -53,13 +57,13 @@ export function NotificationsPopover(){
    ♧{unread>0&&<span className="notifications-count">{unread>99?"99+":unread}</span>}
   </button>
   {open&&<section className="notifications-panel" role="dialog" aria-label="الإشعارات">
-   <div className="notifications-panel-head"><b>الإشعارات</b>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div>
+   <div className="notifications-panel-head"><b>الإشعارات</b>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div><div className="notifications-filters"><button type="button" className={filter==="all"?"active":""} onClick={()=>setFilter("all")}>الكل ({items.length})</button><button type="button" className={filter==="unread"?"active":""} onClick={()=>setFilter("unread")}>غير مقروءة ({unread})</button></div>
    {!principal.authenticated?<div className="notifications-empty">سجّل الدخول لمتابعة إشعاراتك.<p><Link href="/login" onClick={()=>setOpen(false)}>تسجيل الدخول</Link></p></div>
     :loading?<><p className="workspace-loading-label">جاري تحميل الإشعارات</p>{[1,2,3].map(index=><div className="notifications-item" key={index}><span className="workspace-skeleton" style={{width:36,height:36,borderRadius:20}}/><div className="notifications-item-content"><span className="workspace-skeleton workspace-skeleton-line medium"/><span className="workspace-skeleton workspace-skeleton-line long"/></div></div>)}</>
-    :error?<div className="notifications-empty">تعذر تحميل الإشعارات. <button type="button" className="notifications-item-action" onClick={()=>setOpen(false)}>إغلاق وإعادة المحاولة</button></div>
-    :items.length===0?<div className="notifications-empty">لا توجد إشعارات جديدة حالياً.</div>
-    :items.slice(0,8).map(item=><article className={item.readAt?"notifications-item":"notifications-item unread"} key={item.id}>
-      <div className="notifications-item-content"><b>{item.title||labels[item.kind]}</b><p>{item.body}</p><time>{relativeTime(item.createdAt)}</time></div>
+    :error?<div className="notifications-empty">تعذر تحميل الإشعارات. <button type="button" className="notifications-item-action" onClick={()=>setReloadVersion(value=>value+1)}>إعادة المحاولة</button></div>
+    :visibleItems.length===0?<div className="notifications-empty">{filter==="unread"?"لا توجد إشعارات غير مقروءة.":"لا توجد إشعارات حالياً."}</div>
+    :visibleItems.map(item=><article className={item.readAt?"notifications-item":"notifications-item unread"} key={item.id}>
+      <div className="notifications-item-content"><Link href={destination(item)} onClick={()=>{if(!item.readAt)markOne(item.id);setOpen(false)}}>{item.title||labels[item.kind]}</Link><p>{item.body}</p><time>{relativeTime(item.createdAt)}</time></div>
       {!item.readAt&&<button type="button" className="notifications-item-action" onClick={()=>markOne(item.id)}>قراءة</button>}
      </article>)}
    <Link className="notifications-panel-footer" href="/profile" onClick={()=>setOpen(false)}>إدارة الحساب والتفضيلات</Link>
