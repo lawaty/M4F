@@ -1,11 +1,12 @@
 import type { BrowserStorage } from "@/platform/data/storage";
+import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 import type { CoachingRequest } from "../domain/coaching-request";
 import type { CoachingRequestRepository } from "../application/coaching-request-repository";
 
 const STORAGE_KEY = "m4f:coaching-requests:v1";
 export class DemoCoachingRequestRepository implements CoachingRequestRepository {
   private requests: CoachingRequest[] = [];
-  constructor(private readonly storage: BrowserStorage) {}
+  constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
   list(): CoachingRequest[] {
     try { const raw = this.storage.get(STORAGE_KEY); if (raw) this.requests = JSON.parse(raw) as CoachingRequest[]; }
     catch { /* retain in-memory demo state */ }
