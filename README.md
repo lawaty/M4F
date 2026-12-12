@@ -26,7 +26,7 @@ The broader product documentation is also published at https://m4f.drolez-apps.c
 - Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
 
 ## UI implementation
-The initial modular workspace is available at `/workspace/community`. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume UI-facing provider contracts from `platform/data` through the workspace composition root. Demo providers currently supply read models and can be replaced by API/application-service adapters.
+The single M4F application runs at `/`. Community is the root screen; Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Former `/workspace/*` URLs redirect to canonical routes. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume provider contracts from `platform/data` through the root application composition. Demo providers currently supply read models and can be replaced by API/application-service adapters.
 
 See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
 
