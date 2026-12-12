@@ -1,17 +1,21 @@
 # Next task
 
-The user-story catalogue is now the backlog contract. Do not start broad UI work until the story slice has tests and explicit fake-adapter scenarios.
+Continue the full user-story backlog in `docs/specifications/user-stories-and-journeys.md`. Current branch: `feature/m4f-user-journeys`.
 
-## Immediate slice: Identity onboarding (US-B01–US-B07)
+## Immediate sequence
 
-1. Inspect and run the existing local checks in the user's checkout; do not claim success from GitHub-only edits.
-2. Extract onboarding state transitions and validation from `src/app/onboarding/page.tsx` into Identity domain/application code.
-3. Define Identity-owned ports for account, verification, session, and onboarding/profile persistence.
-4. Mount deterministic fake adapters through the root composition. Include visitor, unverified, incomplete-onboarding, completed-member, and failure scenarios.
-5. Write domain/application tests first, then UI tests for registration → verification → onboarding → feed, including skip/resume/reload, validation, empty optional fields, and errors.
-6. Implement the slice and update `docs/delivery/test-coverage.md`.
+1. Pull this branch into a local checkout and run `npm install`, `npm run typecheck`, `npm run lint`, and `npm test`. Fix all failures before claiming the current implementation works. GitHub-only edits have not been locally verified.
+2. Complete Identity US-B01–US-B07: verification expiry/resend, session/route guards, reset-token simulation, browser persistence adapter contracts, profile privacy, and end-to-end registration → verification → onboarding → feed tests.
+3. Complete Community US-C01–US-C07 and US-D01–US-D05: post detail route, persistent comments/reactions/saves/follows, distinct answers, question lifecycle UI, analysis lifecycle UI, and tests.
+4. Complete Discovery US-E01–US-E03: canonical topics, follows, search, saved library, privacy isolation, and empty/error states.
+5. Complete Official Guides US-F01–US-F05: guide requests, revision history, persistent fake repository, and author/reviewer/publisher journey tests.
+6. Complete Team US-G01–US-G06: durable application adapter, applicant/reviewer privacy, capability administration, membership suspension/removal, and audit tests.
+7. Complete Reputation/Moderation US-H01–US-H04: report queue, appeals/reversal UI, contribution policy configuration, and audit persistence. Do not invent numeric scoring thresholds.
+8. Complete Benefits/Coaching/Store US-I01–US-I05: configured entitlement fixtures, coaching request adapter/statuses, verified price quotes, order/payment/fulfillment fake adapters, and error/conflict journeys. Do not invent prices or eligibility policy.
+9. Complete Notifications/Preferences/Privacy US-J01–US-J03: event-driven demo notifications, locale/theme persistence, privacy settings, and account-closure journey.
+10. Add UI and end-to-end tests for every story; update `docs/delivery/test-coverage.md` only with actual passing results.
 
-## Product constraints
+## Product and architecture constraints
 
 - Active repository: lawaty/M4F. Legacy reference only: lawaty/moba-4fun-legacy.
 - Product overview: `docs/product/product-overview.md`.
@@ -20,9 +24,9 @@ The user-story catalogue is now the backlog contract. Do not start broad UI work
 - User stories/journeys: `docs/specifications/user-stories-and-journeys.md`.
 - TDD process: `docs/delivery/tdd-delivery-plan.md`.
 - Test traceability: `docs/delivery/test-coverage.md`.
-- Keep Community media-first: content category, interaction intent, and media format are separate dimensions. Do not regress to a text-only knowledge feed.
-- Increase readability without making the interface visually bloated; retain meaningful hierarchy and accessible metadata.
-- Team membership is not blanket authorization. Privileged operations require explicit capabilities and negative tests.
-- Do not invent reputation thresholds, benefit amounts, eligibility rules, prices, or availability.
+- Keep Community media-first. Content category, interaction intent, and media format are separate dimensions.
+- Team membership is not blanket authorization. Every privileged operation needs server/application enforcement and negative tests.
+- No automated reputation penalties. Human review requires evidence and reason.
+- Do not invent numeric reputation thresholds, benefit amounts, eligibility rules, prices, or availability.
 - No GitHub Actions workflow unless explicitly requested.
 - Record actual local verification results; never imply GitHub edits were built or tested.
