@@ -1,13 +1,12 @@
 "use client";
-import {useEffect,useState} from "react";
+
 import {useM4FData} from "@/platform/data/provider-context";
 import {useStoreWorkflows, type DemoScenario} from "@/platform/demo/demo-workflows";
-import {can} from "@/modules/team/domain/capabilities";
-import {acceptStoreQuote,createStoreQuoteRequest,declineStoreQuote,issueStoreQuote,updateStoreRecipient,type StoreQuote} from "../domain/quote";
-import {completeDemoPayment,createOrderFromAcceptedQuote,failDemoPayment,setOrderFulfillment,startDemoPayment,type DemoOrder, calculateOrderTotal} from "../domain/order";
-import type {StoreProduct} from "@/platform/data/contracts";
+
+import { calculateOrderTotal } from "../domain/order";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
+import { useStoreWorkflow } from "./use-store-workflow";
 
 const scenarioLabels:Record<DemoScenario,string>={visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق","guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة","guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"};
 const quoteLabels={requested:"بانتظار عرض سعر",quoted:"عرض السعر جاهز",accepted:"تم قبول العرض",declined:"تم رفض العرض",expired:"منتهي"};
@@ -18,40 +17,15 @@ function formatAmount(value:number,currency:string){return new Intl.NumberFormat
 export function StorePage(){
  const {store}=useM4FData();
  const {scenario,principal,selectScenario,notifications,storeRepository:repository}=useStoreWorkflows();
- const [items,setItems]=useState<StoreProduct[]|null>(null);
- const [error,setError]=useState(false);
- const [retry,setRetry]=useState(0);
- const [selected,setSelected]=useState<StoreProduct|null>(null);
- const [quantity,setQuantity]=useState("1");
- const [recipientPlayerId,setRecipientPlayerId]=useState("");
- const [recipientServerId,setRecipientServerId]=useState("");
- const [quotes,setQuotes]=useState<StoreQuote[]>([]);
- const [orders,setOrders]=useState<DemoOrder[]>([]);
- const [selectedOrderId,setSelectedOrderId]=useState<string|null>(null);
- const [ready,setReady]=useState(false);
- const [quotePriceDrafts,setQuotePriceDrafts]=useState<Record<string,string>>({});
- const [quoteCurrencyDrafts,setQuoteCurrencyDrafts]=useState<Record<string,string>>({});
- const [recipientDrafts,setRecipientDrafts]=useState<Record<string,{playerId:string;serverId:string}>>({});
- const [message,setMessage]=useState("");
- const manager=can(principal,"store:manage");
-
- useEffect(()=>{let live=true;setError(false);setItems(null);store.catalogue().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setError(true);setItems([])}});return()=>{live=false}},[store,retry]);
- useEffect(()=>{const saved=repository.load();setQuotes(saved.quotes);setOrders(saved.orders);setReady(true);},[repository]);
- useEffect(()=>{if(!ready)return;try{repository.restore(quotes,orders);repository.persist();}catch{setMessage("تعذر حفظ حالة المتجر محلياً.");}},[ready,quotes,orders,repository]);
- function saveQuote(quote:StoreQuote){repository.saveQuote(quote);setQuotes(repository.listQuotes());}
- function saveOrder(order:DemoOrder){repository.saveOrder(order);setOrders(repository.listOrders());}
- function requestQuote(){if(!selected)return;if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب عرض سعر.");return;}try{const quote=createStoreQuoteRequest({id:crypto.randomUUID(),memberId:principal.memberId,productId:selected.id,recipient:{playerId:recipientPlayerId.trim(),serverId:recipientServerId.trim()},quantity:Number(quantity),createdAt:new Date().toISOString()},principal);saveQuote(quote);setMessage("تم إرسال طلب عرض السعر. لا يوجد سعر مؤكد حتى يراجعه مسؤول المتجر.");setSelected(null);setQuantity("1");setRecipientPlayerId("");setRecipientServerId("");}catch(e){setMessage(e instanceof Error?e.message:"تعذر إرسال الطلب.");}}
- function updateRecipient(quote:StoreQuote){try{const recipient=recipientDrafts[quote.id]||quote.recipient||{playerId:"",serverId:""};const updated=updateStoreRecipient(quote,principal,recipient);saveQuote(updated);setRecipientDrafts(current=>{const next={...current};delete next[quote.id];return next;});setMessage("تم تحديث بيانات الاستلام قبل إصدار عرض السعر.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر تحديث بيانات الاستلام.");}}
- function issue(quote:StoreQuote){try{const updated=issueStoreQuote(quote,principal,Number(quotePriceDrafts[quote.id]),quoteCurrencyDrafts[quote.id]||"USD",new Date().toISOString());saveQuote(updated);void notifications.add({id:crypto.randomUUID(),memberId:quote.memberId,kind:"order_update",title:"عرض سعر جديد من متجر M4F",body:`${updated.unitPrice} ${updated.currency} لكل وحدة`,createdAt:new Date().toISOString(),readAt:null});setMessage("تم إصدار عرض السعر التجريبي.");setQuotePriceDrafts(current=>{const next={...current};delete next[quote.id];return next;});setQuoteCurrencyDrafts(current=>{const next={...current};delete next[quote.id];return next;});}catch(e){setMessage(e instanceof Error?e.message:"تعذر إصدار عرض السعر.");}}
- function accept(quote:StoreQuote){try{const updated=acceptStoreQuote(quote,principal);saveQuote(updated);saveOrder(createOrderFromAcceptedQuote(updated,crypto.randomUUID()));setMessage("تم قبول عرض السعر وإنشاء طلب تجريبي. لم يتم تحصيل أي مبلغ.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر قبول عرض السعر.");}}
- function decline(quote:StoreQuote){try{saveQuote(declineStoreQuote(quote,principal));setMessage("تم رفض عرض السعر.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر رفض العرض.");}}
- function startPayment(order:DemoOrder){try{saveOrder(startDemoPayment(order,principal));setMessage("تم بدء محاكاة الدفع. لا توجد بوابة دفع حقيقية.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر بدء الدفع.");}}
- function finishPayment(order:DemoOrder){try{saveOrder(completeDemoPayment(order,principal));setMessage("تم تسجيل نجاح الدفع في المحاكي فقط.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر إكمال الدفع.");}}
- function failPayment(order:DemoOrder){try{saveOrder(failDemoPayment(order,principal));setMessage("تم تسجيل فشل الدفع في المحاكي فقط.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر تحديث الدفع.");}}
- function fulfill(order:DemoOrder,status:"pending"|"fulfilled"|"failed"){try{saveOrder(setOrderFulfillment(order,principal,status));void notifications.add({id:crypto.randomUUID(),memberId:order.memberId,kind:"order_update",title:"تحديث تنفيذ الطلب",body:status==="fulfilled"?"تم تنفيذ طلبك في المحاكي.":status==="failed"?"تعذر تنفيذ طلبك في المحاكي.":"طلبك قيد التنفيذ.",createdAt:new Date().toISOString(),readAt:null});setMessage("تم تحديث حالة التنفيذ.");}catch(e){setMessage(e instanceof Error?e.message:"تعذر تنفيذ الطلب.");}}
- const visibleQuotes=quotes.filter(quote=>manager||quote.memberId===principal.memberId);
- const visibleOrders=orders.filter(order=>manager||order.memberId===principal.memberId);
- const selectedOrder=visibleOrders.find(order=>order.id===selectedOrderId)||null;
+ const {
+  items,error,retry,setRetry,selected,setSelected,quantity,setQuantity,
+  recipientPlayerId,setRecipientPlayerId,recipientServerId,setRecipientServerId,
+  selectedOrderId,setSelectedOrderId,ready,quotePriceDrafts,setQuotePriceDrafts,
+  quoteCurrencyDrafts,setQuoteCurrencyDrafts,recipientDrafts,setRecipientDrafts,
+  message,manager,visibleQuotes,visibleOrders,selectedOrder,
+  requestQuote,updateRecipient,issue,accept,decline,startPayment,finishPayment,
+  failPayment,fulfill,
+ }=useStoreWorkflow({store,repository,principal,notifications});
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F STORE</span><h1>متجر M4F</h1><p>اطلب عرض سعر موثّقاً، ثم تابع الطلب من القبول حتى التنفيذ.</p></div></header>
   <section className="workspace-card"><h2>شخصية العرض التجريبي</h2><p>بدّل بين العضو ومسؤول المتجر لاختبار رحلة الطلب. الأسعار والدفع هنا محاكاة وليسا تكاملاً إنتاجياً.</p><div className="workspace-form-field"><label htmlFor="store-scenario">الشخصية الحالية</label><select id="store-scenario" value={scenario} onChange={e=>selectScenario(e.target.value as DemoScenario)}>{Object.entries(scenarioLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div></section>
