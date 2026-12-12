@@ -579,3 +579,6 @@
   .workspace :is(a,button,input,textarea,select):focus-visible{outline:2px solid Highlight}
   .workspace .workspace-nav.active{border:1px solid Highlight}
 }
+
+.auth-frame .onboarding-field{font-size:13px;color:#d9e0d8;cursor:text}
+.auth-frame .onboarding-field input{cursor:text}
