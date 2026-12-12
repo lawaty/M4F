@@ -14,6 +14,14 @@ describe("social post domain [US-C03, US-C04]", () => {
   });
   it("rejects posts without caption or media", () => expect(createSocialPost(base, "p", "now")).toEqual({ ok: false, error: "content_required" }));
   it("rejects unsafe media URLs", () => expect(createSocialPost({ ...base, media: [{ kind: "image", url: "javascript:alert(1)" }] }, "p", "now")).toEqual({ ok: false, error: "invalid_media_url" }));
+  it("accepts bounded local image data for the browser demo", () => {
+    const result = createSocialPost({ ...base, media: [{ kind: "image", url: "data:image/png;base64,AAAA" }] }, "p", "now");
+    expect(result.ok).toBe(true);
+  });
+  it("rejects oversized local image data", () => {
+    const result = createSocialPost({ ...base, media: [{ kind: "image", url: "data:image/png;base64," + "A".repeat(2_800_001) }] }, "p", "now");
+    expect(result).toEqual({ ok: false, error: "invalid_media_url" });
+  });
   it("limits media count", () => {
     const media = Array.from({ length: 11 }, (_, i) => ({ kind: "image" as const, url: `https://cdn.example/${i}.jpg` }));
     expect(createSocialPost({ ...base, media }, "p", "now")).toEqual({ ok: false, error: "too_many_media" });
