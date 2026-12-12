@@ -39,7 +39,9 @@ export interface IdentityAuthRepository {
   saveReturnTo(path: string): void;
   returnTo(): string | null;
   clearReturnTo(): void;
+  hasSession(): boolean;
   onboardingComplete(): boolean;
+  saveOnboardingComplete(profile: Record<string, unknown>): void;
   savePasswordReset(challenge: PasswordResetChallenge): void;
   passwordReset(): PasswordResetChallenge | null;
   clearPasswordReset(): void;
