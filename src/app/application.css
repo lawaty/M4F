@@ -139,8 +139,7 @@
 
 /* Global readability baseline: prioritize legibility over dense dashboard styling. */
 .workspace{
-  --w-muted:#aab6ad;
-  font-size:16px;
+ font-size:16px;
   line-height:1.65;
   color:var(--w-text);
 }
@@ -161,10 +160,7 @@
 .workspace :where(button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible){
   outline:2px solid var(--w-accent);outline-offset:3px;
 }
-.workspace[data-theme="light"]{
-  --w-muted:#526052;
-  --w-text:#172219;
-}
+
 .workspace[data-theme="light"] :where(.workspace-muted,.workspace-list-item small,.workspace-page-header p,
 .workspace-card p,.workspace-stat small,.workspace-sidebar-note p,.workspace-aside-card p,
 .workspace-form-field label,.workspace-nav-label,.workspace-member small){color:var(--w-muted-strong)}
