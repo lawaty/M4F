@@ -3,7 +3,9 @@ import {useEffect,useMemo,useState} from "react";
 import {useM4FData} from "@/platform/data/provider-context";
 import type {CommunityContentType,CommunityFeedItem} from "@/platform/data/contracts";
 
-const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};\nconst filterLabels={all:"الكل",...typeLabels};\nconst contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide","general"];
+const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
+const filterLabels={all:"الكل",...typeLabels};
+const contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide","general"];
 const intentLabels={general:"عام",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
 const filters:["all",...CommunityContentType[]]=["all",...contentTypes];
 
