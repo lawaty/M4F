@@ -4,6 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import { can, type Principal } from "@/modules/team/domain/capabilities";
 import {
+  createGuideRevisionDraft,
   publishGuide,
   retireGuide,
   reviewGuide,
@@ -93,6 +94,27 @@ export function useGuideAuthoringActions({
     setRole("");
     setPatchVersion("");
     onMessage("تم إنشاء مسودة جديدة.");
+  }
+
+  function createRevisionDraft(): void {
+    if (hasConflict || !canAuthor() || !selectedDraft || selectedDraft.status !== "published") return;
+    if (isDraftDirty && !window.confirm("لديك تعديلات غير محفوظة. هل تريد تجاهلها وإنشاء إصدار جديد؟")) return;
+    try {
+      const draft = createGuideRevisionDraft(selectedDraft, principal, crypto.randomUUID());
+      setDrafts(current => [draft, ...current]);
+      setSelectedDraftId(draft.id);
+      setTitle(draft.title);
+      setBody(draft.body);
+      setCategory(draft.category || "General");
+      setTopics((draft.topics || []).join(", "));
+      setHero(draft.hero || "");
+      setRole(draft.role || "");
+      setPatchVersion(draft.patchVersion || "");
+      setReason("");
+      onMessage("تم إنشاء مسودة إصدار جديد. ستظل النسخة المنشورة الحالية متاحة حتى اعتماد الإصدار الجديد ونشره.");
+    } catch {
+      onMessage("تعذر إنشاء إصدار جديد لهذا الدليل.");
+    }
   }
 
   function saveDraft(): void {
