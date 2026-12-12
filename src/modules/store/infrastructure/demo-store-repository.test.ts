@@ -34,4 +34,30 @@ describe("demo store repository [US-I04, US-I05]", () => {
     expect(repository.listQuotes()).toEqual([quote]);
     expect(repository.listOrders()).toEqual([order]);
   });
+
+  it("does not turn corrupted persisted data into a successful empty state", () => {
+    const storage = {
+      get: () => "{broken",
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    const repository = new DemoStoreRepository([], [], storage);
+
+    expect(() => repository.load()).toThrow("store_storage_unavailable");
+  });
+
+  it("surfaces blocked local storage rather than silently losing order history", () => {
+    const storage = {
+      get: () => { throw new Error("storage_blocked"); },
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    const repository = new DemoStoreRepository([], [], storage);
+
+    expect(() => repository.load()).toThrow("store_storage_unavailable");
+  });
 });
