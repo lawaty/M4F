@@ -15,16 +15,16 @@ const topics=["Jungle","Mid Lane","Gold Lane","EXP Lane","Roam","Draft","Macro",
 
 export default function OnboardingPage(){
  const router=useRouter();
- const {onboarding}=useDemoWorkflows();
+ const {onboarding,principal}=useDemoWorkflows();
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
  useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");const restored=restoreOnboardingProgress(saved);setData({...empty,...restored.profile});setStep(restored.step);if(!saved){const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
- useEffect(()=>{if(ready){localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));void onboarding.save("demo-member",{step,profile:data,completedAt:null});}},[step,data,ready,onboarding]);
+ useEffect(()=>{if(ready){localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));void onboarding.save(principal.memberId,{step,profile:data,completedAt:null});}},[step,data,ready,onboarding,principal.memberId]);
  function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>updateOnboardingProfile({step,profile:current,completedAt:null},{[key]:value} as Partial<OnboardingProfile>).profile);}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
  function next(){const next=moveOnboarding({step,profile:data,completedAt:null},"next");setStep(next.step);}
- function finish(){const progress=completeOnboarding({step,profile:data,completedAt:null},new Date().toISOString());const completion={...progress.profile,completedAt:progress.completedAt};void onboarding.complete("demo-member",progress);localStorage.setItem("m4f:onboarding-complete",JSON.stringify(completion));const account=localStorage.getItem("m4f:account");if(account){const parsed=JSON.parse(account);localStorage.setItem("m4f:account",JSON.stringify({...parsed,profile:completion}));}localStorage.setItem("m4f:session","demo");localStorage.removeItem("m4f:onboarding");router.push("/");}
+ function finish(){const progress=completeOnboarding({step,profile:data,completedAt:null},new Date().toISOString());const completion={...progress.profile,completedAt:progress.completedAt};void onboarding.complete(principal.memberId,progress);localStorage.setItem("m4f:onboarding-complete",JSON.stringify(completion));const account=localStorage.getItem("m4f:account");if(account){const parsed=JSON.parse(account);localStorage.setItem("m4f:account",JSON.stringify({...parsed,profile:completion}));}localStorage.setItem("m4f:session","demo");localStorage.removeItem("m4f:onboarding");router.push("/");}
  if(!ready)return <div className="onboarding-frame"><p>جاري استعادة تقدمك...</p></div>;
  return <main className="onboarding-frame">
   <header className="onboarding-top"><div className="onboarding-brand"><span>M</span>M4F</div><button className="onboarding-skip" onClick={()=>router.push("/")}>الخروج والحفظ للمتابعة لاحقاً</button></header>
