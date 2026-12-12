@@ -7,8 +7,8 @@ import type { ProfileSettingsRepository, ProfileDetails } from "../application/p
 import type { AppearancePreferencesRepository } from "@/platform/preferences/appearance-preferences";
 import type { NotificationPreferencesRepository } from "@/modules/notifications/application/notification-preferences-repository";
 import type { Principal } from "@/modules/team/domain/capabilities";
-import type { ProfilePrivacy } from "../domain/profile-privacy";
-import type { NotificationPreferences } from "@/modules/notifications/domain/preferences";
+import { defaultProfilePrivacy, type ProfilePrivacy } from "../domain/profile-privacy";
+import { defaultNotificationPreferences, type NotificationPreferences } from "@/modules/notifications/domain/preferences";
 import type { NotificationKind } from "@/modules/notifications/domain/notification";
 
 export type ProfileDraft = ProfileDetails;
@@ -22,7 +22,7 @@ export function useProfileSettings(
 ) {
   const router = useRouter();
   const [member, setMember] = useState<MemberSummary | null>(null);
-  const [draft, setDraft] = useState<ProfileDraft>(emptyProfile);
+  const [draft, setDraft] = useState<ProfileDraft>({ displayName: "", bio: "", playerId: "", rank: "" });
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
   const [ready, setReady] = useState(false);
