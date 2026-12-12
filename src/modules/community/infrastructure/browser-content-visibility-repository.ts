@@ -22,6 +22,10 @@ export class BrowserContentVisibilityRepository implements ContentVisibilityRepo
     if (!contentId.trim()) return;
     const hidden = new Set(this.hiddenContentIds());
     hidden.add(contentId);
-    this.storage.set(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
+    try {
+      this.storage.set(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
+    } catch {
+      // The demo moderation decision remains recorded if visibility storage is unavailable.
+    }
   }
 }
