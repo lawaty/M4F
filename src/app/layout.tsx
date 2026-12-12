@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DataProvider } from "@/platform/data/provider-context";
 import { WorkspaceShell } from "@/platform/ui/workspace-shell";
+import { DemoWorkflowProvider } from "@/platform/demo/demo-workflows";
 import "./globals.css";
 import "./application.css";
 
@@ -15,7 +16,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body>
         <DataProvider>
-          <WorkspaceShell>{children}</WorkspaceShell>
+          <DemoWorkflowProvider>
+            <WorkspaceShell>{children}</WorkspaceShell>
+          </DemoWorkflowProvider>
         </DataProvider>
       </body>
     </html>
