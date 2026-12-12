@@ -9,7 +9,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
  const pathname=usePathname();
  const [theme,setTheme]=useState<Theme>("dark");
  useEffect(()=>{
-  const apply=()=>{try{const stored=(localStorage.getItem("m4f:theme")||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";setTheme(safe);document.documentElement.dataset.theme=resolveTheme(safe);}catch{document.documentElement.dataset.theme="dark";}};
+  const apply=()=>{try{const stored=(localStorage.getItem("m4f:theme")||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";setTheme(resolveTheme(safe));document.documentElement.dataset.theme=resolveTheme(safe);}catch{document.documentElement.dataset.theme="dark";}};
   apply();window.addEventListener("m4f:preferences-changed",apply);return()=>window.removeEventListener("m4f:preferences-changed",apply);
  },[]);
  return <div className="workspace" dir="rtl" data-theme={theme}>
