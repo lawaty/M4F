@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import Link from "next/link";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
@@ -37,7 +38,7 @@ export function SocialPostDetail({postId}:{postId:string}){
  function reopenAnalysisRequest(){if(!analysis)return;const next=reopenAnalysis(analysis,principal.memberId);setAnalysis(next);persistWorkflow({analysis:next,analysisEntries});}
  function addComment(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للتعليق.");return;}const value=comment.trim();if(!value)return;const next=[...comments,value];setComments(next);setComment("");try{const stored=JSON.parse(localStorage.getItem(commentsKey)||"{}") as Record<string,string[]>;localStorage.setItem(commentsKey,JSON.stringify({...stored,[postId]:next}));if(post&&post.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:post.author.id,kind:"reply",title:"تعليق جديد على منشورك",body:value.slice(0,180),createdAt:new Date().toISOString(),readAt:null});}catch{setError("تعذر حفظ التعليق محلياً.");}}
  function reportPost(){if(!post||post.author.id===principal.memberId){setError("لا يمكنك الإبلاغ عن منشورك.");return;}try{submitReport(postId,post.author.id,reportReason);setReported(true);setReportReason("");setError("");}catch(e){setError(e instanceof Error?e.message:"تعذر إرسال البلاغ.");}}
- if(loading)return <div className="workspace-empty">جاري تحميل المنشور...</div>;
+ if(loading)return <WorkspaceSkeleton label="جاري تحميل المنشور..."/>;
  if(error&&!post)return <div className="workspace-empty">{error}</div>;
  if(!post)return <section className="workspace-card"><h1>المنشور غير متاح</h1><p>قد يكون الرابط غير صحيح أو المنشور غير موجود في بيانات العرض الحالية.</p><Link className="workspace-button" href="/">العودة للمجتمع</Link></section>;
  return <><Link href="/" className="community-back-link">← العودة للمجتمع</Link><article className="community-post community-detail-post"><div className="community-post-head"><span className="workspace-avatar">{post.author.avatarInitials}</span><div className="community-author"><b>{post.author.displayName}</b><small>{post.author.membershipLabel} · {post.publishedAt}</small></div><span className="workspace-tag">{post.contentType}</span></div><h1>{post.title}</h1>{post.excerpt&&<p className="community-post-copy">{post.excerpt}</p>}{post.mediaUrl&&(post.isVideo?<video className="community-detail-media" controls playsInline src={post.mediaUrl}/>:<img className="community-detail-media" src={post.mediaUrl} alt={post.mediaAlt||"محتوى من المجتمع"}/>)}<div className="community-post-meta"><span>#{post.topic}</span><span>{post.intent}</span></div></article>
