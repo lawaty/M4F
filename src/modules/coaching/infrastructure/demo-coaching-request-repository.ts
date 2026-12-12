@@ -9,6 +9,7 @@ export class DemoCoachingRequestRepository implements CoachingRequestRepository 
   constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
   list(): CoachingRequest[] {
     try {
+      this.storage.assertAvailable?.();
       const raw = this.storage.get(STORAGE_KEY);
       if (raw !== null) {
         const parsed: unknown = JSON.parse(raw);
