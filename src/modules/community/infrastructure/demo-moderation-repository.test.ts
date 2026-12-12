@@ -16,6 +16,10 @@ describe("demo moderation repository [US-H02, US-H03]", () => {
     expect(repository.list()).toHaveLength(2);
   });
 
+  it("prevents duplicate open reports for the same reporter and post", () => {
+    const repository = new DemoModerationRepository([seed]);
+    expect(() => repository.add(createReport({ id: "r2", reporterId: "member", targetId: "post", reason: "again" }))).toThrow("duplicate_open_report");
+  });
   it("prevents duplicate report identifiers", () => {
     const repository = new DemoModerationRepository([seed]);
     expect(() => repository.add(seed)).toThrow("duplicate_report_id");
