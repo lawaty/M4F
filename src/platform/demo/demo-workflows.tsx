@@ -31,6 +31,7 @@ type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; guide: Guide; report: ContentReport; moderationDecision: ModerationDecision | null; moderate(action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
+  submitReport(targetId: string, reason: string): void;
 };
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
@@ -46,6 +47,13 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts, topics, notifications,
     moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
+    submitReport(targetId, reason) {
+      const reporter = scenarios[scenario];
+      if (!reporter.authenticated || reporter.verified === false) throw new Error("verified_member_required");
+      if (reporter.memberId === targetId) throw new Error("cannot_report_own_content");
+      setReport(createReport({ id: crypto.randomUUID(), reporterId: reporter.memberId, targetId, reason }));
+      setModerationDecision(null);
+    },
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { setGuide(reviewGuide(guide, scenarios[scenario], decision, reason)); },
     publishApprovedGuide() { setGuide(publishGuide(guide, scenarios[scenario])); },
