@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
+import { useRouter } from "next/navigation";
 import type { MemberSummary } from "@/platform/data/contracts";
 type ProfileDraft={displayName:string;bio:string;playerId:string;rank:string};
 const empty:ProfileDraft={displayName:"",bio:"",playerId:"",rank:""};
 export function ProfilePage(){
  const {identity}=useM4FData();
+ const router=useRouter();
  const [member,setMember]=useState<MemberSummary|null>(null);
  const [draft,setDraft]=useState<ProfileDraft>(empty);
  const [editing,setEditing]=useState(false);
@@ -14,7 +16,7 @@ export function ProfilePage(){
  const [theme,setTheme]=useState("dark");
  useEffect(()=>{let live=true;identity.currentMember().then(x=>{if(live)setMember(x)}).catch(()=>{if(live)setMember(null)});try{const raw=localStorage.getItem("m4f:account");const account=raw?JSON.parse(raw):null;const profile=account?.profile||{};setDraft({displayName:profile.displayName||account?.displayName||"",bio:profile.bio||"",playerId:profile.playerId||"",rank:profile.rank||""});}catch{setDraft(empty)}setTheme(localStorage.getItem("m4f:theme")||"dark");setReady(true);return()=>{live=false}},[identity]);
  function save(){if(!draft.displayName.trim()){setMessage("اسم العرض مطلوب.");return;}try{const raw=localStorage.getItem("m4f:account");const account=raw?JSON.parse(raw):{};const profile={...(account.profile||{}),...draft};localStorage.setItem("m4f:account",JSON.stringify({...account,displayName:draft.displayName.trim(),profile}));setDraft(profile);setEditing(false);setMessage("تم حفظ التغييرات في ملف العرض التجريبي.");}catch{setMessage("تعذر حفظ التغييرات على هذا المتصفح.");}}
- function signOut(){localStorage.removeItem("m4f:session");setMessage("تم إنهاء الجلسة التجريبية. يمكنك تسجيل الدخول مجدداً.");}
+ function signOut(){localStorage.removeItem("m4f:session");router.push("/login");}
  function changeTheme(value:string){setTheme(value);localStorage.setItem("m4f:theme",value);window.dispatchEvent(new Event("m4f:preferences-changed"));}
  if(!ready)return <div className="workspace-empty">جاري تحميل الملف...</div>;
  return <>
