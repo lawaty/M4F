@@ -40,3 +40,15 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 - Team, guide, moderation, coaching, Store, and notification data are browser-local demo state, not shared across accounts/devices.
 - Search remains limited to loaded demo content. A real search index/member directory is future backend work.
 - No CI workflow unless explicitly requested.
+
+
+## Latest screen decomposition
+
+- Community feed state/persistence → `use-community-feed-state`.
+- Post detail state/persistence → `use-social-post-detail-data`.
+- Guide workspace state → `use-guide-workspace-state`.
+- Team governance state/persistence → `use-team-governance-data`.
+- Profile settings orchestration → `use-profile-settings`.
+- Store catalogue/workflow orchestration → `use-store-workflow`.
+
+The remaining UI debt is mostly presentation decomposition and further splitting of the internal demo composition coordinator. Community and post-detail pages still contain some event handlers; Guides and Team still contain substantial inline view markup. Do not mark these screens fully decomposed.
