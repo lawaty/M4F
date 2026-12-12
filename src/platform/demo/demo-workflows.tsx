@@ -43,7 +43,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { setGuide(reviewGuide(guide, scenarios[scenario], decision, reason)); },
     publishApprovedGuide() { setGuide(publishGuide(guide, scenarios[scenario])); },
-    submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); setApplication(submitApplication({ ...application, evidence })); },
+    submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); if (application.applicantId !== scenarios[scenario].memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
     decide(decision, reason) { setApplication(decideApplication(application, scenarios[scenario], decision, reason)); },
   }), [scenario, application, guide, report, moderationDecision, onboarding, socialPosts]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
