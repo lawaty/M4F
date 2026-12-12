@@ -16,6 +16,10 @@ export function markPayment(order: DemoOrder, status: PaymentStatus): DemoOrder 
 }
 export function updateFulfillment(order: DemoOrder, status: FulfillmentStatus): DemoOrder {
   if (order.payment !== "paid") throw new Error("order_not_paid");
+  const allowed: Record<FulfillmentStatus, FulfillmentStatus[]> = {
+    not_started: ["pending", "failed"], pending: ["fulfilled", "failed"], failed: ["pending"], fulfilled: []
+  };
+  if (!allowed[order.fulfillment].includes(status)) throw new Error("invalid_fulfillment_transition");
   return { ...order, fulfillment: status };
 }
 
