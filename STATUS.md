@@ -19,10 +19,10 @@
 
 ## Known limitations
 - Build, lint, typecheck, tests, and browser behavior have not been run locally; do not treat existing commits as verified.
-- The earlier `/community` implementation used browser localStorage; `/community` now redirects to `/workspace/community`. The workspace feed currently uses provider fixtures, not that repository.
+- The earlier `/community` implementation used browser localStorage; `/community` and former `/workspace/*` paths now redirect to canonical application routes (Community at `/`). The workspace feed currently uses provider fixtures, not that repository.
 - Demo identity is shared within a browser profile.
 - Media is currently URL-based; managed upload/storage is not implemented.
-- The modular `/workspace/*` screens use read-oriented demo providers injected through `DataProvider`; they are not connected to real APIs/application services.
+- The unified application at `/` uses read-oriented demo providers injected through the root `DataProvider`; it is not connected to real APIs/application services. Feature routes share one application shell.
 - Light/dark/system theme and English locale switching are not yet implemented in the UI.
 - Current feed model still needs alignment with the documented post intents, canonical topics, separate answers, and conditional response tracking.
 - Existing older discussion-specific prototype files remain and need review before removal.
