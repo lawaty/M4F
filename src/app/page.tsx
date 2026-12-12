@@ -1,2 +1,2 @@
-import {redirect} from "next/navigation";
-export default function HomePage(){redirect("/community")}
+import {CommunityPage} from "@/modules/community/ui/community-page";
+export default function HomePage(){return <CommunityPage/>}
