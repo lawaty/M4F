@@ -1,9 +1,9 @@
 import { requireCapability, type Principal } from "@/modules/team/domain/capabilities";
-import type { StoreQuote } from "./quote";
+import type { StoreQuote, StoreRecipient } from "./quote";
 export type PaymentStatus = "not_started" | "pending" | "paid" | "failed" | "refunded";
 export type FulfillmentStatus = "not_started" | "pending" | "fulfilled" | "failed";
-export type DemoOrder = { id: string; memberId: string; productId: string; quantity: number; unitPrice: number; currency: string; payment: PaymentStatus; fulfillment: FulfillmentStatus };
-export function createOrder(input: { id: string; memberId: string; productId: string; quantity: number; unitPrice: number | null; currency: string }): DemoOrder {
+export type DemoOrder = { id: string; memberId: string; productId: string; recipient?: StoreRecipient; quantity: number; unitPrice: number; currency: string; payment: PaymentStatus; fulfillment: FulfillmentStatus };
+export function createOrder(input: { id: string; memberId: string; productId: string; recipient?: StoreRecipient; quantity: number; unitPrice: number | null; currency: string }): DemoOrder {
   if (!input.memberId || !input.productId || !Number.isInteger(input.quantity) || input.quantity < 1) throw new Error("invalid_order");
   const unitPrice = input.unitPrice;
   if (unitPrice === null || !Number.isFinite(unitPrice) || unitPrice < 0 || !input.currency.trim()) throw new Error("verified_price_required");
@@ -27,7 +27,7 @@ export function updateFulfillment(order: DemoOrder, status: FulfillmentStatus): 
 
 export function createOrderFromAcceptedQuote(quote: StoreQuote, orderId: string): DemoOrder {
   if (quote.status !== "accepted" || quote.unitPrice === null || !quote.currency) throw new Error("accepted_quote_required");
-  return createOrder({ id: orderId, memberId: quote.memberId, productId: quote.productId, quantity: quote.quantity, unitPrice: quote.unitPrice, currency: quote.currency });
+  return createOrder({ id: orderId, memberId: quote.memberId, productId: quote.productId, quantity: quote.quantity, recipient: quote.recipient, unitPrice: quote.unitPrice, currency: quote.currency });
 }
 
 export function startDemoPayment(order: DemoOrder, member: Principal): DemoOrder {
