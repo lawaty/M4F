@@ -14,6 +14,7 @@ import type { OnboardingRepository } from "@/modules/identity/application/onboar
 import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
 import type { ContentVisibilityRepository } from "@/modules/community/application/content-visibility-repository";
 import type { CommunityInteractionRepository } from "@/modules/community/application/community-interaction-repository";
+import type { MemberFollowRepository } from "@/modules/community/application/member-follow-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
@@ -147,7 +148,7 @@ type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
 >;
 
 type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
-  | "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions"
+  | "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows"
 >;
 
 type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
@@ -249,6 +250,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     memberProfiles,
     contentVisibility,
     communityInteractions,
+    memberFollows,
     teamGovernance,
     discoveryPreferences,
   } = repositories;
@@ -519,7 +521,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     notifications: value.notifications,
     contentVisibility: value.contentVisibility,
     communityInteractions: value.communityInteractions,
-  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility, value.communityInteractions]);
+    memberFollows: value.memberFollows,
+  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility, value.communityInteractions, value.memberFollows]);
 
   const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
     principal: value.principal,
