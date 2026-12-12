@@ -22,9 +22,7 @@ export class BrowserTeamWorkflowRepository implements TeamWorkflowRepository {
     const current = read<TeamWorkflowSnapshot>(STORAGE_KEY);
     if (current) return current;
 
-    const legacy = read<TeamWorkflowSnapshot & {
-      membershipAudit?: TeamWorkflowSnapshot["membershipAudits"] extends Array<infer T> ? T : never;
-    }>(LEGACY_STORAGE_KEY) ?? {};
+    const legacy = read<TeamWorkflowSnapshot>(LEGACY_STORAGE_KEY) ?? {};
 
     const governance = read<{
       membership?: TeamWorkflowSnapshot["membership"];
