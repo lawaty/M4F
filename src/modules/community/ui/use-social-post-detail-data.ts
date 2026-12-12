@@ -38,6 +38,7 @@ export function useSocialPostDetailData({
     let live = true;
     setLoading(true);
     setLoadError(false);
+    onError("");
 
     Promise.all([community.feed(), Promise.resolve(interactions.ownPosts())])
       .then(([feed, own]) => {
@@ -87,7 +88,7 @@ export function useSocialPostDetailData({
     return () => {
       live = false;
     };
-  }, [community, interactions, visibility, postId, retry]);
+  }, [community, interactions, visibility, postId, retry, onError]);
 
   function persistWorkflow(next: CommunityPostWorkflow): void {
     try {
