@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
+import { completeOnboarding, moveOnboarding, restoreOnboardingProgress, updateOnboardingProfile } from "@/modules/identity/domain/onboarding";
 
 type SetupData={displayName:string;bio:string;language:"ar"|"en";playerId:string;server:string;roles:string[];heroes:string[];rank:string;goals:string[];topics:string[];experience:string;confidence:string};
 const empty:SetupData={displayName:"",bio:"",language:"ar",playerId:"",server:"",roles:[],heroes:[],rank:"",goals:[],topics:[],experience:"",confidence:""};
@@ -16,12 +17,12 @@ export default function OnboardingPage(){
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
- useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");if(saved){const parsed=JSON.parse(saved) as {step?:number;data?:SetupData};if(parsed.data)setData({...empty,...parsed.data});if(typeof parsed.step==="number")setStep(Math.min(4,Math.max(0,parsed.step)));}else{const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
+ useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");const restored=restoreOnboardingProgress(saved);setData({...empty,...restored.profile});setStep(restored.step);if(!saved){const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
  useEffect(()=>{if(ready)localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));},[step,data,ready]);
- function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>({...current,[key]:value}));}
+ function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>updateOnboardingProfile({step,profile:current,completedAt:null},{[key]:value}).profile);}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
- function next(){if(step===0&&!data.displayName.trim())return;setStep(value=>Math.min(4,value+1));}
- function finish(){const completed={...data,completedAt:new Date().toISOString()};localStorage.setItem("m4f:onboarding-complete",JSON.stringify(completed));const account=localStorage.getItem("m4f:account");if(account){const parsed=JSON.parse(account);localStorage.setItem("m4f:account",JSON.stringify({...parsed,profile:completed}));}localStorage.setItem("m4f:session","demo");localStorage.removeItem("m4f:onboarding");router.push("/");}
+ function next(){const next=moveOnboarding({step,profile:data,completedAt:null},"next");setStep(next.step);}
+ function finish(){const completed=completeOnboarding({step,profile:data,completedAt:null},new Date().toISOString()).profile;const completion={...completed,completedAt:new Date().toISOString()};localStorage.setItem("m4f:onboarding-complete",JSON.stringify(completion));const account=localStorage.getItem("m4f:account");if(account){const parsed=JSON.parse(account);localStorage.setItem("m4f:account",JSON.stringify({...parsed,profile:completion}));}localStorage.setItem("m4f:session","demo");localStorage.removeItem("m4f:onboarding");router.push("/");}
  if(!ready)return <div className="onboarding-frame"><p>جاري استعادة تقدمك...</p></div>;
  return <main className="onboarding-frame">
   <header className="onboarding-top"><div className="onboarding-brand"><span>M</span>M4F</div><button className="onboarding-skip" onClick={()=>router.push("/")}>الخروج والحفظ للمتابعة لاحقاً</button></header>
