@@ -28,6 +28,8 @@
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
 - Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
 
+- Store checkout now shows the verified quoted unit price and calculated order total before acceptance, and order history shows the same total. The calculation validates quantity/price and has a domain test authored; execution remains unverified.
+
 ## Important limitations
 - No local typecheck, lint, test, build, or browser verification has been run on the current main head. Recent identity/onboarding changes are committed but remain unverified; some integration/type errors may remain, and authored tests are not passing evidence.
 - Demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
