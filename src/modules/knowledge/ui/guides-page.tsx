@@ -90,7 +90,7 @@ export function GuidesPage(){
   notifications,
  });
  useEffect(()=>{if(!isDraftDirty)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue="";};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);},[isDraftDirty]);
- useEffect(()=>{if(selectedDraft){setSelectedDraftId(selectedDraft.id);setTitle(selectedDraft.title);setBody(selectedDraft.body);setCategory(selectedDraft.category||"General");setTopics((selectedDraft.topics||[]).join(", "));setHero(selectedDraft.hero||"");setRole(selectedDraft.role||"");setPatchVersion(selectedDraft.patchVersion||"");}else{setTitle("");setBody("");setCategory("General");setTopics("");setPatchVersion("");}},[selectedDraft?.id]);
+ useEffect(()=>{if(selectedDraft){setSelectedDraftId(selectedDraft.id);setTitle(selectedDraft.title);setBody(selectedDraft.body);setCategory(selectedDraft.category||"General");setTopics((selectedDraft.topics||[]).join(", "));setHero(selectedDraft.hero||"");setRole(selectedDraft.role||"");setPatchVersion(selectedDraft.patchVersion||"");}else{setTitle("");setBody("");setCategory("General");setTopics("");setHero("");setRole("");setPatchVersion("");}},[selectedDraft?.id]);
 
 
 
