@@ -4,12 +4,13 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useTeamWorkflows, useModerationWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "../domain/capabilities";
 import { issueReputationPenalty, reverseReputationPenalty, type ReputationDecision } from "../domain/reputation";
-import { addTeamMember, changeCapability as changeRosterCapability, changeMembership as changeRosterMembership, type MembershipAudit as RosterAudit, type TeamMembership as RosterMember } from "../domain/membership";
+import { addTeamMember, changeCapability as changeRosterCapability, changeMembership as changeRosterMembership } from "../domain/membership";
 import { canViewTeamApplication } from "../domain/application";
 import type { TeamCapability } from "../domain/capabilities";
 import type { TeamPath } from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
+import { useTeamGovernanceData } from "./use-team-governance-data";
 const scenarioLabels: Record<DemoScenario,string> = {
   visitor: "زائر غير مسجّل",
   unverified: "حساب غير مؤكّد",
@@ -40,17 +41,13 @@ export function TeamPage() {
  const [reason,setReason]=useState("");
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
+ const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
  const [moderationReason,setModerationReason]=useState("");
  const [reputationReason,setReputationReason]=useState("");
  const [reversalReason,setReversalReason]=useState("");
  const [reputationEvidence,setReputationEvidence]=useState("");
  const [reputationMemberId,setReputationMemberId]=useState("demo-member");
- const [reputationDecisions,setReputationDecisions]=useState<ReputationDecision[]>([]);
  const [membershipReason,setMembershipReason]=useState("");
- const [roster,setRoster]=useState<RosterMember[]>([]);
- const [rosterAudits,setRosterAudits]=useState<RosterAudit[]>([]);
- const [rosterReady,setRosterReady]=useState(false);
- const [rosterStored,setRosterStored]=useState(false);
  const [newMemberId,setNewMemberId]=useState("");
  const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("demo-expert");
  const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
