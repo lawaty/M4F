@@ -25,8 +25,9 @@ const scenarioLabels: Record<DemoScenario,string> = {
 };
 export function TeamPage() {
  const { team } = useM4FData();
- const { scenario, principal, selectScenario, application, submit, decide, reports, moderationDecisions, moderate } = useDemoWorkflows();
+ const { scenario, principal, selectScenario, application, submit, resubmit, withdraw, decide, reports, moderationDecisions, moderate } = useDemoWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
+ const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const [items,setItems]=useState<TeamPath[]|null>(null);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
@@ -40,6 +41,7 @@ export function TeamPage() {
  const [membershipAudit,setMembershipAudit]=useState<MembershipAudit|null>(null);
  const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
  useEffect(()=>{let live=true;team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[team]);
+ useEffect(()=>{setEvidence(application.evidence.join("\\n"));},[application.evidence]);
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
  function review(action:"approve"|"reject"|"request_information"){try{decide(action,reason);setMessage("تم تسجيل القرار التجريبي مع اسم المراجع والسبب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}
  return <>
@@ -51,7 +53,7 @@ export function TeamPage() {
    <div className="workspace-muted">المعرّف: {principal.memberId} · الصلاحيات: {principal.capabilities.length?principal.capabilities.join("، "):"لا توجد صلاحيات فريق"}</div>
   </section>
   {canViewApplication&&<section className="workspace-card"><h2>طلب الانضمام لفريق M4F</h2><p>أضف روابط أعمال أو أمثلة مساهمة. لا توجد حدود نقاط أو شروط رقمية مخترعة في هذه النسخة.</p>
-   {application.status==="draft"?<><div className="workspace-form-field"><label htmlFor="application-evidence">الأدلة والخبرات (رابط أو وصف في كل سطر)</label><textarea id="application-evidence" value={evidence} onChange={e=>setEvidence(e.target.value)} placeholder={"رابط تحليل أو دليل كتبته\nمساهمة مجتمعية ذات صلة"} /></div><button className="workspace-button" onClick={apply} disabled={!evidence.trim()}>إرسال الطلب</button></>:<><div className="workspace-notice">حالة الطلب: {({pending:"قيد المراجعة",approved:"تمت الموافقة",rejected:"مرفوض",more_information:"مطلوب معلومات إضافية",withdrawn:"مسحوب",draft:"مسودة"} as const)[application.status]}</div><p>الأدلة: {application.evidence.join(" · ")}</p>{application.decisionReason&&<p>سبب القرار: {application.decisionReason}</p>}</>}
+   {{isApplicant&&(application.status==="draft"||application.status==="more_information")?<><div className="workspace-form-field"><label htmlFor="application-evidence">الأدلة والخبرات (رابط أو وصف في كل سطر)</label><textarea id="application-evidence" value={evidence} onChange={e=>setEvidence(e.target.value)} placeholder={"رابط تحليل أو دليل كتبته\\nمساهمة مجتمعية ذات صلة"} /></div><button className="workspace-button" onClick={application.status==="draft"?apply:()=>{try{resubmit(evidence.split("\\n").map(x=>x.trim()).filter(Boolean));setMessage("تم تحديث الطلب وإعادته للمراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إعادة إرسال الطلب.");}}} disabled={!evidence.trim()}>{application.status==="draft"?"إرسال الطلب":"إعادة إرسال الطلب"}</button></>:<><div className="workspace-notice">حالة الطلب: {({pending:"قيد المراجعة",approved:"تمت الموافقة",rejected:"مرفوض",more_information:"مطلوب معلومات إضافية",withdrawn:"مسحوب",draft:"مسودة"} as const)[application.status]}</div><p>الأدلة: {application.evidence.join(" · ")}</p>{application.decisionReason&&<p>سبب القرار: {application.decisionReason}</p>}</>}{isApplicant&&(application.status==="pending"||application.status==="more_information")&&<button className="workspace-button secondary" onClick={()=>{try{withdraw();setMessage("تم سحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر سحب الطلب.");}}}>سحب الطلب</button>}
    {application.status==="pending"&&can(principal,"application:review")&&<div className="workspace-review-panel"><div className="workspace-form-field"><label htmlFor="review-reason">سبب القرار (مطلوب للتدقيق)</label><textarea id="review-reason" value={reason} onChange={e=>setReason(e.target.value)} /></div><div className="workspace-review-actions"><button className="workspace-button" onClick={()=>review("approve")} disabled={!reason.trim()}>موافقة</button><button className="workspace-button secondary" onClick={()=>review("request_information")} disabled={!reason.trim()}>طلب معلومات</button><button className="workspace-button danger" onClick={()=>review("reject")} disabled={!reason.trim()}>رفض</button></div></div>}
    {message&&<p role="status" className="workspace-notice">{message}</p>}
    {application.status==="pending"&&!can(principal,"application:review")&&<p className="workspace-muted">طلبك قيد المراجعة. لا تظهر لك ملاحظات المراجعين الداخلية.</p>}
