@@ -261,7 +261,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     principal,
     selectScenario: setScenario,
     notifications,
-  }), [scenario, principal, notifications]);
+    coachingRequests: repositories.coachingRequests,
+  }), [scenario, principal, notifications, repositories.coachingRequests]);
 
   const identityValue = useMemo(() => ({
     principal,
