@@ -3,43 +3,19 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { addApplicationReviewerNote, applicantApplicationView, decideApplication, reviseApplication, submitApplication, withdrawApplication, type TeamApplication } from "@/modules/team/domain/application";
 import { can, requireCapability, type Principal, type TeamCapability } from "@/modules/team/domain/capabilities";
 import { activateApprovedMembership, changeCapability as changeTeamCapability, changeMembership as changeTeamMembership, type MembershipAudit, type TeamMembership } from "@/modules/team/domain/membership";
-import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo-onboarding-repository";
-import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import { publishGuide, retireGuide, reviewGuide, saveGuideDraft as persistGuideDraft, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
-import { createReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
-import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
-import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
+import { submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
-import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
-import { DemoGuideRequestRepository } from "@/modules/knowledge/infrastructure/demo-guide-request-repository";
-import { DemoCoachingRequestRepository } from "@/modules/coaching/infrastructure/demo-coaching-request-repository";
-import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-repository";
 import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
 import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
 import type { StoreRepository } from "@/modules/store/application/store-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
 import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
-export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "applicant-02" | "applicant-03" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "store-manager" | "administrator";
-const scenarios: Record<DemoScenario, Principal> = {
-  visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
-  unverified: { memberId: "unverified-member", authenticated: true, verified: false, teamMember: false, capabilities: [] },
-  member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
-  "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },
-  "guide-author": { memberId: "demo-expert", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
-  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },
-  "applicant-02": { memberId: "demo-applicant-02", authenticated: true, teamMember: false, capabilities: [] },
-  "applicant-03": { memberId: "demo-applicant-03", authenticated: true, teamMember: false, capabilities: [] },
-  "guide-reviewer": { memberId: "demo-guide-reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] },
-  "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },
-  "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },
-  moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
-  coach: { memberId: "demo-coach", authenticated: true, teamMember: true, capabilities: ["coaching:manage"] },
-  "store-manager": { memberId: "demo-store-manager", authenticated: true, teamMember: true, capabilities: ["store:manage"] },
-  administrator: { memberId: "demo-admin", authenticated: true, teamMember: true, capabilities: ["application:review", "guide:author", "guide:review", "guide:publish", "reputation:review", "content:moderate", "coaching:manage", "store:manage", "team:manage"] },
-};
+export { type DemoScenario } from "./demo-scenarios";
+import { createDemoRepositories } from "./demo-repositories";
+import { demoScenarios, type DemoScenario } from "./demo-scenarios";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -62,20 +38,21 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     { id: "demo-application-3", applicantId: "demo-applicant-03", evidence: ["مجموعة أدلة تعليمية", "مراجعات لمحتوى لاعبين جدد"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-03", createdAt: "2026-12-10T09:30:00.000Z" }] },
   ]);
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-expert", title: "", body: "", status: "draft", revision: 0 });
-  const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
+  const [repositories] = useState(() => createDemoRepositories());
+  const moderationRepository = repositories.moderation;
   const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
   const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(() => moderationRepository.listDecisions());
   const [membership, setMembership] = useState<TeamMembership>({ memberId: "demo-expert", status: "active", capabilities: ["guide:author"], contributionHistoryRetained: true });
   const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);
   const [teamOnboardedMemberIds, setTeamOnboardedMemberIds] = useState<string[]>([]);
-  const [onboarding] = useState(() => new DemoOnboardingRepository());
-  const [socialPosts] = useState(() => new DemoSocialPostRepository());
-  const [topics] = useState(() => new DemoTopicRepository());
-  const [notifications] = useState(() => new DemoNotificationRepository());
-  const [guideRequests] = useState(() => new DemoGuideRequestRepository());
-  const [coachingRequests] = useState(() => new DemoCoachingRequestRepository());
-  const [storeRepository] = useState(() => new DemoStoreRepository());
-  const [memberProfiles] = useState(() => new BrowserMemberProfileRepository());
+  const onboarding = repositories.onboarding;
+  const socialPosts = repositories.socialPosts;
+  const topics = repositories.topics;
+  const notifications = repositories.notifications;
+  const guideRequests = repositories.guideRequests;
+  const coachingRequests = repositories.coachingRequests;
+  const storeRepository = repositories.storeRepository;
+  const memberProfiles = repositories.memberProfiles;
 
   useEffect(() => {
     try {
