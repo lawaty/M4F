@@ -16,7 +16,7 @@ import {
 export function usePublicMemberProfile(memberId: string) {
   const { community, identity } = useM4FData();
   const { principal, memberProfiles } = useIdentityWorkflows();
-  const { contentVisibility, communityInteractions } = useCommunityWorkflows();
+  const { contentVisibility, communityInteractions, memberFollows } = useCommunityWorkflows();
   const [posts, setPosts] = useState<CommunityFeedItem[]>([]);
   const [member, setMember] = useState<MemberSummary | null>(null);
   const [profileDetails, setProfileDetails] = useState<{
@@ -79,7 +79,7 @@ export function usePublicMemberProfile(memberId: string) {
           }
         }
 
-        setFollowing(memberProfiles.following(principal.memberId));
+        setFollowing(memberFollows.following(principal.memberId));
         setLoading(false);
       })
       .catch(() => {
@@ -92,7 +92,7 @@ export function usePublicMemberProfile(memberId: string) {
     return () => {
       active = false;
     };
-  }, [community, identity, memberId, memberProfiles, contentVisibility, communityInteractions, principal.memberId, retry]);
+  }, [community, identity, memberId, memberProfiles, contentVisibility, communityInteractions, memberFollows, principal.memberId, retry]);
 
   const toggleFollow = useCallback(() => {
     if (!principal.authenticated || principal.verified === false) return;
@@ -101,10 +101,10 @@ export function usePublicMemberProfile(memberId: string) {
       const next = current.includes(memberId)
         ? current.filter((id) => id !== memberId)
         : [...current, memberId];
-      memberProfiles.saveFollowing(principal.memberId, next);
+      memberFollows.saveFollowing(principal.memberId, next);
       return next;
     });
-  }, [memberId, memberProfiles, principal.authenticated, principal.memberId, principal.verified]);
+  }, [memberId, memberFollows, principal.authenticated, principal.memberId, principal.verified]);
 
   return {
     member,
