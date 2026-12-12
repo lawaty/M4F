@@ -604,3 +604,9 @@
 .composer-title-field{display:grid;gap:7px;margin:12px 0;color:var(--w-muted-strong);font-size:12px}
 .composer-title-field input{width:100%;min-width:0;background:var(--w-input-bg);border:1px solid var(--w-line);border-radius:8px;padding:11px;color:var(--w-text);font:13px 'Cairo'}
 .composer-title-field input:focus-visible{outline:2px solid var(--w-accent);outline-offset:2px}
+
+.composer-intent-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
+.composer-intent-picker button{display:grid;gap:4px;text-align:right;padding:10px;border:1px solid var(--w-line);border-radius:9px;background:var(--w-panel);color:var(--w-text);font:12px 'Cairo';cursor:pointer}
+.composer-intent-picker button.selected{border-color:var(--w-accent);background:var(--w-accent-soft)}
+.composer-intent-picker button small{color:var(--w-muted);font-size:10px}
+.composer-intent-picker button:focus-visible{outline:2px solid var(--w-accent);outline-offset:2px}
