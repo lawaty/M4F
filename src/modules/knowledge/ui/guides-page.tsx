@@ -73,7 +73,7 @@ export function GuidesPage(){
     hero:guide.hero,
     role:guide.role,
     patchVersion:guide.patchVersion,
-    readingMinutes:Math.max(1,Math.ceil(guide.body.trim().split(/\\s+/).length/200)),
+    readingMinutes:Math.max(1,Math.ceil(guide.body.trim().split(/\s+/).length/200)),
     status:"published",
    });
   });
