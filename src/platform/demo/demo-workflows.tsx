@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { decideApplication, submitApplication, type TeamApplication } from "@/modules/team/domain/application";
 import { requireCapability } from "@/modules/team/domain/capabilities";
 import type { Principal } from "@/modules/team/domain/capabilities";
@@ -37,6 +37,7 @@ type WorkflowContextValue = {
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("member");
+  const [hydrated, setHydrated] = useState(false);
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
   const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
@@ -46,6 +47,42 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [socialPosts] = useState(() => new DemoSocialPostRepository());
   const [topics] = useState(() => new DemoTopicRepository());
   const [notifications] = useState(() => new DemoNotificationRepository());
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("m4f:team-workflows:v1");
+      if (raw) {
+        const saved = JSON.parse(raw) as {
+          application?: TeamApplication;
+          guide?: Guide;
+          reports?: ContentReport[];
+          moderationDecisions?: ModerationDecision[];
+        };
+        if (saved.application?.id === "demo-application") setApplication(saved.application);
+        if (saved.guide?.id === "demo-guide") setGuide(saved.guide);
+        if (Array.isArray(saved.reports) && Array.isArray(saved.moderationDecisions)) {
+          moderationRepository.restore(saved.reports, saved.moderationDecisions);
+          setReports(moderationRepository.list());
+          setModerationDecisions(moderationRepository.listDecisions());
+        }
+      }
+    } catch {
+      localStorage.removeItem("m4f:team-workflows:v1");
+    } finally {
+      setHydrated(true);
+    }
+  }, [moderationRepository]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem("m4f:team-workflows:v1", JSON.stringify({
+        application, guide, reports, moderationDecisions
+      }));
+    } catch {
+      // Demo persistence is best-effort; domain state remains usable in memory.
+    }
+  }, [hydrated, application, guide, reports, moderationDecisions]);
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, reports, moderationDecisions, onboarding, socialPosts, topics, notifications,
     moderate(reportId, action, reason) { moderationRepository.decide(reportId, scenarios[scenario], action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); },
