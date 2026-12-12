@@ -6,13 +6,13 @@
 |---|---|---|---|
 | US-A01–A03 Public shell and shared states | — | Global readability/motion tokens, route skeleton, reusable data skeleton, error and not-found screens; no systematic UI/accessibility tests | Partial |
 | US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
-| US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Fixed demo code with expiry and resend; no UI test or real email delivery | Partial |
+| US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | — | Demo login and profile sign-out; no session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; no full journey test | Partial |
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts` | Media-first feed, category/intent filters, local publish, detail route; no component tests | Partial |
-| US-C05–C07 Reactions/comments/saves/follows | — | Local persisted interactions and detail comments; no member-isolation tests | Partial |
+| US-C05–C07 Reactions/comments/saves/follows | `src/modules/community/domain/comment.test.ts` (verified creation, author-only edit/delete authored; not run) | Local persisted interactions; comments are attributed and owners can edit/delete from detail; no component/member-isolation tests | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
@@ -21,7 +21,7 @@
 | US-F01 Official guides | — | Published guide fixtures include article bodies; library opens a full reader with author/reviewer and revision metadata; no UI tests | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` (draft save, permission, review, revision, publish cases authored; not run) | Capability-scoped multi-guide draft creation/save/submit/review/publish/retire, immutable submitted revision snapshots, author/reviewer/publisher queues and author notifications | Partial |
 | US-F05 Guide requests | `src/modules/knowledge/domain/guide-request.test.ts`, `src/modules/knowledge/infrastructure/demo-guide-request-repository.test.ts` | Member request, reviewer queue, accept/decline/complete, local persistence | Partial |
-| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission, privacy, revision, withdrawal authored; not run) | Applicant can revise requested-information cases and withdraw open applications; local persistence; no component test | Partial |
+| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission, privacy, revision, withdrawal, reviewer notes, applicant-safe projection authored; not run) | Multi-applicant queue, applicant personas, reviewer-only notes, decision history, applicant revision/withdrawal/onboarding; local persistence; no component test | Partial |
 | US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` (approved-member activation and capability governance authored; not run) | Applicant approval now leads to code-of-conduct acceptance and demo membership activation with no blanket capabilities; membership/reputation governance persists locally; multi-member roster, reason-required member addition, capability changes, and audit history are exposed; UI tests remain missing | Partial |
 | US-H01 Reputation progress | — | Numeric policy intentionally not invented | Not started |
 | US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts`, `src/modules/community/infrastructure/demo-moderation-repository.test.ts` (auth, multi-report, decision/audit cases authored; not run) | Verified-member report form; browser-persistent multi-report queue and human decisions; no component test/server adapter | Partial |
