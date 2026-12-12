@@ -5,7 +5,7 @@ describe("social post domain [US-C03, US-C04]", () => {
   it("supports a media-only gameplay question", () => {
     const result = createSocialPost({ ...base, intent: "question", title: "Should I trade Turtle?", topics: ["Jungle"], media: [{ kind: "video", url: "https://cdn.example/game.mp4" }] }, "p1", "now");
     expect(result.ok).toBe(true);
-    if (result.ok) { expect(result.post.category).toBe("gameplay"); expect(result.post.intent).toBe("question"); }
+    if (result.ok) { expect(result.post.category).toBe("gameplay"); expect(result.post.intent).toBe("question"); expect(result.post.title).toBe("Should I trade Turtle?"); }
   });
   it("keeps category and intent independent", () => {
     const result = createSocialPost({ ...base, caption: "funny jungle clip", category: "funny", intent: "analysis_request", topics: ["Jungle"] }, "p2", "now");
