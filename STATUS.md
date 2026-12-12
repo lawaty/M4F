@@ -88,3 +88,8 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - The inline theme bootstrap in `app/layout.tsx` remains an intentional pre-hydration script so theme/accent can be applied before first paint. Browser event/DOM APIs used for focus management, navigation, and interaction are not storage access.
 - **Still incomplete:** `demo-workflows.tsx` remains a cross-feature state/action coordinator and should be split into narrower contexts/application services. Several feature screens remain overly dense and need presentation-component extraction and formatting. Browser storage is now injected, but some UI workflows still own their data mapping and orchestration.
 - **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. All changes remain unverified until local validation.
+
+
+- Extracted team application/membership, guide governance, and moderation mutations from the aggregate provider into feature-owned application workflow services. The provider now composes these services rather than containing those action implementations.
+- The provider no longer imports feature UI hooks. Workflow action orchestration lives in feature application modules; persistence hooks remain thin React adapters in the demo composition layer.
+- Current architecture still has an aggregate compatibility context, so consumers can remain coupled to unrelated features until they migrate to narrower contexts.
