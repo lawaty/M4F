@@ -7,34 +7,14 @@ import {
   type ReactNode,
 } from "react";
 
-import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
-import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
-import type { ContentVisibilityRepository } from "@/modules/community/application/content-visibility-repository";
-import type { CommunityInteractionRepository } from "@/modules/community/application/community-interaction-repository";
-import type { MemberFollowRepository } from "@/modules/community/application/member-follow-repository";
-import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
-import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
-import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
-import type { GuideWorkspaceRepository } from "@/modules/knowledge/application/guide-workspace-repository";
-import type { Guide } from "@/modules/knowledge/domain/guide";
-import type { StoreRepository } from "@/modules/store/application/store-repository";
 import {
   applicantApplicationView,
-  type TeamApplication,
 } from "@/modules/team/domain/application";
 import {
   can,
   type Principal,
   type TeamCapability,
 } from "@/modules/team/domain/capabilities";
-import type {
-  MembershipAudit,
-  TeamMembership,
-} from "@/modules/team/domain/membership";
-import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
-import type { DiscoveryPreferencesRepository } from "@/modules/discovery/application/discovery-preferences-repository";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
