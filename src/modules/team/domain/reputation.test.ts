@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { issueReputationPenalty, reverseReputationPenalty } from "./reputation";
+import type { Principal } from "./capabilities";
 describe("manual reputation decisions [US-H04]", () => {
-  const reviewer = { authenticated: true, memberId: "reviewer", capabilities: ["reputation:review"] };
+  const reviewer: Principal = { authenticated: true, verified: true, teamMember: true, memberId: "reviewer", capabilities: ["reputation:review"] };
   it("requires evidence and a reason", () => expect(() => issueReputationPenalty({ memberId: "member", reviewer, evidence: [], reason: "bad", id: "d", createdAt: "now" })).toThrow("evidence_and_reason_required"));
   it("rejects unauthorized reviewers", () => expect(() => issueReputationPenalty({ memberId: "member", reviewer: { ...reviewer, capabilities: [] }, evidence: ["report"], reason: "confirmed", id: "d", createdAt: "now" })).toThrow("permission_denied"));
   it("records reviewer and supports audited reversal", () => {
