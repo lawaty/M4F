@@ -26,7 +26,7 @@ export function createDemoRepositories() {
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
     discoveryPreferences: new BrowserDiscoveryPreferencesRepository(new LocalBrowserStorage()),
-    notifications: new DemoNotificationRepository(),
+    notifications: new DemoNotificationRepository(new LocalBrowserStorage()),
     guideRequests: new DemoGuideRequestRepository(),
     coachingRequests: new DemoCoachingRequestRepository(),
     storeRepository: new DemoStoreRepository(),
