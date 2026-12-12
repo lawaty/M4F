@@ -1,8 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { addApplicationReviewerNote, applicantApplicationView, decideApplication, reviseApplication, submitApplication, withdrawApplication, type TeamApplication } from "@/modules/team/domain/application";
+import { applicantApplicationView, type TeamApplication } from "@/modules/team/domain/application";
 import { can, requireCapability, type Principal, type TeamCapability } from "@/modules/team/domain/capabilities";
-import { activateApprovedMembership, changeCapability as changeTeamCapability, changeMembership as changeTeamMembership, type MembershipAudit, type TeamMembership } from "@/modules/team/domain/membership";
+import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/membership";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import { publishGuide, retireGuide, reviewGuide, saveGuideDraft as persistGuideDraft, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
@@ -19,6 +19,7 @@ import { demoScenarios, type DemoScenario } from "./demo-scenarios";
 import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
 import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
+import { useTeamWorkflowActions } from "@/modules/team/ui/use-team-workflow-actions";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -91,9 +92,21 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
   const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
   const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
+  const teamActions = useTeamWorkflowActions({
+    principal,
+    activeApplication,
+    applications,
+    setApplication,
+    setApplications,
+    membership,
+    setMembership,
+    setMembershipAudits,
+    setTeamOnboardedMemberIds,
+    notifications,
+  });
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles,
-    completeTeamOnboarding(acceptedCodeOfConduct) { const activated=activateApprovedMembership(activeApplication,principal,acceptedCodeOfConduct);setTeamOnboardedMemberIds(current=>current.includes(activated.memberId)?current:[...current,activated.memberId]); },
+    ...teamActions,
     moderate(reportId, action, reason) { const report=moderationRepository.list().find(item=>item.id===reportId); const result=moderationRepository.decide(reportId, principal, action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); if(action==="remove"&&report){memberProfiles.hideContent(report.targetId);} if(report) void notifications.add({id:crypto.randomUUID(),memberId:report.reporterId,kind:"system",title:"تمت مراجعة بلاغك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); if(report?.authorId&&action!=="dismiss")void notifications.add({id:crypto.randomUUID(),memberId:report.authorId,kind:"system",title:action==="remove"?"تمت إزالة محتوى بعد مراجعته":"تمت مراجعة محتواك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); },
     submitReport(targetId, authorId, reason) {
       const reporter = principal;
@@ -105,14 +118,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, principal, decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     publishApprovedGuide() { const published=publishGuide(guide, principal); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
     retirePublishedGuide() { setGuide(retireGuide(guide, principal)); },
-    submit(evidence) { if (!principal.authenticated || principal.verified === false) throw new Error("verified_member_required"); if (activeApplication.applicantId !== principal.memberId) throw new Error("application_owner_required"); const updated=submitApplication({ ...activeApplication, evidence }); if(updated.id==="demo-application")setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
-    decide(decision, reason) { const updated=decideApplication(activeApplication, principal, decision, reason); if(updated.id==="demo-application")setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); void notifications.add({id:crypto.randomUUID(),memberId:activeApplication.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
-    reviewApplication(id, decision, reason) { const target=applications.find(item=>item.id===id); if(!target)throw new Error("application_not_found"); const updated=decideApplication(target,principal,decision,reason); setApplications(current=>current.map(item=>item.id===id?updated:item)); void notifications.add({id:crypto.randomUUID(),memberId:target.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
-    addReviewerNote(id, body) { const target=applications.find(item=>item.id===id); if(!target)throw new Error("application_not_found"); const updated=addApplicationReviewerNote(target,principal,body,crypto.randomUUID(),new Date().toISOString()); setApplications(current=>current.map(item=>item.id===id?updated:item)); },
-    resubmit(evidence) { const updated=reviseApplication(activeApplication, principal, evidence); if(updated.id==="demo-application")setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
-    withdraw() { const updated=withdrawApplication(activeApplication, principal); if(updated.id==="demo-application")setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
-    changeMembership(action, reason) { const result=changeTeamMembership(membership,principal,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث حالة عضوية فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
-    changeTeamCapability(capability, action, reason) { const result=changeTeamCapability(membership,principal,capability,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث صلاحيات فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
   }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
