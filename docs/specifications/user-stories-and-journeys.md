@@ -397,8 +397,8 @@ As a member, I want to place an order and track its actual status.
 
 **US-J01 — Receive and manage notifications**  
 As a member, I want relevant updates for replies, accepted answers, follows, guide updates, application decisions, and orders.
-- Notification list distinguishes read/unread; mark-read and mark-all-read persist.
-- Empty state and unavailable delivery channels are explicit.
+- Header notification popover shows an unread badge, All/Unread filters, persistent mark-read and mark-all-read, and navigates to the relevant destination when an item is opened.
+- Empty state, skeleton loading, retryable errors, and unavailable delivery channels are explicit. In-app is the only configured channel; `/notifications` is a legacy redirect, not a separate page.
 - Tests: event-to-notification mapping, read state, member isolation.
 
 **US-J02 — Manage preferences**  
