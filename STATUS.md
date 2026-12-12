@@ -135,3 +135,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Profile settings orchestration (profile/preferences/privacy loading and updates, sign-out, local account-data closure) now lives in `use-profile-settings`.
 - Store catalogue loading, quote/order state, and quote/payment/fulfillment transitions now live in `use-store-workflow`. StorePage is now primarily a screen composition/presentation layer.
 - A fresh source scan still found no aggregate workflow hook imports or direct browser storage API calls in the 14 feature UI TSX files. This is a source scan only, not a build/typecheck.
+
+
+- Further reduced the demo composition root: Team application/membership state, Guide governance state, and Moderation state/hydration now live in separate demo hooks. Feature context types, providers, and consumer hooks were moved into `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on assembling repositories, scenario/principal, application services, and providers.
