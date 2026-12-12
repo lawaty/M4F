@@ -27,7 +27,6 @@ export function CoachingPage(){
  const [requests,setRequests]=useState<CoachingRequest[]>([]);
  const [requestsLoaded,setRequestsLoaded]=useState(false);
  const [message,setMessage]=useState("");
- const [canManage,setCanManage]=useState(false);
  const manager=can(principal,"coaching:manage");
 
  useEffect(()=>{let live=true;coaching.offerings().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[coaching]);
