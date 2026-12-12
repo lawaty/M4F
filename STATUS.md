@@ -141,3 +141,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Identity authentication and account settings persistence now have feature-owned browser repositories: registration/verification/password-reset/session/return-path state, profile/privacy, and account closure. Notification preferences and appearance settings have separate repositories; the workspace shell consumes appearance preferences rather than storage keys.
 - The 14 feature UI TSX files now have no direct browser storage API calls, no injected BrowserStorage key reads/writes, and no aggregate workflow hook imports in the latest source scan. This does not establish that every non-UI hook has been scanned or that the app compiles.
+
+
+- Community composition was decomposed further: feed composer and media upload are in `use-community-composer`; feed edit/delete/comment/like/save/follow/share actions are in `use-community-feed-actions`; post-card rendering is in `community-post-card`; post-detail Q&A/analysis/comment/report actions are in `use-social-post-detail-actions`. Page components now coordinate feature hooks and presentation components rather than containing those workflows.
