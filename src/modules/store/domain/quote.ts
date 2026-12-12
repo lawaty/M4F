@@ -18,7 +18,7 @@ export type StoreQuote = {
 
 export function createStoreQuoteRequest(input: { id: string; memberId: string; productId: string; recipient: StoreRecipient; quantity: number; createdAt: string }, principal: Principal): StoreQuote {
   if (!principal.authenticated || principal.verified === false || principal.memberId !== input.memberId) throw new Error("verified_member_required");
-  if (!input.productId || !/^\\d+$/.test(input.recipient?.playerId.trim()||"") || !/^\\d+$/.test(input.recipient?.serverId.trim()||"") || !Number.isInteger(input.quantity) || input.quantity < 1) throw new Error("invalid_quote_request");
+  if (!input.productId || !/^\d+$/.test(input.recipient?.playerId.trim()||"") || !/^\d+$/.test(input.recipient?.serverId.trim()||"") || !Number.isInteger(input.quantity) || input.quantity < 1) throw new Error("invalid_quote_request");
   return { ...input, status: "requested", unitPrice: null, currency: null };
 }
 
@@ -27,7 +27,7 @@ export function updateStoreRecipient(quote: StoreQuote, member: Principal, recip
   if (quote.status !== "requested") throw new Error("recipient_locked_after_quote");
   const playerId = recipient.playerId.trim();
   const serverId = recipient.serverId.trim();
-  if (!/^\\d+$/.test(playerId) || !/^\\d+$/.test(serverId)) throw new Error("invalid_quote_recipient");
+  if (!/^\d+$/.test(playerId) || !/^\d+$/.test(serverId)) throw new Error("invalid_quote_recipient");
   return { ...quote, recipient: { playerId, serverId } };
 }
 
