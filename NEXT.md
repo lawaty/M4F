@@ -73,3 +73,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 
 - Team governance mutations now live in `use-team-governance-actions`, covering roster membership/capability changes, adding members, and human-reviewed reputation decisions/reversals. Contribution-path loading/retry is handled by `use-team-contribution-paths`.
+
+- Extracted the published `GuideLibrary` and the Team `TeamRosterPanel` as presentation components. Both receive data and callbacks; workflow rules remain in feature hooks/domain policies.
