@@ -1,1 +1,2 @@
-import {VerifyPage} from "@/modules/identity/ui/auth-pages";\nexport default function Page(){return <VerifyPage/>;}\n
+import {VerifyPage} from "@/modules/identity/ui/auth-pages";
+export default function Page(){return <VerifyPage/>;}
