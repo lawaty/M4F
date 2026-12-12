@@ -5,6 +5,7 @@ import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import Link from "next/link";
 import { createSocialPost } from "../domain/social-post";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
+import type { SocialPost } from "../domain/social-post";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
 const intentLabels:Record<CommunityIntent,string>={general:"مشاركة",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
@@ -12,6 +13,11 @@ const contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide
 const intents:CommunityIntent[]=["general","question","discussion","analysis_request","analysis_share"];
 type FeedMode="for-you"|"following"|"latest";
 const mediaKey="m4f:community:posts:v2";
+function toFeedItem(post:SocialPost):CommunityFeedItem{
+ const contentType:CommunityContentType=post.category==="guide_tip"?"guide":post.category;
+ const media=post.media[0];
+ return {id:post.id,intent:post.intent,contentType,title:post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:post.authorId==="demo-member"?"Lawaty":post.authorId,handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
+}
 const commentsKey="m4f:community:comments:v1";
 export function CommunityPage(){
  const {community}=useM4FData();
@@ -36,7 +42,7 @@ export function CommunityPage(){
  const [comments,setComments]=useState<Record<string,string[]>>({});
  const [failedMedia,setFailedMedia]=useState<string[]>([]);
  const [ready,setReady]=useState(false);
- useEffect(()=>{let live=true;community.feed().then(data=>{if(!live)return;try{const stored=localStorage.getItem(mediaKey);const own=stored?JSON.parse(stored) as CommunityFeedItem[]:[];setItems([...own,...data]);}catch{setItems(data);}setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community]);
+ useEffect(()=>{let live=true;Promise.all([community.feed(),socialPosts.list()]).then(([data,repositoryPosts])=>{if(!live)return;try{const stored=localStorage.getItem(mediaKey);const own=stored?JSON.parse(stored) as CommunityFeedItem[]:repositoryPosts.map(toFeedItem);setItems([...own,...data]);}catch{setItems([...repositoryPosts.map(toFeedItem),...data]);}setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community,socialPosts]);
  useEffect(()=>{if(ready){localStorage.setItem(mediaKey,JSON.stringify(items.filter(item=>item.id.startsWith("demo:"))));localStorage.setItem("m4f:community:likes:v1",JSON.stringify(liked));localStorage.setItem("m4f:community:saved:v1",JSON.stringify(saved));localStorage.setItem("m4f:community:following:v1",JSON.stringify(following));localStorage.setItem(commentsKey,JSON.stringify(comments));}},[items,ready,liked,saved,following,comments]);
  useEffect(()=>{try{setLiked(JSON.parse(localStorage.getItem("m4f:community:likes:v1")||"[]"));setSaved(JSON.parse(localStorage.getItem("m4f:community:saved:v1")||"[]"));setFollowing(JSON.parse(localStorage.getItem("m4f:community:following:v1")||"[]"));setComments(JSON.parse(localStorage.getItem(commentsKey)||"{}"));}catch{}},[]);
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));return result;},[filter,items,feedMode,following]);
