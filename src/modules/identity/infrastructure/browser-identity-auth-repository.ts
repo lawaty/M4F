@@ -80,7 +80,7 @@ export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
   }
 
   onboardingComplete(): boolean {
-    return this.storage.get("m4f:onboarding-complete") === "true";
+    return Boolean(this.storage.get("m4f:onboarding-complete"));
   }
 
   savePasswordReset(challenge: PasswordResetChallenge): void {
