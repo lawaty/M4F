@@ -10,7 +10,6 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import {
   canViewProfile,
-  defaultProfilePrivacy,
   publicProfileFields,
 } from "../domain/profile-privacy";
 
@@ -53,7 +52,7 @@ export function usePublicMemberProfile(memberId: string) {
         const publicData = memberProfiles.publicProfile(memberId);
         const privacy = memberProfiles.privacy(
           memberId,
-          publicData?.privacy ?? defaultProfilePrivacy,
+          publicData?.privacy ?? null,
         );
 
         if (canViewProfile(privacy, principal.memberId, memberId)) {
