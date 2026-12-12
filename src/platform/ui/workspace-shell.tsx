@@ -3,7 +3,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {NotificationsPopover} from "@/modules/notifications/ui/notifications-popover";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import {useIdentityWorkflows} from "@/platform/demo/demo-workflows";
 import { useM4FData } from "@/platform/data/provider-context";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 const navigation=[{href:"/",label:"المجتمع",icon:"◈"},{href:"/explore",label:"اكتشف",icon:"⌕"},{href:"/saved",label:"المحفوظات",icon:"☆"},{href:"/guides",label:"الأدلة الرسمية",icon:"▤"},{href:"/benefits",label:"مزاياك وتقدمك",icon:"✳"},{href:"/coaching",label:"التدريب",icon:"◎"},{href:"/store",label:"المتجر",icon:"▣"},{href:"/team",label:"فريق M4F",icon:"✦"}];
@@ -11,7 +11,7 @@ type Theme="light"|"dark"|"system";
 function resolveTheme(theme:Theme){if(theme!=="system")return theme;return window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}
 export function WorkspaceShell({children}:{children:ReactNode}){
  const pathname=usePathname();
- const {principal}=useDemoWorkflows();
+ const {principal}=useIdentityWorkflows();
  const { appearance } = useM4FData();
  const [theme,setTheme]=useState<Theme>("dark");
  const [accent,setAccent]=useState("lime");
