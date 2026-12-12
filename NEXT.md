@@ -90,3 +90,11 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Completed the final stale aggregate-context migrations found during the route/hook source review: the shared shell and onboarding now use Identity context, and Coaching now receives its request repository through the scoped Coaching context. The discovered `useDemoWorkflows` consumers were removed from these paths.
 - All demo read providers and workflow repositories now share the same `demoBrowserStorage` instance; display-name lookup uses that same injected adapter. The community composer was updated to the storage-first helper contract.
+
+
+## 2026-12-13 — focused presentation decomposition
+
+- Extracted the published-guide reader into `GuideReaderDialog`. It owns dialog semantics, Escape handling, keyboard focus trapping, and the reader presentation; the Guides page owns selected-guide state and restores focus to the invoking control after close.
+- Extracted the team application reviewer queue into `TeamApplicationReviewQueue`. It owns reviewer-only queue presentation, internal-note editing, application history display, and review action controls; the Team page supplies capability-gated visibility and action callbacks.
+- These are presentation-boundary changes only. They preserve existing domain/application workflows and browser-local demo semantics.
+- No build, lint, typecheck, tests, CI, or browser verification was run. Product-owner local verification remains pending.
