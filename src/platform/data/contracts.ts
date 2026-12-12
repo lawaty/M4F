@@ -1,3 +1,4 @@
+import type { IdentityAuthRepository } from "@/modules/identity/application/identity-auth-repository";
 import type { ProfileSettingsRepository } from "@/modules/identity/application/profile-settings-repository";
 import type { NotificationPreferencesRepository } from "@/modules/notifications/application/notification-preferences-repository";
 import type { AppearancePreferencesRepository } from "@/platform/preferences/appearance-preferences";
@@ -23,4 +24,4 @@ export interface BenefitsDataProvider { summary():Promise<BenefitSummary[]> }
 export interface CoachingDataProvider { offerings():Promise<CoachingOffering[]> }
 export interface StoreDataProvider { catalogue():Promise<StoreProduct[]> }
 export interface TeamDataProvider { contributionPaths():Promise<TeamPath[]> }
-export type M4FDataProviders = { storage: BrowserStorage; profileSettings: ProfileSettingsRepository; notificationPreferences: NotificationPreferencesRepository; appearance: AppearancePreferencesRepository; identity:IdentityDataProvider; community:CommunityDataProvider; guides:GuidesDataProvider; benefits:BenefitsDataProvider; coaching:CoachingDataProvider; store:StoreDataProvider; team:TeamDataProvider };
+export type M4FDataProviders = { storage: BrowserStorage; profileSettings: ProfileSettingsRepository; notificationPreferences: NotificationPreferencesRepository; appearance: AppearancePreferencesRepository; auth: IdentityAuthRepository; identity:IdentityDataProvider; community:CommunityDataProvider; guides:GuidesDataProvider; benefits:BenefitsDataProvider; coaching:CoachingDataProvider; store:StoreDataProvider; team:TeamDataProvider };
