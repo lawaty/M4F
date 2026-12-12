@@ -1,5 +1,6 @@
 import type { NotificationRepository } from "../application/notification-repository";
 import type { M4FNotification } from "../domain/notification";
+import { normalizeNotificationPreferences } from "../domain/preferences";
 const seed: M4FNotification[] = [
  {id:"n1",memberId:"demo-member",kind:"reply",title:"رد جديد على نقاشك",body:"Omar أضاف تعليقاً على مشاركتك.",createdAt:new Date(Date.now()-12*60*1000).toISOString(),readAt:null},
  {id:"n2",memberId:"demo-member",kind:"guide_update",title:"دليل جديد متاح",body:"تم نشر دليل جديد في مكتبة M4F.",createdAt:new Date(Date.now()-60*60*1000).toISOString(),readAt:null},
@@ -20,6 +21,9 @@ export class DemoNotificationRepository implements NotificationRepository {
   if(typeof window!=="undefined"){for(const memberId of memberIds){localStorage.setItem(storageKey(memberId),JSON.stringify(items.filter(item=>item.memberId===memberId)));}window.dispatchEvent(new Event("m4f:notifications-changed"));}
  }
  async add(notification:M4FNotification):Promise<void> {
+  if(typeof window!=="undefined"){
+   try{const raw=localStorage.getItem(`m4f:notification-preferences:${notification.memberId}:v1`);const preferences=normalizeNotificationPreferences(raw?JSON.parse(raw):null);if(!preferences[notification.kind])return;}catch{/* malformed preferences fall back to enabled */}
+  }
   const current=await this.list(notification.memberId);
   if(current.some(item=>item.id===notification.id))throw new Error("duplicate_notification_id");
   const next=[notification,...current];
