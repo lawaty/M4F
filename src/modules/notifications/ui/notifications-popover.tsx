@@ -67,7 +67,7 @@ export function NotificationsPopover(){
  function markOne(id:string){void persist(items.map(item=>item.id===id?markNotificationRead(item,new Date().toISOString()):item));}
  function markAll(){void persist(markAllNotificationsRead(items,new Date().toISOString()));}
  return <div className="notifications-popover" ref={root}>
-  <button type="button" ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+  <button ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    ♧{unread>0&&<span className="notifications-count">{unread>99?"99+":unread}</span>}
   </button>
   {open&&<section ref={panel} className="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
