@@ -37,7 +37,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [onboarding] = useState(() => new DemoOnboardingRepository());
   const [socialPosts] = useState(() => new DemoSocialPostRepository());
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts,\n    moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
+    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts,
+    moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
     submitGuideDraft(title, body) { setGuide(current => submitGuide({ ...current, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { setGuide(current => reviewGuide(current, scenarios[scenario], decision, reason)); },
     publishApprovedGuide() { setGuide(current => publishGuide(current, scenarios[scenario])); },
