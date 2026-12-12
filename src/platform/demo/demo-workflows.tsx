@@ -114,8 +114,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     decide(decision, reason) { const updated=decideApplication(application, principal, decision, reason); setApplication(updated); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     resubmit(evidence) { setApplication(reviseApplication(application, principal, evidence)); },
     withdraw() { setApplication(withdrawApplication(application, principal)); },
-    changeMembership(action, reason) { const result=changeTeamMembership(membership,principal,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]); },
-    changeTeamCapability(capability, action, reason) { const result=changeTeamCapability(membership,principal,capability,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]); },
+    changeMembership(action, reason) { const result=changeTeamMembership(membership,principal,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث حالة عضوية فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
+    changeTeamCapability(capability, action, reason) { const result=changeTeamCapability(membership,principal,capability,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث صلاحيات فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
   }), [scenario, principal, application, guide, reports, moderationDecisions, membership, membershipAudits, moderationRepository, onboarding, socialPosts, topics, notifications]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
