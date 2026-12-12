@@ -1,6 +1,6 @@
 import type { BrowserStorage } from "@/platform/data/storage";
 
-export function readDemoDisplayName(memberId: string, fallback = memberId, storage: BrowserStorage): string {
+export function readDemoDisplayName(memberId: string, storage: BrowserStorage, fallback = memberId): string {
   try {
     const publicProfile = storage.get(`m4f:public-profile:${memberId}:v1`);
     if (publicProfile) {
