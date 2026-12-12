@@ -6,6 +6,9 @@ describe("manual reputation decisions [US-H04]", () => {
   it("rejects unauthorized reviewers", () => expect(() => issueReputationPenalty({ memberId: "member", reviewer: { ...reviewer, capabilities: [] }, evidence: ["report"], reason: "confirmed", id: "d", createdAt: "now" })).toThrow("permission_denied"));
   it("records reviewer and supports audited reversal", () => {
     const decision = issueReputationPenalty({ memberId: "member", reviewer, evidence: ["reviewed report"], reason: "Confirmed repeated abuse", id: "d", createdAt: "now" });
-    expect(reverseReputationPenalty(decision, reviewer, "later").reversedAt).toBe("later");
+    const reversed = reverseReputationPenalty(decision, reviewer, "later", "Appeal accepted after review");
+    expect(reversed).toMatchObject({ reversedAt: "later", reversedBy: "reviewer", reversalReason: "Appeal accepted after review" });
+    expect(() => reverseReputationPenalty(decision, reviewer, "later", " ")).toThrow("reversal_reason_required");
+    expect(() => reverseReputationPenalty(reversed, reviewer, "again", "reason")).toThrow("already_reversed");
   });
 });
