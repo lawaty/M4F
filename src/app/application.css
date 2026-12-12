@@ -540,8 +540,8 @@
 .workspace-card .workspace-subsection h3{margin:0 0 12px;}
 
 
-.workspace-skip-link{position:fixed;z-index:1000;top:12px;inset-inline-start:12px;padding:10px 16px;border-radius:10px;background:var(--surface);color:var(--text);border:2px solid var(--accent);transform:translateY(-160%);transition:transform .18s ease}
-.workspace-skip-link:focus{transform:translateY(0);outline:3px solid var(--accent);outline-offset:3px}
+.workspace-skip-link{position:fixed;z-index:1000;top:12px;inset-inline-start:12px;padding:10px 16px;border-radius:10px;background:var(--panel);color:var(--text);border:2px solid var(--lime);transform:translateY(-160%);transition:transform .18s ease}
+.workspace-skip-link:focus{transform:translateY(0);outline:3px solid var(--lime);outline-offset:3px}
 .workspace-primary-navigation{display:grid;gap:6px}
 .workspace-main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.workspace-skip-link{transition:none}}
