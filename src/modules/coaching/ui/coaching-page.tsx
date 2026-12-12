@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
+import {useCoachingWorkflows, type DemoScenario} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import type { CoachingRequest } from "../domain/coaching-request";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
@@ -17,7 +17,7 @@ const scenarioLabels:Record<DemoScenario,string>={
 const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي",declined:"مرفوض"};
 
 export function CoachingPage(){
- const {scenario,principal,selectScenario,notifications}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications}=useCoachingWorkflows();
  const { offerings: items, benefitItems, benefitError, offeringsError: loadError, retryOfferings, requests, setRequests, requestsLoaded, requestPersistenceError } = useCoachingData();
  const [open,setOpen]=useState(false);
  const [goal,setGoal]=useState("");
