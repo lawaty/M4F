@@ -5,11 +5,11 @@ Current branch: `main`. The product owner will run and verify the source locally
 ## Remaining product work
 
 1. **Language parity:** implement a real Arabic/English locale switch, route-preserving direction changes, and complete English copy across the shared shell and feature journeys. A language selector without translated screens is not completion.
-2. **Multi-guide authoring:** replace the single shared demo draft with a multi-record authoring workspace. Support creating and selecting drafts, per-guide revisions, review history, approval, publishing, retirement, and author/reviewer/publisher permission boundaries.
+2. **Guide governance polish:** add dedicated author/reviewer/publisher UI journey tests and improve multi-guide draft conflict/recovery behavior. The local authoring workspace now supports multiple drafts, revisions, review, publication, and retirement.
 3. **Team applications:** replace the single seeded application with a multi-applicant review queue and per-applicant detail/history, while keeping applicant-only evidence and reviewer-only notes private.
 4. **Identity and settings:** complete account settings and preference journeys, improve session/destination continuity, and make the demo boundaries explicit. Do not imply that browser-local identity is secure authentication.
 5. **Community completeness:** add edit/delete ownership journeys for posts/comments, stronger member/topic discovery, and a clearer media composition/upload lifecycle with honest unsupported states.
-6. **Coaching and Store:** continue from the new detail views toward provider/manager workspaces, scheduling/recipient details, and order history. Do not invent prices, availability, benefits, or payment/shipping outcomes.
+6. **Coaching and Store:** continue from the new detail views toward richer provider/manager workspaces and optional recipient correction flows. Do not invent prices, availability, benefits, or payment/shipping outcomes.
 7. **UI states and accessibility:** ensure all feature screens have useful loading, empty, error/retry, permission-denied, and success states; improve keyboard, focus, screen-reader, and small-screen behavior.
 
 ## Product decisions and non-production boundaries
