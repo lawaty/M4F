@@ -27,7 +27,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 ## Remaining architecture work
 
 1. Finish splitting the large inline composer/feed/detail markup into smaller presentation components. Most Community loading, persistence, and action orchestration is now in focused hooks; keep domain transitions in domain/application modules.
-2. Decompose the remaining large Guide and Team governance views into focused presentation components. Guide workspace state, authoring transitions, and guide-request lifecycle orchestration now live in dedicated hooks; the screen still owns substantial view markup. Team persistence is extracted, but its governance view and action composition still need focused components/hooks.
+2. Decompose the remaining large Guide and Team governance views into focused presentation components. Guide workspace state, authoring transitions, and guide-request lifecycle orchestration now live in dedicated hooks; the screen still owns substantial view markup. Team contribution-path loading, roster/reputation persistence, and roster/reputation actions are now extracted, but the governance view and applicant/reviewer journeys still need focused presentation components.
 3. Continue simplifying the demo composition root's action-service wiring where it improves clarity. Feature state and context contracts are already split; do not reintroduce a universal context.
 4. Audit non-UI hooks and platform composition for remaining storage-key ownership. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
 5. Review architecture boundaries and formatting locally when requested. No source change in this pass is build-verified.
@@ -70,3 +70,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Guide request loading, duplicate prevention, submission, review, completion, cancellation, persistence, and notification side effects now live in `use-guide-request-workflow`.
 - GuidesPage now composes these hooks and renders the workflow. Its large inline authoring, request, and library markup remains a presentation-decomposition task.
 - No build, lint, typecheck, tests, CI, or browser verification was run.
+
+
+- Team governance mutations now live in `use-team-governance-actions`, covering roster membership/capability changes, adding members, and human-reviewed reputation decisions/reversals. Contribution-path loading/retry is handled by `use-team-contribution-paths`.
