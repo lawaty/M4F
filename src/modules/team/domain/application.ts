@@ -1,4 +1,4 @@
-import { requireCapability, type Principal } from "./capabilities";
+import { can, requireCapability, type Principal } from "./capabilities";
 export type ApplicationStatus = "draft" | "pending" | "more_information" | "approved" | "rejected" | "withdrawn";
 export type TeamApplication = { id: string; applicantId: string; evidence: string[]; status: ApplicationStatus; decisionReason?: string; reviewedBy?: string };
 export type ApplicationDecision = "approve" | "reject" | "request_information";
@@ -12,4 +12,8 @@ export function decideApplication(application: TeamApplication, principal: Princ
   if (application.status !== "pending" || !reason.trim()) throw new Error("invalid_application_decision");
   const status: ApplicationStatus = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "more_information";
   return { ...application, status, decisionReason: reason.trim(), reviewedBy: principal.memberId };
+}
+
+export function canViewTeamApplication(application: TeamApplication, principal: Principal): boolean {
+  return principal.authenticated && (principal.memberId === application.applicantId || can(principal, "application:review"));
 }
