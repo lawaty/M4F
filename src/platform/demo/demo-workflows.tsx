@@ -8,7 +8,7 @@ import { DemoSocialPostRepository } from "@/modules/community/infrastructure/dem
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import { publishGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
-import { createReport, decideReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
+import { createReport, decideReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
 import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
@@ -49,9 +49,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
     submitReport(targetId, authorId, reason) {
       const reporter = scenarios[scenario];
-      if (!reporter.authenticated || reporter.verified === false) throw new Error("verified_member_required");
-      if (reporter.memberId === authorId) throw new Error("cannot_report_own_content");
-      setReport(createReport({ id: crypto.randomUUID(), reporterId: reporter.memberId, targetId, reason }));
+      setReport(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
       setModerationDecision(null);
     },
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
