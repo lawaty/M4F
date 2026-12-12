@@ -1,64 +1,209 @@
 "use client";
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { applicantApplicationView, type TeamApplication } from "@/modules/team/domain/application";
-import { can, type Principal, type TeamCapability } from "@/modules/team/domain/capabilities";
-import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/membership";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
-import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-import type { Guide } from "@/modules/knowledge/domain/guide";
-import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
-import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
-import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
-import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
-import type { StoreRepository } from "@/modules/store/application/store-repository";
-import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
-export { type DemoScenario } from "./demo-scenarios";
-import { createDemoRepositories } from "./demo-repositories";
-import { demoScenarios, type DemoScenario } from "./demo-scenarios";
-import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
-import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
-import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
-import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
+import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
+import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
+import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
+import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
+import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
+import type { Guide } from "@/modules/knowledge/domain/guide";
+import type { StoreRepository } from "@/modules/store/application/store-repository";
+import {
+  applicantApplicationView,
+  type TeamApplication,
+} from "@/modules/team/domain/application";
+import {
+  can,
+  type Principal,
+  type TeamCapability,
+} from "@/modules/team/domain/capabilities";
+import type {
+  MembershipAudit,
+  TeamMembership,
+} from "@/modules/team/domain/membership";
+import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
-type WorkflowContextValue = {
-  scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
-  decide(decision: "approve" | "reject" | "request_information", reason: string): void;
-  changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
-  changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
+import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
+
+import { createDemoRepositories } from "./demo-repositories";
+import { demoScenarios, type DemoScenario } from "./demo-scenarios";
+import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
+import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
+import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
+
+export { type DemoScenario } from "./demo-scenarios";
+
+interface WorkflowContextValue {
+  scenario: DemoScenario;
+  principal: Principal;
+  selectScenario(value: DemoScenario): void;
+
+  application: TeamApplication;
+  applications: TeamApplication[];
+  submit(evidence: string[]): void;
+  decide(
+    decision: "approve" | "reject" | "request_information",
+    reason: string,
+  ): void;
+  reviewApplication(
+    id: string,
+    decision: "approve" | "reject" | "request_information",
+    reason: string,
+  ): void;
+  addReviewerNote(id: string, body: string): void;
   resubmit(evidence: string[]): void;
   withdraw(): void;
+
+  membership: TeamMembership;
+  membershipAudits: MembershipAudit[];
+  teamOnboardedMemberIds: string[];
+  completeTeamOnboarding(acceptedCodeOfConduct: boolean): void;
+  changeMembership(
+    action: "suspend" | "reinstate" | "revoke",
+    reason: string,
+  ): void;
+  changeTeamCapability(
+    capability: TeamCapability,
+    action: "grant_capability" | "revoke_capability",
+    reason: string,
+  ): void;
+
+  guide: Guide;
+  saveGuideDraft(title: string, body: string): void;
+  submitGuideDraft(title: string, body: string): void;
+  reviewGuideDraft(
+    decision: "approve" | "request_changes",
+    reason: string,
+  ): void;
+  publishApprovedGuide(): void;
+  retirePublishedGuide(): void;
+
+  reports: ContentReport[];
+  moderationDecisions: ModerationDecision[];
+  moderate(
+    reportId: string,
+    action: "dismiss" | "remove" | "warn",
+    reason: string,
+  ): void;
   submitReport(targetId: string, authorId: string, reason: string): void;
-};
+
+  onboarding: OnboardingRepository;
+  socialPosts: SocialPostRepository;
+  topics: TopicRepository;
+  notifications: NotificationRepository;
+  guideRequests: GuideRequestRepository;
+  coachingRequests: CoachingRequestRepository;
+  storeRepository: StoreRepository;
+  memberProfiles: MemberProfileRepository;
+}
+
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
+
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
   const [hydrated, setHydrated] = useState(false);
   const [repositories] = useState(() => createDemoRepositories());
-  useEffect(() => { const sync = () => setScenario(repositories.session.hasActiveSession() ? "member" : "visitor"); sync(); window.addEventListener("m4f:session-changed", sync); return () => window.removeEventListener("m4f:session-changed", sync); }, [repositories.session]);
-  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
+
+  const [application, setApplication] = useState<TeamApplication>({
+    id: "demo-application",
+    applicantId: "demo-member",
+    evidence: [],
+    status: "draft",
+  });
   const [applications, setApplications] = useState<TeamApplication[]>([
-    { id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" },
-    { id: "demo-application-2", applicantId: "demo-applicant-02", evidence: ["تحليل مباراة Ranked مع شرح القرارات", "مساهمات في نقاشات الـ Macro"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-02", createdAt: "2026-12-08T12:00:00.000Z" }] },
-    { id: "demo-application-3", applicantId: "demo-applicant-03", evidence: ["مجموعة أدلة تعليمية", "مراجعات لمحتوى لاعبين جدد"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-03", createdAt: "2026-12-10T09:30:00.000Z" }] },
+    {
+      id: "demo-application",
+      applicantId: "demo-member",
+      evidence: [],
+      status: "draft",
+    },
+    {
+      id: "demo-application-2",
+      applicantId: "demo-applicant-02",
+      evidence: [
+        "تحليل مباراة Ranked مع شرح القرارات",
+        "مساهمات في نقاشات الـ Macro",
+      ],
+      status: "pending",
+      history: [{
+        action: "submitted",
+        actorId: "demo-applicant-02",
+        createdAt: "2026-12-08T12:00:00.000Z",
+      }],
+    },
+    {
+      id: "demo-application-3",
+      applicantId: "demo-applicant-03",
+      evidence: [
+        "مجموعة أدلة تعليمية",
+        "مراجعات لمحتوى لاعبين جدد",
+      ],
+      status: "pending",
+      history: [{
+        action: "submitted",
+        actorId: "demo-applicant-03",
+        createdAt: "2026-12-10T09:30:00.000Z",
+      }],
+    },
   ]);
-  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-expert", title: "", body: "", status: "draft", revision: 0 });
-  const moderationRepository = repositories.moderation;
-  const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
-  const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(() => moderationRepository.listDecisions());
-  const [membership, setMembership] = useState<TeamMembership>({ memberId: "demo-expert", status: "active", capabilities: ["guide:author"], contributionHistoryRetained: true });
+  const [guide, setGuide] = useState<Guide>({
+    id: "demo-guide",
+    authorId: "demo-expert",
+    title: "",
+    body: "",
+    status: "draft",
+    revision: 0,
+  });
+  const [membership, setMembership] = useState<TeamMembership>({
+    memberId: "demo-expert",
+    status: "active",
+    capabilities: ["guide:author"],
+    contributionHistoryRetained: true,
+  });
   const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);
   const [teamOnboardedMemberIds, setTeamOnboardedMemberIds] = useState<string[]>([]);
-  const onboarding = repositories.onboarding;
-  const socialPosts = repositories.socialPosts;
-  const topics = repositories.topics;
-  const notifications = repositories.notifications;
-  const guideRequests = repositories.guideRequests;
-  const coachingRequests = repositories.coachingRequests;
-  const storeRepository = repositories.storeRepository;
-  const memberProfiles = repositories.memberProfiles;
+
+  const moderationRepository = repositories.moderation;
+  const [reports, setReports] = useState<ContentReport[]>(() =>
+    moderationRepository.list(),
+  );
+  const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(
+    () => moderationRepository.listDecisions(),
+  );
+
+  const {
+    onboarding,
+    socialPosts,
+    topics,
+    notifications,
+    guideRequests,
+    coachingRequests,
+    storeRepository,
+    memberProfiles,
+  } = repositories;
+
+  useEffect(() => {
+    const syncScenario = () => {
+      setScenario(
+        repositories.session.hasActiveSession() ? "member" : "visitor",
+      );
+    };
+
+    syncScenario();
+    window.addEventListener("m4f:session-changed", syncScenario);
+    return () => window.removeEventListener("m4f:session-changed", syncScenario);
+  }, [repositories.session]);
 
   useTeamWorkflowPersistence(repositories.teamWorkflows, {
     hydrated,
@@ -88,64 +233,154 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     setModerationDecisions,
     hydrated,
   );
+
   useEffect(() => {
     setHydrated(true);
-  }, [setHydrated]);
-  const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
-  const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
-  const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
-  const teamActions = useMemo(() => createTeamWorkflowActions({
-    principal,
-    activeApplication,
-    applications,
-    setApplication,
-    setApplications,
-    membership,
-    setMembership,
-    setMembershipAudits,
-    setTeamOnboardedMemberIds,
-    notifications,
-  }), [
-    principal,
-    activeApplication,
-    applications,
-    membership,
-    notifications,
-    setApplication,
-    setApplications,
-    setMembership,
-    setMembershipAudits,
-    setTeamOnboardedMemberIds,
-  ]);
+  }, []);
+
+  const principal = useMemo<Principal>(() => {
+    const base = demoScenarios[scenario];
+
+    if (base.memberId === membership.memberId) {
+      if (!hydrated) {
+        return { ...base, teamMember: false, capabilities: [] };
+      }
+
+      return membership.status === "active"
+        ? {
+            ...base,
+            teamMember: true,
+            capabilities: membership.capabilities,
+          }
+        : { ...base, teamMember: false, capabilities: [] };
+    }
+
+    if (teamOnboardedMemberIds.includes(base.memberId)) {
+      return { ...base, teamMember: true, capabilities: [] };
+    }
+
+    return base;
+  }, [scenario, membership, hydrated, teamOnboardedMemberIds]);
+
+  const activeApplication =
+    applications.find((item) => item.applicantId === principal.memberId) ||
+    application;
+  const visibleApplications = can(principal, "application:review")
+    ? applications
+    : applications
+        .filter((item) => item.applicantId === principal.memberId)
+        .map(applicantApplicationView);
+
+  const teamActions = useMemo(
+    () => createTeamWorkflowActions({
+      principal,
+      activeApplication,
+      applications,
+      setApplication,
+      setApplications,
+      membership,
+      setMembership,
+      setMembershipAudits,
+      setTeamOnboardedMemberIds,
+      notifications,
+    }),
+    [
+      principal,
+      activeApplication,
+      applications,
+      membership,
+      notifications,
+      setApplication,
+      setApplications,
+      setMembership,
+      setMembershipAudits,
+      setTeamOnboardedMemberIds,
+    ],
+  );
   const guideActions = useMemo(
     () => createGuideWorkflowActions(principal, guide, setGuide, notifications),
     [principal, guide, notifications, setGuide],
   );
-  const moderationActions = useMemo(() => createModerationWorkflowActions({
-    principal,
-    repository: moderationRepository,
-    memberProfiles,
-    notifications,
-    setReports,
-    setDecisions: setModerationDecisions,
-  }), [
-    principal,
-    moderationRepository,
-    memberProfiles,
-    notifications,
-    setReports,
-    setModerationDecisions,
-  ]);
+  const moderationActions = useMemo(
+    () => createModerationWorkflowActions({
+      principal,
+      repository: moderationRepository,
+      memberProfiles,
+      notifications,
+      setReports,
+      setDecisions: setModerationDecisions,
+    }),
+    [
+      principal,
+      moderationRepository,
+      memberProfiles,
+      notifications,
+      setReports,
+      setModerationDecisions,
+    ],
+  );
+
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles,
+    scenario,
+    principal,
+    selectScenario: setScenario,
+    application: can(principal, "application:review")
+      ? activeApplication
+      : applicantApplicationView(activeApplication),
+    applications: visibleApplications,
+    membership,
+    membershipAudits,
+    teamOnboardedMemberIds,
+    guide,
+    reports,
+    moderationDecisions,
+    onboarding,
+    socialPosts,
+    topics,
+    notifications,
+    guideRequests,
+    coachingRequests,
+    storeRepository,
+    memberProfiles,
     ...teamActions,
-    ...moderationActions,
     ...guideActions,
-  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles, teamActions, guideActions, moderationActions]);
-  return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
+    ...moderationActions,
+  }), [
+    scenario,
+    principal,
+    activeApplication,
+    visibleApplications,
+    application,
+    membership,
+    membershipAudits,
+    teamOnboardedMemberIds,
+    guide,
+    reports,
+    moderationDecisions,
+    onboarding,
+    socialPosts,
+    topics,
+    notifications,
+    guideRequests,
+    coachingRequests,
+    storeRepository,
+    memberProfiles,
+    teamActions,
+    guideActions,
+    moderationActions,
+  ]);
+
+  return (
+    <WorkflowContext.Provider value={value}>
+      {children}
+    </WorkflowContext.Provider>
+  );
 }
+
 export function useDemoWorkflows() {
   const value = useContext(WorkflowContext);
-  if (!value) throw new Error("DemoWorkflowProvider is missing");
+  if (!value) {
+    throw new Error("DemoWorkflowProvider is missing");
+  }
   return value;
 }
