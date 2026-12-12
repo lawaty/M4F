@@ -229,3 +229,22 @@
 .notifications-filters button.active{border-color:var(--w-accent);background:color-mix(in srgb,var(--w-accent) 12%,transparent);color:var(--w-accent)}
 .notifications-item-content a{display:inline-block;font-size:13px;font-weight:700;line-height:1.7}
 .notifications-item-content a:hover{color:var(--w-accent)}
+
+/* Minimum readable scale for helper text, labels, and feedback. */
+.workspace :where(.workspace-empty,.workspace-notice,.workspace-form-field label,.onboarding-field label,
+  .auth-check,.auth-foot,.auth-demo-note,.composer-actions span,.community-post-meta,
+  .community-author small,.community-feed-modes button,.community-filters button,
+  .community-post-actions button,.community-follow,.workspace-tag,.workspace-eyebrow){
+  font-size:13px;
+}
+.workspace :where(.workspace-empty,.workspace-notice){line-height:1.9}
+.workspace .workspace-eyebrow{font-size:12px}
+.workspace .workspace-tag{font-size:12px}
+.workspace .workspace-form-field label,.workspace .onboarding-field label{font-size:14px}
+.workspace .community-post-actions button{font-size:14px}
+.workspace .community-post-meta,.workspace .community-author small{font-size:13px}
+.workspace .community-feed-modes button,.workspace .community-filters button{font-size:14px}
+.workspace .community-post-actions span{color:var(--w-muted);font-size:12px}
+.workspace .notifications-item-content time{font-size:12px;color:var(--w-muted)}
+.workspace .workspace-notice{animation:workspace-enter .2s ease both}
+.workspace .workspace-empty{padding:25px;min-height:72px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
