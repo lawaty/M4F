@@ -469,7 +469,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       <TeamWorkflowContext.Provider value={teamValue}>
         <GuideWorkflowContext.Provider value={guideValue}>
           <ModerationWorkflowContext.Provider value={moderationValue}>
-            {children}
+            <CommunityWorkflowContext.Provider value={communityValue}>
+              {children}
+            </CommunityWorkflowContext.Provider>
           </ModerationWorkflowContext.Provider>
         </GuideWorkflowContext.Provider>
       </TeamWorkflowContext.Provider>
