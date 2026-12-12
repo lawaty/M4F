@@ -122,3 +122,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Hardened the demo sign-in journey: unknown-account and wrong-password responses are indistinguishable, and five consecutive failed attempts trigger a persisted one-minute local demo lockout. This is a prototype behavior, not production rate limiting.
 - Added route-preserving verification links and stored their safe return destination so verified users resume the original Community, discovery, guide, Team, Coaching, or Store journey after onboarding.
+
+- Completed additional acceptance gaps in this pass: explicit guide rejection and metadata snapshots; provider session rescheduling; question moderation by explicit moderator capability; private-profile filtering in member search; protected-action auth gates and safe return destinations; neutral login errors and demo lockout.
