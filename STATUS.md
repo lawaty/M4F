@@ -48,7 +48,7 @@
 - Community reporting is reachable from post detail for verified members. Moderators can review multiple reports; report/decision state persists in the current browser only, not across users/devices.
 - Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
 - Benefits remain unconfigured by design. Coaching and Store lifecycle states are simulated locally; Store quotes are manually entered by the demo store-manager persona, and payment is never real.
-- English locale parity and language switching, full accessibility review, systematic UI/E2E tests, backend adapters, real email/payment/coaching integrations, full English locale parity, multi-applicant/community UI journey tests, and cross-user durable persistence remain incomplete. Account closure only clears M4F-prefixed browser storage.
+- English locale parity and language switching, full accessibility review, systematic UI/E2E tests, backend adapters, real email/payment/coaching integrations, multi-applicant/community UI journey tests, and cross-user durable persistence remain incomplete. Account closure only clears M4F-prefixed browser storage.
 
 ## Current next priority
 The product owner will run typecheck, lint, tests, build, and browser verification locally; no such checks have been run by this implementation pass. Current source priorities: real Arabic/English parity, comment ownership journeys, separate reviewer-only notes, coaching/provider and Store/manager workspace depth, accessibility, and UI/E2E coverage. Do not mark stories as verified without passing evidence.
