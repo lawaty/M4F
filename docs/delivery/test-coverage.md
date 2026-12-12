@@ -110,3 +110,9 @@
 ## Published guide delivery and revision lineage
 - Published authoring drafts are projected into the public guide library/detail reader using the browser-local workspace repository. A new revision uses a separate draft ID and a stable public lineage ID; the old published version stays visible until replacement publication. Retiring the lineage removes it from the public library.
 - `createGuideRevisionDraft` is covered by domain tests; publication projection is wired in GuidesPage but has no component integration test yet. Tests are authored, not run.
+
+
+## Guide workspace persistence and discovery projection
+- `BrowserGuideWorkspaceRepository` now rejects malformed/unavailable draft and saved-guide storage instead of normalizing it to empty arrays. `useGuideWorkspaceState` offers retry and does not persist an empty replacement after restore failure.
+- `projectPublishedGuides` is shared by Guides and Explore; it projects published workspace revisions into public results, keeps the prior version until replacement publication, and handles retirement by lineage.
+- Added repository and projection tests. Tests are authored, not run.
