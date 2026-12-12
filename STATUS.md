@@ -65,3 +65,15 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - This is source implementation only. No local checks, screenshots, or browser verification were run; please review all accent palettes in both themes and navigation on the local machine.
 
 - Saved theme and accent preferences are now bootstrapped before the first paint, reducing the initial dark-to-light flash when System mode resolves to a light device preference.
+
+
+## Architecture refactor — 2026-12-12
+
+- Added `docs/architecture/coding-standards.md` and expanded the UI architecture document with explicit dependency direction, layer responsibilities, current implementation, and remaining debt.
+- Added application repository ports and demo infrastructure adapters for member profiles and team workflow persistence. Demo session lookup is also behind an adapter.
+- Centralized demo adapter construction and persona definitions in `platform/demo/demo-repositories.ts` and `demo-scenarios.ts`.
+- Removed direct browser-storage reads/writes from the public member profile screen and the central demo workflow provider for the migrated profile, session, moderation visibility, and team workflow paths. The browser adapters own those storage keys and compatibility behavior.
+- Public member profile orchestration is now in `use-public-member-profile.ts`; its screen focuses on rendering. Benefits loading/retry is in `use-benefits.ts`; its screen focuses on presentation.
+- The UI-to-infrastructure import scan from the prior source review found no direct imports in feature UI files. This is not a full architecture compliance claim.
+- **Still incomplete:** `demo-workflows.tsx` remains a large cross-feature state coordinator; several other screens still mix UI state, orchestration, and presentation; remaining storage access has not been exhaustively audited. Continue by extracting feature-scoped application services/providers and migrating remaining screens gradually.
+- **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. The user will validate locally. Source changes are not verified as compiling or behaving correctly.
