@@ -216,3 +216,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Discovery search now exposes All, Posts, Topics, Guides, and Members tabs with contextual filters: post intent/topic, topic category, and guide hero/role/patch. Member search excludes private profiles.
 - Official guide authoring and revision snapshots now include optional hero and role metadata; library/reader surfaces those values when configured.
+
+- Closed the guide publishing adapter gap: newly published authoring-workspace guides now appear in the public library and reader. Authors can create a separate draft from a published guide; the old version remains public until the replacement is approved/published. Revision lineage keeps the public guide ID stable for saved-guide references; retiring the current lineage removes it from the public library.
+- Guide review decisions now record review timestamps, which are exposed by the public reader when available.
