@@ -93,3 +93,12 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Extracted team application/membership, guide governance, and moderation mutations from the aggregate provider into feature-owned application workflow services. The provider now composes these services rather than containing those action implementations.
 - The provider no longer imports feature UI hooks. Workflow action orchestration lives in feature application modules; persistence hooks remain thin React adapters in the demo composition layer.
 - Current architecture still has an aggregate compatibility context, so consumers can remain coupled to unrelated features until they migrate to narrower contexts.
+
+
+## Feature-scoped workflow contexts
+
+- Added separately memoized Team, Guide, and Moderation workflow contexts alongside the legacy aggregate context.
+- Migrated TeamPage and GuidesPage to their respective scoped contexts; SocialPostDetail now consumes the moderation context.
+- TeamPage still receives a small set of moderation operations because the current team console includes moderation/reputation review surfaces. This is an explicit cross-feature composition debt, not a claim that the screen is fully decomposed.
+- The aggregate context remains for other consumers, notably the community feed and several screens that need multiple repositories. Further migrations should be done feature-by-feature.
+- No build, lint, typecheck, test, CI, or browser validation was run.
