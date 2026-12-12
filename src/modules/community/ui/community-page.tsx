@@ -4,12 +4,12 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import Link from "next/link";
-import { createCommunityComment } from "../domain/comment";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import type { SocialPost } from "../domain/social-post";
 import { contentTypes, intents, intentLabels, typeLabels, type FeedMode } from "./community-options";
 import { useCommunityComposer } from "./use-community-composer";
 import { CommunityPostCard } from "./community-post-card";
+import { useCommunityFeedActions } from "./use-community-feed-actions";
 import { useCommunityFeedState } from "./use-community-feed-state";
 
 function toFeedItem(post:SocialPost):CommunityFeedItem{
@@ -59,18 +59,25 @@ export function CommunityPage(){
   toFeedItem,
   onError: setError,
  });
- const [commentingOn,setCommentingOn]=useState<string|null>(null);
- const [commentDraft,setCommentDraft]=useState("");
- const [editingPostId,setEditingPostId]=useState<string|null>(null);
- const [editDraft,setEditDraft]=useState("");
- const [failedMedia,setFailedMedia]=useState<string[]>([]);
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:readDemoDisplayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId]);
+ const {
+  editingPostId,editDraft,setEditDraft,commentingOn,commentDraft,setCommentDraft,
+  failedMedia,toggleFollow,startEditing,cancelEditing,savePostEdit,deletePost,
+  addComment,share,toggleComment,toggleLike,toggleSave,markMediaFailed,
+ }=useCommunityFeedActions({
+  principal,
+  notifications,
+  items,
+  setItems,
+  setFollowing,
+  setLiked,
+  setSaved,
+  setComments,
+  onError:setError,
+ });
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].sort((a,b)=>relativePublishedAt(b.publishedAt)-relativePublishedAt(a.publishedAt));return result;},[filter,items,feedMode,following]);
 
- function savePostEdit(postId:string){const value=editDraft.trim();if(!value){setError("لا يمكن حفظ منشور فارغ.");return;}setItems(current=>current.map(item=>item.id===postId&&item.author.id===principal.memberId?{...item,title:value.slice(0,90),excerpt:value}:item));setEditingPostId(null);setEditDraft("");setError("تم تحديث المنشور في بيانات العرض المحلية.");}
- function deletePost(postId:string){if(!window.confirm("هل تريد حذف هذا المنشور من بيانات العرض المحلية؟"))return;setItems(current=>current.filter(item=>!(item.id===postId&&item.author.id===principal.memberId)));setLiked(current=>current.filter(id=>id!==postId));setSaved(current=>current.filter(id=>id!==postId));setComments(current=>{const next={...current};delete next[postId];return next;});setError("تم حذف المنشور من بيانات العرض المحلية.");}
- function addComment(postId:string){try{const comment=createCommunityComment({id:crypto.randomUUID(),body:commentDraft,createdAt:new Date().toISOString()},principal);setComments(current=>({...current,[postId]:[...(current[postId]||[]),comment]}));setCommentDraft("");setCommentingOn(null);const target=items.find(item=>item.id===postId);if(target&&target.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:target.author.id,kind:"reply",title:"تعليق جديد على منشورك",body:comment.body.slice(0,180),createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}catch(error){setError(error instanceof Error?error.message:"تعذر إضافة التعليق.");}}
- async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/posts/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
+
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div>{principal.authenticated&&principal.verified!==false?<button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button>:<Link className="workspace-button" href="/login?next=/">سجّل الدخول للمشاركة</Link>}</header>
   {error&&!composerOpen&&<p role="status" className="workspace-notice">{error}</p>}
@@ -93,16 +100,16 @@ export function CommunityPage(){
    commenting={commentingOn===item.id}
    commentDraft={commentDraft}
    failedMedia={failedMedia.includes(item.id)}
-   onFollow={authorId=>setFollowing(current=>current.includes(authorId)?current.filter(id=>id!==authorId):[...current,authorId])}
-   onEdit={()=>{setEditingPostId(item.id);setEditDraft(item.excerpt);}}
+   onFollow={toggleFollow}
+   onEdit={()=>startEditing(item)}
    onDelete={()=>deletePost(item.id)}
    onEditDraftChange={setEditDraft}
    onSaveEdit={()=>savePostEdit(item.id)}
-   onCancelEdit={()=>{setEditingPostId(null);setEditDraft("");}}
-   onMediaError={()=>setFailedMedia(current=>current.includes(item.id)?current:[...current,item.id])}
-   onLike={()=>setLiked(current=>current.includes(item.id)?current.filter(id=>id!==item.id):[...current,item.id])}
-   onCommentToggle={()=>setCommentingOn(current=>current===item.id?null:item.id)}
-   onSaveToggle={()=>setSaved(current=>current.includes(item.id)?current.filter(id=>id!==item.id):[...current,item.id])}
+   onCancelEdit={cancelEditing}
+   onMediaError={()=>markMediaFailed(item.id)}
+   onLike={()=>toggleLike(item.id)}
+   onCommentToggle={()=>toggleComment(item.id)}
+   onSaveToggle={()=>toggleSave(item.id)}
    onShare={()=>share(item)}
    onCommentDraftChange={setCommentDraft}
    onAddComment={()=>addComment(item.id)}
