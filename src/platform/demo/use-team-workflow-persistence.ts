@@ -4,50 +4,34 @@ import { useEffect, type Dispatch, type SetStateAction } from "react";
 
 import type { TeamApplication } from "@/modules/team/domain/application";
 import type { TeamMembership, MembershipAudit } from "@/modules/team/domain/membership";
-import type { Guide } from "@/modules/knowledge/domain/guide";
-import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
-import type { DemoRepositories } from "./demo-repositories";
+import type { TeamWorkflowRepository } from "@/modules/team/application/team-workflow-repository";
 
-type StateSetter<T> = Dispatch<SetStateAction<T>>;
+type Setter<T> = Dispatch<SetStateAction<T>>;
 
-interface TeamWorkflowPersistenceState {
+interface TeamWorkflowState {
   hydrated: boolean;
-  setHydrated: StateSetter<boolean>;
+  setApplication: Setter<TeamApplication>;
   application: TeamApplication;
-  setApplication: StateSetter<TeamApplication>;
+  setApplications: Setter<TeamApplication[]>;
   applications: TeamApplication[];
-  setApplications: StateSetter<TeamApplication[]>;
-  guide: Guide;
-  setGuide: StateSetter<Guide>;
-  reports: ContentReport[];
-  setReports: StateSetter<ContentReport[]>;
-  moderationDecisions: ModerationDecision[];
-  setModerationDecisions: StateSetter<ModerationDecision[]>;
+  setMembership: Setter<TeamMembership>;
   membership: TeamMembership;
-  setMembership: StateSetter<TeamMembership>;
+  setMembershipAudits: Setter<MembershipAudit[]>;
   membershipAudits: MembershipAudit[];
-  setMembershipAudits: StateSetter<MembershipAudit[]>;
+  setTeamOnboardedMemberIds: Setter<string[]>;
   teamOnboardedMemberIds: string[];
-  setTeamOnboardedMemberIds: StateSetter<string[]>;
 }
 
 export function useTeamWorkflowPersistence(
-  repositories: Pick<DemoRepositories, "teamWorkflows" | "moderation">,
-  state: TeamWorkflowPersistenceState,
+  repository: TeamWorkflowRepository,
+  state: TeamWorkflowState,
 ): void {
   const {
     hydrated,
-    setHydrated,
     application,
     setApplication,
     applications,
     setApplications,
-    guide,
-    setGuide,
-    reports,
-    setReports,
-    moderationDecisions,
-    setModerationDecisions,
     membership,
     setMembership,
     membershipAudits,
@@ -57,12 +41,11 @@ export function useTeamWorkflowPersistence(
   } = state;
 
   useEffect(() => {
-    const saved = repositories.teamWorkflows.load();
+    const saved = repository.load();
 
     if (saved?.application?.id === "demo-application") {
       setApplication(saved.application);
     }
-
     if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
       setApplications(saved.applications);
     } else if (saved?.application?.id === "demo-application") {
@@ -72,23 +55,12 @@ export function useTeamWorkflowPersistence(
         ),
       );
     }
-
-    if (saved?.guide?.id === "demo-guide") {
-      setGuide(
-        saved.guide.authorId === "demo-author"
-          ? { ...saved.guide, authorId: "demo-expert" }
-          : saved.guide,
-      );
-    }
-
     if (saved?.membership?.memberId === "demo-expert") {
       setMembership(saved.membership);
     }
-
     if (Array.isArray(saved?.membershipAudits)) {
       setMembershipAudits(saved.membershipAudits);
     }
-
     if (Array.isArray(saved?.teamOnboardedMemberIds)) {
       setTeamOnboardedMemberIds(
         saved.teamOnboardedMemberIds.filter(
@@ -96,40 +68,20 @@ export function useTeamWorkflowPersistence(
         ),
       );
     }
-
-    if (
-      Array.isArray(saved?.reports) &&
-      Array.isArray(saved.moderationDecisions)
-    ) {
-      repositories.moderation.restore(saved.reports, saved.moderationDecisions);
-      setReports(repositories.moderation.list());
-      setModerationDecisions(repositories.moderation.listDecisions());
-    }
-
-    setHydrated(true);
   }, [
-    repositories.moderation,
-    repositories.teamWorkflows,
+    repository,
     setApplication,
     setApplications,
-    setGuide,
-    setHydrated,
     setMembership,
     setMembershipAudits,
-    setModerationDecisions,
-    setReports,
     setTeamOnboardedMemberIds,
   ]);
 
   useEffect(() => {
     if (!hydrated) return;
-
-    repositories.teamWorkflows.save({
+    repository.save({
       application,
       applications,
-      guide,
-      reports,
-      moderationDecisions,
       membership,
       membershipAudits,
       teamOnboardedMemberIds,
@@ -138,12 +90,9 @@ export function useTeamWorkflowPersistence(
     hydrated,
     application,
     applications,
-    guide,
-    reports,
-    moderationDecisions,
     membership,
     membershipAudits,
     teamOnboardedMemberIds,
-    repositories.teamWorkflows,
+    repository,
   ]);
 }
