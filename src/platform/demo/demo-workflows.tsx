@@ -266,7 +266,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const identityValue = useMemo(() => ({
     principal,
     memberProfiles,
-  }), [principal, memberProfiles]);
+    onboarding: repositories.onboarding,
+  }), [principal, memberProfiles, repositories.onboarding]);
 
   const notificationValue = useMemo(() => ({
     principal,
