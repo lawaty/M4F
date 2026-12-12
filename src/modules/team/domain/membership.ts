@@ -1,4 +1,5 @@
 import { requireCapability, type Principal, type TeamCapability } from "./capabilities";
+import type { TeamApplication } from "./application";
 export type MembershipStatus = "active" | "suspended" | "revoked";
 export type TeamMembership = { memberId: string; status: MembershipStatus; capabilities: TeamCapability[]; contributionHistoryRetained: true };
 export type MembershipAudit = { actorId: string; targetMemberId: string; action: "suspend" | "reinstate" | "revoke" | "grant_capability" | "revoke_capability"; reason: string };
@@ -15,4 +16,11 @@ export function changeCapability(membership: TeamMembership, actor: Principal, c
   if (!reason.trim() || membership.status !== "active") throw new Error("invalid_capability_change");
   const capabilities = action === "grant_capability" ? [...new Set([...membership.capabilities, capability])] : membership.capabilities.filter(item => item !== capability);
   return { membership: { ...membership, capabilities }, audit: { actorId: actor.memberId, targetMemberId: membership.memberId, action, reason: reason.trim() } };
+}
+
+export function activateApprovedMembership(application: TeamApplication, member: Principal, acceptedCodeOfConduct: boolean): TeamMembership {
+  if (!member.authenticated || member.memberId !== application.applicantId) throw new Error("application_owner_required");
+  if (application.status !== "approved") throw new Error("application_not_approved");
+  if (!acceptedCodeOfConduct) throw new Error("code_of_conduct_acceptance_required");
+  return { memberId: application.applicantId, status: "active", capabilities: [], contributionHistoryRetained: true };
 }
