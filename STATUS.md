@@ -180,3 +180,12 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Published guide reading is now a dedicated accessible dialog component with Escape dismissal, focus trapping, and focus restoration to the launch control.
 - Team application review queue is now a dedicated presentation component; reviewer actions and reviewer-only note persistence remain owned by the Team workflow composition.
 - No local checks were run. This remains an unverified browser-local prototype; backend integration and production security are not implied.
+
+
+## 2026-12-13 — one-batch UI journey implementation
+- Added configurable fake read-provider outcomes (empty, partial, delayed, error, denied) while retaining seeded success fixtures as the default. These adapters are injectable through the existing application DataProvider composition seam.
+- Added adapter tests for populated, empty, partial, delayed, failed, denied, and Benefits-not-configured states.
+- Onboarding now distinguishes restore failure from a new empty wizard and offers retry; autosave failures are visible while the current form remains in memory.
+- Coaching and Store now distinguish failed local-history restoration from a genuine first-use empty state, expose retry, and prevent new submissions from overwriting inaccessible history.
+- Added persistence tests for malformed and unavailable local storage in Coaching and Store.
+- This remains browser-local fake-adapter work only. No backend was introduced. Tests/build/lint/typecheck/browser checks were not run; source changes are unverified.
