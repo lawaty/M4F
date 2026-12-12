@@ -23,7 +23,7 @@ src/
     profile/page.tsx
     workspace/                 # legacy URL redirects only
     community/page.tsx         # legacy URL redirect to /
-    workspace/workspace.css    # shared application shell styles
+    application.css            # shared application shell styles
   platform/
     data/
       contracts.ts             # provider-facing read models and interfaces
@@ -72,7 +72,7 @@ Next.js route
 
 - The current provider contracts are read-oriented. Mutations (posting, answering, applying to the team, booking coaching, checkout, and profile updates) should be added per module when those vertical slices are implemented.
 - Demo data is illustrative. It must not be treated as approved product policy, progression thresholds, prices, or entitlements.
-- The community's existing localStorage implementation is a separate earlier slice. The new workspace feed currently uses the provider boundary and fixtures; it is not yet wired to that repository.
+- The community's existing localStorage implementation is a separate earlier slice. The root Community screen currently uses the provider boundary and fixtures; it is not yet wired to that repository.
 - Authentication, authorization, contact verification, and server-side persistence are not implemented by this UI foundation.
 
 ## UI conventions
