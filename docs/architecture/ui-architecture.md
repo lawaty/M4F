@@ -217,3 +217,5 @@ The demo composition root has been reduced again. Team application/membership st
 - `use-team-governance-actions` owns membership lifecycle changes, capability grants/revocations, member additions, and reputation decisions/reversals. Domain functions remain responsible for validating transitions and authorization.
 - `use-team-contribution-paths` owns contribution-path loading, retry, and loading/error state.
 - TeamPage still composes application review, applicant onboarding, moderation, roster, and reputation surfaces in one large screen. The next UI refactor should split these into feature-specific presentation components without moving authorization or domain rules into JSX.
+
+- Published-guide cards are rendered by `GuideLibrary`; the Team roster/capability console is rendered by `TeamRosterPanel`. Both are presentation components driven by explicit props and callbacks, while the parent screens compose them with feature hooks.
