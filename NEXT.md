@@ -1,10 +1,10 @@
 # Next task
 
-Continue the full user-story backlog in `docs/specifications/user-stories-and-journeys.md`. Current branch: `feature/m4f-user-journeys`.
+Continue the full user-story backlog in `docs/specifications/user-stories-and-journeys.md`. Current branch: `main`. The former feature branch has been fast-forwarded into main.
 
 ## Immediate sequence
 
-1. Pull this branch into a local checkout and run `npm install`, `npm run typecheck`, `npm run lint`, and `npm test`. Fix all failures before claiming the current implementation works. GitHub-only edits have not been locally verified.
+1. Pull `main` into a local checkout and run `npm install`, `npm run typecheck`, `npm run lint`, and `npm test`. Fix all failures before claiming the current implementation works. GitHub-only edits have not been locally verified.
 2. Complete Identity US-B01–US-B07: verification expiry/resend, session/route guards, reset-token simulation, browser persistence adapter contracts, profile privacy, and end-to-end registration → verification → onboarding → feed tests.
 3. Complete Community US-C01–US-C07 and US-D01–US-D05: post detail route, persistent comments/reactions/saves/follows, distinct answers, question lifecycle UI, analysis lifecycle UI, and tests.
 4. Complete Discovery US-E01–US-E03: canonical topics, follows, search, saved library, privacy isolation, and empty/error states.
