@@ -156,3 +156,19 @@ Discovery now has its own memoized context containing only the principal and top
 
 
 The Coaching, Identity, Notifications, and Store screens now consume their own memoized workflow contexts. A source-only scan of the 14 feature UI TSX files found no remaining aggregate-hook consumers. The aggregate context is retained only as a transitional composition-root artifact until a source-wide scan confirms no non-UI imports and it can be removed safely.
+
+
+## Current architecture state — 2026-12-13
+
+The earlier sections below describe the migration sequence and contain historical snapshots. Current state supersedes statements that the aggregate workflow context is still exposed to feature screens.
+
+- The aggregate `WorkflowContext` and `useDemoWorkflows` hook have been removed. Feature screens use independently memoized Team, Guide, Moderation, Community, Discovery, Coaching, Identity, Notifications, and Store contexts.
+- TeamPage obtains moderation state/actions from the Moderation context separately; the Team context now exposes team governance only.
+- Community owns content visibility, member follows, authored posts, comments, question/analysis workflows, likes, saves, and following interactions through application ports and browser adapters. Identity's profile repository no longer exposes those capabilities.
+- Knowledge owns guide workspace drafts, saved guide IDs, and cross-tab draft-change subscription through a feature repository.
+- Team owns roster/audit and reputation persistence through a governance repository and a UI state hook.
+- Discovery owns followed-topic preferences through its own repository.
+- The generic BrowserStorage adapter is injected into browser infrastructure. The 14 feature UI TSX files have no direct browser storage API calls. The root layout's pre-hydration theme bootstrap remains a deliberate exception.
+- `demo-workflows.tsx` still composes several feature state machines into an internal state object and remains a sizeable root coordinator. It is no longer exposed as a universal React context, but it can be split into smaller provider/composition functions.
+- Large page components still mix view markup with some interaction orchestration. Continue extracting focused hooks and presentation components, especially Community feed/post detail, Guides, Team, Profile, and Store.
+- No build, lint, typecheck, tests, CI, or browser validation was run in this migration.
