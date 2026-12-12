@@ -12,7 +12,6 @@ interface UseCommunityFeedActionsInput {
   notifications: NotificationRepository;
   items: CommunityFeedItem[];
   setItems: Dispatch<SetStateAction<CommunityFeedItem[]>>;
-  following: string[];
   setFollowing: Dispatch<SetStateAction<string[]>>;
   setLiked: Dispatch<SetStateAction<string[]>>;
   setSaved: Dispatch<SetStateAction<string[]>>;
@@ -25,7 +24,6 @@ export function useCommunityFeedActions({
   notifications,
   items,
   setItems,
-  following,
   setFollowing,
   setLiked,
   setSaved,
