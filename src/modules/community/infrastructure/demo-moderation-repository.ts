@@ -1,0 +1,34 @@
+import { decideReport, type ContentReport, type ModerationDecision } from "../domain/moderation";
+import type { Principal } from "@/modules/team/domain/capabilities";
+
+export class DemoModerationRepository {
+  private reports: ContentReport[];
+  private decisions: ModerationDecision[] = [];
+
+  constructor(seed: ContentReport[] = []) {
+    this.reports = seed.map(report => ({ ...report }));
+  }
+
+  list(): ContentReport[] {
+    return this.reports.map(report => ({ ...report }));
+  }
+
+  listDecisions(): ModerationDecision[] {
+    return this.decisions.map(decision => ({ ...decision }));
+  }
+
+  add(report: ContentReport): ContentReport {
+    if (this.reports.some(existing => existing.id === report.id)) throw new Error("duplicate_report_id");
+    this.reports = [...this.reports, { ...report }];
+    return { ...report };
+  }
+
+  decide(reportId: string, reviewer: Principal, action: ModerationDecision["action"], reason: string, createdAt: string): { report: ContentReport; decision: ModerationDecision } {
+    const current = this.reports.find(report => report.id === reportId);
+    if (!current) throw new Error("report_not_found");
+    const result = decideReport(current, reviewer, action, reason, createdAt);
+    this.reports = this.reports.map(report => report.id === reportId ? result.report : report);
+    this.decisions = [...this.decisions, result.decision];
+    return result;
+  }
+}
