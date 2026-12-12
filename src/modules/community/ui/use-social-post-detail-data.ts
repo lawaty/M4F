@@ -14,6 +14,7 @@ interface UseSocialPostDetailDataInput {
   visibility: ContentVisibilityRepository;
   postId: string;
   retry: number;
+  onError(message: string): void;
 }
 
 export function useSocialPostDetailData({
@@ -22,6 +23,7 @@ export function useSocialPostDetailData({
   visibility,
   postId,
   retry,
+  onError,
 }: UseSocialPostDetailDataInput) {
   const [post, setPost] = useState<CommunityFeedItem | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,11 +90,19 @@ export function useSocialPostDetailData({
   }, [community, interactions, visibility, postId, retry]);
 
   function persistWorkflow(next: CommunityPostWorkflow): void {
-    interactions.saveWorkflow(postId, next);
+    try {
+      interactions.saveWorkflow(postId, next);
+    } catch {
+      onError("تعذر حفظ التغيير محلياً.");
+    }
   }
 
   function persistComments(next: CommunityComment[]): void {
-    interactions.saveCommentsForPost(postId, next);
+    try {
+      interactions.saveCommentsForPost(postId, next);
+    } catch {
+      onError("تعذر حفظ التعليق محلياً.");
+    }
   }
 
   return {
