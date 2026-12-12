@@ -44,9 +44,9 @@ import { createTeamWorkflowActions } from "@/modules/team/application/team-workf
 
 import { createDemoRepositories } from "./demo-repositories";
 import { demoScenarios, type DemoScenario } from "./demo-scenarios";
-import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
-import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
-import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
+import { useDemoTeamState } from "./use-demo-team-state";
+import { useDemoGuideState } from "./use-demo-guide-state";
+import { useDemoModerationState } from "./use-demo-moderation-state";
 
 export { type DemoScenario } from "./demo-scenarios";
 
@@ -172,89 +172,26 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [repositories] = useState(() => createDemoRepositories());
 
-  const [application, setApplication] = useState<TeamApplication>({
-    id: "demo-application",
-    applicantId: "demo-member",
-    evidence: [],
-    status: "draft",
-  });
-  const [applications, setApplications] = useState<TeamApplication[]>([
-    {
-      id: "demo-application",
-      applicantId: "demo-member",
-      evidence: [],
-      status: "draft",
-    },
-    {
-      id: "demo-application-2",
-      applicantId: "demo-applicant-02",
-      evidence: [
-        "تحليل مباراة Ranked مع شرح القرارات",
-        "مساهمات في نقاشات الـ Macro",
-      ],
-      status: "pending",
-      history: [{
-        action: "submitted",
-        actorId: "demo-applicant-02",
-        createdAt: "2026-12-08T12:00:00.000Z",
-      }],
-    },
-    {
-      id: "demo-application-3",
-      applicantId: "demo-applicant-03",
-      evidence: [
-        "مجموعة أدلة تعليمية",
-        "مراجعات لمحتوى لاعبين جدد",
-      ],
-      status: "pending",
-      history: [{
-        action: "submitted",
-        actorId: "demo-applicant-03",
-        createdAt: "2026-12-10T09:30:00.000Z",
-      }],
-    },
-  ]);
-  const [guide, setGuide] = useState<Guide>({
-    id: "demo-guide",
-    authorId: "demo-expert",
-    title: "",
-    body: "",
-    status: "draft",
-    revision: 0,
-  });
-  const [membership, setMembership] = useState<TeamMembership>({
-    memberId: "demo-expert",
-    status: "active",
-    capabilities: ["guide:author"],
-    contributionHistoryRetained: true,
-  });
-  const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);
-  const [teamOnboardedMemberIds, setTeamOnboardedMemberIds] = useState<string[]>([]);
-
-  const moderationRepository = repositories.moderation;
-  const [reports, setReports] = useState<ContentReport[]>(() =>
-    moderationRepository.list(),
-  );
-  const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(
-    () => moderationRepository.listDecisions(),
-  );
-
   const {
-    onboarding,
-    socialPosts,
-    topics,
-    notifications,
-    guideRequests,
-    guideWorkspace,
-    coachingRequests,
-    storeRepository,
-    memberProfiles,
-    contentVisibility,
-    communityInteractions,
-    memberFollows,
-    teamGovernance,
-    discoveryPreferences,
-  } = repositories;
+    application,
+    setApplication,
+    applications,
+    setApplications,
+    membership,
+    setMembership,
+    membershipAudits,
+    setMembershipAudits,
+    teamOnboardedMemberIds,
+    setTeamOnboardedMemberIds,
+  } = useDemoTeamState(repositories, hydrated);
+  const { guide, setGuide } = useDemoGuideState(repositories, hydrated);
+  const {
+    moderationRepository,
+    reports,
+    setReports,
+    moderationDecisions,
+    setModerationDecisions,
+  } = useDemoModerationState(repositories, hydrated);
 
   useEffect(() => {
     const syncScenario = () => {
@@ -267,39 +204,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     window.addEventListener("m4f:session-changed", syncScenario);
     return () => window.removeEventListener("m4f:session-changed", syncScenario);
   }, [repositories.session]);
-
-  useTeamWorkflowPersistence(repositories.teamWorkflows, {
-    hydrated,
-    application,
-    setApplication,
-    applications,
-    setApplications,
-    membership,
-    setMembership,
-    membershipAudits,
-    setMembershipAudits,
-    teamOnboardedMemberIds,
-    setTeamOnboardedMemberIds,
-  });
-  useGuideWorkflowPersistence(
-    repositories.guideWorkflows,
-    guide,
-    setGuide,
-    hydrated,
-  );
-  useModerationWorkflowPersistence(
-    repositories.moderationWorkflows,
-    moderationRepository,
-    reports,
-    setReports,
-    moderationDecisions,
-    setModerationDecisions,
-    hydrated,
-  );
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   const principal = useMemo<Principal>(() => {
     const base = demoScenarios[scenario];
