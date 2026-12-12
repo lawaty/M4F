@@ -4,12 +4,12 @@ import type { Principal } from "@/modules/team/domain/capabilities";
 
 const member: Principal = { memberId: "member", authenticated: true, teamMember: false, capabilities: [] };
 const manager: Principal = { memberId: "manager", authenticated: true, teamMember: true, capabilities: ["store:manage"] };
-const request = createStoreQuoteRequest({ id: "q1", memberId: "member", productId: "diamonds", quantity: 2, createdAt: "now" }, member);
+const request = createStoreQuoteRequest({ id: "q1", memberId: "member", productId: "diamonds", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 2, createdAt: "now" }, member);
 
 describe("store quote lifecycle [US-I04]", () => {
   it("requires a verified owner to request a quote", () => {
-    expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", quantity: 1, createdAt: "now" }, { ...member, verified: false })).toThrow("verified_member_required");
-    expect(() => createStoreQuoteRequest({ id: "q", memberId: "other", productId: "p", quantity: 1, createdAt: "now" }, member)).toThrow("verified_member_required");
+    expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, { ...member, verified: false })).toThrow("verified_member_required");
+    expect(() => createStoreQuoteRequest({ id: "q", memberId: "other", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("verified_member_required");
   });
   it("requires a store manager to issue a non-invented quote", () => {
     expect(() => issueStoreQuote(request, member, 10, "USD", "now")).toThrow("permission_denied");
