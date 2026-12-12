@@ -138,3 +138,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 
 - Further reduced the demo composition root: Team application/membership state, Guide governance state, and Moderation state/hydration now live in separate demo hooks. Feature context types, providers, and consumer hooks were moved into `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on assembling repositories, scenario/principal, application services, and providers.
+
+- Identity authentication and account settings persistence now have feature-owned browser repositories: registration/verification/password-reset/session/return-path state, profile/privacy, and account closure. Notification preferences and appearance settings have separate repositories; the workspace shell consumes appearance preferences rather than storage keys.
+- The 14 feature UI TSX files now have no direct browser storage API calls, no injected BrowserStorage key reads/writes, and no aggregate workflow hook imports in the latest source scan. This does not establish that every non-UI hook has been scanned or that the app compiles.
