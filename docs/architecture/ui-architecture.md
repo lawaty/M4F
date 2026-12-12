@@ -155,7 +155,7 @@ The Community workflow context now exposes only principal, social-post, topic, a
 Discovery now has its own memoized context containing only the principal and topic repository. Explore, Saved, and Topic detail pages consume it. Together with the Community, Guide, Team, and Moderation contexts, this narrows dependencies for the migrated feature screens. The aggregate compatibility context remains only for the four consumers listed in `NEXT.md` and must be removed after their migration.
 
 
-The Coaching, Identity, Notifications, and Store screens now consume their own memoized workflow contexts. A source-only scan of the 14 feature UI TSX files found no remaining aggregate-hook consumers. The aggregate context is retained only as a transitional composition-root artifact until a source-wide scan confirms no non-UI imports and it can be removed safely.
+The Coaching, Identity, Notifications, and Store screens now consume their own memoized workflow contexts. A source-only scan of the 15 feature UI TSX files found no remaining aggregate-hook consumers. The aggregate context is retained only as a transitional composition-root artifact until a source-wide scan confirms no non-UI imports and it can be removed safely.
 
 
 ## Current architecture state — 2026-12-13
@@ -168,7 +168,7 @@ The earlier sections below describe the migration sequence and contain historica
 - Knowledge owns guide workspace drafts, saved guide IDs, and cross-tab draft-change subscription through a feature repository.
 - Team owns roster/audit and reputation persistence through a governance repository and a UI state hook.
 - Discovery owns followed-topic preferences through its own repository.
-- The generic BrowserStorage adapter is injected into browser infrastructure. The 14 feature UI TSX files have no direct browser storage API calls. The root layout's pre-hydration theme bootstrap remains a deliberate exception.
+- The generic BrowserStorage adapter is injected into browser infrastructure. The 15 feature UI TSX files have no direct browser storage API calls. The root layout's pre-hydration theme bootstrap remains a deliberate exception.
 - `demo-workflows.tsx` no longer constructs a runtime aggregate state object. It composes each scoped feature context directly from its state and action services. Team, Guide, and Moderation state are delegated to separate demo hooks; context contracts/providers/hooks live in `demo-workflow-contexts.ts`. The root still owns scenario/principal resolution and composition, but it does not expose a universal feature context.
 - Large page components still mix view markup with some interaction orchestration. Continue extracting focused hooks and presentation components, especially Community feed/post detail, Guides, Team, Profile, and Store.
 - No build, lint, typecheck, tests, CI, or browser validation was run in this migration.
@@ -188,7 +188,7 @@ The earlier sections below describe the migration sequence and contain historica
 The demo composition root has been reduced again. Team application/membership state, Guide governance state, and Moderation state/hydration are delegated to dedicated demo hooks. Feature context contracts, provider instances, and consumer hooks live in `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on composition and action-service wiring. The root remains a cross-feature composition point, but no longer owns all feature state directly or exposes an aggregate context.
 
 - Identity now owns an `IdentityAuthRepository` for demo account, pending registration, verification, password-reset, session, and return-path persistence, plus a `ProfileSettingsRepository` for profile/privacy and local account closure. Notification preferences and appearance are separate repositories. Profile/auth UI hooks now delegate serialization and storage-key behavior to these adapters; the shared shell reads theme/accent through the appearance repository.
-- The latest source scan of all 14 feature UI TSX files found no direct local/session storage APIs, no `BrowserStorage` key operations, and no `useDemoWorkflows` imports. This is limited to those TSX files and is not a compilation or full source audit.
+- The latest source scan of all 15 feature UI TSX files found no direct local/session storage APIs, no `BrowserStorage` key operations, and no `useDemoWorkflows` imports. This is limited to those TSX files and is not a compilation or full source audit.
 
 
 ### Community page decomposition — 2026-12-13
