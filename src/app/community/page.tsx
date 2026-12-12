@@ -1,6 +1,2 @@
-import { CommunityWorkspace } from "@/modules/community/ui/community-workspace";
-import "./community.css";
-
-export default function CommunityPage() {
-  return <CommunityWorkspace />;
-}
+import {redirect} from "next/navigation";
+export default function CommunityRoute(){redirect("/workspace/community")}
