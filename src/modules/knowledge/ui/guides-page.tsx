@@ -51,7 +51,7 @@ export function GuidesPage(){
  const guideReturnFocus=useRef<HTMLElement|null>(null);
  const guideWasOpen=useRef(false);
  const [selectedDraftId,setSelectedDraftId]=useState<string|null>(null);
- useEffect(()=>{if(!selectedGuide&&guideWasOpen.current){guideReturnFocus.current?.focus();guideWasOpen.current=false;}},[selectedGuide]);
+ useEffect(()=>{if(selectedGuide){guideWasOpen.current=true;return;}if(guideWasOpen.current){guideReturnFocus.current?.focus();guideWasOpen.current=false;}},[selectedGuide]);
  useEffect(()=>{let live=true;setLoadError(false);setItems(null);guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides,retry]);
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
