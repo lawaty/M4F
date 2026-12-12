@@ -7,7 +7,7 @@ import type {
   MemberSummary,
 } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import { useIdentityWorkflows, useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {
   canViewProfile,
   publicProfileFields,
@@ -15,7 +15,8 @@ import {
 
 export function usePublicMemberProfile(memberId: string) {
   const { community, identity } = useM4FData();
-  const { principal, memberProfiles } = useDemoWorkflows();
+  const { principal, memberProfiles } = useIdentityWorkflows();
+  const { contentVisibility } = useCommunityWorkflows();
   const [posts, setPosts] = useState<CommunityFeedItem[]>([]);
   const [member, setMember] = useState<MemberSummary | null>(null);
   const [profileDetails, setProfileDetails] = useState<{
@@ -41,7 +42,7 @@ export function usePublicMemberProfile(memberId: string) {
       .then(([feed, directory]) => {
         if (!active) return;
 
-        const hidden = new Set(memberProfiles.hiddenPostIds());
+        const hidden = new Set(contentVisibility.hiddenContentIds());
         const allPosts = [...memberProfiles.ownPosts(), ...feed].filter(
           (post) => !hidden.has(post.id),
         );
@@ -91,7 +92,7 @@ export function usePublicMemberProfile(memberId: string) {
     return () => {
       active = false;
     };
-  }, [community, identity, memberId, memberProfiles, principal.memberId, retry]);
+  }, [community, identity, memberId, memberProfiles, contentVisibility, principal.memberId, retry]);
 
   const toggleFollow = useCallback(() => {
     if (!principal.authenticated || principal.verified === false) return;
