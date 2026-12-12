@@ -61,6 +61,7 @@ export function TeamPage() {
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
   <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
+  {!principal.authenticated?<section className="workspace-card"><h2>مهتم بالانضمام؟</h2><p>أنشئ حساباً وأكمل تأكيده وملف اللاعب قبل إرسال طلبك. لا توجد شروط رقمية أو ضمان قبول مفترضة.</p><Link className="workspace-button" href={"/register?next="+encodeURIComponent("/team")}>إنشاء حساب للمتابعة</Link></section>:principal.verified===false?<section className="workspace-card"><h2>أكد حسابك أولاً</h2><p>يلزم حساب مؤكد قبل إرسال طلب الانضمام.</p><Link className="workspace-button" href="/verify">الانتقال لتأكيد الحساب</Link></section>:null}
 "use client";
 import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
