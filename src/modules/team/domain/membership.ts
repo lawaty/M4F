@@ -2,7 +2,7 @@ import { requireCapability, type Principal, type TeamCapability } from "./capabi
 import type { TeamApplication } from "./application";
 export type MembershipStatus = "active" | "suspended" | "revoked";
 export type TeamMembership = { memberId: string; status: MembershipStatus; capabilities: TeamCapability[]; contributionHistoryRetained: true };
-export type MembershipAudit = { actorId: string; targetMemberId: string; action: "suspend" | "reinstate" | "revoke" | "grant_capability" | "revoke_capability"; reason: string };
+export type MembershipAudit = { actorId: string; targetMemberId: string; action: "add_member" | "suspend" | "reinstate" | "revoke" | "grant_capability" | "revoke_capability"; reason: string };
 export function changeMembership(membership: TeamMembership, actor: Principal, action: "suspend" | "reinstate" | "revoke", reason: string): { membership: TeamMembership; audit: MembershipAudit } {
   requireCapability(actor, "team:manage");
   if (!reason.trim()) throw new Error("reason_required");
@@ -23,4 +23,14 @@ export function activateApprovedMembership(application: TeamApplication, member:
   if (application.status !== "approved") throw new Error("application_not_approved");
   if (!acceptedCodeOfConduct) throw new Error("code_of_conduct_acceptance_required");
   return { memberId: application.applicantId, status: "active", capabilities: [], contributionHistoryRetained: true };
+}
+
+export function addTeamMember(memberId: string, actor: Principal, reason: string): { membership: TeamMembership; audit: MembershipAudit } {
+  requireCapability(actor, "team:manage");
+  const cleanId = memberId.trim();
+  if (!cleanId || !reason.trim()) throw new Error("member_and_reason_required");
+  return {
+    membership: { memberId: cleanId, status: "active", capabilities: [], contributionHistoryRetained: true },
+    audit: { actorId: actor.memberId, targetMemberId: cleanId, action: "add_member", reason: reason.trim() },
+  };
 }
