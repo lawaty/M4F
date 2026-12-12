@@ -124,6 +124,15 @@ type GuideWorkflowContextValue = Pick<WorkflowContextValue,
   | "guideRequests" | "notifications"
 >;
 
+type CoachingWorkflowContextValue = Pick<WorkflowContextValue,
+  | "scenario" | "principal" | "selectScenario" | "notifications"
+>;
+type IdentityWorkflowContextValue = Pick<WorkflowContextValue, "principal">;
+type NotificationWorkflowContextValue = Pick<WorkflowContextValue, "principal" | "notifications">;
+type StoreWorkflowContextValue = Pick<WorkflowContextValue,
+  | "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository"
+>;
+
 type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
   | "principal" | "topics"
 >;
@@ -142,6 +151,10 @@ const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null)
 const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
 const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);\nconst CommunityWorkflowContext = createContext<CommunityWorkflowContextValue | null>(null);
 const DiscoveryWorkflowContext = createContext<DiscoveryWorkflowContextValue | null>(null);
+const CoachingWorkflowContext = createContext<CoachingWorkflowContextValue | null>(null);
+const IdentityWorkflowContext = createContext<IdentityWorkflowContextValue | null>(null);
+const NotificationWorkflowContext = createContext<NotificationWorkflowContextValue | null>(null);
+const StoreWorkflowContext = createContext<StoreWorkflowContextValue | null>(null);
 
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
@@ -449,6 +462,27 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
     value.guideRequests, value.notifications, value.selectScenario,
   ]);
+  const coachingValue = useMemo<CoachingWorkflowContextValue>(() => ({
+    scenario: value.scenario,
+    principal: value.principal,
+    selectScenario: value.selectScenario,
+    notifications: value.notifications,
+  }), [value.scenario, value.principal, value.selectScenario, value.notifications]);
+  const identityValue = useMemo<IdentityWorkflowContextValue>(() => ({
+    principal: value.principal,
+  }), [value.principal]);
+  const notificationValue = useMemo<NotificationWorkflowContextValue>(() => ({
+    principal: value.principal,
+    notifications: value.notifications,
+  }), [value.principal, value.notifications]);
+  const storeValue = useMemo<StoreWorkflowContextValue>(() => ({
+    scenario: value.scenario,
+    principal: value.principal,
+    selectScenario: value.selectScenario,
+    notifications: value.notifications,
+    storeRepository: value.storeRepository,
+  }), [value.scenario, value.principal, value.selectScenario, value.notifications, value.storeRepository]);
+
   const discoveryValue = useMemo<DiscoveryWorkflowContextValue>(() => ({
     principal: value.principal,
     topics: value.topics,
@@ -480,9 +514,17 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
         <GuideWorkflowContext.Provider value={guideValue}>
           <ModerationWorkflowContext.Provider value={moderationValue}>
             <DiscoveryWorkflowContext.Provider value={discoveryValue}>
-              <CommunityWorkflowContext.Provider value={communityValue}>
-                {children}
-              </CommunityWorkflowContext.Provider>
+              <CoachingWorkflowContext.Provider value={coachingValue}>
+                <IdentityWorkflowContext.Provider value={identityValue}>
+                  <NotificationWorkflowContext.Provider value={notificationValue}>
+                    <StoreWorkflowContext.Provider value={storeValue}>
+                      <CommunityWorkflowContext.Provider value={communityValue}>
+                        {children}
+                      </CommunityWorkflowContext.Provider>
+                    </StoreWorkflowContext.Provider>
+                  </NotificationWorkflowContext.Provider>
+                </IdentityWorkflowContext.Provider>
+              </CoachingWorkflowContext.Provider>
             </DiscoveryWorkflowContext.Provider>
           </ModerationWorkflowContext.Provider>
         </GuideWorkflowContext.Provider>
@@ -525,4 +567,17 @@ export function useCommunityWorkflows(): CommunityWorkflowContextValue {
 
 export function useDiscoveryWorkflows(): DiscoveryWorkflowContextValue {
   return useRequiredContext(DiscoveryWorkflowContext, "DemoWorkflowProvider");
+}
+
+export function useCoachingWorkflows(): CoachingWorkflowContextValue {
+  return useRequiredContext(CoachingWorkflowContext, "DemoWorkflowProvider");
+}
+export function useIdentityWorkflows(): IdentityWorkflowContextValue {
+  return useRequiredContext(IdentityWorkflowContext, "DemoWorkflowProvider");
+}
+export function useNotificationWorkflows(): NotificationWorkflowContextValue {
+  return useRequiredContext(NotificationWorkflowContext, "DemoWorkflowProvider");
+}
+export function useStoreWorkflows(): StoreWorkflowContextValue {
+  return useRequiredContext(StoreWorkflowContext, "DemoWorkflowProvider");
 }
