@@ -29,7 +29,7 @@ export function NotificationsPopover(){
  const wasOpen=useRef(false);
  const unread=items.filter(item=>!item.readAt).length;
  const visibleItems=filter==="unread"?items.filter(item=>!item.readAt):items;
- const destination=(item:M4FNotification)=>item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile";
+ const destination=(item:M4FNotification)=>item.targetPath|| (item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile");
  useEffect(()=>{
   if(!principal.authenticated){setItems([]);setLoading(false);return;}
   let active=true;
