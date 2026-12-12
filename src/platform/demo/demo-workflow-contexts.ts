@@ -22,7 +22,7 @@ import type { TopicRepository } from "@/modules/discovery/application/topic-repo
 import type { TeamGovernanceRepository } from "@/modules/team/application/team-governance-repository";
 import type { DiscoveryPreferencesRepository } from "@/modules/discovery/application/discovery-preferences-repository";
 
-export interface DemoWorkflowState {
+export interface DemoWorkflowShape {
   scenario: DemoScenario;
   principal: Principal;
   selectScenario(value: DemoScenario): void;
@@ -66,7 +66,7 @@ export interface DemoWorkflowState {
   discoveryPreferences: DiscoveryPreferencesRepository;
 }
 
-type TeamDemoWorkflowState = Pick<DemoWorkflowState,
+type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "scenario" | "principal" | "selectScenario"
   | "application" | "applications" | "submit" | "decide" | "reviewApplication"
   | "addReviewerNote" | "resubmit" | "withdraw"
@@ -74,28 +74,28 @@ type TeamDemoWorkflowState = Pick<DemoWorkflowState,
   | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
   | "teamGovernance"
 >;
-type GuideDemoWorkflowState = Pick<DemoWorkflowState,
+type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "scenario" | "principal" | "selectScenario" | "guide" | "saveGuideDraft" | "submitGuideDraft"
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
   | "guideRequests" | "guideWorkspace" | "notifications"
 >;
-type CoachingDemoWorkflowState = Pick<DemoWorkflowState, "scenario" | "principal" | "selectScenario" | "notifications">;
-type IdentityDemoWorkflowState = Pick<DemoWorkflowState, "principal" | "memberProfiles">;
-type NotificationDemoWorkflowState = Pick<DemoWorkflowState, "principal" | "notifications">;
-type StoreDemoWorkflowState = Pick<DemoWorkflowState, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
-type DiscoveryDemoWorkflowState = Pick<DemoWorkflowState, "principal" | "topics" | "discoveryPreferences">;
-type CommunityDemoWorkflowState = Pick<DemoWorkflowState, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
-type ModerationDemoWorkflowState = Pick<DemoWorkflowState, "principal" | "reports" | "moderationDecisions" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
+type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications">;
+type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles">;
+type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications">;
+type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
+type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
+type CommunityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
+type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
 
-export const TeamWorkflowContext = createContext<TeamDemoWorkflowState | null>(null);
-export const GuideWorkflowContext = createContext<GuideDemoWorkflowState | null>(null);
-export const ModerationWorkflowContext = createContext<ModerationDemoWorkflowState | null>(null);
-export const CommunityWorkflowContext = createContext<CommunityDemoWorkflowState | null>(null);
-export const DiscoveryWorkflowContext = createContext<DiscoveryDemoWorkflowState | null>(null);
-export const CoachingWorkflowContext = createContext<CoachingDemoWorkflowState | null>(null);
-export const IdentityWorkflowContext = createContext<IdentityDemoWorkflowState | null>(null);
-export const NotificationWorkflowContext = createContext<NotificationDemoWorkflowState | null>(null);
-export const StoreWorkflowContext = createContext<StoreDemoWorkflowState | null>(null);
+export const TeamWorkflowContext = createContext<TeamDemoWorkflowShape | null>(null);
+export const GuideWorkflowContext = createContext<GuideDemoWorkflowShape | null>(null);
+export const ModerationWorkflowContext = createContext<ModerationDemoWorkflowShape | null>(null);
+export const CommunityWorkflowContext = createContext<CommunityDemoWorkflowShape | null>(null);
+export const DiscoveryWorkflowContext = createContext<DiscoveryDemoWorkflowShape | null>(null);
+export const CoachingWorkflowContext = createContext<CoachingDemoWorkflowShape | null>(null);
+export const IdentityWorkflowContext = createContext<IdentityDemoWorkflowShape | null>(null);
+export const NotificationWorkflowContext = createContext<NotificationDemoWorkflowShape | null>(null);
+export const StoreWorkflowContext = createContext<StoreDemoWorkflowShape | null>(null);
 
 function useRequiredContext<T>(context: Context<T | null>, name: string): T {
   const value = useContext(context);
@@ -103,30 +103,30 @@ function useRequiredContext<T>(context: Context<T | null>, name: string): T {
   return value;
 }
 
-export function useTeamWorkflows(): TeamDemoWorkflowState {
+export function useTeamWorkflows(): TeamDemoWorkflowShape {
   return useRequiredContext(TeamWorkflowContext, "DemoWorkflowProvider");
 }
-export function useGuideWorkflows(): GuideDemoWorkflowState {
+export function useGuideWorkflows(): GuideDemoWorkflowShape {
   return useRequiredContext(GuideWorkflowContext, "DemoWorkflowProvider");
 }
-export function useModerationWorkflows(): ModerationDemoWorkflowState {
+export function useModerationWorkflows(): ModerationDemoWorkflowShape {
   return useRequiredContext(ModerationWorkflowContext, "DemoWorkflowProvider");
 }
-export function useCommunityWorkflows(): CommunityDemoWorkflowState {
+export function useCommunityWorkflows(): CommunityDemoWorkflowShape {
   return useRequiredContext(CommunityWorkflowContext, "DemoWorkflowProvider");
 }
-export function useDiscoveryWorkflows(): DiscoveryDemoWorkflowState {
+export function useDiscoveryWorkflows(): DiscoveryDemoWorkflowShape {
   return useRequiredContext(DiscoveryWorkflowContext, "DemoWorkflowProvider");
 }
-export function useCoachingWorkflows(): CoachingDemoWorkflowState {
+export function useCoachingWorkflows(): CoachingDemoWorkflowShape {
   return useRequiredContext(CoachingWorkflowContext, "DemoWorkflowProvider");
 }
-export function useIdentityWorkflows(): IdentityDemoWorkflowState {
+export function useIdentityWorkflows(): IdentityDemoWorkflowShape {
   return useRequiredContext(IdentityWorkflowContext, "DemoWorkflowProvider");
 }
-export function useNotificationWorkflows(): NotificationDemoWorkflowState {
+export function useNotificationWorkflows(): NotificationDemoWorkflowShape {
   return useRequiredContext(NotificationWorkflowContext, "DemoWorkflowProvider");
 }
-export function useStoreWorkflows(): StoreDemoWorkflowState {
+export function useStoreWorkflows(): StoreDemoWorkflowShape {
   return useRequiredContext(StoreWorkflowContext, "DemoWorkflowProvider");
 }
