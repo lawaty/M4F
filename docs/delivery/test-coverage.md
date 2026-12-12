@@ -53,3 +53,8 @@
 - `src/platform/data/demo-providers.test.ts` documents the supported outcomes. These tests are authored, not run.
 - Store and Coaching local workflow repositories now fail visibly on malformed/unavailable persisted data. Their screens offer retry and do not silently save an empty replacement after a failed restore.
 - Onboarding restore failures now have an explicit retry screen; save failures remain visible while preserving the current form state.
+
+
+## Cross-route demo actor coverage
+- `src/platform/ui/demo-actor-switcher.tsx` exposes all 15 demo personas from the shared header on every route; feature-local persona controls were removed from Team, Guides, Coaching, and Store.
+- `src/platform/demo/demo-scenarios.test.ts` guards the actor inventory and capability separation. Tests are authored, not run.
