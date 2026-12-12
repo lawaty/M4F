@@ -11,7 +11,7 @@ import {
   type Guide,
 } from "@/modules/knowledge/domain/guide";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { Principal } from "@/modules/team/domain/capabilities";
+import { requireCapability, type Principal } from "@/modules/team/domain/capabilities";
 
 type GuideSetter = Dispatch<SetStateAction<Guide>>;
 
@@ -26,6 +26,7 @@ export function useGuideWorkflowActions(
   }, [guide, principal, setGuide]);
 
   const submitDraft = useCallback((title: string, body: string) => {
+    requireCapability(principal, "guide:author");
     if (principal.memberId !== guide.authorId) {
       throw new Error("guide_owner_required");
     }
