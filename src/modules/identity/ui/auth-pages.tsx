@@ -2,7 +2,7 @@
 import {useState} from "react";
 import type {FormEvent,ReactNode} from "react";
 import {useRouter} from "next/navigation";
-import { passwordResetResponse, validateRegistration } from "../domain/account";
+import { activateAccount, passwordResetResponse, validateRegistration } from "../domain/account";
 
 async function digest(value:string){const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");}
 export function RegisterPage(){
@@ -12,7 +12,7 @@ export function RegisterPage(){
 }
 export function VerifyPage(){
  const router=useRouter();const [code,setCode]=useState("");const [error,setError]=useState("");const pending=typeof window!=="undefined"?localStorage.getItem("m4f:pending-account"):null;
- function verify(){if(!pending){router.push("/register");return;}if(code!==localStorage.getItem("m4f:demo-verification-code")){setError("الكود غير صحيح. استخدم كود العرض التجريبي.");return;}const account=JSON.parse(pending);account.verified=true;localStorage.setItem("m4f:account",JSON.stringify(account));localStorage.removeItem("m4f:pending-account");localStorage.setItem("m4f:session","demo");router.push("/onboarding");}
+ function verify(){if(!pending){router.push("/register");return;}if(code!==localStorage.getItem("m4f:demo-verification-code")){setError("الكود غير صحيح. استخدم كود العرض التجريبي.");return;}const account=JSON.parse(pending);const active=activateAccount({id:account.email,displayName:account.displayName,email:account.email,status:"unverified"});account.verified=active.status==="active";localStorage.setItem("m4f:account",JSON.stringify(account));localStorage.removeItem("m4f:pending-account");localStorage.setItem("m4f:session","demo");router.push("/onboarding");}
  return <AuthFrame eyebrow="تأكيد البريد الإلكتروني" title="خطوة أخيرة قبل البداية" description="أكد بريدك الإلكتروني لإكمال إنشاء الحساب."><AuthField label="كود التحقق"><input inputMode="numeric" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000"/></AuthField><div className="auth-demo-code">كود التحقق التجريبي: <b>123456</b></div>{error&&<p className="auth-error">{error}</p>}<button className="workspace-button auth-submit" onClick={verify}>تأكيد البريد</button><p className="auth-demo-note">إرسال البريد غير مفعّل في هذه النسخة؛ استخدم الكود المعروض أعلاه.</p></AuthFrame>;
 }
 export function LoginPage(){
