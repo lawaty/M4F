@@ -7,7 +7,7 @@ export type CommunityFeedItem = {
  responseCount:number; likesCount:number; mediaUrl?:string; mediaAlt?:string; isVideo?:boolean;
  hero?:string; rank?:string;
 };
-export type OfficialGuide = { id:string; title:string; summary:string; category:string; readingMinutes:number; status:"published"|"in_review" };
+export type OfficialGuide = { id:string; title:string; summary:string; body?:string; author?:string; reviewedBy?:string; revision?:number; category:string; readingMinutes:number; status:"published"|"in_review" };
 export type BenefitSummary = { id:string; title:string; description:string; availability:"available"|"locked"|"not_configured" };
 export type CoachingOffering = { id:string; title:string; description:string; format:string };
 export type StoreProduct = { id:string; name:string; description:string; priceLabel:string; category:string };
