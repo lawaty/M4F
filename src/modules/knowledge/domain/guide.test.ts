@@ -31,6 +31,16 @@ describe("official guide governance [US-F02, US-F03, US-F04]", () => {
     expect(rejected).toMatchObject({ status: "rejected", reviewedBy: "reviewer", reviewReason: "The evidence does not support publication." });
     expect(() => publishGuide(rejected, publisher)).toThrow("guide_approval_required");
   });
+  it("preserves category, topics, and patch metadata in submitted revisions", () => {
+    const prepared = saveGuideDraft(draft, author, "Jungle rotation", "Detailed body", {
+      category: " Jungle ",
+      topics: ["Macro", "Jungle", "Macro", " "],
+      patchVersion: " 2.1.0 ",
+    });
+    const submitted = submitGuide(prepared, "2026-12-13T10:00:00Z");
+    expect(submitted).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], patchVersion: "2.1.0" });
+    expect(submitted.revisions?.[0]).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], patchVersion: "2.1.0" });
+  });
   it("requires approval before publication and preserves retirement state", () => {
     const approved = reviewGuide(submitGuide(draft), reviewer, "approve", "Quality checked");
     const published = publishGuide(approved, publisher);
