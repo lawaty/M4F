@@ -103,6 +103,6 @@ export function GuidesPage(){
    onOpen={(item,trigger)=>{guideReturnFocus.current=trigger;setSelectedGuide(item);}}
    onToggleSaved={toggleSavedGuide}
   />}
-  {selectedGuide&&<GuideReaderDialog guide={selectedGuide} isSaved={savedGuideIds.includes(selectedGuide.id)} canSave={principal.authenticated&&principal.verified!==false} saveHref={principal.authenticated?"/verify":"/login?next=%2Fguides"} onToggleSaved={()=>toggleSavedGuide(selectedGuide.id)} onClose={()=>setSelectedGuide(null)}/> }
+  {selectedGuide&&<GuideReaderDialog guide={selectedGuide} isSaved={savedGuideIds.includes(selectedGuide.id)} canSave={principal.authenticated&&principal.verified!==false} saveHref={principal.authenticated?"/verify?next=%2Fguides":"/login?next=%2Fguides"} onToggleSaved={()=>toggleSavedGuide(selectedGuide.id)} onClose={()=>setSelectedGuide(null)}/> }
  </>;
 }
