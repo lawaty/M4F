@@ -171,3 +171,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Moved demo display-name lookup behind injected BrowserStorage and updated the shell, feed, post card/detail, Explore, and topic screens to use it.
 - Source inspection found no remaining direct local/session storage access in the migrated feature UI and workflow adapter paths. This is a source review only, not a build, typecheck, lint, test, CI, or browser validation.
 - No backend was introduced. All workflows remain deterministic/local demo behavior and are not production authentication, authorization, delivery, payment, booking, or fulfillment.
+
+- Completed the final stale aggregate-context migrations found during the route/hook source review: the shared shell and onboarding now use Identity context, and Coaching now receives its request repository through the scoped Coaching context. The discovered `useDemoWorkflows` consumers were removed from these paths.
+- All demo read providers and workflow repositories now share the same `demoBrowserStorage` instance; display-name lookup uses that same injected adapter. The community composer was updated to the storage-first helper contract.
