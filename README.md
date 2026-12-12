@@ -6,7 +6,7 @@ M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player
 The current product and prototype baseline is maintained in this repository:
 - [Product overview](./docs/product/product-overview.md)
 - [Domain model and invariants](./docs/domain/domain-model.md)
-- [Prototype wireframe and interaction flows](./docs/specifications/prototype-wireframe.md)
+- [Product screen and interaction specification](./docs/specifications/product-interaction-specification.md)
 - [Prototype delivery scope](./docs/delivery/prototype-scope.md)
 
 The broader product documentation is also published at https://m4f.drolez-apps.cloud/docs.
@@ -26,7 +26,7 @@ The broader product documentation is also published at https://m4f.drolez-apps.c
 - Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
 
 ## UI implementation
-The single M4F application runs at `/`. Community is the root screen; Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Former `/workspace/*` URLs redirect to canonical routes. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume provider contracts from `platform/data` through the root application composition. Demo providers currently supply read models and can be replaced by API/application-service adapters.
+The single M4F application runs at `/`. Community is the root screen; Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume provider contracts from `platform/data` through the root application composition. Demo providers currently supply read models and can be replaced by API/application-service adapters.
 
 See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
 
