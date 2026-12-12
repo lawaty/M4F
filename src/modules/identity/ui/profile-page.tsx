@@ -1,37 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useRouter } from "next/navigation";
-import type { MemberSummary } from "@/platform/data/contracts";
 import {useIdentityWorkflows} from "@/platform/demo/demo-workflows";
-import { defaultProfilePrivacy, normalizeProfilePrivacy, type ProfilePrivacy } from "../domain/profile-privacy";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
-import {defaultNotificationPreferences,normalizeNotificationPreferences,type NotificationPreferences} from "@/modules/notifications/domain/preferences";
-import type {NotificationKind} from "@/modules/notifications/domain/notification";
-type ProfileDraft={displayName:string;bio:string;playerId:string;rank:string};
-const empty:ProfileDraft={displayName:"",bio:"",playerId:"",rank:""};
+import type { NotificationKind } from "@/modules/notifications/domain/notification";
+import { useProfileSettings } from "./use-profile-settings";
+
 export function ProfilePage(){
- const {identity, storage } = useM4FData();
- const router=useRouter();
+ const {identity,storage}=useM4FData();
  const {principal}=useIdentityWorkflows();
- const [member,setMember]=useState<MemberSummary|null>(null);
- const [draft,setDraft]=useState<ProfileDraft>(empty);
- const [editing,setEditing]=useState(false);
- const [message,setMessage]=useState("");
- const [ready,setReady]=useState(false);
- const [theme,setTheme]=useState("dark");
- const [accent,setAccent]=useState("lime");
- const [privacy,setPrivacy]=useState<ProfilePrivacy>(defaultProfilePrivacy);
- const [notificationPreferences,setNotificationPreferences]=useState<NotificationPreferences>(defaultNotificationPreferences);
- const [closeConfirmation,setCloseConfirmation]=useState("");
- const [closeError,setCloseError]=useState("");
- useEffect(()=>{let live=true;identity.currentMember().then(x=>{if(live)setMember(x)}).catch(()=>{if(live)setMember(null)});try{const raw=storage.get("m4f:account");const account=raw?JSON.parse(raw):null;const profile=account?.profile||{};setDraft({displayName:profile.displayName||account?.displayName||"",bio:profile.bio||"",playerId:profile.playerId||"",rank:profile.rank||""});}catch{setDraft(empty)}setTheme(storage.get("m4f:theme")||"dark");setAccent(storage.get("m4f:accent")||"lime");try{const rawNotifications=storage.get(`m4f:notification-preferences:${principal.memberId}:v1`);setNotificationPreferences(normalizeNotificationPreferences(rawNotifications?JSON.parse(rawNotifications):null));}catch{setNotificationPreferences(defaultNotificationPreferences)}try{const rawPrivacy=storage.get(`m4f:profile-privacy:${principal.memberId}:v1`);setPrivacy(normalizeProfilePrivacy(rawPrivacy?JSON.parse(rawPrivacy):null));}catch{setPrivacy(defaultProfilePrivacy)}setReady(true);return()=>{live=false}},[identity,principal.memberId]);
- function save(){if(!draft.displayName.trim()){setMessage("اسم العرض مطلوب.");return;}try{const raw=storage.get("m4f:account");const account=raw?JSON.parse(raw):{};const profile={...(account.profile||{}),...draft};storage.set("m4f:account",JSON.stringify({...account,displayName:draft.displayName.trim(),profile}));storage.set(`m4f:public-profile:${principal.memberId}:v1`,JSON.stringify({...profile,privacy}));setDraft(profile);window.dispatchEvent(new Event("m4f:profile-changed"));setEditing(false);setMessage("تم حفظ التغييرات في ملف العرض التجريبي.");}catch{setMessage("تعذر حفظ التغييرات على هذا المتصفح.");}}
- function signOut(){storage.remove("m4f:return-to");storage.remove("m4f:session");window.dispatchEvent(new Event("m4f:session-changed"));router.push("/login");}
- function changeTheme(value:string){setTheme(value);storage.set("m4f:theme",value);window.dispatchEvent(new Event("m4f:preferences-changed"));}
- function changeAccent(value:string){const safe=["lime","ocean","violet","rose"].includes(value)?value:"lime";setAccent(safe);storage.set("m4f:accent",safe);window.dispatchEvent(new Event("m4f:preferences-changed"));}
- function savePrivacy(next:ProfilePrivacy){setPrivacy(next);try{storage.set(`m4f:profile-privacy:${principal.memberId}:v1`,JSON.stringify(next));storage.set(`m4f:public-profile:${principal.memberId}:v1`,JSON.stringify({...draft,privacy:next}));setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");}catch{setMessage("تعذر حفظ إعدادات الخصوصية.");}}
- function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=storage.removeByPrefix("m4f:");window.location.assign("/register");}
+ const {
+  member,draft,setDraft,editing,setEditing,message,ready,theme,accent,privacy,
+  notificationPreferences,closeConfirmation,setCloseConfirmation,closeError,
+  save,signOut,changeTheme,changeAccent,savePrivacy,
+  changeNotificationPreference,closeAccount,
+ }=useProfileSettings(identity,storage,principal);
 
  if(!ready)return <WorkspaceSkeleton label="جاري تحميل الملف..."/>;
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض ملفك وإعداداتك. <a href="/login?next=/profile">تسجيل الدخول</a></div>;
@@ -40,7 +22,7 @@ export function ProfilePage(){
   <section className="workspace-card"><div className="workspace-list-item"><span className="workspace-avatar">{(draft.displayName||member?.displayName||"م").slice(0,1)}</span><div><b>{draft.displayName||member?.displayName||"عضو M4F"}</b><small>{member?.handle||"@player"} · {member?.membershipLabel||"عضو في المجتمع"}</small></div></div>
    {editing?<><div className="workspace-form-field"><label htmlFor="profile-name">اسم العرض</label><input id="profile-name" value={draft.displayName} onChange={e=>setDraft(v=>({...v,displayName:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-bio">نبذة عامة</label><textarea id="profile-bio" value={draft.bio} onChange={e=>setDraft(v=>({...v,bio:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-player">MLBB Player ID (تعريف ذاتي)</label><input id="profile-player" value={draft.playerId} onChange={e=>setDraft(v=>({...v,playerId:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-rank">الرتبة المعلنة (غير موثقة)</label><input id="profile-rank" value={draft.rank} onChange={e=>setDraft(v=>({...v,rank:e.target.value}))}/></div><button className="workspace-button" onClick={save}>حفظ الملف</button></>:<><p>{draft.bio||"أضف نبذة قصيرة تعرّف اللاعبين بك."}</p><div className="workspace-list-item"><div><b>بيانات اللعبة</b><small>{draft.playerId?"Player ID: "+draft.playerId:"لم تتم إضافة Player ID"} · {draft.rank||"لم تحدد الرتبة"}</small></div><span className="workspace-tag">بيانات ذاتية</span></div></>}
   </section>
-  <section className="workspace-card"><h2>تفضيلات الإشعارات</h2><p>اختر أنواع التحديثات التي تريد استقبالها. الإعدادات محلية لهذا المتصفح في النسخة التجريبية.</p>{([{key:"reply",label:"الردود والتعليقات"},{key:"accepted_answer",label:"قبول إجابة على سؤالك"},{key:"guide_update",label:"تحديثات الأدلة الرسمية"},{key:"team_application",label:"حالة طلب فريق M4F"},{key:"order_update",label:"تحديثات المتجر والطلبات"},{key:"system",label:"التحديثات العامة والإدارية"}] as {key:NotificationKind;label:string}[]).map(item=><label className="auth-check" key={item.key}><input type="checkbox" checked={notificationPreferences[item.key]} onChange={event=>{const next={...notificationPreferences,[item.key]:event.target.checked};setNotificationPreferences(next);try{storage.set(`m4f:notification-preferences:${principal.memberId}:v1`,JSON.stringify(next));setMessage("تم حفظ تفضيلات الإشعارات.");}catch{setMessage("تعذر حفظ تفضيلات الإشعارات.");}}}/>{item.label}</label>)}</section>
+  <section className="workspace-card"><h2>تفضيلات الإشعارات</h2><p>اختر أنواع التحديثات التي تريد استقبالها. الإعدادات محلية لهذا المتصفح في النسخة التجريبية.</p>{([{key:"reply",label:"الردود والتعليقات"},{key:"accepted_answer",label:"قبول إجابة على سؤالك"},{key:"guide_update",label:"تحديثات الأدلة الرسمية"},{key:"team_application",label:"حالة طلب فريق M4F"},{key:"order_update",label:"تحديثات المتجر والطلبات"},{key:"system",label:"التحديثات العامة والإدارية"}] as {key:NotificationKind;label:string}[]).map(item=><label className="auth-check" key={item.key}><input type="checkbox" checked={notificationPreferences[item.key]} onChange={event=>changeNotificationPreference(item.key,event.target.checked)}/>{item.label}</label>)}</section>
   <section className="workspace-card"><h2>إعدادات الحساب</h2><div className="workspace-form-field"><label htmlFor="profile-visibility">ظهور الملف العام</label><select id="profile-visibility" value={privacy.visibility} onChange={e=>savePrivacy({...privacy,visibility:e.target.value==="private"?"private":"public"})}><option value="public">عام — يمكن للاعبين رؤية الملف والمنشورات العامة</option><option value="private">خاص — يظهر لصاحب الحساب فقط</option></select></div><div className="workspace-form-field"><label><input type="checkbox" checked={privacy.showPlayerId} onChange={e=>savePrivacy({...privacy,showPlayerId:e.target.checked})}/> السماح بإظهار Player ID في الملف العام</label><label><input type="checkbox" checked={privacy.showRank} onChange={e=>savePrivacy({...privacy,showRank:e.target.checked})}/> السماح بإظهار الرتبة المعلنة في الملف العام</label></div><div className="workspace-form-field"><label htmlFor="profile-theme">المظهر</label><select id="profile-theme" value={theme} onChange={e=>changeTheme(e.target.value)}><option value="system">حسب الجهاز</option><option value="dark">داكن</option><option value="light">فاتح</option></select></div><div className="workspace-form-field"><label htmlFor="profile-accent">لون الواجهة</label><select id="profile-accent" value={accent} onChange={e=>changeAccent(e.target.value)}><option value="lime">أخضر ليموني</option><option value="ocean">أزرق محيطي</option><option value="violet">بنفسجي</option><option value="rose">وردي</option></select><small>يغيّر لون التمييز في الأزرار والروابط والعناصر النشطة عبر التطبيق.</small></div><div className="workspace-list-item"><div><b>اللغة</b><small>العربية هي اللغة المتاحة حالياً؛ دعم الواجهة الإنجليزية قيد التنفيذ.</small></div><span className="workspace-tag">العربية</span></div><div className="workspace-list-item"><div><b>البريد الإلكتروني</b><small>لا يتم عرض البريد ضمن الملف العام.</small></div><span className="workspace-tag">خاص</span></div><button className="workspace-button secondary" onClick={signOut}>تسجيل الخروج</button></section>
   <section className="workspace-card"><h2>حذف الحساب وبيانات العرض</h2><p>هذا الإجراء يحذف بيانات M4F المخزنة محلياً في هذا المتصفح فقط. لا يوجد حساب خادمي أو حذف مركزي في هذه النسخة.</p><div className="workspace-form-field"><label htmlFor="close-account-confirm">اكتب «حذف حسابي» للتأكيد</label><input id="close-account-confirm" value={closeConfirmation} onChange={e=>setCloseConfirmation(e.target.value)}/></div><button className="workspace-button danger" onClick={closeAccount}>حذف بيانات الحساب المحلية</button>{closeError&&<p role="alert" className="auth-error">{closeError}</p>}</section>
   {message&&<p role="status" className="workspace-notice">{message}</p>}
