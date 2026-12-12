@@ -18,6 +18,7 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
     canFollow,
     isOwnProfile,
     toggleFollow,
+    principal,
   } = usePublicMemberProfile(memberId);
 
   if (loading) {
@@ -50,16 +51,15 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
             </p>
           </div>
         </div>
-        {!isOwnProfile ? (
-          <button
-            className="workspace-button"
-            aria-pressed={following.includes(memberId)}
-            disabled={!canFollow}
-            onClick={toggleFollow}
-          >
+        {!isOwnProfile ? (canFollow ? (
+          <button className="workspace-button" aria-pressed={following.includes(memberId)} onClick={toggleFollow}>
             {following.includes(memberId) ? "إلغاء المتابعة" : "＋ متابعة اللاعب"}
           </button>
-        ) : null}
+        ) : (
+          <Link className="workspace-button" href={principal.authenticated ? "/verify" : "/login?next=" + encodeURIComponent("/members/" + memberId)}>
+            {principal.authenticated ? "تأكيد الحساب للمتابعة" : "سجّل الدخول للمتابعة"}
+          </Link>
+        )) : null}
       </header>
 
       {profileDetails.bio || profileDetails.playerId || profileDetails.rank ? (
