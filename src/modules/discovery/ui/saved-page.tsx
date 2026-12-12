@@ -8,6 +8,7 @@ const savedKey=(memberId:string)=>`m4f:community:saved:${memberId}:v1`;
 export function SavedPage(){
  const {community}=useM4FData();
  const {principal}=useDemoWorkflows();
+ const {principal}=useDemoWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [saved,setSaved]=useState<string[]>([]);
  const [loading,setLoading]=useState(true);
