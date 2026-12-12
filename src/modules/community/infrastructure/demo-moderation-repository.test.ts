@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createReport } from "../domain/moderation";
 import { DemoModerationRepository } from "./demo-moderation-repository";
+import type { Principal } from "@/modules/team/domain/capabilities";
 
 const seed = createReport({ id: "r1", reporterId: "member", targetId: "post", reason: "spam" });
-const moderator = { memberId: "mod", authenticated: true, teamMember: true, capabilities: ["content:moderate"] };
+const moderator: Principal = { memberId: "mod", authenticated: true, teamMember: true, capabilities: ["content:moderate"] };
 
 describe("demo moderation repository [US-H02, US-H03]", () => {
   it("stores multiple reports and returns copies", () => {
