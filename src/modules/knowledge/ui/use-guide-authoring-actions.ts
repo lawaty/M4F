@@ -88,7 +88,7 @@ export function useGuideAuthoringActions({
     }
   }
 
-  function reviewDraft(decision: "approve" | "request_changes"): void {
+  function reviewDraft(decision: "approve" | "request_changes" | "reject"): void {
     if (hasConflict || !selectedDraft) return;
     try {
       const updated = reviewGuide(selectedDraft, principal, decision, reason);
@@ -97,7 +97,7 @@ export function useGuideAuthoringActions({
         id: crypto.randomUUID(),
         memberId: updated.authorId,
         kind: "guide_update",
-        title: decision === "approve" ? "تم اعتماد دليلك" : "تحتاج مسودتك إلى تعديلات",
+        title: decision === "approve" ? "تم اعتماد دليلك" : decision === "reject" ? "تم رفض دليلك" : "تحتاج مسودتك إلى تعديلات",
         body: updated.reviewReason || "",
         createdAt: new Date().toISOString(),
         readAt: null,
