@@ -7,7 +7,7 @@
 | US-A01–A03 Public shell and shared states | `src/platform/data/demo-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `src/platform/ui/demo-actor-switcher.test.tsx` verifies the shared actor inventory; shared empty/error/loading states still lack broad component/accessibility coverage | Partial |
 | US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
-| US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
+| US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts`, `src/modules/identity/domain/login-throttle.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; restore failures now retain the screen and offer retry, local save failures are surfaced; no full journey test | Partial |
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
@@ -75,3 +75,8 @@
 ## Question moderation authorization
 - Question acceptance and resolution now accept a Principal and allow either the question author or a principal with the explicit `content:moderate` capability. Reopening remains author-only. The detail UI exposes moderation controls to the same authorized actors.
 - `src/modules/community/domain/question.test.ts` covers moderator success and ordinary-member denial. Tests are authored, not run.
+
+
+## Identity login and return-path coverage
+- Login no longer distinguishes an unknown local account from an incorrect password. A browser-persisted demo throttle locks after five failed attempts for one minute; this is explicitly not production authentication or server-side rate limiting.
+- Verification links preserve the safe destination through verification and onboarding. Existing return-path tests cover unsafe destinations; throttle tests cover threshold, expiry, and locked attempts. Tests are authored, not run.
