@@ -126,3 +126,6 @@
 .workspace[data-theme="light"] .community-post-actions button{color:#526052}
 .workspace[data-theme="light"] .workspace-empty{color:#657267;border-color:#bdcbb8}
 .workspace[data-theme="light"] .community-story{color:#fff}
+
+.community-composer-preview{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:9px;margin-top:12px;background:#080b09}
+.community-composer input[type="file"]{font-size:11px;max-width:100%;color:var(--w-muted)}
