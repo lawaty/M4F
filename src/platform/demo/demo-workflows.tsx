@@ -13,7 +13,6 @@ import {
 import {
   can,
   type Principal,
-  type TeamCapability,
 } from "@/modules/team/domain/capabilities";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
