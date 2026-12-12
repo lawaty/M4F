@@ -99,3 +99,9 @@
 - The composer exposes separate content-category and intent controls. Question requires a distinct title and at least one topic; Analysis Request requires at least one topic; other intents keep title optional.
 - The feed exposes intent filters independently from content-category filters. Discussion and Analysis Share remain comment-based; only Question and Analysis Request enter their dedicated lifecycles.
 - Domain tests cover required title/topics, discussion lifecycle separation, title length, and category/intent independence. Tests are authored, not run.
+
+
+## Discovery and guide metadata completion
+- Explore has All/Posts/Topics/Guides/Members tabs. Posts filter by intent/topic, Topics by category, and Guides by hero/role/patch version; member search is limited to visible public profiles.
+- Official guide draft and immutable revision metadata now include optional hero and role in addition to category, topics, and patch version. Public guide library/detail display configured values.
+- No dedicated Explore component test yet; guide metadata domain snapshot test covers hero/role. Tests are authored, not run.
