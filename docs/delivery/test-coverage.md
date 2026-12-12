@@ -24,7 +24,7 @@
 | US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` | Demo submission/review flow; no durable adapter tests | Partial |
 | US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` | Capability-aware review and membership controls; no UI tests | Partial |
 | US-H01 Reputation progress | — | Numeric policy intentionally not invented | Not started |
-| US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts` | Manual moderation panel for authorized moderator | Partial |
+| US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts` (report authorization cases authored; not run) | Verified-member report form on post detail; manual moderation panel still uses a single in-memory report | Partial |
 | US-H04 Reputation decisions | `src/modules/team/domain/reputation.test.ts` | Evidence/reason review UI; no configured scoring policy | Partial |
 | US-I01 Benefits | `src/modules/benefits/domain/entitlement.test.ts` | Benefits show unconfigured fixture states | Domain only |
 | US-I02–I03 Coaching | `src/modules/coaching/domain/coaching-request.test.ts` | Local simulated request form; no provider booking | Partial |
