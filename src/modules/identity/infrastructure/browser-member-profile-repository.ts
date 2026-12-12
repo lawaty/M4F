@@ -1,3 +1,4 @@
+import type { BrowserStorage } from "@/platform/data/storage";
 import {
   defaultProfilePrivacy,
   normalizeProfilePrivacy,
