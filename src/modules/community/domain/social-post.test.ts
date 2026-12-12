@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { createSocialPost } from "./social-post";
+describe("social post domain [US-C03, US-C04]", () => {
+  const base = { authorId: "member-1", caption: "", category: "gameplay" as const, intent: "question" as const };
+  it("supports a media-only gameplay question", () => {
+    const result = createSocialPost({ ...base, media: [{ kind: "video", url: "https://cdn.example/game.mp4" }] }, "p1", "now");
+    expect(result.ok).toBe(true);
+    if (result.ok) { expect(result.post.category).toBe("gameplay"); expect(result.post.intent).toBe("question"); }
+  });
+  it("keeps category and intent independent", () => {
+    const result = createSocialPost({ ...base, category: "funny", intent: "analysis_request" }, "p2", "now");
+    expect(result.ok && result.post.category).toBe("funny");
+    expect(result.ok && result.post.intent).toBe("analysis_request");
+  });
+  it("rejects posts without caption or media", () => expect(createSocialPost(base, "p", "now")).toEqual({ ok: false, error: "content_required" }));
+  it("rejects unsafe media URLs", () => expect(createSocialPost({ ...base, media: [{ kind: "image", url: "javascript:alert(1)" }] }, "p", "now")).toEqual({ ok: false, error: "invalid_media_url" }));
+  it("limits media count", () => {
+    const media = Array.from({ length: 11 }, (_, i) => ({ kind: "image" as const, url: `https://cdn.example/${i}.jpg` }));
+    expect(createSocialPost({ ...base, media }, "p", "now")).toEqual({ ok: false, error: "too_many_media" });
+  });
+  it("normalizes caption and deduplicates topics", () => {
+    const result = createSocialPost({ ...base, caption: " hi ", topics: ["Jungle", " Jungle ", ""] }, "p", "now");
+    expect(result.ok && result.post.caption).toBe("hi");
+    expect(result.ok && result.post.topics).toEqual(["Jungle"]);
+  });
+});
