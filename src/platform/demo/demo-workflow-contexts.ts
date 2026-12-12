@@ -43,7 +43,7 @@ export interface DemoWorkflowShape {
   guide: Guide;
   saveGuideDraft(title: string, body: string): void;
   submitGuideDraft(title: string, body: string): void;
-  reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void;
+  reviewGuideDraft(decision: "approve" | "request_changes" | "reject", reason: string): void;
   publishApprovedGuide(): void;
   retirePublishedGuide(): void;
   reports: ContentReport[];
