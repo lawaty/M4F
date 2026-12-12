@@ -9,7 +9,6 @@ import { validateDemoImageUpload } from "../domain/media-upload";
 import { createCommunityComment } from "../domain/comment";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import type { SocialPost } from "../domain/social-post";
-import type {Topic} from "@/modules/discovery/domain/topic";
 import { useCommunityFeedState } from "./use-community-feed-state";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
