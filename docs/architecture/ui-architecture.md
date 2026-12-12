@@ -150,3 +150,6 @@ Do not move moderation into the Team bounded context to preserve this transition
 
 
 The Community workflow context now exposes only principal, social-post, topic, and notification dependencies. CommunityPage consumes it rather than the aggregate compatibility context. The Team, Guide, Moderation, and Community contexts are independently memoized. Some consumers still use the aggregate context and should migrate before it is removed.
+
+
+Discovery now has its own memoized context containing only the principal and topic repository. Explore, Saved, and Topic detail pages consume it. Together with the Community, Guide, Team, and Moderation contexts, this narrows dependencies for the migrated feature screens. The aggregate compatibility context remains only for the four consumers listed in `NEXT.md` and must be removed after their migration.
