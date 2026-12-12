@@ -6,9 +6,7 @@ const request = createGuideRequest({ id: "gr1", requesterId: "member", title: "D
 const reviewer: Principal = { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] };
 
 describe("official guide requests [US-F05]", () => {
-  it("requires a complete request", () => {
-    expect(() => createGuideRequest({ ...request, title: " " })).toThrow("guide_request_fields_required");
-  });
+  it("requires a complete request", () => expect(() => createGuideRequest({ ...request, title: " " })).toThrow("guide_request_fields_required"));
   it("allows only an authorized reviewer to accept or decline with a reason", () => {
     expect(() => reviewGuideRequest(request, { ...reviewer, capabilities: [] }, "accept", "ok")).toThrow("permission_denied");
     expect(() => reviewGuideRequest(request, reviewer, "accept", " ")).toThrow("invalid_guide_request_review");
@@ -22,5 +20,9 @@ describe("official guide requests [US-F05]", () => {
   it("allows only the requester to cancel an unreviewed request", () => {
     expect(() => cancelGuideRequest(request, { ...reviewer, memberId: "other" })).toThrow("guide_request_owner_required");
     expect(cancelGuideRequest(request, { memberId: "member", authenticated: true, teamMember: false, capabilities: [] }).status).toBe("cancelled");
+  });
+  it("detects duplicate active requests from the same member", () => {
+    expect(hasDuplicateGuideRequest([request], { requesterId: "member", title: " draft strategy ", category: " draft " })).toBe(true);
+    expect(hasDuplicateGuideRequest([request], { requesterId: "other", title: "Draft strategy", category: "Draft" })).toBe(false);
   });
 });
