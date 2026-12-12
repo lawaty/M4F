@@ -8,7 +8,8 @@ import { DemoSocialPostRepository } from "@/modules/community/infrastructure/dem
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import { publishGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
-import { createReport, decideReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
+import { createReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
+import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
 import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
@@ -29,7 +30,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; guide: Guide; report: ContentReport; moderationDecision: ModerationDecision | null; moderate(action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
+  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   submitReport(targetId: string, authorId: string, reason: string): void;
 };
@@ -38,26 +39,27 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("member");
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
-  const [report, setReport] = useState<ContentReport>(() => createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" }));
-  const [moderationDecision, setModerationDecision] = useState<ModerationDecision | null>(null);
+  const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
+  const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
+  const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(() => moderationRepository.listDecisions());
   const [onboarding] = useState(() => new DemoOnboardingRepository());
   const [socialPosts] = useState(() => new DemoSocialPostRepository());
   const [topics] = useState(() => new DemoTopicRepository());
   const [notifications] = useState(() => new DemoNotificationRepository());
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts, topics, notifications,
-    moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
+    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, reports, moderationDecisions, onboarding, socialPosts, topics, notifications,
+    moderate(reportId, action, reason) { moderationRepository.decide(reportId, scenarios[scenario], action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); },
     submitReport(targetId, authorId, reason) {
       const reporter = scenarios[scenario];
-      setReport(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
-      setModerationDecision(null);
+      moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
+      setReports(moderationRepository.list());
     },
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { setGuide(reviewGuide(guide, scenarios[scenario], decision, reason)); },
     publishApprovedGuide() { setGuide(publishGuide(guide, scenarios[scenario])); },
     submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); if (application.applicantId !== scenarios[scenario].memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
     decide(decision, reason) { setApplication(decideApplication(application, scenarios[scenario], decision, reason)); },
-  }), [scenario, application, guide, report, moderationDecision, onboarding, socialPosts, topics, notifications]);
+  }), [scenario, application, guide, reports, moderationDecisions, moderationRepository, onboarding, socialPosts, topics, notifications]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
