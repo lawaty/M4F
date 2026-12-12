@@ -16,12 +16,12 @@ export default function OnboardingPage(){
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
- useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");if(saved){const parsed=JSON.parse(saved) as {step?:number;data?:SetupData};if(parsed.data)setData({...empty,...parsed.data});if(typeof parsed.step==="number")setStep(Math.min(4,Math.max(0,parsed.step)));}}catch{}setReady(true);},[]);
+ useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");if(saved){const parsed=JSON.parse(saved) as {step?:number;data?:SetupData};if(parsed.data)setData({...empty,...parsed.data});if(typeof parsed.step==="number")setStep(Math.min(4,Math.max(0,parsed.step)));}else{const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
  useEffect(()=>{if(ready)localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));},[step,data,ready]);
  function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>({...current,[key]:value}));}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
  function next(){if(step===0&&!data.displayName.trim())return;setStep(value=>Math.min(4,value+1));}
- function finish(){localStorage.setItem("m4f:onboarding-complete",JSON.stringify({...data,completedAt:new Date().toISOString()}));localStorage.removeItem("m4f:onboarding");router.push("/");}
+ function finish(){const completed={...data,completedAt:new Date().toISOString()};localStorage.setItem("m4f:onboarding-complete",JSON.stringify(completed));const account=localStorage.getItem("m4f:account");if(account){const parsed=JSON.parse(account);localStorage.setItem("m4f:account",JSON.stringify({...parsed,profile:completed}));}localStorage.setItem("m4f:session","demo");localStorage.removeItem("m4f:onboarding");router.push("/");}
  if(!ready)return <div className="onboarding-frame"><p>جاري استعادة تقدمك...</p></div>;
  return <main className="onboarding-frame">
   <header className="onboarding-top"><div className="onboarding-brand"><span>M</span>M4F</div><button className="onboarding-skip" onClick={()=>router.push("/")}>الخروج والحفظ للمتابعة لاحقاً</button></header>
