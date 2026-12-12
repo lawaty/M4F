@@ -1,31 +1,28 @@
 # Next task
 
-Implement against the agreed product flows in docs/specifications/product-interaction-specification.md. Do not improvise additional screens or product behavior without updating the specification.
+The user-story catalogue is now the backlog contract. Do not start broad UI work until the story slice has tests and explicit fake-adapter scenarios.
 
-## Current UI foundation
-- Replaced the monolithic `/prototype` mock screen with one modular application mounted at `/`. Community is the root screen; other feature routes are `/guides`, `/benefits`, `/coaching`, `/store`, `/team`, and `/profile`.
-- Shared shell: `src/platform/ui/workspace-shell.tsx`; provider contracts/injection: `src/platform/data`; feature screens: `src/modules/*/ui`; root composition: `src/app/layout.tsx`.
-- Read-oriented demo providers currently supply Identity, Community, Guides, Benefits, Coaching, Store, and Team data.
-- Architecture details: `docs/architecture/ui-architecture.md`.
-- This is a starting UI architecture, not completed product behavior. Mutations, authentication, authorization, error states, and real adapters remain future vertical slices.
-- No local install, typecheck, lint, test, build, or browser verification has been performed.
+## Immediate slice: Identity onboarding (US-B01–US-B07)
 
-## Immediate sequence
-1. Run local typecheck, lint, tests, and build; GitHub edits have not been verified in a local runtime.
-2. Complete Identity: password recovery, profile editing, session handling, route protection, and backend persistence. Registration, contact-verification simulation, sign-in, and resumable onboarding are browser-local demo flows.
-3. Complete Community: persist posts, support managed image/video uploads, proper intent filters, post detail, comments, answers, reactions, saves, canonical topics, and follows. Current composer and reactions are session-only.
-4. Implement question and analysis-request lifecycles with domain tests and authorization.
-5. Complete Official Guides and permission-scoped team author/review/publish workflows.
-6. Implement Benefits and team application/approval/onboarding flows.
-7. Implement Coaching, Store, notifications, and settings vertical slices.
+1. Inspect and run the existing local checks in the user's checkout; do not claim success from GitHub-only edits.
+2. Extract onboarding state transitions and validation from `src/app/onboarding/page.tsx` into Identity domain/application code.
+3. Define Identity-owned ports for account, verification, session, and onboarding/profile persistence.
+4. Mount deterministic fake adapters through the root composition. Include visitor, unverified, incomplete-onboarding, completed-member, and failure scenarios.
+5. Write domain/application tests first, then UI tests for registration → verification → onboarding → feed, including skip/resume/reload, validation, empty optional fields, and errors.
+6. Implement the slice and update `docs/delivery/test-coverage.md`.
 
-## Constraints
-- Active repository: lawaty/M4F.
-- Legacy reference only: lawaty/moba-4fun-legacy.
-- Product source: docs/product/product-overview.md.
-- Domain source: docs/domain/domain-model.md.
-- Screen/interaction contract: docs/specifications/product-interaction-specification.md.
-- Do not migrate Store before Identity and Benefits contracts are defined.
-- Do not invent numeric benefit/reputation thresholds or commercial policy.
+## Product constraints
+
+- Active repository: lawaty/M4F. Legacy reference only: lawaty/moba-4fun-legacy.
+- Product overview: `docs/product/product-overview.md`.
+- Domain model: `docs/domain/domain-model.md`.
+- Screen/interaction contract: `docs/specifications/product-interaction-specification.md`.
+- User stories/journeys: `docs/specifications/user-stories-and-journeys.md`.
+- TDD process: `docs/delivery/tdd-delivery-plan.md`.
+- Test traceability: `docs/delivery/test-coverage.md`.
+- Keep Community media-first: content category, interaction intent, and media format are separate dimensions. Do not regress to a text-only knowledge feed.
+- Increase readability without making the interface visually bloated; retain meaningful hierarchy and accessible metadata.
+- Team membership is not blanket authorization. Privileged operations require explicit capabilities and negative tests.
+- Do not invent reputation thresholds, benefit amounts, eligibility rules, prices, or availability.
 - No GitHub Actions workflow unless explicitly requested.
-- Do not claim local verification unless checks have actually run.
+- Record actual local verification results; never imply GitHub edits were built or tested.
