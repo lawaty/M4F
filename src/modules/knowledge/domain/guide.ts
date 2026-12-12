@@ -1,19 +1,19 @@
 import { requireCapability, type Principal } from "../../team/domain/capabilities";
 export type GuideStatus = "draft" | "in_review" | "changes_requested" | "approved" | "rejected" | "published" | "retired";
-export type GuideRevision = { revision: number; title: string; body: string; category?: string; topics?: string[]; patchVersion?: string; submittedBy: string; submittedAt: string | null };
-export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; category?: string; topics?: string[]; patchVersion?: string; revisions?: GuideRevision[]; reviewedBy?: string; reviewReason?: string };
-export function saveGuideDraft(guide: Guide, author: Principal, title: string, body: string, metadata?: { category?: string; topics?: string[]; patchVersion?: string }): Guide {
+export type GuideRevision = { revision: number; title: string; body: string; category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string; submittedBy: string; submittedAt: string | null };
+export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string; revisions?: GuideRevision[]; reviewedBy?: string; reviewReason?: string };
+export function saveGuideDraft(guide: Guide, author: Principal, title: string, body: string, metadata?: { category?: string; topics?: string[]; hero?: string; role?: string; patchVersion?: string }): Guide {
   requireCapability(author, "guide:author");
   if (author.memberId !== guide.authorId) throw new Error("guide_owner_required");
   if (guide.status !== "draft" && guide.status !== "changes_requested") throw new Error("guide_not_editable");
-  return { ...guide, title: title.trim(), body, ...(metadata ? { category: metadata.category?.trim() || "General", topics: [...new Set((metadata.topics || []).map(topic => topic.trim()).filter(Boolean))], patchVersion: metadata.patchVersion?.trim() || undefined } : {}) };
+  return { ...guide, title: title.trim(), body, ...(metadata ? { category: metadata.category?.trim() || "General", topics: [...new Set((metadata.topics || []).map(topic => topic.trim()).filter(Boolean))], hero: metadata.hero?.trim() || undefined, role: metadata.role?.trim() || undefined, patchVersion: metadata.patchVersion?.trim() || undefined } : {}) };
 }
 
 export function submitGuide(guide: Guide, submittedAt: string | null = null): Guide {
   if (!guide.title.trim() || !guide.body.trim()) throw new Error("guide_content_required");
   if (guide.status !== "draft" && guide.status !== "changes_requested") throw new Error("guide_not_editable");
   const revision = guide.revision + 1;
-  const snapshot: GuideRevision = { revision, title: guide.title.trim(), body: guide.body.trim(), category: guide.category, topics: [...(guide.topics || [])], patchVersion: guide.patchVersion, submittedBy: guide.authorId, submittedAt };
+  const snapshot: GuideRevision = { revision, title: guide.title.trim(), body: guide.body.trim(), category: guide.category, topics: [...(guide.topics || [])], hero: guide.hero, role: guide.role, patchVersion: guide.patchVersion, submittedBy: guide.authorId, submittedAt };
   return { ...guide, title: guide.title.trim(), body: guide.body.trim(), status: "in_review", revision, revisions: [...(guide.revisions ?? []), snapshot], reviewedBy: undefined, reviewReason: undefined };
 }
 export function reviewGuide(guide: Guide, reviewer: Principal, decision: "approve" | "request_changes" | "reject", reason: string): Guide {
