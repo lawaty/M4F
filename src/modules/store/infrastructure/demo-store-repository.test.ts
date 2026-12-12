@@ -4,7 +4,7 @@ import { createStoreQuoteRequest } from "../domain/quote";
 import { DemoStoreRepository } from "./demo-store-repository";
 
 const member = { memberId: "member", authenticated: true, teamMember: false, capabilities: [] as never[] };
-const quote = createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", quantity: 1, createdAt: "now" }, member);
+const quote = createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "123456789", serverId: "2001" }, quantity: 1, createdAt: "now" }, member);
 const order = createOrder({ id: "o", memberId: "member", productId: "p", quantity: 1, unitPrice: 5, currency: "USD" });
 
 describe("demo store repository [US-I04, US-I05]", () => {
