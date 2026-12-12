@@ -40,7 +40,7 @@ export function createDemoRepositories() {
     teamGovernance: new BrowserTeamGovernanceRepository(storage),
     guideWorkflows: new BrowserGuideWorkflowRepository(storage),
     guideWorkspace: new BrowserGuideWorkspaceRepository(storage),
-    moderationWorkflows: new BrowserModerationWorkflowRepository(),
+    moderationWorkflows: new BrowserModerationWorkflowRepository(storage),
     moderation: new DemoModerationRepository([
       createReport({
         id: "demo-report",
