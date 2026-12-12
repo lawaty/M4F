@@ -81,12 +81,12 @@ export function useGuideWorkspaceState(
     setDrafts,
     ready,
     loadError,
-    retryLoad: () => setLoadRetry((value) => value + 1),
+    retryLoad: () => { onError(""); setLoadRetry((value) => value + 1); },
     externalDrafts,
     setExternalDrafts,
     savedGuideIds,
     savedLoadError,
-    retrySaved: () => setSavedRetry((value) => value + 1),
+    retrySaved: () => { onError(""); setSavedRetry((value) => value + 1); },
     toggleSavedGuide,
   };
 }
