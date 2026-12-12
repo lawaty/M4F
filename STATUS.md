@@ -57,3 +57,9 @@
 
 ## Current next priority
 The product owner will run typecheck, lint, tests, build, and browser verification locally; no such checks have been run by this implementation pass. Current source priorities: real Arabic/English parity, comment ownership journeys, separate reviewer-only notes, coaching/provider and Store/manager workspace depth, accessibility, and UI/E2E coverage. Do not mark stories as verified without passing evidence.
+
+
+## Latest theme and navigation work
+- Workspace colors now consume semantic theme roles rather than per-component literals; root/global styles are aligned with the same Light/Dark palette tokens. Profile settings include persisted Lime, Ocean, Violet, and Rose accent presets.
+- The shared shell now detects internal link navigation and displays an accessible skeleton overlay after a short delay, avoiding flashes on fast transitions while providing feedback on slower ones. Route-level loading UI remains in place.
+- This is source implementation only. No local checks, screenshots, or browser verification were run; please review all accent palettes in both themes and navigation on the local machine.
