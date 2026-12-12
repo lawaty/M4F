@@ -1,4 +1,5 @@
 import type { BrowserStorage } from "@/platform/data/storage";
+import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 import type { StoreQuote } from "../domain/quote";
 import type { DemoOrder } from "../domain/order";
 import type { StoreRepository } from "../application/store-repository";
@@ -7,7 +8,7 @@ const STORAGE_KEY = "m4f:store-workflows:v1";
 export class DemoStoreRepository implements StoreRepository {
   private quotes: StoreQuote[];
   private orders: DemoOrder[];
-  constructor(private readonly storage: BrowserStorage, quotes: StoreQuote[] = [], orders: DemoOrder[] = []) {
+  constructor(quotes: StoreQuote[] = [], orders: DemoOrder[] = [], private readonly storage: BrowserStorage = new LocalBrowserStorage()) {
     this.quotes = quotes.map(item => ({ ...item }));
     this.orders = orders.map(item => ({ ...item }));
   }
