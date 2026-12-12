@@ -52,3 +52,6 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 - Store catalogue/workflow orchestration → `use-store-workflow`.
 
 The remaining UI debt is mostly presentation decomposition and further splitting of the internal demo composition coordinator. Community and post-detail pages still contain some event handlers; Guides and Team still contain substantial inline view markup. Do not mark these screens fully decomposed.
+
+
+- The demo composition coordinator was further reduced: Team, Guide, and Moderation state are owned by separate composition hooks; scoped context contracts/providers/hooks live in `demo-workflow-contexts.ts`. The root still composes scenario/principal and application actions and can be simplified further.
