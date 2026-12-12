@@ -219,3 +219,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Closed the guide publishing adapter gap: newly published authoring-workspace guides now appear in the public library and reader. Authors can create a separate draft from a published guide; the old version remains public until the replacement is approved/published. Revision lineage keeps the public guide ID stable for saved-guide references; retiring the current lineage removes it from the public library.
 - Guide review decisions now record review timestamps, which are exposed by the public reader when available.
+
+- Published authoring guides now appear in both the Guides library and Explore search through a shared projection helper with stable revision lineage.
+- Guide workspace and saved-guide persistence now distinguish missing records from malformed/unavailable storage. The workspace hook blocks destructive empty saves and exposes retry; added repository tests.
