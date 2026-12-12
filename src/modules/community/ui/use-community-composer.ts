@@ -34,6 +34,7 @@ export function useCommunityComposer({
   const [composerOpen, setComposerOpen] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [body, setBody] = useState("");
+  const [title, setTitle] = useState("");
   const [contentType, setContentType] = useState<CommunityContentType>("general");
   const [intent, setIntent] = useState<CommunityIntent>("general");
   const [mediaUrl, setMediaUrl] = useState("");
@@ -60,6 +61,7 @@ export function useCommunityComposer({
     const domainCategory = contentType === "guide" ? "guide_tip" : contentType;
     const result = createSocialPost({
       authorId: principal.memberId,
+      title,
       caption: body,
       category: domainCategory as "funny" | "gameplay" | "highlight" | "guide_tip" | "general",
       intent,
@@ -79,7 +81,11 @@ export function useCommunityComposer({
       onError(
         result.error === "invalid_media_url"
           ? "رابط الصورة أو الفيديو غير صالح."
-          : result.error === "caption_too_long"
+          : result.error === "title_required"
+            ? "اكتب عنواناً واضحاً للسؤال."
+            : result.error === "topics_required"
+              ? "اختر موضوعاً واحداً على الأقل لهذا النوع من المشاركة."
+              : result.error === "caption_too_long"
             ? "النص أطول من المسموح."
             : "أضف نصاً أو صورة أو فيديو قبل النشر.",
       );
@@ -100,7 +106,7 @@ export function useCommunityComposer({
       id: result.post.id,
       intent: result.post.intent,
       contentType,
-      title: body.trim().slice(0, 90) || typeLabels[contentType],
+      title: result.post.title || typeLabels[contentType],
       excerpt: result.post.caption,
       author: {
         id: principal.memberId,
@@ -121,6 +127,7 @@ export function useCommunityComposer({
 
     setItems(current => [item, ...current]);
     setBody("");
+    setTitle("");
     setMediaUrl("");
     setMediaAlt("");
     setMediaKind("image");
@@ -218,6 +225,8 @@ export function useCommunityComposer({
     publishing,
     body,
     setBody,
+    title,
+    setTitle,
     contentType,
     setContentType,
     intent,
