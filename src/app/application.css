@@ -223,3 +223,9 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.notifications-filters{display:flex;gap:7px;padding:0 0 10px}
+.notifications-filters button{border:1px solid var(--w-line);background:transparent;color:var(--w-muted);border-radius:18px;padding:6px 10px;font:12px 'Cairo';cursor:pointer}
+.notifications-filters button.active{border-color:var(--w-accent);background:color-mix(in srgb,var(--w-accent) 12%,transparent);color:var(--w-accent)}
+.notifications-item-content a{display:inline-block;font-size:13px;font-weight:700;line-height:1.7}
+.notifications-item-content a:hover{color:var(--w-accent)}
