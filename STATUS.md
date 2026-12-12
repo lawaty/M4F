@@ -11,7 +11,8 @@
 
 ## Established
 - Fresh Next.js/TypeScript foundation and Arabic/RTL-first responsive home page.
-- Community feed now distinguishes content type from interaction intent and presents image-led social posts with filters for funny, gameplay, highlights, guides, and general content.\n- Identity demo flow now includes registration, six-digit contact-verification simulation, sign-in on the same browser, and a five-step onboarding wizard with browser-local resume.
+- Community feed now distinguishes content type from interaction intent and presents image-led social posts with filters for funny, gameplay, highlights, guides, and general content.
+- Identity demo flow now includes registration, six-digit contact-verification simulation, sign-in on the same browser, and a five-step onboarding wizard with browser-local resume.
 - Product overview, domain model, product interaction specification, and delivery scope documents added under docs/.
 - Product flows now specify registration, verification, resumable onboarding, profile, feed, questions/analysis lifecycle, official guides, Benefits, team application/approval/onboarding, Coaching, Store, notifications, and settings.
 - M4F Expert Team Member is the approved team role; no separate Verified Expert role.
@@ -24,7 +25,9 @@
 - Media is currently URL-based; managed upload/storage is not implemented.
 - The unified application at `/` uses read-oriented demo providers injected through the root `DataProvider`; it is not connected to real APIs/application services. Feature routes share one application shell.
 - Light/dark/system theme and English locale switching are not yet implemented in the UI.
-- Community composer and reactions are currently local UI state; posts do not survive a refresh and actions such as comments/share are not yet implemented. Media uses URLs only; no managed upload or real video playback pipeline exists.\n- Authentication and onboarding are browser-local demo flows only. Email delivery, password recovery, sessions, server-side identity, route protection, and production security are not implemented. Onboarding saves a profile snapshot locally, not to a backend.\n- The feed still needs proper post detail, canonical topics/follows, separate answers, response lifecycle, and authorization.
+- Community composer and reactions are currently local UI state; posts do not survive a refresh and actions such as comments/share are not yet implemented. Media uses URLs only; no managed upload or real video playback pipeline exists.
+- Authentication and onboarding are browser-local demo flows only. Email delivery, password recovery, sessions, server-side identity, route protection, and production security are not implemented. Onboarding saves a profile snapshot locally, not to a backend.
+- The feed still needs proper post detail, canonical topics/follows, separate answers, response lifecycle, and authorization.
 - Existing older discussion-specific prototype files remain and need review before removal.
 
 ## Current next priority
