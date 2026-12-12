@@ -1,4 +1,4 @@
-import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
+import type { ContentVisibilityRepository } from "./content-visibility-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { ModerationRepository } from "./moderation-repository";
@@ -7,7 +7,7 @@ import { submitContentReport, type ContentReport, type ModerationDecision } from
 interface ModerationWorkflowActionsInput {
   principal: Principal;
   repository: ModerationRepository;
-  memberProfiles: MemberProfileRepository;
+  contentVisibility: ContentVisibilityRepository;
   notifications: NotificationRepository;
   setReports(reports: ContentReport[]): void;
   setDecisions(decisions: ModerationDecision[]): void;
@@ -17,7 +17,7 @@ export function createModerationWorkflowActions(input: ModerationWorkflowActions
   const {
     principal,
     repository,
-    memberProfiles,
+    contentVisibility,
     notifications,
     setReports,
     setDecisions,
@@ -42,7 +42,7 @@ export function createModerationWorkflowActions(input: ModerationWorkflowActions
       setDecisions(repository.listDecisions());
 
       if (action === "remove" && report) {
-        memberProfiles.hideContent(report.targetId);
+        contentVisibility.hideContent(report.targetId);
       }
 
       if (report) {
