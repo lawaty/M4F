@@ -25,7 +25,7 @@ export function ProfilePage(){
  function signOut(){localStorage.removeItem("m4f:session");window.dispatchEvent(new Event("m4f:session-changed"));router.push("/login");}
  function changeTheme(value:string){setTheme(value);localStorage.setItem("m4f:theme",value);window.dispatchEvent(new Event("m4f:preferences-changed"));}
  function savePrivacy(next:ProfilePrivacy){setPrivacy(next);try{localStorage.setItem(`m4f:profile-privacy:${principal.memberId}:v1`,JSON.stringify(next));localStorage.setItem(`m4f:public-profile:${principal.memberId}:v1`,JSON.stringify({...draft,privacy:next}));setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");}catch{setMessage("تعذر حفظ إعدادات الخصوصية.");}}
- function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index)).filter((key):key is string=>Boolean(key&&key.startsWith("m4f:")));for(const key of keys)localStorage.removeItem(key);window.dispatchEvent(new Event("m4f:session-changed"));router.replace("/register");}
+ function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index)).filter((key):key is string=>Boolean(key&&key.startsWith("m4f:")));for(const key of keys)localStorage.removeItem(key);window.location.assign("/register");}
 
  if(!ready)return <div className="workspace-empty">جاري تحميل الملف...</div>;
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض ملفك وإعداداتك. <a href="/login">تسجيل الدخول</a></div>;
