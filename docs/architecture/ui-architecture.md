@@ -219,3 +219,11 @@ The demo composition root has been reduced again. Team application/membership st
 - TeamPage still composes application review, applicant onboarding, moderation, roster, and reputation surfaces in one large screen. The next UI refactor should split these into feature-specific presentation components without moving authorization or domain rules into JSX.
 
 - Published-guide cards are rendered by `GuideLibrary`; the Team roster/capability console is rendered by `TeamRosterPanel`. Both are presentation components driven by explicit props and callbacks, while the parent screens compose them with feature hooks.
+
+### Browser storage and demo workflow adapter alignment — 2026-12-13
+
+The demo composition root creates one LocalBrowserStorage adapter and injects it into browser-backed feature repositories. Onboarding, guide requests, coaching requests, Store quotes/orders, team governance/workflows, guide governance/workflows, moderation workflows, community interactions/visibility/follows, profile/auth settings, notifications, and appearance preferences now keep browser persistence in infrastructure adapters rather than feature UI components.
+
+The workspace shell and feature screens consume scoped workflow contexts and provider contracts. Demo display-name resolution also receives the injected BrowserStorage dependency; it no longer reaches into browser storage directly. The root layout's pre-hydration theme bootstrap remains the deliberate exception because it must apply theme tokens before React hydration.
+
+These adapters are still local demo implementations. They do not imply cross-device synchronization, production authentication, secure server authorization, real email delivery, payment, booking, inventory, or fulfillment. No build, lint, typecheck, test, CI, or browser validation was run for this continuation.
