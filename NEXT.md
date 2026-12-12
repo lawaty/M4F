@@ -87,3 +87,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Guide-request, coaching-request, Store, team, guide-governance, moderation, and display-name adapters use injected BrowserStorage. Existing isolated repository tests retain no-argument/default construction compatibility; Store test construction remains source-compatible.
 - Topic detail respects moderated hidden-content state. Profile settings binding and Explore memo dependencies were corrected.
 - This is an implementation/source-review update only. No builds, lint, typechecks, tests, CI, or browser checks were run, as requested.
+
+- Completed the final stale aggregate-context migrations found during the route/hook source review: the shared shell and onboarding now use Identity context, and Coaching now receives its request repository through the scoped Coaching context. The discovered `useDemoWorkflows` consumers were removed from these paths.
+- All demo read providers and workflow repositories now share the same `demoBrowserStorage` instance; display-name lookup uses that same injected adapter. The community composer was updated to the storage-first helper contract.
