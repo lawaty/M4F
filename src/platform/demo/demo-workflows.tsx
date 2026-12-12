@@ -68,7 +68,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
         }
       }
     } catch {
-      localStorage.removeItem("m4f:team-workflows:v1");
+      try { localStorage.removeItem("m4f:team-workflows:v1"); } catch { /* storage may be unavailable */ }
     } finally {
       setHydrated(true);
     }
