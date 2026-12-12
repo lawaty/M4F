@@ -189,3 +189,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Coaching and Store now distinguish failed local-history restoration from a genuine first-use empty state, expose retry, and prevent new submissions from overwriting inaccessible history.
 - Added persistence tests for malformed and unavailable local storage in Coaching and Store.
 - This remains browser-local fake-adapter work only. No backend was introduced. Tests/build/lint/typecheck/browser checks were not run; source changes are unverified.
+
+- Added a shared header actor switcher so all 15 demo personas can be selected from any route, including Community, Identity, discovery, and saved-content journeys. Removed duplicate persona selectors from individual feature pages.
+- Added a scenario-matrix test asserting that ordinary team membership grants no privileged capability and each specialist persona remains scoped to its explicit capability.
