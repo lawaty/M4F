@@ -1,41 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-import type { BenefitSummary } from "@/platform/data/contracts";
-import { useM4FData } from "@/platform/data/provider-context";
 import { WorkspaceError } from "@/platform/ui/workspace-error";
 import { WorkspaceSkeleton } from "@/platform/ui/workspace-skeleton";
+import { useBenefits } from "./use-benefits";
 
 export function BenefitsPage() {
-  const { benefits } = useM4FData();
-  const [items, setItems] = useState<BenefitSummary[] | null>(null);
-  const [error, setError] = useState(false);
-  const [retry, setRetry] = useState(0);
-
-  useEffect(() => {
-    let isActive = true;
-
-    setError(false);
-    setItems(null);
-
-    benefits
-      .summary()
-      .then((result) => {
-        if (isActive) {
-          setItems(result);
-        }
-      })
-      .catch(() => {
-        if (isActive) {
-          setError(true);
-        }
-      });
-
-    return () => {
-      isActive = false;
-    };
-  }, [benefits, retry]);
+  const { items, error, retry } = useBenefits();
 
   return (
     <>
@@ -65,10 +35,7 @@ export function BenefitsPage() {
       ) : null}
 
       {error ? (
-        <WorkspaceError
-          message="تعذر تحميل المزايا."
-          onRetry={() => setRetry((value) => value + 1)}
-        />
+        <WorkspaceError message="تعذر تحميل المزايا." onRetry={retry} />
       ) : null}
 
       {!error && items?.length === 0 ? (
@@ -77,24 +44,25 @@ export function BenefitsPage() {
         </div>
       ) : null}
 
-      {!error &&
-        items?.map((item) => (
-          <article className="workspace-card" key={item.id}>
-            <div className="workspace-list-item">
-              <div>
-                <b>{item.title}</b>
-                <small>{item.description}</small>
+      {!error
+        ? items?.map((item) => (
+            <article className="workspace-card" key={item.id}>
+              <div className="workspace-list-item">
+                <div>
+                  <b>{item.title}</b>
+                  <small>{item.description}</small>
+                </div>
+                <span className="workspace-tag">
+                  {item.availability === "not_configured"
+                    ? "لم تُفعّل بعد"
+                    : item.availability === "available"
+                      ? "متاحة"
+                      : "غير متاحة"}
+                </span>
               </div>
-              <span className="workspace-tag">
-                {item.availability === "not_configured"
-                  ? "لم تُفعّل بعد"
-                  : item.availability === "available"
-                    ? "متاحة"
-                    : "غير متاحة"}
-              </span>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))
+        : null}
     </>
   );
 }
