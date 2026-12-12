@@ -40,11 +40,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts,
     moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
-    submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(current => submitGuide({ ...current, title, body, authorId: scenarios[scenario].memberId })); },
-    reviewGuideDraft(decision, reason) { setGuide(current => reviewGuide(current, scenarios[scenario], decision, reason)); },
-    publishApprovedGuide() { setGuide(current => publishGuide(current, scenarios[scenario])); },
-    submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); setApplication(current => submitApplication({ ...current, evidence })); },
-    decide(decision, reason) { setApplication(current => decideApplication(current, scenarios[scenario], decision, reason)); },
+    submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
+    reviewGuideDraft(decision, reason) { setGuide(reviewGuide(guide, scenarios[scenario], decision, reason)); },
+    publishApprovedGuide() { setGuide(publishGuide(guide, scenarios[scenario])); },
+    submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); setApplication(submitApplication({ ...application, evidence })); },
+    decide(decision, reason) { setApplication(decideApplication(application, scenarios[scenario], decision, reason)); },
   }), [scenario, application, guide, report, moderationDecision, onboarding, socialPosts]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
