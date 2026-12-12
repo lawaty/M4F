@@ -4,7 +4,6 @@ import {useM4FData} from "@/platform/data/provider-context";
 import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import {createCoachingRequest,transitionCoachingRequest,type CoachingRequest} from "../domain/coaching-request";
-import {DemoCoachingRequestRepository} from "../infrastructure/demo-coaching-request-repository";
 import type {BenefitSummary,CoachingOffering} from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
@@ -19,7 +18,7 @@ const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:
 
 export function CoachingPage(){
  const {coaching,benefits}=useM4FData();
- const {scenario,principal,selectScenario,notifications}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications,coachingRequests:requestRepository}=useDemoWorkflows();
  const [items,setItems]=useState<CoachingOffering[]|null>(null);
  const [benefitItems,setBenefitItems]=useState<BenefitSummary[]|null>(null);
  const [benefitError,setBenefitError]=useState(false);
@@ -33,7 +32,6 @@ export function CoachingPage(){
  const [scheduleDrafts,setScheduleDrafts]=useState<Record<string,string>>({});
  const [requests,setRequests]=useState<CoachingRequest[]>([]);
  const [selectedRequestId,setSelectedRequestId]=useState<string|null>(null);
- const [requestRepository]=useState(()=>new DemoCoachingRequestRepository());
  const [requestsLoaded,setRequestsLoaded]=useState(false);
  const [message,setMessage]=useState("");
  const manager=can(principal,"coaching:manage");
