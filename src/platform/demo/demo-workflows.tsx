@@ -46,7 +46,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { const sync = () => setScenario(localStorage.getItem("m4f:session") === "demo" ? "member" : "visitor"); sync(); window.addEventListener("m4f:session-changed", sync); return () => window.removeEventListener("m4f:session-changed", sync); }, []);
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
-  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
+  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-expert", title: "", body: "", status: "draft", revision: 0 });
   const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
   const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
   const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(() => moderationRepository.listDecisions());
@@ -70,7 +70,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
           membershipAudits?: MembershipAudit[];
         };
         if (saved.application?.id === "demo-application") setApplication(saved.application);
-        if (saved.guide?.id === "demo-guide") setGuide(saved.guide);
+        if (saved.guide?.id === "demo-guide") setGuide(saved.guide.authorId==="demo-author"?{...saved.guide,authorId:"demo-expert"}:saved.guide);
         if (saved.membership?.memberId === "demo-expert") setMembership(saved.membership);
         if (Array.isArray(saved.membershipAudits)) setMembershipAudits(saved.membershipAudits);
         else { const legacy=localStorage.getItem("m4f:team-governance:v1"); if(legacy){const old=JSON.parse(legacy) as {membership?:TeamMembership;membershipAudits?:MembershipAudit[];membershipAudit?:MembershipAudit|null};if(old.membership?.memberId==="demo-expert")setMembership(old.membership);setMembershipAudits(old.membershipAudits||(old.membershipAudit?[old.membershipAudit]:[]));} }
