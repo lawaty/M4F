@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acceptStoreQuote, createStoreQuoteRequest, declineStoreQuote, issueStoreQuote } from "./quote";
+import { acceptStoreQuote, createStoreQuoteRequest, declineStoreQuote, issueStoreQuote, updateStoreRecipient } from "./quote";
 import type { Principal } from "@/modules/team/domain/capabilities";
 
 const member: Principal = { memberId: "member", authenticated: true, teamMember: false, capabilities: [] };
@@ -14,6 +14,7 @@ describe("store quote lifecycle [US-I04]", () => {
   it("requires both MLBB recipient identifiers before requesting a quote", () => {
     expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("invalid_quote_request");
   });
+  it("lets the owner correct recipient details before a quote is issued only", () => { expect(updateStoreRecipient(request,member,{playerId:"87654321",serverId:"9876"}).recipient).toEqual({playerId:"87654321",serverId:"9876"}); const quoted=issueStoreQuote(request,manager,10,"USD","now"); expect(()=>updateStoreRecipient(quoted,member,{playerId:"1",serverId:"2"})).toThrow("recipient_locked_after_quote"); expect(()=>updateStoreRecipient(request,{...member,memberId:"other"},{playerId:"1",serverId:"2"})).toThrow("quote_owner_required"); });
   it("requires a store manager to issue a non-invented quote", () => {
     expect(() => issueStoreQuote(request, member, 10, "USD", "now")).toThrow("permission_denied");
     expect(() => issueStoreQuote(request, manager, -1, "USD", "now")).toThrow("invalid_store_quote");
