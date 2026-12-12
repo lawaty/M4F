@@ -199,3 +199,5 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Completed guide-governance gaps: explicit final rejection is now a separate reviewed status from requesting changes; authoring supports category, canonical topic tags, and optional patch version; submitted revisions preserve this metadata; reviewer previews and public readers expose configured metadata and outdated-guide caution.
 - Added domain coverage for rejection/publish guard and metadata snapshot normalization. Tests remain unrun.
+
+- Corrected question governance: moderators with the explicit content-moderation capability can accept answers and resolve questions, while ordinary members remain denied and reopening remains owned by the question author. Added positive/negative domain coverage.
