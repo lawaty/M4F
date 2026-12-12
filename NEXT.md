@@ -112,3 +112,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Consolidated demo actor selection into the shared application header. Every route can now switch among visitor, unverified, member, applicant, capability-specific team actors, and administrator; removed the duplicate page-local persona selectors from Team, Guides, Coaching, and Store.
 - Added a demo actor-matrix test that guards against accidental capability inheritance (especially team membership without capabilities).
+
+- Added server-rendered UI tests for visitor/unverified/verified Community feed action gates and the shared 15-persona actor switcher; Vitest now includes `.test.tsx` files. These tests are not run.
+- Corrected protected interaction entry points: feed like/comment/save/follow, post-detail comments/answers/analysis, topic follows, public-member follows, and the Expert Team application entry now guide visitors/unverified users into the appropriate authentication or verification journey.
