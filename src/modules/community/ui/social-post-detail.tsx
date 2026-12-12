@@ -16,7 +16,7 @@ export function SocialPostDetail({postId}:{postId:string}){
  const {principal,submitReport,notifications}=useModerationWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
  const canContribute=principal.authenticated&&principal.verified!==false;
- const contributionGate=principal.authenticated?"/verify":"/login?next="+encodeURIComponent("/posts/"+postId);
+ const contributionGate=principal.authenticated?"/verify?next="+encodeURIComponent("/posts/"+postId):"/login?next="+encodeURIComponent("/posts/"+postId);
  const [retry,setRetry]=useState(0);
  const [error,setError]=useState("");
  const {post,setPost,loading,loadError,comments,setComments,question,setQuestion,answers,setAnswers,analysis,setAnalysis,analysisEntries,setAnalysisEntries,persistWorkflow,persistComments}=useSocialPostDetailData({
