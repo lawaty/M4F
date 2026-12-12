@@ -147,7 +147,6 @@ type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
   | "submitReport" | "contentVisibility" | "notifications"
 >;
 
-const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null);
 const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
 const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);
@@ -510,7 +509,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   ]);
 
   return (
-    <WorkflowContext.Provider value={value}>
       <TeamWorkflowContext.Provider value={teamValue}>
         <GuideWorkflowContext.Provider value={guideValue}>
           <ModerationWorkflowContext.Provider value={moderationValue}>
@@ -530,16 +528,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
           </ModerationWorkflowContext.Provider>
         </GuideWorkflowContext.Provider>
       </TeamWorkflowContext.Provider>
-    </WorkflowContext.Provider>
   );
-}
-
-export function useDemoWorkflows() {
-  const value = useContext(WorkflowContext);
-  if (!value) {
-    throw new Error("DemoWorkflowProvider is missing");
-  }
-  return value;
 }
 
 function useRequiredContext<T>(context: Context<T | null>, name: string): T {
