@@ -47,7 +47,6 @@ export function GuidesPage(){
   onMessage: setMessage,
  });
  const [selectedGuide,setSelectedGuide]=useState<OfficialGuide|null>(null);
- const guideDialog=useRef<HTMLElement>(null);
  const guideReturnFocus=useRef<HTMLElement|null>(null);
  const guideWasOpen=useRef(false);
  const [selectedDraftId,setSelectedDraftId]=useState<string|null>(null);
