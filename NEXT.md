@@ -34,3 +34,10 @@ Current branch: `main`. The product owner will run and verify the source locally
 - Team membership is not blanket authorization. Every privileged operation must enforce a capability.
 - No automated reputation penalties. Human decisions require evidence and reason.
 - No CI workflow unless explicitly requested.
+
+
+## Latest UI polish
+
+- Consolidated workspace component colors behind semantic CSS roles for surfaces, text, borders, accents, status, overlays, and shadows. Light and dark palettes now share the same roles; added persisted Lime, Ocean, Violet, and Rose accent presets in profile settings. No theme dependency was added because CSS custom properties are sufficient for this scope.
+- Added delayed route-transition feedback in the shared shell: internal link navigation shows a skeleton overlay when the transition takes longer than a short grace period, while fast/prefetched transitions avoid a loader flash. Route-level `loading.tsx` remains available for Suspense-driven loading.
+- Remaining: the product owner should visually review contrast and the four palettes in both light and dark modes, and confirm the transition timing on slower navigation. No local browser or automated checks were run.
