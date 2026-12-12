@@ -1,7 +1,8 @@
+import type { ModerationRepository } from "../application/moderation-repository";
 import { decideReport, type ContentReport, type ModerationDecision } from "../domain/moderation";
 import type { Principal } from "@/modules/team/domain/capabilities";
 
-export class DemoModerationRepository {
+export class DemoModerationRepository implements ModerationRepository {
   private reports: ContentReport[];
   private decisions: ModerationDecision[] = [];
 
