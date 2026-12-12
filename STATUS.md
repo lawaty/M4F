@@ -209,3 +209,5 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Coaching now supports provider rescheduling of an already scheduled session, with future-date validation preserved.
 - Member search excludes private profiles; saved library requires a verified member; Community, discovery, guide, Team, Coaching, and Store protected actions link into login/verification with safe return destinations.
 - Question authors and explicitly authorized moderators can accept answers and resolve questions; ordinary members remain denied.
+
+- Verified the mounted browser onboarding adapter now survives repository remount/reload and surfaces malformed or inaccessible storage; structurally incomplete fields still recover safely. Store and Coaching restore paths also check actual browser storage availability before accepting an empty result.
