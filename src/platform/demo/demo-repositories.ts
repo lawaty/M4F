@@ -16,6 +16,7 @@ import { BrowserContentVisibilityRepository } from "@/modules/community/infrastr
 import { BrowserTeamGovernanceRepository } from "@/modules/team/infrastructure/browser-team-governance-repository";
 import { BrowserCommunityInteractionRepository } from "@/modules/community/infrastructure/browser-community-interaction-repository";
 import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastructure/browser-guide-workspace-repository";
+import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
 import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 
 export function createDemoRepositories() {
@@ -24,6 +25,7 @@ export function createDemoRepositories() {
     session: new BrowserDemoSessionRepository(),
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
+    discoveryPreferences: new BrowserDiscoveryPreferencesRepository(new LocalBrowserStorage()),
     notifications: new DemoNotificationRepository(),
     guideRequests: new DemoGuideRequestRepository(),
     coachingRequests: new DemoCoachingRequestRepository(),
