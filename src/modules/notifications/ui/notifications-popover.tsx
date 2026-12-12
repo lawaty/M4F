@@ -24,15 +24,16 @@ export function NotificationsPopover(){
  const root=useRef<HTMLDivElement>(null);
  const unread=items.filter(item=>!item.readAt).length;
  useEffect(()=>{
-  if(!open||!principal.authenticated)return;
-  let active=true;setLoading(true);setError(false);
-  notifications.list(principal.memberId).then(data=>{
-   if(!active)return;
-   const valid=data.filter(item=>item.memberId===principal.memberId);
-   setItems(valid);setLoading(false);
-  }).catch(()=>{if(active){setError(true);setLoading(false)}});
-  return()=>{active=false};
- },[open,principal,notifications]);
+  if(!principal.authenticated){setItems([]);setLoading(false);return;}
+  let active=true;
+  const load=()=>{setLoading(true);setError(false);notifications.list(principal.memberId).then(data=>{
+    if(!active)return;setItems(data.filter(item=>item.memberId===principal.memberId));setLoading(false);
+   }).catch(()=>{if(active){setError(true);setLoading(false)}});};
+  load();
+  window.addEventListener("m4f:notifications-changed",load);
+  window.addEventListener("storage",load);
+  return()=>{active=false;window.removeEventListener("m4f:notifications-changed",load);window.removeEventListener("storage",load)};
+ },[principal.authenticated,principal.memberId,notifications]);
  useEffect(()=>{
   if(!open)return;
   const outside=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)};
