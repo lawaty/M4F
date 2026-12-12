@@ -211,3 +211,5 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Question authors and explicitly authorized moderators can accept answers and resolve questions; ordinary members remain denied.
 
 - Verified the mounted browser onboarding adapter now survives repository remount/reload and surfaces malformed or inaccessible storage; structurally incomplete fields still recover safely. Store and Coaching restore paths also check actual browser storage availability before accepting an empty result.
+
+- Community composer now separates title from body, requires a title for Questions, requires at least one topic for Questions and Analysis Requests, and supports the five distinct intent cards. Added separate intent filter chips alongside Funny/Memes, Gameplay, Highlights, Guides/Tips, and General content filters. Discussion remains comment-based and does not enter question/analysis status workflows.
