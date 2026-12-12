@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activateAccount, passwordResetResponse, validateRegistration } from "./account";
+import { activateAccount, passwordResetResponse, validatePasswordResetChallenge, validateRegistration } from "./account";
 describe("identity account rules [US-B01, US-B02, US-B04]", () => {
   const valid = { displayName: "Player", email: "p@example.com", password: "password1", confirmation: "password1", acceptedTerms: true };
   it("validates required registration fields", () => {
@@ -17,4 +17,12 @@ describe("identity account rules [US-B01, US-B02, US-B04]", () => {
   it("returns the same password-reset response regardless of email", () => {
     expect(passwordResetResponse("exists@example.com")).toEqual(passwordResetResponse("unknown@example.com"));
   });
+  it("validates reset challenge expiry, email binding, and code", () => {
+    const challenge = { email: "p@example.com", code: "123456", expiresAt: 1000 };
+    expect(validatePasswordResetChallenge(challenge, { email: "p@example.com", code: "123456" }, 999)).toBeNull();
+    expect(validatePasswordResetChallenge(challenge, { email: "p@example.com", code: "000000" }, 999)).toBe("code_invalid");
+    expect(validatePasswordResetChallenge(challenge, { email: "other@example.com", code: "123456" }, 999)).toBe("email_mismatch");
+    expect(validatePasswordResetChallenge(challenge, { email: "p@example.com", code: "123456" }, 1000)).toBe("challenge_expired");
+  });
+
 });
