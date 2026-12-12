@@ -126,7 +126,7 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Added Discovery preferences repository for followed topics.
 - Injected the shared BrowserStorage adapter into member-profile, demo-session, and notification infrastructure adapters. The root layout pre-hydration theme bootstrap remains the only intentional direct browser-storage exception.
 - Extracted feature hooks for Team governance and Guide workspace state. The large page components are not yet fully decomposed into presentation components; this remains outstanding.
-- The central demo provider no longer exposes an aggregate context, but it still builds an internal `DemoWorkflowState` object and remains a sizeable composition coordinator. Further decomposition should preserve feature-owned contexts and avoid recreating a universal context.
+- The central demo provider no longer exposes an aggregate context or constructs a runtime aggregate workflow object. It builds each feature context directly. The remaining composition root is focused on scenario/principal resolution, repository wiring, and action-service composition.
 - **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. Changes are committed but remain unverified. The product owner will validate locally.
 
 
