@@ -147,3 +147,6 @@ Current migrations:
 - SocialPostDetail → Moderation workflow context (for identity and report actions).
 
 Do not move moderation into the Team bounded context to preserve this transitional screen. Split the team console and migrate the remaining community feed before removing the compatibility aggregate.
+
+
+The Community workflow context now exposes only principal, social-post, topic, and notification dependencies. CommunityPage consumes it rather than the aggregate compatibility context. The Team, Guide, Moderation, and Community contexts are independently memoized. Some consumers still use the aggregate context and should migrate before it is removed.
