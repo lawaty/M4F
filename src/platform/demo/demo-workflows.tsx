@@ -128,7 +128,7 @@ type GuideWorkflowContextValue = Pick<WorkflowContextValue,
 type CoachingWorkflowContextValue = Pick<WorkflowContextValue,
   | "scenario" | "principal" | "selectScenario" | "notifications"
 >;
-type IdentityWorkflowContextValue = Pick<WorkflowContextValue, "principal">;
+type IdentityWorkflowContextValue = Pick<WorkflowContextValue, "principal" | "memberProfiles">;
 type NotificationWorkflowContextValue = Pick<WorkflowContextValue, "principal" | "notifications">;
 type StoreWorkflowContextValue = Pick<WorkflowContextValue,
   | "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository"
@@ -139,7 +139,7 @@ type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
 >;
 
 type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
-  | "principal" | "socialPosts" | "topics" | "notifications"
+  | "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility"
 >;
 
 type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
@@ -470,7 +470,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   }), [value.scenario, value.principal, value.selectScenario, value.notifications]);
   const identityValue = useMemo<IdentityWorkflowContextValue>(() => ({
     principal: value.principal,
-  }), [value.principal]);
+    memberProfiles: value.memberProfiles,
+  }), [value.principal, value.memberProfiles]);
   const notificationValue = useMemo<NotificationWorkflowContextValue>(() => ({
     principal: value.principal,
     notifications: value.notifications,
@@ -493,7 +494,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     socialPosts: value.socialPosts,
     topics: value.topics,
     notifications: value.notifications,
-  }), [value.principal, value.socialPosts, value.topics, value.notifications]);
+    contentVisibility: value.contentVisibility,
+  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility]);
 
   const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
     principal: value.principal,
