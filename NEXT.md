@@ -127,3 +127,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Tightened the actual browser onboarding adapter (not just the UI): progress persists across repository instances, structurally incomplete records normalize safely, and malformed/inaccessible storage now rejects so the retry screen appears instead of silently resetting to a blank wizard. Added repository-level tests.
 - Added an optional strict storage-availability seam and used it in Onboarding, Store, and Coaching restore paths.
+
+- Completed the remaining Community intent interaction gaps: the composer now uses distinct intent cards (General, Question, Discussion, Analysis Request, Analysis Share), separate optional/required title input, required topics for Questions and Analysis Requests, and independent intent filter chips alongside content-category filters. Domain validation enforces the same rules.
