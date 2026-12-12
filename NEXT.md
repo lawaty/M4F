@@ -1,6 +1,6 @@
 # Next task
 
-Implement against the agreed product flows in docs/specifications/prototype-wireframe.md. Do not improvise additional screens or product behavior without updating the specification.
+Implement against the agreed product flows in docs/specifications/product-interaction-specification.md. Do not improvise additional screens or product behavior without updating the specification.
 
 ## Current UI foundation
 - Replaced the monolithic `/prototype` mock screen with one modular application mounted at `/`. Community is the root screen; other feature routes are `/guides`, `/benefits`, `/coaching`, `/store`, `/team`, and `/profile`.
@@ -25,7 +25,7 @@ Implement against the agreed product flows in docs/specifications/prototype-wire
 - Legacy reference only: lawaty/moba-4fun-legacy.
 - Product source: docs/product/product-overview.md.
 - Domain source: docs/domain/domain-model.md.
-- Screen/interaction contract: docs/specifications/prototype-wireframe.md.
+- Screen/interaction contract: docs/specifications/product-interaction-specification.md.
 - Do not migrate Store before Identity and Benefits contracts are defined.
 - Do not invent numeric benefit/reputation thresholds or commercial policy.
 - No GitHub Actions workflow unless explicitly requested.
