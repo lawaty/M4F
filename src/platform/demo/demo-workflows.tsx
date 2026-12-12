@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { decideApplication, submitApplication, type TeamApplication } from "@/modules/team/domain/application";
+import { decideApplication, reviseApplication, submitApplication, withdrawApplication, type TeamApplication } from "@/modules/team/domain/application";
 import { requireCapability } from "@/modules/team/domain/capabilities";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo-onboarding-repository";
@@ -35,6 +35,8 @@ type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
+  resubmit(evidence: string[]): void;
+  withdraw(): void;
   submitReport(targetId: string, authorId: string, reason: string): void;
 };
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
@@ -99,6 +101,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     publishApprovedGuide() { const published=publishGuide(guide, scenarios[scenario]); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
     submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); if (application.applicantId !== scenarios[scenario].memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
     decide(decision, reason) { const updated=decideApplication(application, scenarios[scenario], decision, reason); setApplication(updated); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
+    resubmit(evidence) { setApplication(reviseApplication(application, scenarios[scenario], evidence)); },
+    withdraw() { setApplication(withdrawApplication(application, scenarios[scenario])); },
   }), [scenario, application, guide, reports, moderationDecisions, moderationRepository, onboarding, socialPosts, topics, notifications]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
