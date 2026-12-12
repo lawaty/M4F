@@ -169,7 +169,7 @@ The earlier sections below describe the migration sequence and contain historica
 - Team owns roster/audit and reputation persistence through a governance repository and a UI state hook.
 - Discovery owns followed-topic preferences through its own repository.
 - The generic BrowserStorage adapter is injected into browser infrastructure. The 14 feature UI TSX files have no direct browser storage API calls. The root layout's pre-hydration theme bootstrap remains a deliberate exception.
-- `demo-workflows.tsx` still composes several feature state machines into an internal state object and remains a sizeable root coordinator. It is no longer exposed as a universal React context, but it can be split into smaller provider/composition functions.
+- `demo-workflows.tsx` no longer constructs a runtime aggregate state object. It composes each scoped feature context directly from its state and action services. Team, Guide, and Moderation state are delegated to separate demo hooks; context contracts/providers/hooks live in `demo-workflow-contexts.ts`. The root still owns scenario/principal resolution and composition, but it does not expose a universal feature context.
 - Large page components still mix view markup with some interaction orchestration. Continue extracting focused hooks and presentation components, especially Community feed/post detail, Guides, Team, Profile, and Store.
 - No build, lint, typecheck, tests, CI, or browser validation was run in this migration.
 
