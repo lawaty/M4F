@@ -15,7 +15,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 ## Architecture work completed in the latest pass
 
 - Removed the aggregate `useDemoWorkflows` hook and React context. All 14 feature UI TSX files now consume feature-scoped contexts; the team screen obtains moderation separately from team governance.
-- The central demo composition still has an internal `DemoWorkflowState` assembly object and is still a large coordinator. This is not a feature-facing aggregate context, but splitting the composition root further remains worthwhile.
+- The demo composition no longer creates a runtime aggregate workflow object. It constructs each feature context directly from its owning state and action services. The root remains a composition point for scenario/principal and provider wiring, but it is substantially smaller.
 - Moved Community content visibility, member follows, authored posts, comments, Q&A/analysis workflows, likes, saves, and following interactions behind Community-owned application ports and browser adapters.
 - Moved guide authoring drafts, cross-tab conflict notifications, and saved guide IDs behind a Knowledge-owned workspace repository.
 - Moved Team roster and reputation persistence behind a Team-owned governance repository and extracted its React persistence hook.
