@@ -1,5 +1,26 @@
 "use client";
-import {useEffect,useState} from "react";
-import {useM4FData} from "@/platform/data/provider-context";
-import type {MemberSummary} from "@/platform/data/contracts";
-export function ProfilePage(){const {identity}=useM4FData();const [member,setMember]=useState<MemberSummary|null>(null);useEffect(()=>{let live=true;identity.currentMember().then(x=>{if(live)setMember(x)});return()=>{live=false}},[identity]);return <><header className="workspace-page-header"><div><span className="workspace-eyebrow">YOUR ACCOUNT</span><h1>ملفك الشخصي</h1><p>معلومات حسابك وإعدادات تجربتك.</p></div></header>{member?<section className="workspace-card"><div className="workspace-list-item"><span className="workspace-avatar">{member.avatarInitials}</span><div><b>{member.displayName}</b><small>{member.handle} · {member.membershipLabel}</small></div><button className="workspace-button">تعديل الملف</button></div></section>:<div className="workspace-empty">جاري تحميل الملف...</div>}<section className="workspace-card"><h2>إعدادات الحساب</h2>{["معلومات الحساب والأمان","اللغة والمظهر","الخصوصية","الحسابات المرتبطة","الإشعارات"].map(x=><div className="workspace-list-item" key={x}><div><b>{x}</b></div><span className="workspace-muted">قيد التنفيذ ←</span></div>)}</section></>}
+import { useEffect, useState } from "react";
+import { useM4FData } from "@/platform/data/provider-context";
+import type { MemberSummary } from "@/platform/data/contracts";
+type ProfileDraft={displayName:string;bio:string;playerId:string;rank:string};
+const empty:ProfileDraft={displayName:"",bio:"",playerId:"",rank:""};
+export function ProfilePage(){
+ const {identity}=useM4FData();
+ const [member,setMember]=useState<MemberSummary|null>(null);
+ const [draft,setDraft]=useState<ProfileDraft>(empty);
+ const [editing,setEditing]=useState(false);
+ const [message,setMessage]=useState("");
+ const [ready,setReady]=useState(false);
+ useEffect(()=>{let live=true;identity.currentMember().then(x=>{if(live)setMember(x)}).catch(()=>{if(live)setMember(null)});try{const raw=localStorage.getItem("m4f:account");const account=raw?JSON.parse(raw):null;const profile=account?.profile||{};setDraft({displayName:profile.displayName||account?.displayName||"",bio:profile.bio||"",playerId:profile.playerId||"",rank:profile.rank||""});}catch{setDraft(empty)}setReady(true);return()=>{live=false}},[identity]);
+ function save(){if(!draft.displayName.trim()){setMessage("اسم العرض مطلوب.");return;}try{const raw=localStorage.getItem("m4f:account");const account=raw?JSON.parse(raw):{};const profile={...(account.profile||{}),...draft};localStorage.setItem("m4f:account",JSON.stringify({...account,displayName:draft.displayName.trim(),profile}));setDraft(profile);setEditing(false);setMessage("تم حفظ التغييرات في ملف العرض التجريبي.");}catch{setMessage("تعذر حفظ التغييرات على هذا المتصفح.");}}
+ function signOut(){localStorage.removeItem("m4f:session");setMessage("تم إنهاء الجلسة التجريبية. يمكنك تسجيل الدخول مجدداً.");}
+ if(!ready)return <div className="workspace-empty">جاري تحميل الملف...</div>;
+ return <>
+  <header className="workspace-page-header"><div><span className="workspace-eyebrow">YOUR ACCOUNT</span><h1>ملفك الشخصي</h1><p>معلوماتك العامة وإعدادات تجربتك.</p></div><button className="workspace-button" onClick={()=>setEditing(v=>!v)}>{editing?"إلغاء التعديل":"تعديل الملف"}</button></header>
+  <section className="workspace-card"><div className="workspace-list-item"><span className="workspace-avatar">{(draft.displayName||member?.displayName||"م").slice(0,1)}</span><div><b>{draft.displayName||member?.displayName||"عضو M4F"}</b><small>{member?.handle||"@player"} · {member?.membershipLabel||"عضو في المجتمع"}</small></div></div>
+   {editing?<><div className="workspace-form-field"><label htmlFor="profile-name">اسم العرض</label><input id="profile-name" value={draft.displayName} onChange={e=>setDraft(v=>({...v,displayName:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-bio">نبذة عامة</label><textarea id="profile-bio" value={draft.bio} onChange={e=>setDraft(v=>({...v,bio:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-player">MLBB Player ID (تعريف ذاتي)</label><input id="profile-player" value={draft.playerId} onChange={e=>setDraft(v=>({...v,playerId:e.target.value}))}/></div><div className="workspace-form-field"><label htmlFor="profile-rank">الرتبة المعلنة (غير موثقة)</label><input id="profile-rank" value={draft.rank} onChange={e=>setDraft(v=>({...v,rank:e.target.value}))}/></div><button className="workspace-button" onClick={save}>حفظ الملف</button></>:<><p>{draft.bio||"أضف نبذة قصيرة تعرّف اللاعبين بك."}</p><div className="workspace-list-item"><div><b>بيانات اللعبة</b><small>{draft.playerId?"Player ID: "+draft.playerId:"لم تتم إضافة Player ID"} · {draft.rank||"لم تحدد الرتبة"}</small></div><span className="workspace-tag">بيانات ذاتية</span></div></>}
+  </section>
+  <section className="workspace-card"><h2>إعدادات الحساب</h2><div className="workspace-list-item"><div><b>اللغة والمظهر والخصوصية</b><small>إعدادات اللغة والمظهر المتقدمة قيد التنفيذ.</small></div><span className="workspace-muted">غير مفعّل</span></div><div className="workspace-list-item"><div><b>البريد الإلكتروني</b><small>لا يتم عرض البريد ضمن الملف العام.</small></div><span className="workspace-tag">خاص</span></div><button className="workspace-button secondary" onClick={signOut}>تسجيل الخروج</button></section>
+  {message&&<p role="status" className="workspace-notice">{message}</p>}
+ </>;
+}
