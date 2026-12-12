@@ -27,8 +27,8 @@ describe("official guide governance [US-F02, US-F03, US-F04]", () => {
     expect(revised.revisions?.[1]).toMatchObject({ revision: 2, title: "Jungle v2", submittedAt: "2026-12-13T10:00:00Z" });
   });
   it("records a final rejection and blocks publication", () => {
-    const rejected = reviewGuide(submitGuide(draft), reviewer, "reject", "The evidence does not support publication.");
-    expect(rejected).toMatchObject({ status: "rejected", reviewedBy: "reviewer", reviewReason: "The evidence does not support publication." });
+    const rejected = reviewGuide(submitGuide(draft), reviewer, "reject", "The evidence does not support publication.", "2026-12-13T10:00:00Z");
+    expect(rejected).toMatchObject({ status: "rejected", reviewedBy: "reviewer", reviewedAt: "2026-12-13T10:00:00Z", reviewReason: "The evidence does not support publication." });
     expect(() => publishGuide(rejected, publisher)).toThrow("guide_approval_required");
   });
   it("preserves category, topics, and patch metadata in submitted revisions", () => {
