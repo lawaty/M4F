@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { DataProvider } from "@/platform/data/provider-context";
 import { WorkspaceShell } from "@/platform/ui/workspace-shell";
 import "./globals.css";
-import "./workspace/workspace.css";
+import "./application.css";
 
 export const metadata: Metadata = {
   title: "M4F — Play better, together",
