@@ -124,6 +124,10 @@ type GuideWorkflowContextValue = Pick<WorkflowContextValue,
   | "guideRequests" | "notifications"
 >;
 
+type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
+  | "principal" | "topics"
+>;
+
 type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
   | "principal" | "socialPosts" | "topics" | "notifications"
 >;
@@ -137,6 +141,7 @@ const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null);
 const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
 const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);\nconst CommunityWorkflowContext = createContext<CommunityWorkflowContextValue | null>(null);
+const DiscoveryWorkflowContext = createContext<DiscoveryWorkflowContextValue | null>(null);
 
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
@@ -444,6 +449,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
     value.guideRequests, value.notifications, value.selectScenario,
   ]);
+  const discoveryValue = useMemo<DiscoveryWorkflowContextValue>(() => ({
+    principal: value.principal,
+    topics: value.topics,
+  }), [value.principal, value.topics]);
+
   const communityValue = useMemo<CommunityWorkflowContextValue>(() => ({
     principal: value.principal,
     socialPosts: value.socialPosts,
@@ -469,9 +479,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       <TeamWorkflowContext.Provider value={teamValue}>
         <GuideWorkflowContext.Provider value={guideValue}>
           <ModerationWorkflowContext.Provider value={moderationValue}>
-            <CommunityWorkflowContext.Provider value={communityValue}>
-              {children}
-            </CommunityWorkflowContext.Provider>
+            <DiscoveryWorkflowContext.Provider value={discoveryValue}>
+              <CommunityWorkflowContext.Provider value={communityValue}>
+                {children}
+              </CommunityWorkflowContext.Provider>
+            </DiscoveryWorkflowContext.Provider>
           </ModerationWorkflowContext.Provider>
         </GuideWorkflowContext.Provider>
       </TeamWorkflowContext.Provider>
@@ -509,4 +521,8 @@ export function useModerationWorkflows(): ModerationWorkflowContextValue {
 
 export function useCommunityWorkflows(): CommunityWorkflowContextValue {
   return useRequiredContext(CommunityWorkflowContext, "DemoWorkflowProvider");
+}
+
+export function useDiscoveryWorkflows(): DiscoveryWorkflowContextValue {
+  return useRequiredContext(DiscoveryWorkflowContext, "DemoWorkflowProvider");
 }
