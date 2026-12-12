@@ -5,6 +5,7 @@ export type RegistrationError = "display_name_required" | "email_invalid" | "ema
 export function validateRegistration(input: RegistrationInput, existingEmails: string[] = []): RegistrationError | null {
   if (!input.displayName.trim()) return "display_name_required";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) return "email_invalid";
+  if (existingEmails.some(email => email.trim().toLowerCase() === input.email.trim().toLowerCase())) return "email_already_registered";
   if (input.password.length < 8) return "password_too_short";
   if (input.password !== input.confirmation) return "password_mismatch";
   if (!input.acceptedTerms) return "terms_required";
