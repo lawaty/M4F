@@ -114,6 +114,7 @@ export function usePublicMemberProfile(memberId: string) {
     loading,
     loadError,
     retry: () => setRetry((value) => value + 1),
+    principal,
     canFollow: principal.authenticated && principal.verified !== false,
     isOwnProfile: memberId === principal.memberId,
     toggleFollow,
