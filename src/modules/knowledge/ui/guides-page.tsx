@@ -13,11 +13,12 @@ export function GuidesPage(){
  const {guides}=useM4FData();
  const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide}=useDemoWorkflows();
  const [items,setItems]=useState<OfficialGuide[]|null>(null);
+ const [loadError,setLoadError]=useState(false);
  const [title,setTitle]=useState("دليل تحسين الـ Jungle Rotation");
  const [body,setBody]=useState("اشرح المسار، التوقيت، والأهداف مع أمثلة عملية.");
  const [reason,setReason]=useState("");
  const [message,setMessage]=useState("");
- useEffect(()=>{let live=true;guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[guides]);
+ useEffect(()=>{let live=true;guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides]);
  function run(action:()=>void){try{action();setMessage("تم تنفيذ الإجراء في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ الإجراء.");}}
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">OFFICIAL KNOWLEDGE</span><h1>أدلة M4F الرسمية</h1><p>محتوى معرفي يراجعه فريق M4F قبل النشر.</p></div></header>
@@ -32,6 +33,6 @@ export function GuidesPage(){
    {message&&<p role="status" className="workspace-notice">{message}</p>}
   </section>
   <div className="workspace-page-header"><h2>مكتبة الأدلة المنشورة</h2><span className="workspace-muted">{items?.length??"—"} دليل</span></div>
-  {items===null?<div className="workspace-empty">جاري تحميل الأدلة...</div>:items.length===0?<div className="workspace-empty">لا توجد أدلة منشورة بعد. يمكن لفريق المحتوى إنشاء أول دليل.</div>:items.map(item=><article className="workspace-card" key={item.id}><div className="workspace-list-item"><div><b>{item.title}</b><small>{item.summary}</small></div><span className="workspace-tag">{item.category}</span></div><span className="workspace-muted">{item.readingMinutes} دقائق قراءة · منشور رسمي</span></article>)}
+  {items===null?<div className="workspace-empty">جاري تحميل الأدلة...</div>:loadError?<div className="workspace-empty">تعذر تحميل الأدلة. حاول مرة أخرى.</div>:items.length===0?<div className="workspace-empty">لا توجد أدلة منشورة بعد. يمكن لفريق المحتوى إنشاء أول دليل.</div>:items.map(item=><article className="workspace-card" key={item.id}><div className="workspace-list-item"><div><b>{item.title}</b><small>{item.summary}</small></div><span className="workspace-tag">{item.category}</span></div><span className="workspace-muted">{item.readingMinutes} دقائق قراءة · منشور رسمي</span></article>)}
  </>;
 }
