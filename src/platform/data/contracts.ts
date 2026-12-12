@@ -12,7 +12,7 @@ export type BenefitSummary = { id:string; title:string; description:string; avai
 export type CoachingOffering = { id:string; title:string; description:string; format:string };
 export type StoreProduct = { id:string; name:string; description:string; priceLabel:string; category:string };
 export type TeamPath = { id:string; title:string; description:string };
-export interface IdentityDataProvider { currentMember():Promise<MemberSummary|null> }
+export interface IdentityDataProvider { currentMember():Promise<MemberSummary|null>; directory():Promise<MemberSummary[]> }
 export interface CommunityDataProvider { feed():Promise<CommunityFeedItem[]> }
 export interface GuidesDataProvider { publishedGuides():Promise<OfficialGuide[]> }
 export interface BenefitsDataProvider { summary():Promise<BenefitSummary[]> }
