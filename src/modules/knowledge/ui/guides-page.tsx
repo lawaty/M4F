@@ -5,6 +5,7 @@ import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workfl
 import { can } from "@/modules/team/domain/capabilities";
 import type { OfficialGuide } from "@/platform/data/contracts";
 import { cancelGuideRequest, completeGuideRequest, createGuideRequest, hasDuplicateGuideRequest, reviewGuideRequest, type GuideRequest } from "../domain/guide-request";
+import { DemoGuideRequestRepository } from "../infrastructure/demo-guide-request-repository";
 const scenarioNames: Record<DemoScenario,string> = {
   visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
   "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
@@ -20,6 +21,7 @@ export function GuidesPage(){
  const [reason,setReason]=useState("");
  const [message,setMessage]=useState("");
  const [requests,setRequests]=useState<GuideRequest[]>([]);
+ const [requestRepository]=useState(()=>new DemoGuideRequestRepository());
  const [requestsReady,setRequestsReady]=useState(false);
  const [requestTitle,setRequestTitle]=useState("");
  const [requestDescription,setRequestDescription]=useState("");
@@ -27,10 +29,10 @@ export function GuidesPage(){
  const [requestResponse,setRequestResponse]=useState("");
  const [savedGuideIds,setSavedGuideIds]=useState<string[]>([]);
  useEffect(()=>{let live=true;guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides]);
- useEffect(()=>{try{const raw=localStorage.getItem("m4f:guide-requests:v1");setRequests(raw?JSON.parse(raw) as GuideRequest[]:[]);}catch{setRequests([])}setRequestsReady(true);},[]);
+ useEffect(()=>{try{setRequests(requestRepository.list());}catch{setRequests([])}setRequestsReady(true);},[requestRepository]);
  useEffect(()=>{setSavedGuideIds([]);try{setSavedGuideIds(JSON.parse(localStorage.getItem(`m4f:guides:saved:${principal.memberId}:v1`)||"[]"));}catch{setSavedGuideIds([])}},[principal.memberId]);
  function toggleSavedGuide(id:string){if(!principal.authenticated||principal.verified===false)return;setSavedGuideIds(current=>{const next=current.includes(id)?current.filter(item=>item!==id):[...current,id];try{localStorage.setItem(`m4f:guides:saved:${principal.memberId}:v1`,JSON.stringify(next));}catch{setMessage("تعذر حفظ مكتبة الأدلة محلياً.");}return next;});}
- function persistRequests(next:GuideRequest[]){setRequests(next);try{localStorage.setItem("m4f:guide-requests:v1",JSON.stringify(next));}catch{setMessage("تعذر حفظ طلبات الأدلة محلياً.");}}
+ function persistRequests(next:GuideRequest[]){try{requestRepository.save(next);setRequests(next);}catch{setMessage("تعذر حفظ طلبات الأدلة محلياً.");}}
  function submitRequest(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب دليل.");return;}try{if(hasDuplicateGuideRequest(requests,{requesterId:principal.memberId,title:requestTitle,category:requestCategory}))throw new Error("duplicate_guide_request");const request=createGuideRequest({id:crypto.randomUUID(),requesterId:principal.memberId,title:requestTitle,description:requestDescription,category:requestCategory,createdAt:new Date().toISOString()});persistRequests([request,...requests]);setRequestTitle("");setRequestDescription("");setMessage("تم إرسال طلب الدليل لفريق المحتوى.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
  function updateRequest(request:GuideRequest,action:"accept"|"decline"|"complete"|"cancel"){try{const next=action==="cancel"?cancelGuideRequest(request,principal):action==="complete"?completeGuideRequest(request,principal,requestResponse):reviewGuideRequest(request,principal,action,requestResponse);persistRequests(requests.map(item=>item.id===request.id?next:item));setRequestResponse("");setMessage("تم تحديث طلب الدليل.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث طلب الدليل.");}}
  function run(action:()=>void){try{action();setMessage("تم تنفيذ الإجراء في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ الإجراء.");}}
