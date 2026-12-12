@@ -16,6 +16,12 @@ describe("coaching request lifecycle [US-I02, US-I03]", () => {
     expect(scheduled.status).toBe("scheduled");
     expect(transitionCoachingRequest(scheduled, "completed", "provider").status).toBe("completed");
   });
+  it("allows the provider to reschedule an already scheduled session", () => {
+    const accepted = transitionCoachingRequest(request, "accepted", "provider");
+    const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider", "2027-01-15T18:00:00.000Z");
+    const rescheduled = transitionCoachingRequest(scheduled, "scheduled", "provider", "2027-01-16T19:30:00.000Z");
+    expect(rescheduled).toMatchObject({ status: "scheduled", scheduledAt: "2027-01-16T19:30:00.000Z" });
+  });
   it("requires and stores an explicit schedule date", () => {
     const accepted = transitionCoachingRequest(request, "accepted", "provider");
     expect(() => transitionCoachingRequest(accepted, "scheduled", "provider")).toThrow("coaching_schedule_required");
