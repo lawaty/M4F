@@ -200,3 +200,12 @@ The demo composition root has been reduced again. Team application/membership st
 - `use-social-post-detail-data` owns detail loading and Q&A/analysis/comment hydration/persistence.
 - `use-social-post-detail-actions` owns Q&A, analysis, comment editing, reporting, and local author post-management actions.
 - The page components now mostly compose hooks and present views, though their large inline composer/feed/detail sections still merit smaller presentation-component extraction.
+
+
+### Guide workflow orchestration — 2026-12-13
+
+- `use-guide-workspace-state` owns draft hydration, saved-guide preferences, and cross-tab conflict state.
+- `use-guide-authoring-actions` coordinates create/save/submit/review/publish/retire intents while delegating valid transitions and capability checks to the Guide domain/team policy.
+- `use-guide-request-workflow` owns guide-request hydration, duplicate checks, lifecycle transitions, repository persistence, and requester notifications.
+- GuidesPage composes these hooks and presents the authoring, request, and published-library journeys. Its remaining debt is primarily large inline presentation markup and the Team governance screen's remaining orchestration/view composition.
+- This is a source refactor only; no build, lint, typecheck, test, CI, or browser verification was run.
