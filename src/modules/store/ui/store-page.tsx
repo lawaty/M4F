@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {useM4FData} from "@/platform/data/provider-context";
-import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
+import {useStoreWorkflows, type DemoScenario} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import {acceptStoreQuote,createStoreQuoteRequest,declineStoreQuote,issueStoreQuote,updateStoreRecipient,type StoreQuote} from "../domain/quote";
 import {completeDemoPayment,createOrderFromAcceptedQuote,failDemoPayment,setOrderFulfillment,startDemoPayment,type DemoOrder, calculateOrderTotal} from "../domain/order";
@@ -17,7 +17,7 @@ function formatAmount(value:number,currency:string){return new Intl.NumberFormat
 
 export function StorePage(){
  const {store}=useM4FData();
- const {scenario,principal,selectScenario,notifications,storeRepository:repository}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications,storeRepository:repository}=useStoreWorkflows();
  const [items,setItems]=useState<StoreProduct[]|null>(null);
  const [error,setError]=useState(false);
  const [retry,setRetry]=useState(0);
