@@ -22,7 +22,7 @@
 - Team applications support submit, review, request-information, applicant revision, withdrawal, and applicant/reviewer visibility rules. Membership administration updates the governed expert persona permissions immediately and retains browser-persistent audit history; reputation review and reasoned reversals are also persisted.
 - Official guide requests have member submission, reviewer queue, accept/decline/complete states, and guide revisions are preserved. Canonical topic discovery/following, saved-post library, public member profiles, and search remain demo-scoped.
 - Coaching has member request/cancellation, provider accept/decline/schedule/complete, explicit appointment date/time capture, and notifications. Store has quote request/issue/accept/decline, simulated payment with explicit retry after failure, and manager fulfillment. Benefits intentionally remain unconfigured until policy values are agreed.
-- Approved team applicants now have a conduct-acceptance onboarding step before demo membership activation; activation grants no blanket capabilities. Guide authors can save an incomplete draft before submitting a revision for review.
+- Approved team applicants now have a conduct-acceptance onboarding step before demo membership activation; activation grants no blanket capabilities. Guide authors can create and manage multiple independent local drafts; reviewers cannot self-review, revisions are snapshotted, publishers can publish approved versions, and guide changes notify authors. The published reader displays populated article bodies and attribution.
 - Notifications are now a header popover with unread badge, All/Unread filters, mark-one/mark-all, event-driven refresh, retry, and destination navigation; `/notifications` redirects to the feed rather than rendering a separate page.
 - Latest feed mode sorts relative publication timestamps rather than reusing the default order.
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
@@ -43,7 +43,7 @@
 - Community reporting is reachable from post detail for verified members. Moderators can review multiple reports; report/decision state persists in the current browser only, not across users/devices.
 - Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
 - Benefits remain unconfigured by design. Coaching and Store lifecycle states are simulated locally; Store quotes are manually entered by the demo store-manager persona, and payment is never real.
-- English locale parity and language switching, full accessibility review, systematic UI/E2E tests, backend adapters, real email/payment/coaching integrations, multi-guide authoring, and cross-user durable persistence remain incomplete. Account closure only clears M4F-prefixed browser storage.
+- English locale parity and language switching, full accessibility review, systematic UI/E2E tests, backend adapters, real email/payment/coaching integrations, multi-applicant team review queue, and cross-user durable persistence remain incomplete. Account closure only clears M4F-prefixed browser storage.
 
 ## Current next priority
 The next gate is still to run typecheck, lint, tests, and build on the current `main` head, then fix all failures and add UI/E2E coverage. Major spec areas still need dedicated route/detail experiences, full settings/locale parity, multi-record governance, and complete retry/error/permission testing. Do not mark stories complete without passing evidence.
