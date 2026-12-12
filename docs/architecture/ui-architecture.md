@@ -189,3 +189,14 @@ The demo composition root has been reduced again. Team application/membership st
 
 - Identity now owns an `IdentityAuthRepository` for demo account, pending registration, verification, password-reset, session, and return-path persistence, plus a `ProfileSettingsRepository` for profile/privacy and local account closure. Notification preferences and appearance are separate repositories. Profile/auth UI hooks now delegate serialization and storage-key behavior to these adapters; the shared shell reads theme/accent through the appearance repository.
 - The latest source scan of all 14 feature UI TSX files found no direct local/session storage APIs, no `BrowserStorage` key operations, and no `useDemoWorkflows` imports. This is limited to those TSX files and is not a compilation or full source audit.
+
+
+### Community page decomposition — 2026-12-13
+
+- `use-community-feed-state` owns feed loading and interaction hydration/persistence.
+- `use-community-composer` owns post composition, media validation/upload progress, and publish orchestration.
+- `use-community-feed-actions` owns author edits/deletes, comments, likes, saves, follows, and sharing actions.
+- `community-post-card` owns the reusable post presentation and delegates all actions through callbacks.
+- `use-social-post-detail-data` owns detail loading and Q&A/analysis/comment hydration/persistence.
+- `use-social-post-detail-actions` owns Q&A, analysis, comment editing, reporting, and local author post-management actions.
+- The page components now mostly compose hooks and present views, though their large inline composer/feed/detail sections still merit smaller presentation-component extraction.
