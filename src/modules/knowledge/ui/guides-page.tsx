@@ -4,7 +4,7 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "@/modules/team/domain/capabilities";
 import type { OfficialGuide } from "@/platform/data/contracts";
-import { cancelGuideRequest, completeGuideRequest, createGuideRequest, reviewGuideRequest, type GuideRequest } from "../domain/guide-request";
+import { cancelGuideRequest, completeGuideRequest, createGuideRequest, hasDuplicateGuideRequest, reviewGuideRequest, type GuideRequest } from "../domain/guide-request";
 const scenarioNames: Record<DemoScenario,string> = {
   visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
   "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
@@ -28,7 +28,7 @@ export function GuidesPage(){
  useEffect(()=>{let live=true;guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides]);
  useEffect(()=>{try{const raw=localStorage.getItem("m4f:guide-requests:v1");setRequests(raw?JSON.parse(raw) as GuideRequest[]:[]);}catch{setRequests([])}setRequestsReady(true);},[]);
  function persistRequests(next:GuideRequest[]){setRequests(next);try{localStorage.setItem("m4f:guide-requests:v1",JSON.stringify(next));}catch{setMessage("تعذر حفظ طلبات الأدلة محلياً.");}}
- function submitRequest(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب دليل.");return;}try{const request=createGuideRequest({id:crypto.randomUUID(),requesterId:principal.memberId,title:requestTitle,description:requestDescription,category:requestCategory,createdAt:new Date().toISOString()});persistRequests([request,...requests]);setRequestTitle("");setRequestDescription("");setMessage("تم إرسال طلب الدليل لفريق المحتوى.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
+ function submitRequest(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب دليل.");return;}try{if(hasDuplicateGuideRequest(requests,{requesterId:principal.memberId,title:requestTitle,category:requestCategory}))throw new Error("duplicate_guide_request");const request=createGuideRequest({id:crypto.randomUUID(),requesterId:principal.memberId,title:requestTitle,description:requestDescription,category:requestCategory,createdAt:new Date().toISOString()});persistRequests([request,...requests]);setRequestTitle("");setRequestDescription("");setMessage("تم إرسال طلب الدليل لفريق المحتوى.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
  function updateRequest(request:GuideRequest,action:"accept"|"decline"|"complete"|"cancel"){try{const next=action==="cancel"?cancelGuideRequest(request,principal):action==="complete"?completeGuideRequest(request,principal,requestResponse):reviewGuideRequest(request,principal,action,requestResponse);persistRequests(requests.map(item=>item.id===request.id?next:item));setRequestResponse("");setMessage("تم تحديث طلب الدليل.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث طلب الدليل.");}}
  function run(action:()=>void){try{action();setMessage("تم تنفيذ الإجراء في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ الإجراء.");}}
  return <>
