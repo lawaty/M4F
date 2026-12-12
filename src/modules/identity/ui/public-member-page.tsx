@@ -57,7 +57,7 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
             {following.includes(memberId) ? "إلغاء المتابعة" : "＋ متابعة اللاعب"}
           </button>
         ) : (
-          <Link className="workspace-button" href={principal.authenticated ? "/verify" : "/login?next=" + encodeURIComponent("/members/" + memberId)}>
+          <Link className="workspace-button" href={principal.authenticated ? "/verify?next=" + encodeURIComponent("/members/" + memberId) : "/login?next=" + encodeURIComponent("/members/" + memberId)}>
             {principal.authenticated ? "تأكيد الحساب للمتابعة" : "سجّل الدخول للمتابعة"}
           </Link>
         )) : null}
