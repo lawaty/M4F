@@ -14,7 +14,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 
 ## Architecture work completed in the latest pass
 
-- Removed the aggregate `useDemoWorkflows` hook and React context. All 14 feature UI TSX files now consume feature-scoped contexts; the team screen obtains moderation separately from team governance.
+- Removed the aggregate `useDemoWorkflows` hook and React context. All 15 feature UI TSX files now consume feature-scoped contexts; the team screen obtains moderation separately from team governance.
 - The demo composition no longer creates a runtime aggregate workflow object. It constructs each feature context directly from its owning state and action services. The root remains a composition point for scenario/principal and provider wiring, but it is substantially smaller.
 - Moved Community content visibility, member follows, authored posts, comments, Q&A/analysis workflows, likes, saves, and following interactions behind Community-owned application ports and browser adapters.
 - Moved guide authoring drafts, cross-tab conflict notifications, and saved guide IDs behind a Knowledge-owned workspace repository.
@@ -56,7 +56,7 @@ The remaining UI debt is mostly presentation decomposition and further splitting
 
 - The demo composition coordinator was further reduced: Team, Guide, and Moderation state are owned by separate composition hooks; scoped context contracts/providers/hooks live in `demo-workflow-contexts.ts`. The root still composes scenario/principal and application actions and can be simplified further.
 
-- Completed the previously listed Identity profile/authentication and Notifications preferences persistence extraction: UI hooks now call feature repositories, and the workspace shell uses the AppearancePreferencesRepository. A latest scan of all 14 feature UI TSX files found no direct BrowserStorage key access, direct browser storage APIs, or aggregate workflow hook imports.
+- Completed the previously listed Identity profile/authentication and Notifications preferences persistence extraction: UI hooks now call feature repositories, and the workspace shell uses the AppearancePreferencesRepository. A latest scan of all 15 feature UI TSX files found no direct BrowserStorage key access, direct browser storage APIs, or aggregate workflow hook imports.
 
 
 ## Latest Community presentation/action split
