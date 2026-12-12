@@ -11,6 +11,14 @@ describe("official guide governance [US-F02, US-F03, US-F04]", () => {
     expect(() => reviewGuide(submitted, { ...reviewer, memberId: "author" }, "approve", "ok")).toThrow("self_review_not_allowed");
     expect(() => reviewGuide(submitted, { ...reviewer, capabilities: [] }, "approve", "ok")).toThrow("permission_denied");
   });
+  it("records each submitted revision without overwriting earlier content", () => {
+    const first = submitGuide(draft, "2026-12-12T10:00:00Z");
+    const changed = reviewGuide(first, reviewer, "request_changes", "Add examples");
+    const revised = submitGuide({ ...changed, title: "Jungle v2", body: "Updated guide" }, "2026-12-13T10:00:00Z");
+    expect(revised.revisions).toHaveLength(2);
+    expect(revised.revisions?.[0]).toMatchObject({ revision: 1, title: "Jungle", submittedAt: "2026-12-12T10:00:00Z" });
+    expect(revised.revisions?.[1]).toMatchObject({ revision: 2, title: "Jungle v2", submittedAt: "2026-12-13T10:00:00Z" });
+  });
   it("requires approval before publication and preserves retirement state", () => {
     const approved = reviewGuide(submitGuide(draft), reviewer, "approve", "Quality checked");
     const published = publishGuide(approved, publisher);
