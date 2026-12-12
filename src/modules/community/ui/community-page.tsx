@@ -3,9 +3,9 @@ import {useEffect,useMemo,useState} from "react";
 import {useM4FData} from "@/platform/data/provider-context";
 import type {CommunityContentType,CommunityFeedItem} from "@/platform/data/contracts";
 
-const typeLabels:Record<CommunityContentType,string>={all:"الكل",funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
+const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};\nconst filterLabels={all:"الكل",...typeLabels};\nconst contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide","general"];
 const intentLabels={general:"عام",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
-const filters:["all",...CommunityContentType[]]=["all","funny","gameplay","highlight","guide","general"];
+const filters:["all",...CommunityContentType[]]=["all",...contentTypes];
 
 export function CommunityPage(){
  const {community}=useM4FData();
@@ -29,8 +29,8 @@ export function CommunityPage(){
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
    <div className="community-story story-funny"><span>😂</span><b>ميمز وضحك</b></div><div className="community-story story-gameplay"><span>🎮</span><b>Gameplay</b></div><div className="community-story story-highlight"><span>🔥</span><b>Highlights</b></div><div className="community-story story-guides"><span>🧠</span><b>Tips & Guides</b></div>
   </section>
-  {composerOpen&&<section className="workspace-card community-composer"><div className="composer-top"><span className="workspace-avatar">ل</span><b>شارك المجتمع لحظة من لعبك</b></div><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="إيه اللي حصل في الماتش؟ عندك لقطة جامدة؟ ميم تستاهل المشاركة؟" /><div className="composer-fields"><select value={contentType} onChange={e=>setContentType(e.target.value as CommunityContentType)}>{filters.slice(1).map(x=><option key={x} value={x}>{typeLabels[x]}</option>)}</select><input value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} placeholder="رابط صورة أو فيديو (اختياري)" /></div><div className="composer-actions"><span>النشر التجريبي محفوظ داخل الجلسة الحالية.</span><button className="workspace-button" onClick={publish} disabled={!body.trim()&&!mediaUrl.trim()}>نشر</button></div></section>}
-  <nav className="community-filters" aria-label="تصفية المنشورات">{filters.map(x=><button key={x} className={filter===x?"selected":""} onClick={()=>setFilter(x)}>{typeLabels[x]}</button>)}</nav>
+  {composerOpen&&<section className="workspace-card community-composer"><div className="composer-top"><span className="workspace-avatar">ل</span><b>شارك المجتمع لحظة من لعبك</b></div><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="إيه اللي حصل في الماتش؟ عندك لقطة جامدة؟ ميم تستاهل المشاركة؟" /><div className="composer-fields"><select value={contentType} onChange={e=>setContentType(e.target.value as CommunityContentType)}>{contentTypes.map(x=><option key={x} value={x}>{typeLabels[x]}</option>)}</select><input value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} placeholder="رابط صورة أو فيديو (اختياري)" /></div><div className="composer-actions"><span>النشر التجريبي محفوظ داخل الجلسة الحالية.</span><button className="workspace-button" onClick={publish} disabled={!body.trim()&&!mediaUrl.trim()}>نشر</button></div></section>}
+  <nav className="community-filters" aria-label="تصفية المنشورات">{filters.map(x=><button key={x} className={filter===x?"selected":""} onClick={()=>setFilter(x)}>{filterLabels[x]}</button>)}</nav>
   <div className="community-feed-heading"><h2>من المجتمع</h2><span>محتوى من لاعبين M4F</span></div>
   {loading?<div className="workspace-empty">جاري تحميل المنشورات...</div>:visible.length===0?<div className="workspace-empty">مفيش منشورات في التصنيف ده لسه. كن أول واحد يشارك.</div>:<div className="community-feed">{visible.map(item=><article className="community-post" key={item.id}>
    <div className="community-post-head"><span className="workspace-avatar">{item.author.avatarInitials}</span><div className="community-author"><b>{item.author.displayName}</b><small>{item.author.membershipLabel} · {item.publishedAt}</small></div><span className="workspace-tag">{typeLabels[item.contentType]}</span></div>
