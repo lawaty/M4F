@@ -30,7 +30,7 @@ export function createDemoRepositories() {
     guideRequests: new DemoGuideRequestRepository(),
     coachingRequests: new DemoCoachingRequestRepository(),
     storeRepository: new DemoStoreRepository(),
-    memberProfiles: new BrowserMemberProfileRepository(),
+    memberProfiles: new BrowserMemberProfileRepository(new LocalBrowserStorage()),
     contentVisibility: new BrowserContentVisibilityRepository(new LocalBrowserStorage()),
     communityInteractions: new BrowserCommunityInteractionRepository(new LocalBrowserStorage()),
     teamWorkflows: new BrowserTeamWorkflowRepository(),
