@@ -12,7 +12,6 @@ describe("demo coaching request repository [US-I02, US-I03]", () => {
     items[0].heroes.pop();
     expect(repository.list()[0].heroes).toEqual(["Ling"]);
   });
-});
 
   it("does not turn corrupted persisted data into a successful empty state", () => {
     const storage = {
