@@ -169,7 +169,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 **Desktop**
 - Page header “Community” and Create post primary CTA.
 - Main column: tabs For You / Following / Latest.
-- Filter chips: All, Questions, Discussions, Analysis requests, Analysis shares.
+- Filter chips: All, Funny/Memes, Gameplay, Highlights, Guides & Tips, General. Intent filters (Questions, Discussions, Analysis requests, Analysis shares) are additional filters, not replacements for content categories.\n- The feed is a gaming social network, not a text-only knowledge forum. Visual media is a first-class part of the feed; show image/video previews prominently with creator identity, caption, reactions, comments, and topic context.\n- A post has two independent classifications: **intent** (general, question, discussion, analysis request, analysis share) and **content type** (funny/meme, gameplay, highlight, guide/tip, general). A gameplay post may be a question; a funny post may contain an image or video. Do not conflate these fields.
 - Post composer teaser at top (“Share something with the community…”).
 - Feed list of PostCards.
 - Right rail: followed topics, suggested topics, popular/recent official guides.
@@ -183,7 +183,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 1. Author avatar/name/team badge and timestamp; overflow menu.
 2. Intent label (Question, Discussion, Analysis request, etc.).
 3. Title where applicable, body excerpt/full text according to card design.
-4. Media preview with safe aspect ratio.
+4. Media preview with safe aspect ratio; media can be an image or video and should be visually prominent rather than hidden behind a text-first card.
 5. Canonical topic chips.
 6. Conditional response status and counts only for eligible posts.
 7. Actions: React, Comment/Answers count, Save, Share.
@@ -203,7 +203,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
   1. Intent selector cards: General post, Question, Discussion, Request analysis, Share analysis. Each includes one-line explanation.
   2. Title field appears and is required for Question; optional title for other intents.
   3. Body rich-text/plain-text editor with character guidance.
-  4. Add media control; prototype may accept image URL only and must label this limitation.
+  4. Add media control for images and videos. Initial implementation may accept media URLs only and must label that limitation; do not imply managed uploads or video processing exist.
   5. Topic picker with searchable categories (Heroes, Roles, Game concepts, Strategies); selected topics as removable chips.
   6. Visibility control only if more than public visibility is implemented; otherwise display Public label.
   7. Conditional response explanation: Question supports answers and accepted answer; Request analysis invites analysis contributions but has no accepted-answer mechanic. Other intents show no response-status control.
