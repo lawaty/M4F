@@ -33,7 +33,7 @@ export function updateStoreRecipient(quote: StoreQuote, member: Principal, recip
 
 export function issueStoreQuote(quote: StoreQuote, manager: Principal, unitPrice: number, currency: string, quotedAt: string): StoreQuote {
   requireCapability(manager, "store:manage");
-  if (quote.status !== "requested" || !Number.isFinite(unitPrice) || unitPrice < 0 || !/^[A-Za-z]{3}$/.test(currency.trim()) || !/^\\d+$/.test(quote.recipient?.playerId?.trim()||"") || !/^\\d+$/.test(quote.recipient?.serverId?.trim()||"")) throw new Error("invalid_store_quote");
+  if (quote.status !== "requested" || !Number.isFinite(unitPrice) || unitPrice < 0 || !/^[A-Za-z]{3}$/.test(currency.trim()) || !/^\d+$/.test(quote.recipient?.playerId?.trim()||"") || !/^\d+$/.test(quote.recipient?.serverId?.trim()||"")) throw new Error("invalid_store_quote");
   return { ...quote, status: "quoted", unitPrice, currency: currency.trim().toUpperCase(), quotedBy: manager.memberId, quotedAt };
 }
 
