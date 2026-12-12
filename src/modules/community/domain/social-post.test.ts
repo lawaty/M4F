@@ -12,6 +12,10 @@ describe("social post domain [US-C03, US-C04]", () => {
     expect(result.ok && result.post.category).toBe("funny");
     expect(result.ok && result.post.intent).toBe("analysis_request");
   });
+  it("keeps discussions independent from question and analysis lifecycles", () => {
+    const result = createSocialPost({ ...base, caption: "Let us discuss this rotation", intent: "discussion" }, "discussion-1", "now");
+    expect(result.ok && result.post.intent).toBe("discussion");
+  });
   it("requires a title for questions", () => {
     expect(createSocialPost({ ...base, intent: "question", topics: ["Jungle"] }, "p", "now")).toEqual({ ok: false, error: "title_required" });
   });
