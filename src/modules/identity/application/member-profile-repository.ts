@@ -10,5 +10,6 @@ export interface PublicMemberProfile {
 
 export interface MemberProfileRepository {
   publicProfile(memberId: string): PublicMemberProfile | null;
+  savePublicProfile(memberId: string, profile: PublicMemberProfile): void;
   privacy(memberId: string, fallback: Partial<ProfilePrivacy> | null): ProfilePrivacy;
 }
