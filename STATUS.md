@@ -1,6 +1,6 @@
 # Project status
 
-**Status:** Fresh foundation plus first interactive community slice committed; product flows and wireframe baseline documented. Local verification remains pending.
+**Status:** Fresh Next.js foundation, earlier community slice, and initial modular UI workspace committed; product flows, wireframe, and UI architecture documented. Local verification remains pending.
 
 ## Repository boundaries
 - Active implementation: lawaty/M4F.
@@ -19,13 +19,13 @@
 
 ## Known limitations
 - Build, lint, typecheck, tests, and browser behavior have not been run locally; do not treat existing commits as verified.
-- Feed data uses browser localStorage; it is not server persistence, authentication, or multi-user behavior.
+- The earlier `/community` implementation used browser localStorage; `/community` now redirects to `/workspace/community`. The workspace feed currently uses provider fixtures, not that repository.
 - Demo identity is shared within a browser profile.
 - Media is currently URL-based; managed upload/storage is not implemented.
-- Homepage sample feed is illustrative, not connected to live feed data.
+- The modular `/workspace/*` screens use read-oriented demo providers injected through `DataProvider`; they are not connected to real APIs/application services.
 - Light/dark/system theme and English locale switching are not yet implemented in the UI.
 - Current feed model still needs alignment with the documented post intents, canonical topics, separate answers, and conditional response tracking.
 - Existing older discussion-specific prototype files remain and need review before removal.
 
 ## Current next priority
-Treat docs/specifications/prototype-wireframe.md as the UI/flow contract. Before expanding the current feed, reconcile its implementation with the documented content intents, topic associations, answer-vs-comment distinction, and response lifecycles. Then build the next vertical slice: registration, verification simulation, onboarding, and profile.
+Treat `docs/specifications/prototype-wireframe.md` as the screen/flow contract and `docs/architecture/ui-architecture.md` as the UI dependency contract. First run local checks and fix workspace integration issues. Then implement one vertical slice at a time, beginning with Identity registration, verification simulation, resumable onboarding, and profile; extend provider contracts with explicit operations as each slice needs them.
