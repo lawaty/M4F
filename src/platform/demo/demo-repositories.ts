@@ -8,6 +8,7 @@ import { DemoCoachingRequestRepository } from "@/modules/coaching/infrastructure
 import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-repository";
 import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
 import { createReport } from "@/modules/community/domain/moderation";
+import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/browser-team-workflow-repository";
 
 export function createDemoRepositories() {
   return {
@@ -19,6 +20,7 @@ export function createDemoRepositories() {
     coachingRequests: new DemoCoachingRequestRepository(),
     storeRepository: new DemoStoreRepository(),
     memberProfiles: new BrowserMemberProfileRepository(),
+    teamWorkflows: new BrowserTeamWorkflowRepository(),
     moderation: new DemoModerationRepository([
       createReport({
         id: "demo-report",
