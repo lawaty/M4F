@@ -29,7 +29,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 1. Decompose `community-page.tsx` and `social-post-detail.tsx` into feature hooks and focused presentation components. Keep domain transitions in domain/application modules.
 2. Decompose `guides-page.tsx`, `team-page.tsx`, `profile-page.tsx`, and `store-page.tsx`. Avoid moving business rules into presentation components.
 3. Split the internal demo composition coordinator into smaller feature state providers/composition functions without reintroducing a universal context.
-4. Review the remaining Identity account/profile settings persistence and Notifications preferences for feature-owned ports where domain meaning justifies them. The generic `BrowserStorage` provider is only a low-level adapter.
+4. Audit non-UI hooks and platform composition for remaining storage-key ownership. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
 5. Review architecture boundaries and formatting locally when requested. No source change in this pass is build-verified.
 
 ## Product decisions and non-production boundaries
