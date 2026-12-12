@@ -135,3 +135,15 @@ This improves ownership boundaries but does not complete the overall separation:
 ### Workflow action ownership
 
 Team application/membership, guide governance, and moderation actions are now defined as feature application services (`team-workflow-actions`, `guide-workflow-actions`, and `moderation-workflow-actions`). The demo provider composes them with injected repositories and state-update ports. The provider is still an aggregate compatibility context; feature-specific contexts and consumer migration remain future work.
+
+
+## Feature-scoped workflow contexts
+
+The demo composition root currently exposes a compatibility aggregate context while also publishing separately memoized Team, Guide, and Moderation contexts. Feature screens should consume the narrowest context that supplies their required use cases. This reduces accidental coupling and avoids re-rendering those consumers for unrelated changes when their scoped value is stable. The aggregate context is transitional and should not be the default for new screens.
+
+Current migrations:
+- TeamPage → Team workflow context (temporarily includes moderation operations because its current console combines team governance and moderation/reputation tools).
+- GuidesPage → Guide workflow context.
+- SocialPostDetail → Moderation workflow context (for identity and report actions).
+
+Do not move moderation into the Team bounded context to preserve this transitional screen. Split the team console and migrate the remaining community feed before removing the compatibility aggregate.
