@@ -17,7 +17,8 @@ export function CommunityPage(){
  const [composerOpen,setComposerOpen]=useState(false);
  const [body,setBody]=useState("");
  const [contentType,setContentType]=useState<CommunityContentType>("general");
- const [mediaUrl,setMediaUrl]=useState("");\n const [mediaKind,setMediaKind]=useState<"image"|"video">("image");
+ const [mediaUrl,setMediaUrl]=useState("");
+ const [mediaKind,setMediaKind]=useState<"image"|"video">("image");
  const [liked,setLiked]=useState<string[]>([]);
  useEffect(()=>{let live=true;community.feed().then(data=>{if(live){setItems(data);setLoading(false)}}).catch(()=>setLoading(false));return()=>{live=false}},[community]);
  const visible=useMemo(()=>filter==="all"?items:items.filter(item=>item.contentType===filter),[filter,items]);
