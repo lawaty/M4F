@@ -13,3 +13,30 @@ describe("demo coaching request repository [US-I02, US-I03]", () => {
     expect(repository.list()[0].heroes).toEqual(["Ling"]);
   });
 });
+
+  it("does not turn corrupted persisted data into a successful empty state", () => {
+    const storage = {
+      get: () => "{broken",
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    const repository = new DemoCoachingRequestRepository(storage);
+
+    expect(() => repository.list()).toThrow("coaching_storage_unavailable");
+  });
+
+  it("surfaces unavailable storage so the UI can offer recovery", () => {
+    const storage = {
+      get: () => { throw new Error("storage_blocked"); },
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    const repository = new DemoCoachingRequestRepository(storage);
+
+    expect(() => repository.list()).toThrow("coaching_storage_unavailable");
+  });
+});
