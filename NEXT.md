@@ -39,5 +39,5 @@ Current branch: `main`. The product owner will run and verify the source locally
 ## Latest UI polish
 
 - Consolidated workspace component colors behind semantic CSS roles for surfaces, text, borders, accents, status, overlays, and shadows. Light and dark palettes now share the same roles; added persisted Lime, Ocean, Violet, and Rose accent presets in profile settings. No theme dependency was added because CSS custom properties are sufficient for this scope.
-- Added delayed route-transition feedback in the shared shell: internal link navigation shows a skeleton overlay when the transition takes longer than a short grace period, while fast/prefetched transitions avoid a loader flash. Route-level `loading.tsx` remains available for Suspense-driven loading.
+- Added delayed route-transition feedback in the shared shell: internal link navigation shows an immediate animated progress indicator; a skeleton overlay appears if the transition exceeds a short grace period. A minimum progress duration prevents the indicator from flashing on very fast/prefetched routes. Route-level `loading.tsx` remains available for Suspense-driven loading.
 - Remaining: the product owner should visually review contrast and the four palettes in both light and dark modes, and confirm the transition timing on slower navigation. No local browser or automated checks were run.
