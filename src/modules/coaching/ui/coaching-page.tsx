@@ -2,10 +2,11 @@
 import {useState} from "react";
 import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
-import {createCoachingRequest,transitionCoachingRequest,type CoachingRequest} from "../domain/coaching-request";
+import type { CoachingRequest } from "../domain/coaching-request";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useCoachingData } from "./use-coaching-data";
+import { useCoachingActions } from "./use-coaching-actions";
 
 const scenarioLabels:Record<DemoScenario,string>={
  visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
@@ -25,19 +26,16 @@ export function CoachingPage(){
  const [availability,setAvailability]=useState("");
  const [scheduleDrafts,setScheduleDrafts]=useState<Record<string,string>>({});
  const [selectedRequestId,setSelectedRequestId]=useState<string|null>(null);
- const [message,setMessage]=useState("");
  const manager=can(principal,"coaching:manage");
+ const { message, submit: submitRequest, transition } = useCoachingActions(
+  principal,
+  notifications,
+  setRequests,
+  () => { setOpen(false); setGoal(""); setHeroes(""); setAvailability(""); },
+ );
 
 
- function submit(){
-  if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب التدريب.");return;}
-  try{const request=createCoachingRequest({id:crypto.randomUUID(),memberId:principal.memberId,goal,role,heroes:heroes.split(",").map(x=>x.trim()).filter(Boolean),availability});setRequests(v=>[request,...v]);setMessage("تم تسجيل طلبك محلياً. لم يتم إرسال الطلب إلى مدرب فعلي.");setOpen(false);setGoal("");setHeroes("");setAvailability("");}
-  catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}
- }
- function transition(request:CoachingRequest,next:CoachingRequest["status"],actor:"member"|"provider",scheduledAt?:string){
-  try{const updated=transitionCoachingRequest(request,next,actor,scheduledAt);setRequests(current=>current.map(item=>item.id===request.id?updated:item));if(actor==="provider")void notifications.add({id:crypto.randomUUID(),memberId:request.memberId,kind:"system",title:"تحديث طلب التدريب",body:next==="scheduled"&&updated.scheduledAt?`تم تحديد موعد جلستك: ${new Date(updated.scheduledAt).toLocaleString("ar-EG")}`:({accepted:"تم قبول طلبك.",scheduled:"تم تحديد موعد لجلستك.",completed:"تم إكمال جلسة التدريب.",declined:"تعذر قبول طلب التدريب."} as const)[next as "accepted"|"scheduled"|"completed"|"declined"],createdAt:new Date().toISOString(),readAt:null});setMessage("تم تحديث حالة طلب التدريب.");}
-  catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث الطلب.");}
- }
+ function submit(){ submitRequest({ goal, role, heroes, availability }); }
  const visibleRequests=requests.filter(request=>manager||request.memberId===principal.memberId);
  const selectedRequest=visibleRequests.find(request=>request.id===selectedRequestId)||null;
 
