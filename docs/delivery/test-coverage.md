@@ -19,7 +19,7 @@
 | US-E02 Search content and people | — | Search posts, topics, seeded member directory/feed authors, and published guides; topic detail/follow views are available, but no UI/journey tests or server-backed member index | Partial |
 | US-E03 Saved library | — | Browser-local saved posts and official guides, isolated by demo member; no UI tests | Partial |
 | US-F01 Official guides | — | Published guide fixtures include article bodies; library opens a full reader with author/reviewer and revision metadata, keyboard focus trapping/restoration; no UI tests | Partial |
-| US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` (draft save, permission, review, revision, publish cases authored; not run) | Capability-scoped multi-guide draft creation/save/submit/review/publish/retire, immutable submitted revision snapshots, cross-tab conflict recovery, unsaved-draft navigation protection, author/reviewer/publisher queues and author notifications | Partial |
+| US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` (draft save, permission, review, explicit rejection, metadata revision snapshots, publish cases authored; not run) | Capability-scoped multi-guide draft creation/save/submit/review/approve/reject/request-changes/publish/retire, category/topic/patch metadata and immutable submitted revision snapshots, cross-tab conflict recovery, unsaved-draft navigation protection, author/reviewer/publisher queues and author notifications | Partial |
 | US-F05 Guide requests | `src/modules/knowledge/domain/guide-request.test.ts`, `src/modules/knowledge/infrastructure/demo-guide-request-repository.test.ts` | Member request, reviewer queue, accept/decline/complete, local persistence | Partial |
 | US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission, privacy, revision, withdrawal, reviewer notes, applicant-safe projection authored; not run) | Multi-applicant queue, applicant personas, reviewer-only notes, decision history, applicant revision/withdrawal/onboarding; local persistence; no component test | Partial |
 | US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` (approved-member activation and capability governance authored; not run) | Applicant approval now leads to code-of-conduct acceptance and demo membership activation with no blanket capabilities; membership/reputation governance persists locally; multi-member roster, reason-required member addition, capability changes, and audit history are exposed; UI tests remain missing | Partial |
@@ -64,3 +64,9 @@
 - `src/modules/community/ui/community-post-card.test.tsx` server-renders the feed card for visitor, unverified, and verified actors and asserts that protected actions route into sign-in/verification rather than silently doing nothing.
 - `src/platform/ui/demo-actor-switcher.test.tsx` asserts that all demo actors are available through the shared application header.
 - Vitest now includes `.test.tsx` files. These UI tests are authored but not executed.
+
+
+## Official guide metadata and governance
+- Guide drafts support category, comma-separated topic tags, and optional patch version. Domain submission normalizes topic tags and freezes the metadata into each revision snapshot.
+- Review decisions distinguish approval, request-changes, and final rejection. Rejected guides cannot be published; authors can create a new draft instead of reopening a final rejection.
+- Public guide readers show patch/review metadata when configured and display a caution only when the adapter explicitly marks a guide outdated. No patch number or freshness date is invented.
