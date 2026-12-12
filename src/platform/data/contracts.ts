@@ -1,5 +1,12 @@
 export type MemberSummary = { id:string; displayName:string; handle:string; avatarInitials:string; membershipLabel:string };
-export type CommunityFeedItem = { id:string; intent:"general"|"question"|"discussion"|"analysis_request"|"analysis_share"; title:string; excerpt:string; author:MemberSummary; topic:string; publishedAt:string; responseCount:number };
+export type CommunityContentType = "funny"|"gameplay"|"highlight"|"guide"|"general";
+export type CommunityIntent = "general"|"question"|"discussion"|"analysis_request"|"analysis_share";
+export type CommunityFeedItem = {
+ id:string; intent:CommunityIntent; contentType:CommunityContentType;
+ title:string; excerpt:string; author:MemberSummary; topic:string; publishedAt:string;
+ responseCount:number; likesCount:number; mediaUrl?:string; mediaAlt?:string; isVideo?:boolean;
+ hero?:string; rank?:string;
+};
 export type OfficialGuide = { id:string; title:string; summary:string; category:string; readingMinutes:number; status:"published"|"in_review" };
 export type BenefitSummary = { id:string; title:string; description:string; availability:"available"|"locked"|"not_configured" };
 export type CoachingOffering = { id:string; title:string; description:string; format:string };
