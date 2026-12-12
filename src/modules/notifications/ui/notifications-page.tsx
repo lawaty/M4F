@@ -8,8 +8,8 @@ export function NotificationsPage(){
  const [items,setItems]=useState<M4FNotification[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState(false);
- useEffect(()=>{let live=true;if(!principal.authenticated){setItems([]);setLoading(false);return()=>{live=false}}notifications.list(principal.memberId).then(data=>{if(live){setItems(data);setLoading(false)}}).catch(()=>{if(live){setError(true);setLoading(false)}});return()=>{live=false}},[notifications,principal]);
- async function save(next:M4FNotification[]){setItems(next);try{await notifications.save(next);}catch{setError(true);}}
+ useEffect(()=>{let live=true;if(!principal.authenticated){setItems([]);setLoading(false);return()=>{live=false}}Promise.resolve().then(async()=>{const raw=localStorage.getItem("m4f:notifications:v1");if(raw)return JSON.parse(raw) as M4FNotification[];return notifications.list(principal.memberId)}).then(data=>{if(live){setItems(data.filter(item=>item.memberId===principal.memberId));setLoading(false)}}).catch(()=>{if(live){setError(true);setLoading(false)}});return()=>{live=false}},[notifications,principal]);
+ async function save(next:M4FNotification[]){setItems(next);try{await notifications.save(next);localStorage.setItem("m4f:notifications:v1",JSON.stringify(next));}catch{setError(true);}}
  function markOne(id:string){save(items.map(item=>item.id===id?markNotificationRead(item,new Date().toISOString()):item));}
  function markAll(){save(markAllNotificationsRead(items,new Date().toISOString()));}
  const unread=items.filter(item=>!item.readAt).length;
