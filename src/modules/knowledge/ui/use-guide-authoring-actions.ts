@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { Principal } from "@/modules/team/domain/capabilities";
+import { can, type Principal } from "@/modules/team/domain/capabilities";
 import {
   publishGuide,
   retireGuide,
@@ -145,7 +145,7 @@ export function useGuideAuthoringActions({
   }
 
   function canAuthor(): boolean {
-    return principal.capabilities.includes("guide:author");
+    return can(principal, "guide:author");
   }
 
   return { createDraft, saveDraft, submitDraft, reviewDraft, publishDraft, retireDraft };
