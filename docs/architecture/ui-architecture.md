@@ -209,3 +209,11 @@ The demo composition root has been reduced again. Team application/membership st
 - `use-guide-request-workflow` owns guide-request hydration, duplicate checks, lifecycle transitions, repository persistence, and requester notifications.
 - GuidesPage composes these hooks and presents the authoring, request, and published-library journeys. Its remaining debt is primarily large inline presentation markup and the Team governance screen's remaining orchestration/view composition.
 - This is a source refactor only; no build, lint, typecheck, test, CI, or browser verification was run.
+
+
+### Team governance orchestration — 2026-12-13
+
+- `use-team-governance-data` owns roster/reputation hydration and persistence.
+- `use-team-governance-actions` owns membership lifecycle changes, capability grants/revocations, member additions, and reputation decisions/reversals. Domain functions remain responsible for validating transitions and authorization.
+- `use-team-contribution-paths` owns contribution-path loading, retry, and loading/error state.
+- TeamPage still composes application review, applicant onboarding, moderation, roster, and reputation surfaces in one large screen. The next UI refactor should split these into feature-specific presentation components without moving authorization or domain rules into JSX.
