@@ -6,10 +6,10 @@ import { can } from "../domain/capabilities";
 import { useTeamGovernanceActions } from "./use-team-governance-actions";
 import { canViewTeamApplication } from "../domain/application";
 import type { TeamCapability } from "../domain/capabilities";
-import type { TeamPath } from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useTeamGovernanceData } from "./use-team-governance-data";
+import { useTeamContributionPaths } from "./use-team-contribution-paths";
 const scenarioLabels: Record<DemoScenario,string> = {
   visitor: "زائر غير مسجّل",
   unverified: "حساب غير مؤكّد",
@@ -33,9 +33,7 @@ export function TeamPage() {
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
- const [items,setItems]=useState<TeamPath[]|null>(null);
- const [loadError,setLoadError]=useState(false);
- const [retry,setRetry]=useState(0);
+ const { items, loadError, retry, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
@@ -68,7 +66,7 @@ export function TeamPage() {
   setSelectedRosterMemberId,
   onMessage: setMessage,
  });
- useEffect(()=>{let live=true;setItems(null);setLoadError(false);team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[team,retry]);
+
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
 
 
