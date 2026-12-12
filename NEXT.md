@@ -6,9 +6,9 @@ Current branch: `main`. The product owner will run and verify the source locally
 
 1. **Language parity:** implement a real Arabic/English locale switch, route-preserving direction changes, and complete English copy across the shared shell and feature journeys. A language selector without translated screens is not completion.
 2. **Guide governance polish:** add dedicated author/reviewer/publisher UI journey tests and improve multi-guide draft conflict/recovery behavior. The local authoring workspace now supports multiple drafts, revisions, review, publication, and retirement.
-3. **Team applications:** replace the single seeded application with a multi-applicant review queue and per-applicant detail/history, while keeping applicant-only evidence and reviewer-only notes private.
+3. **Team applications:** multi-applicant queue, per-applicant decisions/history, applicant personas, and reviewer-only evidence visibility are implemented in the local demo. Remaining: separate internal reviewer notes from applicant-facing decision reasons, and add dedicated UI journey coverage.
 4. **Identity and settings:** complete account settings and preference journeys, improve session/destination continuity, and make the demo boundaries explicit. Do not imply that browser-local identity is secure authentication.
-5. **Community completeness:** add edit/delete ownership journeys for posts/comments, stronger member/topic discovery, and a clearer media composition/upload lifecycle with honest unsupported states.
+5. **Community completeness:** owner-only edit/delete is implemented for local posts in feed and detail views. Remaining: comment ownership/edit/delete, stronger member/topic discovery beyond loaded demo content, and clearer media lifecycle/error handling.
 6. **Coaching and Store:** continue from the new detail views toward richer provider/manager workspaces and optional recipient correction flows. Do not invent prices, availability, benefits, or payment/shipping outcomes.
 7. **UI states and accessibility:** ensure all feature screens have useful loading, empty, error/retry, permission-denied, and success states; improve keyboard, focus, screen-reader, and small-screen behavior.
 
