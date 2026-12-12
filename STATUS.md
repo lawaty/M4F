@@ -14,8 +14,8 @@
 - Feed composer separates content category from interaction intent and media kind; demo posts use a social-post domain factory and fake repository.
 - Demo feed supports category filters, main/following/latest modes, local likes/comments/saves/follows, share links, post detail, media fallback, and empty/error handling.
 - Social post detail supports comments, question answers/accept/resolve/reopen, and analysis contributions/conclude/reopen, with local browser persistence.
-- Identity registration, expiring demo verification codes with resend, demo password-reset challenge and password update, onboarding resume, profile editing, public/private profile visibility, and local account-data closure; domain tests authored.
-- Onboarding wizard uses tested domain transitions and mounted demo repository, with browser-local persistence for refresh/resume.
+- Identity registration with local duplicate-email rejection, expiring randomized demo verification codes with resend and email correction, demo password-reset challenge and password update, onboarding resume, profile editing, public/private profile visibility, and local account-data closure; domain tests authored.
+- Onboarding wizard uses domain transitions and mounted demo repository, with browser-local persistence for refresh/resume. Persisted profile fields are normalized defensively, completed progress restores to the review step, only optional game-profile/experience steps can be skipped, and selection controls expose their pressed state accessibly.
 - Profile editing, demo sign-out, privacy controls for public visibility and self-reported game fields, and explicit browser-local account-data closure.
 - Capability-based team authorization; team membership is separate from privileges.
 - Root demo scenario provider includes visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, coach, store manager, and administrator.
@@ -29,7 +29,7 @@
 - Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
 
 ## Important limitations
-- No local typecheck, lint, test, build, or browser verification has been run on the current main head. Some integration/type errors may remain; tests are authored, not verified.
+- No local typecheck, lint, test, build, or browser verification has been run on the current main head. Recent identity/onboarding changes are committed but remain unverified; some integration/type errors may remain, and authored tests are not passing evidence.
 - Demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
 - Registration, verification, password reset, sessions, and profile persistence are browser-local demo behavior. Verification/reset codes are fixed demo values, not email-delivered secrets. Secure sessions, server-side route guards, production authentication, and server authorization are not implemented.
 - Community supports browser-local raster image uploads up to 2MB and remote image/video URLs. Server upload/storage, video file upload/transcoding, moderation pipeline, and production CDN are not implemented.
