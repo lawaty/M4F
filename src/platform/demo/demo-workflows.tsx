@@ -111,6 +111,7 @@ interface WorkflowContextValue {
   memberProfiles: MemberProfileRepository;
   contentVisibility: ContentVisibilityRepository;
   communityInteractions: CommunityInteractionRepository;
+  teamGovernance: TeamGovernanceRepository;
 }
 
 type TeamWorkflowContextValue = Pick<WorkflowContextValue,
@@ -119,6 +120,7 @@ type TeamWorkflowContextValue = Pick<WorkflowContextValue,
   | "addReviewerNote" | "resubmit" | "withdraw"
   | "membership" | "membershipAudits" | "teamOnboardedMemberIds"
   | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
+  | "teamGovernance"
 >;
 
 type GuideWorkflowContextValue = Pick<WorkflowContextValue,
@@ -242,6 +244,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     memberProfiles,
     contentVisibility,
     communityInteractions,
+    teamGovernance,
   } = repositories;
 
   useEffect(() => {
@@ -395,6 +398,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     memberProfiles,
     contentVisibility,
     communityInteractions,
+    teamGovernance,
     ...teamActions,
     ...guideActions,
     ...moderationActions,
@@ -420,6 +424,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     memberProfiles,
     contentVisibility,
     communityInteractions,
+    teamGovernance,
     teamActions,
     guideActions,
     moderationActions,
@@ -443,12 +448,14 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     completeTeamOnboarding: value.completeTeamOnboarding,
     changeMembership: value.changeMembership,
     changeTeamCapability: value.changeTeamCapability,
+    teamGovernance: value.teamGovernance,
   }), [
     value.scenario, value.principal, value.selectScenario, value.application,
     value.applications, value.submit, value.decide, value.reviewApplication,
     value.addReviewerNote, value.resubmit, value.withdraw, value.membership,
     value.membershipAudits, value.teamOnboardedMemberIds,
     value.completeTeamOnboarding, value.changeMembership, value.changeTeamCapability,
+    value.teamGovernance,
   ]);
   const guideValue = useMemo<GuideWorkflowContextValue>(() => ({
     scenario: value.scenario,
