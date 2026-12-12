@@ -3,7 +3,7 @@ export type CommunityContentType = "funny"|"gameplay"|"highlight"|"guide"|"gener
 export type CommunityIntent = "general"|"question"|"discussion"|"analysis_request"|"analysis_share";
 export type CommunityFeedItem = {
  id:string; intent:CommunityIntent; contentType:CommunityContentType;
- title:string; excerpt:string; author:MemberSummary; topic:string; publishedAt:string;
+ title:string; excerpt:string; author:MemberSummary; topic:string; topics?:string[]; publishedAt:string;
  responseCount:number; likesCount:number; mediaUrl?:string; mediaAlt?:string; isVideo?:boolean;
  hero?:string; rank?:string;
 };
