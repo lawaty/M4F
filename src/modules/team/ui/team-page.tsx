@@ -33,7 +33,7 @@ export function TeamPage() {
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
- const { items, loadError, retry, setRetry } = useTeamContributionPaths(team);
+ const { items, loadError, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
