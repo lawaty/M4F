@@ -1,0 +1,15 @@
+export type CoachingRequestStatus = "requested" | "accepted" | "scheduled" | "completed" | "cancelled";
+export type CoachingRequest = { id: string; memberId: string; goal: string; role: string; heroes: string[]; availability: string; status: CoachingRequestStatus };
+export function createCoachingRequest(input: Omit<CoachingRequest,"status">): CoachingRequest {
+  if (!input.memberId || !input.goal.trim() || !input.availability.trim()) throw new Error("coaching_request_fields_required");
+  return { ...input, status: "requested" };
+}
+export function transitionCoachingRequest(request: CoachingRequest, next: CoachingRequestStatus, actor: "member"|"provider"): CoachingRequest {
+  const allowed: Record<CoachingRequestStatus, CoachingRequestStatus[]> = {
+    requested: ["accepted","cancelled"], accepted: ["scheduled","cancelled"], scheduled: ["completed","cancelled"], completed: [], cancelled: []
+  };
+  if (!allowed[request.status].includes(next)) throw new Error("invalid_coaching_transition");
+  if (next === "cancelled" && actor !== "member") throw new Error("permission_denied");
+  if (next !== "cancelled" && actor !== "provider") throw new Error("permission_denied");
+  return { ...request, status: next };
+}
