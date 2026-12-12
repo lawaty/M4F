@@ -192,3 +192,7 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Added a shared header actor switcher so all 15 demo personas can be selected from any route, including Community, Identity, discovery, and saved-content journeys. Removed duplicate persona selectors from individual feature pages.
 - Added a scenario-matrix test asserting that ordinary team membership grants no privileged capability and each specialist persona remains scoped to its explicit capability.
+
+- Corrected protected action entry points across Community, discovery, public member profiles, and Team applications. Visitors are sent to registration/login with a safe return destination; unverified actors are sent to verification. Feed and post-detail comment, answer, analysis, like, save, and follow actions no longer silently appear disabled.
+- Added server-rendered UI coverage for Community feed actor gates and the shared actor switcher; Vitest configuration now includes TSX test files. These tests are authored but unrun.
+- Topic and public-member follow persistence failures now produce visible errors instead of silently changing UI state.
