@@ -1,14 +1,13 @@
 "use client";
 
 import {useM4FData} from "@/platform/data/provider-context";
-import {useStoreWorkflows, type DemoScenario} from "@/platform/demo/demo-workflows";
+import {useStoreWorkflows} from "@/platform/demo/demo-workflows";
 
 import { calculateOrderTotal } from "../domain/order";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useStoreWorkflow } from "./use-store-workflow";
 
-const scenarioLabels:Record<DemoScenario,string>={visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق","guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة","guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"};
 const quoteLabels={requested:"بانتظار عرض سعر",quoted:"عرض السعر جاهز",accepted:"تم قبول العرض",declined:"تم رفض العرض",expired:"منتهي"};
 const paymentLabels={not_started:"لم يبدأ",pending:"قيد المحاكاة",paid:"تم الدفع التجريبي",failed:"فشل الدفع التجريبي",refunded:"مسترد"};
 const fulfillmentLabels={not_started:"لم يبدأ",pending:"قيد التنفيذ",fulfilled:"تم التنفيذ",failed:"تعذر التنفيذ"};
@@ -16,7 +15,7 @@ function formatAmount(value:number,currency:string){return new Intl.NumberFormat
 
 export function StorePage(){
  const {store}=useM4FData();
- const {scenario,principal,selectScenario,notifications,storeRepository:repository}=useStoreWorkflows();
+ const {principal,notifications,storeRepository:repository}=useStoreWorkflows();
  const {
   items,error,retry,setRetry,selected,setSelected,quantity,setQuantity,
   recipientPlayerId,setRecipientPlayerId,recipientServerId,setRecipientServerId,
@@ -28,7 +27,6 @@ export function StorePage(){
  }=useStoreWorkflow({store,repository,principal,notifications});
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F STORE</span><h1>متجر M4F</h1><p>اطلب عرض سعر موثّقاً، ثم تابع الطلب من القبول حتى التنفيذ.</p></div></header>
-  <section className="workspace-card"><h2>شخصية العرض التجريبي</h2><p>بدّل بين العضو ومسؤول المتجر لاختبار رحلة الطلب. الأسعار والدفع هنا محاكاة وليسا تكاملاً إنتاجياً.</p><div className="workspace-form-field"><label htmlFor="store-scenario">الشخصية الحالية</label><select id="store-scenario" value={scenario} onChange={e=>selectScenario(e.target.value as DemoScenario)}>{Object.entries(scenarioLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div></section>
   <div className="workspace-notice">لا توجد أسعار ثابتة مفترضة. مسؤول المتجر وحده يصدر عرض السعر، والدفع في هذه النسخة محاكاة محلية لا تخصم أموالاً.</div>
   {selected&&<section className="workspace-card"><button className="onboarding-skip" onClick={()=>setSelected(null)}>إغلاق التفاصيل ×</button><h2>{selected.name}</h2><p>{selected.description}</p><span className="workspace-tag">{selected.category}</span><p>{selected.priceLabel}</p><div className="workspace-form-field"><label htmlFor="store-quantity">الكمية</label><input id="store-quantity" type="number" min="1" step="1" value={quantity} onChange={e=>setQuantity(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="store-player-id">MLBB Player ID</label><input id="store-player-id" inputMode="numeric" pattern="[0-9]*" value={recipientPlayerId} onChange={e=>setRecipientPlayerId(e.target.value)} placeholder="مثلاً 12345678"/></div><div className="workspace-form-field"><label htmlFor="store-server-id">Server ID</label><input id="store-server-id" inputMode="numeric" pattern="[0-9]*" value={recipientServerId} onChange={e=>setRecipientServerId(e.target.value)} placeholder="مثلاً 1234"/></div><p className="workspace-muted">راجع Player ID وServer ID قبل الإرسال. سيُستخدمان لتحديد حساب الاستلام في هذا الطلب التجريبي.</p><button className="workspace-button" onClick={requestQuote} disabled={!principal.authenticated||principal.verified===false||!Number.isInteger(Number(quantity))||Number(quantity)<1||!recipientPlayerId.trim()||!recipientServerId.trim()}>طلب عرض سعر</button></section>}
   {items===null?<WorkspaceSkeleton label="جاري تحميل المنتجات..."/>:error?<WorkspaceError message="تعذر تحميل الكتالوج." onRetry={()=>setRetry(value=>value+1)}/>:items.length===0?<div className="workspace-empty">لا توجد منتجات متاحة حالياً.</div>:<div className="workspace-product-grid">{items.map(item=><article className="workspace-product" key={item.id}><div className="workspace-product-art">◇</div><span className="workspace-muted">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p><span className="workspace-muted">{item.priceLabel}</span><div style={{marginTop:12}}><button className="workspace-button" disabled={workflowLoadError} onClick={()=>setSelected(item)}>طلب المنتج</button></div></article>)}</div>}
