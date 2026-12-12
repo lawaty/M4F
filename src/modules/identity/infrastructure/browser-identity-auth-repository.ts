@@ -6,6 +6,7 @@ import type {
   PasswordResetChallenge,
   PendingAccountRecord,
 } from "../application/identity-auth-repository";
+import type { LoginThrottleState } from "../domain/login-throttle";
 
 function readJson<T>(storage: BrowserStorage, key: string): T | null {
   try {
@@ -18,6 +19,18 @@ function readJson<T>(storage: BrowserStorage, key: string): T | null {
 
 export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
   constructor(private readonly storage: BrowserStorage) {}
+
+  loginThrottle(): LoginThrottleState {
+    return readJson<LoginThrottleState>(this.storage, "m4f:login-throttle") ?? { failedAttempts: 0, lockedUntil: 0 };
+  }
+
+  saveLoginThrottle(state: LoginThrottleState): void {
+    this.storage.set("m4f:login-throttle", JSON.stringify(state));
+  }
+
+  clearLoginThrottle(): void {
+    this.storage.remove("m4f:login-throttle");
+  }
 
   account(): DemoAccountRecord | null {
     return readJson<DemoAccountRecord>(this.storage, "m4f:account");
