@@ -110,3 +110,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Added a Discovery context and migrated Explore, Saved, and Topic detail screens. Discovery screens now consume only principal and topic-repository dependencies.
 - A source-only scan of all 14 feature UI TSX files shows the aggregate hook remains in Coaching, Identity/Profile, Notifications, and Store screens; the migrated Community, Discovery, Guides, and Team screens use scoped contexts. This is a source scan, not a typecheck.
+
+
+- Added scoped Coaching, Identity, Notifications, and Store contexts and migrated their remaining feature screens. A source-only scan of all 14 feature UI TSX files found no remaining `useDemoWorkflows` imports. The aggregate context remains temporarily available in the composition root but has no feature-screen consumers.
