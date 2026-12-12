@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useM4FData} from "@/platform/data/provider-context";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import {useDiscoveryWorkflows} from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import type {CommunityFeedItem} from "@/platform/data/contracts";
 import type {Topic} from "../domain/topic";
@@ -12,7 +12,7 @@ import {WorkspaceError} from "@/platform/ui/workspace-error";
 const followedKey=(memberId:string)=>`m4f:community:following-topics:${memberId}:v1`;
 export function TopicDetailPage({slug}:{slug:string}){
  const {community, storage } = useM4FData();
- const {topics,principal}=useDemoWorkflows();
+ const {topics,principal}=useDiscoveryWorkflows();
  const [topic,setTopic]=useState<Topic|null>(null);
  const [posts,setPosts]=useState<CommunityFeedItem[]>([]);
  const [followed,setFollowed]=useState<string[]>([]);
