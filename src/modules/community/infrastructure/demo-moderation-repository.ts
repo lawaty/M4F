@@ -25,6 +25,7 @@ export class DemoModerationRepository {
 
   add(report: ContentReport): ContentReport {
     if (this.reports.some(existing => existing.id === report.id)) throw new Error("duplicate_report_id");
+    if (report.status === "open" && this.reports.some(existing => existing.status === "open" && existing.reporterId === report.reporterId && existing.targetId === report.targetId)) throw new Error("duplicate_open_report");
     this.reports = [...this.reports, { ...report }];
     return { ...report };
   }
