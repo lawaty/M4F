@@ -8,8 +8,16 @@ export class DemoCoachingRequestRepository implements CoachingRequestRepository 
   private requests: CoachingRequest[] = [];
   constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
   list(): CoachingRequest[] {
-    try { const raw = this.storage.get(STORAGE_KEY); if (raw) this.requests = JSON.parse(raw) as CoachingRequest[]; }
-    catch { /* retain in-memory demo state */ }
+    try {
+      const raw = this.storage.get(STORAGE_KEY);
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error("coaching_storage_corrupt");
+        this.requests = parsed as CoachingRequest[];
+      }
+    } catch {
+      throw new Error("coaching_storage_unavailable");
+    }
     return this.requests.map(item => ({ ...item, heroes: [...item.heroes] }));
   }
   save(requests: CoachingRequest[]): void {
