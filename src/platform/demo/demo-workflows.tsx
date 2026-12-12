@@ -151,7 +151,8 @@ type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null);
 const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
-const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);\nconst CommunityWorkflowContext = createContext<CommunityWorkflowContextValue | null>(null);
+const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);
+const CommunityWorkflowContext = createContext<CommunityWorkflowContextValue | null>(null);
 const DiscoveryWorkflowContext = createContext<DiscoveryWorkflowContextValue | null>(null);
 const CoachingWorkflowContext = createContext<CoachingWorkflowContextValue | null>(null);
 const IdentityWorkflowContext = createContext<IdentityWorkflowContextValue | null>(null);
@@ -239,6 +240,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     coachingRequests,
     storeRepository,
     memberProfiles,
+    contentVisibility,
   } = repositories;
 
   useEffect(() => {
@@ -353,7 +355,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     () => createModerationWorkflowActions({
       principal,
       repository: moderationRepository,
-      memberProfiles,
+      contentVisibility,
       notifications,
       setReports,
       setDecisions: setModerationDecisions,
@@ -361,7 +363,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     [
       principal,
       moderationRepository,
-      memberProfiles,
+      contentVisibility,
       notifications,
       setReports,
       setModerationDecisions,
@@ -390,6 +392,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     coachingRequests,
     storeRepository,
     memberProfiles,
+    contentVisibility,
     ...teamActions,
     ...guideActions,
     ...moderationActions,
@@ -413,6 +416,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     coachingRequests,
     storeRepository,
     memberProfiles,
+    contentVisibility,
     teamActions,
     guideActions,
     moderationActions,
