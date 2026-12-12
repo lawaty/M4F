@@ -15,7 +15,7 @@ import type { TopicRepository } from "@/modules/discovery/application/topic-repo
 import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { M4FNotification } from "@/modules/notifications/domain/notification";
-export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "administrator";
+export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "store-manager" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
   unverified: { memberId: "unverified-member", authenticated: true, verified: false, teamMember: false, capabilities: [] },
@@ -28,7 +28,8 @@ const scenarios: Record<DemoScenario, Principal> = {
   "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },
   moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
   coach: { memberId: "demo-coach", authenticated: true, teamMember: true, capabilities: ["coaching:manage"] },
-  administrator: { memberId: "demo-admin", authenticated: true, teamMember: true, capabilities: ["application:review", "guide:author", "guide:review", "guide:publish", "reputation:review", "content:moderate", "coaching:manage", "team:manage"] },
+  "store-manager": { memberId: "demo-store-manager", authenticated: true, teamMember: true, capabilities: ["store:manage"] },
+  administrator: { memberId: "demo-admin", authenticated: true, teamMember: true, capabilities: ["application:review", "guide:author", "guide:review", "guide:publish", "reputation:review", "content:moderate", "coaching:manage", "store:manage", "team:manage"] },
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
