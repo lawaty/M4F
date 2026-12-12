@@ -131,7 +131,7 @@ export function useCommunityComposer({
     setFeedMode("for-you");
   }
 
-  function handleImageFile(file: File | undefined): void {
+  function handleImageFile(file: File | undefined, resetInput?: () => void): void {
     if (!file) return;
     const previousReader = uploadReader.current;
     uploadReader.current = null;
@@ -141,6 +141,7 @@ export function useCommunityComposer({
 
     const validation = validateDemoImageUpload(file);
     if (!validation.ok) {
+      resetInput?.();
       onError(
         validation.error === "file_too_large"
           ? "حجم الصورة يجب ألا يتجاوز 2MB في النسخة التجريبية."
