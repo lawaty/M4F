@@ -40,3 +40,9 @@
 - Add stable story IDs to test names, for example `[US-B06] restores the last incomplete step`.
 - A story is complete only when domain/application, adapter, UI, and journey tests applicable to that story pass and the behavior is reachable through the application shell.
 - Do not claim the whole story range is complete because one domain test or screen exists.
+
+
+## Community comments
+- `src/modules/community/domain/comment.test.ts` covers verified creation, author-only editing, non-empty body validation, and author-only deletion. UI uses structured comments and migrates legacy strings as non-editable records.
+
+## Team applications
