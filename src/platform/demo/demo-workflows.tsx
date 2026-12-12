@@ -205,6 +205,10 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("m4f:session-changed", syncScenario);
   }, [repositories.session]);
 
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
   const principal = useMemo<Principal>(() => {
     const base = demoScenarios[scenario];
 
