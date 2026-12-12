@@ -1,32 +1,30 @@
-# Next task
+# Remaining prototype work
 
-Current branch: `main`. The deliverable is a complete, coherent, locally runnable prototype source that the product owner will tune and verify on their machine. Do not spend implementation time running local validation or browser verification; focus on completing workflows and polished UX.
+Current branch: `main`. The product owner will run and verify the source locally. Do not spend implementation time on local builds, lint, typecheck, browser verification, or CI. Focus on closing product journeys and delivering coherent source code.
 
-## Release gate
+## Remaining product work
 
-1. Pull the latest `main`.
-2. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
-3. Fix every failure before accepting the prototype as runnable.
-4. Add UI/component and browser journey tests for the critical paths: register (including duplicate email) → verify (wrong/expired/resend/change email) → onboarding (skip/resume/review/edit) → feed; publish → comment/answer → notification; guide request → review → publish; team application → request information → resubmit → decision; coaching request → provider schedule → completion; store quote → accepted order → simulated payment → fulfillment; report → moderation decision.
-5. Review Arabic RTL, responsive layouts, keyboard access, privacy boundaries, and every loading/empty/error/permission state.
-6. Complete the remaining product-spec gaps: English/LTR parity and language switching; notification preferences; full team application detail and multi-member membership administration; guide library detail and multi-guide authoring; coaching offering detail and member request history; Store recipient/checkout/order history/detail flows; search and public profile completeness.
-7. Add deterministic fake-adapter outcomes for delayed, empty, recoverable-error, permission-denied, conflict, and partial-data cases, then cover those states in UI/journey tests.
+1. **Language parity:** implement a real Arabic/English locale switch, route-preserving direction changes, and complete English copy across the shared shell and feature journeys. A language selector without translated screens is not completion.
+2. **Multi-guide authoring:** replace the single shared demo draft with a multi-record authoring workspace. Support creating and selecting drafts, per-guide revisions, review history, approval, publishing, retirement, and author/reviewer/publisher permission boundaries.
+3. **Team applications:** replace the single seeded application with a multi-applicant review queue and per-applicant detail/history, while keeping applicant-only evidence and reviewer-only notes private.
+4. **Identity and settings:** complete account settings and preference journeys, improve session/destination continuity, and make the demo boundaries explicit. Do not imply that browser-local identity is secure authentication.
+5. **Community completeness:** add edit/delete ownership journeys for posts/comments, stronger member/topic discovery, and a clearer media composition/upload lifecycle with honest unsupported states.
+6. **Coaching and Store:** continue from the new detail views toward provider/manager workspaces, scheduling/recipient details, and order history. Do not invent prices, availability, benefits, or payment/shipping outcomes.
+7. **UI states and accessibility:** ensure all feature screens have useful loading, empty, error/retry, permission-denied, and success states; improve keyboard, focus, screen-reader, and small-screen behavior.
 
-## Remaining product decisions / non-production boundaries
+## Product decisions and non-production boundaries
 
-- Do not invent reputation thresholds, benefits amounts, eligibility, product prices, or commercial terms. Benefits remain visibly unconfigured until these are approved.
-- Real authentication, email verification/reset delivery, secure sessions, server-side authorization, database persistence, media storage, payment, fulfillment, and coaching provider integrations require backend/provider decisions. Browser storage and demo codes are not substitutes.
-- English LTR parity and full accessibility verification remain unfinished.
-- Search is limited to loaded demo content; a real index/member directory is future backend work.
-- Moderation, team, guide, coaching, Store, and notification data are browser-local demo state; they are not shared across accounts/devices.
-- UI/E2E tests are not yet implemented. Domain/adapter test files have been authored but have not been executed. Recent onboarding recovery/skip rules and duplicate-registration validation have added unit coverage; randomized verification codes and email correction are implemented in the demo UI but still need browser verification.
+- Do not invent reputation thresholds, benefits amounts, eligibility, product prices, stock, coaching availability, or commercial terms. Benefits remain unconfigured until policy is approved.
+- Real authentication, email verification/reset delivery, secure sessions, server-side authorization, database persistence, media storage, payment, fulfillment, and coaching provider integrations require backend/provider decisions.
+- Search is limited to loaded demo content; a real search index/member directory is future backend work.
+- Team, guide, moderation, coaching, Store, and notification data are browser-local demo state; they are not shared across accounts/devices.
+- UI/E2E tests have not been implemented as a complete journey suite. Authored domain/adapter tests are not passing evidence because the product owner has asked that local validation be left to their machine.
 
 ## Architecture constraints
 
-- Active repository: lawaty/M4F. Legacy reference only: lawaty/moba-4fun-legacy.
+- Active repository: `lawaty/M4F`. Legacy reference only: `lawaty/moba-4fun-legacy`.
 - Requirements: `docs/product/product-overview.md`, `docs/domain/domain-model.md`, `docs/specifications/product-interaction-specification.md`, and `docs/specifications/user-stories-and-journeys.md`.
 - Keep Community media-first. Category, intent, and media format are independent.
 - Team membership is not blanket authorization. Every privileged operation must enforce a capability.
 - No automated reputation penalties. Human decisions require evidence and reason.
 - No CI workflow unless explicitly requested.
-- Record actual command output in `STATUS.md`; authored tests are not passing tests.
