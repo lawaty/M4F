@@ -106,7 +106,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
       setReports(moderationRepository.list());
     },
-    submitGuideDraft(title, body) { requireCapability(principal, "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: principal.memberId }, new Date().toISOString())); },
+    submitGuideDraft(title, body) { requireCapability(principal, "guide:author"); if(principal.memberId!==guide.authorId)throw new Error("guide_owner_required"); setGuide(submitGuide({ ...guide, title, body }, new Date().toISOString())); },
     reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, principal, decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     publishApprovedGuide() { const published=publishGuide(guide, principal); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
     retirePublishedGuide() { setGuide(retireGuide(guide, principal)); },
