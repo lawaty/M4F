@@ -11,6 +11,4 @@ export interface PublicMemberProfile {
 export interface MemberProfileRepository {
   publicProfile(memberId: string): PublicMemberProfile | null;
   privacy(memberId: string, fallback: Partial<ProfilePrivacy> | null): ProfilePrivacy;
-  following(memberId: string): string[];
-  saveFollowing(memberId: string, followedMemberIds: string[]): void;
 }
