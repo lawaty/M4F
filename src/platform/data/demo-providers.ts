@@ -80,9 +80,9 @@ async function runDemoRead<T>(
   }
 
   const value = await load();
-  if (Array.isArray(value)) {
-    if (outcome === "empty") return [] as T;
-    if (outcome === "partial") return value.slice(0, Math.max(1, Math.ceil(value.length / 2))) as T;
+  if (outcome === "empty") return (Array.isArray(value) ? [] : null) as T;
+  if (outcome === "partial" && Array.isArray(value)) {
+    return value.slice(0, Math.max(1, Math.ceil(value.length / 2))) as unknown as T;
   }
   return value;
 }
