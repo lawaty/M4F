@@ -1,4 +1,4 @@
-import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo-onboarding-repository";
+import { BrowserOnboardingRepository } from "@/modules/identity/infrastructure/browser-onboarding-repository";
 import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
 import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
 import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
@@ -23,7 +23,7 @@ import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 export function createDemoRepositories() {
   const storage = new LocalBrowserStorage();
   return {
-    onboarding: new DemoOnboardingRepository(),
+    onboarding: new BrowserOnboardingRepository(storage),
     session: new BrowserDemoSessionRepository(storage),
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
