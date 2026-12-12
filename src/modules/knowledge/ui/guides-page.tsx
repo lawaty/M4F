@@ -55,6 +55,30 @@ export function GuidesPage(){
  useEffect(()=>{let live=true;setLoadError(false);setItems(null);guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides,retry]);
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
+ const publishedGuides=useMemo(()=>{
+  if(!items)return [];
+  const merged=new Map(items.map(guide=>[guide.id,guide]));
+  authoringGuides.filter(guide=>guide.status==="published").forEach(guide=>{
+   merged.set(guide.id,{
+    id:guide.id,
+    title:guide.title,
+    summary:guide.body.replace(/[#*_>`]/g,"").slice(0,220),
+    body:guide.body,
+    author:guide.authorId,
+    reviewedBy:guide.reviewedBy,
+    reviewedAt:guide.reviewedAt,
+    revision:guide.revision,
+    category:guide.category||"General",
+    topics:guide.topics||[],
+    hero:guide.hero,
+    role:guide.role,
+    patchVersion:guide.patchVersion,
+    readingMinutes:Math.max(1,Math.ceil(guide.body.trim().split(/\\s+/).length/200)),
+    status:"published",
+   });
+  });
+  return [...merged.values()];
+ },[items,authoringGuides]);
  const isDraftDirty=Boolean(selectedDraft&&(title!==selectedDraft.title||body!==selectedDraft.body||category!==(selectedDraft.category||"General")||topics!==(selectedDraft.topics||[]).join(", ")||hero!==(selectedDraft.hero||"")||role!==(selectedDraft.role||"")||patchVersion!==(selectedDraft.patchVersion||"")));
  const {
   createDraft,
@@ -100,9 +124,9 @@ export function GuidesPage(){
   <section className="workspace-feature"><span className="workspace-eyebrow">M4F FIELD GUIDE</span><h2>المعرفة الموثوقة تبدأ من هنا.</h2><p>الأدلة الرسمية موارد مستقلة عن منشورات المجتمع، لها مؤلف ومراجع وإصدارات واضحة.</p></section>
   <section className="workspace-card"><h2>اطلب دليلاً من فريق M4F</h2><p>اقترح موضوعاً تحتاجه. سيراجع الفريق الطلب، وقد يقبله أو يطلب توضيحاً عبر تحديث حالته.</p>{!principal.authenticated?<p className="workspace-muted"><Link href="/login?next=%2Fguides">سجّل الدخول</Link> لإرسال طلب دليل.</p>:principal.verified===false?<p className="workspace-muted"><Link href="/verify?next=%2Fguides">أكد حسابك</Link> أولاً لإرسال طلب دليل.</p>:<><div className="workspace-form-field"><label htmlFor="guide-request-title">عنوان الطلب</label><input id="guide-request-title" value={requestTitle} onChange={e=>setRequestTitle(e.target.value)} placeholder="مثلاً: دليل قراءة الـ Draft"/></div><div className="workspace-form-field"><label htmlFor="guide-request-category">التصنيف</label><select id="guide-request-category" value={requestCategory} onChange={e=>setRequestCategory(e.target.value)}>{["Gameplay","Jungle","Draft","Macro","Ranked","Team Play","Other"].map(x=><option key={x}>{x}</option>)}</select></div><div className="workspace-form-field"><label htmlFor="guide-request-description">ما الذي تريد أن يغطيه الدليل؟</label><textarea id="guide-request-description" value={requestDescription} onChange={e=>setRequestDescription(e.target.value)}/></div><button className="workspace-button" onClick={submitRequest} disabled={!requestTitle.trim()||!requestDescription.trim()}>إرسال الطلب</button></>}</section>
   <section className="workspace-card"><h2>{can(principal,"guide:review")?"طلبات الأدلة — قائمة المراجعة":"طلباتي للأدلة"}</h2>{!requestsReady?<WorkspaceSkeleton label="جاري تحميل الطلبات..."/>:!principal.authenticated?<div className="workspace-empty">سجّل الدخول لعرض طلباتك.</div>:requests.filter(item=>can(principal,"guide:review")||item.requesterId===principal.memberId).length===0?<div className="workspace-empty">لا توجد طلبات حالياً.</div>:requests.filter(item=>can(principal,"guide:review")||item.requesterId===principal.memberId).map(request=><article className="workspace-list-item" key={request.id}><div><b>{request.title}</b><small>{request.category} · {request.requesterId} · {({requested:"قيد المراجعة",accepted:"قيد الإعداد",declined:"مرفوض",completed:"مكتمل",cancelled:"ملغي"} as const)[request.status]}</small><p>{request.description}</p>{request.response&&<small>آخر تحديث: {request.response}</small>}</div>{can(principal,"guide:review")&&request.status==="requested"&&<div className="workspace-review-panel"><label htmlFor={"guide-request-response-"+request.id}>رد المراجع (مطلوب)</label><textarea id={"guide-request-response-"+request.id} value={requestResponse} onChange={e=>setRequestResponse(e.target.value)}/><div className="workspace-review-actions"><button className="workspace-button" disabled={!requestResponse.trim()} onClick={()=>updateRequest(request,"accept")}>قبول</button><button className="workspace-button secondary" disabled={!requestResponse.trim()} onClick={()=>updateRequest(request,"decline")}>رفض</button></div></div>}{can(principal,"guide:review")&&request.status==="accepted"&&<div className="workspace-review-panel"><label htmlFor={"guide-request-complete-"+request.id}>ملاحظة الإكمال</label><textarea id={"guide-request-complete-"+request.id} value={requestResponse} onChange={e=>setRequestResponse(e.target.value)}/><button className="workspace-button" disabled={!requestResponse.trim()} onClick={()=>updateRequest(request,"complete")}>تحديد كمكتمل</button></div>}{request.requesterId===principal.memberId&&request.status==="requested"&&<button className="workspace-button secondary" onClick={()=>updateRequest(request,"cancel")}>إلغاء الطلب</button>}</article>)}</section>
-  <div className="workspace-page-header"><h2>مكتبة الأدلة المنشورة</h2><span className="workspace-muted">{items?.length??"—"} دليل</span></div>
-  {items===null?<WorkspaceSkeleton label="جاري تحميل الأدلة..."/>:loadError?<WorkspaceError message="تعذر تحميل الأدلة." onRetry={()=>setRetry(value=>value+1)}/>:items.length===0?<div className="workspace-empty">لا توجد أدلة منشورة بعد. يمكن لفريق المحتوى إنشاء أول دليل.</div>:<GuideLibrary
-   items={items}
+  <div className="workspace-page-header"><h2>مكتبة الأدلة المنشورة</h2><span className="workspace-muted">{items===null?"—":publishedGuides.length} دليل</span></div>
+  {items===null?<WorkspaceSkeleton label="جاري تحميل الأدلة..."/>:loadError?<WorkspaceError message="تعذر تحميل الأدلة." onRetry={()=>setRetry(value=>value+1)}/>:publishedGuides.length===0?<div className="workspace-empty">لا توجد أدلة منشورة بعد. يمكن لفريق المحتوى إنشاء أول دليل.</div>:<GuideLibrary
+   items={publishedGuides}
    savedGuideIds={savedGuideIds}
    canSave={principal.authenticated&&principal.verified!==false}
    saveHref={principal.authenticated?"/verify?next=%2Fguides":"/login?next=%2Fguides"}
