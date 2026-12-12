@@ -1,25 +1,26 @@
 # M4F Product Overview
 
-**Status:** Working product direction. See the prototype wireframe for screen-level behavior.
+**Status:** Accepted product direction. See `docs/specifications/product-interaction-specification.md` and `docs/specifications/user-stories-and-journeys.md` for behavior and journeys.
 
 ## Purpose
 M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang player community and improvement platform. It connects community knowledge, official guides, personalized coaching, Store, player identity, progression, and platform-wide benefits.
 
-It is not merely a forum, top-up store, or generic course marketplace. Its purpose is to help players learn, share useful knowledge, discuss the game, find trusted guidance, and improve.
+It is not merely a Q&A forum, top-up store, or generic course marketplace. It is a social destination where players share funny moments, memes, gameplay clips, highlights, opinions, questions, discussions, analysis, and useful knowledge—and find trusted guidance to improve.
 
 ## Product principles
 1. Help players improve; do not optimize engagement for its own sake.
-2. Knowledge should be structured and discoverable.
-3. Expertise, contribution reputation, engagement progression, and team authority are distinct.
-4. Community feedback is a signal, not an automatic verdict. Reputation penalties require authorized human review.
-5. One identity and central Benefits rules serve Community, Coaching, Store, and future features.
-6. Arabic/RTL and English/LTR are first-class; Light, Dark, and System themes are supported.
-7. Prototype interactions must follow domain rules. External integrations may be simulated behind replaceable interfaces.
-8. Build coherent vertical slices. Do not invent advanced recommendation logic before structured topic data exists.
+2. Community should be social and media-first; knowledge should also be structured and discoverable.
+3. Entertainment and learning are complementary: funny posts, gameplay, highlights, and casual discussion are first-class community content, not distractions from the product purpose.
+4. Expertise, contribution reputation, engagement progression, and team authority are distinct.
+5. Community feedback is a signal, not an automatic verdict. Reputation penalties require authorized human review.
+6. One identity and central Benefits rules serve Community, Coaching, Store, and future features.
+7. Arabic/RTL and English/LTR are first-class; Light, Dark, and System themes are supported.
+8. Application interactions must follow domain rules. External integrations may be simulated behind replaceable interfaces.
+9. Build coherent vertical slices. Do not invent advanced recommendation logic before structured topic data exists.
 
 ## Roles
 - **Visitor:** reads public content; must register to interact or transact.
-- **Member:** owns a player profile; creates posts, answers, comments, reacts, follows topics, saves guides, and uses available services.
+- **Member:** owns a player profile; creates media or text posts, answers, comments, reacts, follows members and topics, saves posts and guides, and uses available services.
 - **M4F Expert Team Member:** an approved organizational member. Eligibility requires expertise, but expertise does not guarantee acceptance. Approval is manual. Team membership grants scoped team permissions and maximum applicable platform benefits.
 - **Reviewer/Administrator:** explicitly authorized to review applications, governance cases, guide submissions, and other assigned responsibilities.
 
@@ -52,7 +53,7 @@ Personalized tutoring and team-led guidance, not a generic course marketplace.
 Owns catalogue, orders, payment orchestration, fulfilment, wallet/ledger, treasury/cost accounting, workers, and financial audit history. It consumes shared identity and Benefits; it does not calculate community reputation or progression.
 
 ## Navigation
-Authenticated primary destinations: Feed, Guides, Coaching, Store, Benefits, Profile. Team workspace and administrative tools appear only to authorized users. Search, notifications, locale, theme, and account settings are global controls.
+Primary destinations: Community Feed, Explore, Saved Library, Notifications, Guides, Coaching, Store, Benefits, Profile. Team workspace and administrative tools appear only to authorized users. Team workspace and administrative tools appear only to authorized users. Search, notifications, locale, theme, and account settings are global controls.
 
 ## Unresolved configuration
 Do not invent progression thresholds, reputation formulas, discount values, coaching prices/packaging, verification provider, team evidence requirements/SLA, notification providers, or final taxonomy breadth. Use clearly labelled demo configuration behind one source of truth until decisions are made.
