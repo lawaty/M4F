@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completeDemoPayment, createOrder, createOrderFromAcceptedQuote, failDemoPayment, fulfillPaidOrder, markPayment, setOrderFulfillment, startDemoPayment, updateFulfillment } from "./order";
+import { calculateOrderTotal, completeDemoPayment, createOrder, createOrderFromAcceptedQuote, failDemoPayment, fulfillPaidOrder, markPayment, setOrderFulfillment, startDemoPayment, updateFulfillment } from "./order";
 import { acceptStoreQuote, createStoreQuoteRequest, issueStoreQuote } from "./quote";
 import type { Principal } from "@/modules/team/domain/capabilities";
 
@@ -9,6 +9,11 @@ const manager: Principal = { memberId: "manager", authenticated: true, teamMembe
 describe("store order lifecycle [US-I04, US-I05]", () => {
   it("refuses to invent or accept an unknown price", () => {
     expect(() => createOrder({ id: "o", memberId: "m", productId: "p", quantity: 1, unitPrice: null, currency: "" })).toThrow("verified_price_required");
+  });
+  it("calculates the confirmed order total and rejects invalid quantities", () => {
+    const order = createOrder({ id: "o-total", memberId: "member", productId: "p", quantity: 3, unitPrice: 12.5, currency: "USD" });
+    expect(calculateOrderTotal(order)).toBe(37.5);
+    expect(() => calculateOrderTotal({ ...order, quantity: 0 })).toThrow("invalid_order_amount");
   });
   it("requires a pending payment before marking paid", () => {
     const order = createOrder({ id: "o", memberId: "member", productId: "p", quantity: 2, unitPrice: 10, currency: "USD" });
