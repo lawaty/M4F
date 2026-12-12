@@ -15,7 +15,9 @@
 | US-C05–C07 Reactions/comments/saves/follows | — | Local persisted interactions and detail comments; no member-isolation tests | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
-| US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |\n| US-E02 Search content and people | — | Topic-only search; content/member search not implemented | Incomplete |\n| US-E03 Saved library | — | Browser-local saved posts page | Partial |
+| US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
+| US-E02 Search content and people | — | Topic-only search; content/member search not implemented | Incomplete |
+| US-E03 Saved library | — | Browser-local saved posts page | Partial |
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish demo UI | Partial |
 | US-F05 Guide requests | — | Not implemented | Not started |
