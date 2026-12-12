@@ -119,3 +119,14 @@ route
 ```
 
 The UI hook is a React presentation adapter, not the application layer. Domain code remains framework-independent. Browser APIs and persistence remain infrastructure concerns. No backend is introduced by this architecture work.
+
+
+### Feature-owned persistence and browser storage
+
+- Team workflow persistence now stores only team-owned state. Guide authoring/governance and moderation each have their own application repository contract and browser adapter.
+- The previous combined demo workflow snapshot remains a read-only migration source. New writes go to separate feature-owned keys; the migration does not overwrite the old snapshot while other feature adapters still need to read it.
+- The coaching screen now delegates asynchronous data loading and request persistence to `use-coaching-data`, and request creation/transitions to `use-coaching-actions`.
+- Browser storage is exposed as a platform provider contract and implemented by `LocalBrowserStorage`. Feature UI consumes the provider rather than calling `localStorage` directly. A source scan of the current 17 feature UI TSX files found no direct local/session storage references after this migration.
+- The early theme script in the root layout is an intentional exception: it reads the theme before React hydration to avoid a first-paint flash. It is a bootstrap concern, not feature UI persistence.
+
+This improves ownership boundaries but does not complete the overall separation: the demo workflow context still combines scenario selection, team actions, guide actions, moderation actions, and repositories. Its next refactor should create feature-scoped contexts/use cases rather than adding more properties to the aggregate context.
