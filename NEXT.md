@@ -41,3 +41,13 @@ Current branch: `main`. The product owner will run and verify the source locally
 - Consolidated workspace component colors behind semantic CSS roles for surfaces, text, borders, accents, status, overlays, and shadows. Light and dark palettes now share the same roles; added persisted Lime, Ocean, Violet, and Rose accent presets in profile settings. No theme dependency was added because CSS custom properties are sufficient for this scope.
 - Added delayed route-transition feedback in the shared shell: internal link navigation shows an immediate animated progress indicator; a skeleton overlay appears if the transition exceeds a short grace period. A minimum progress duration prevents the indicator from flashing on very fast/prefetched routes. Route-level `loading.tsx` remains available for Suspense-driven loading.
 - Remaining: the product owner should visually review contrast and the four palettes in both light and dark modes, and confirm the transition timing on slower navigation. No local browser or automated checks were run.
+
+
+## Architecture and code-quality migration
+
+1. **Split the demo workflow coordinator:** `platform/demo/demo-workflows.tsx` still owns several unrelated state machines and side effects. Move team applications/membership, guide governance, and moderation into feature-scoped application services and providers; retain only a small root composition layer. Migrate consumers to feature-specific hooks rather than expanding the aggregate context.
+2. **Finish browser-storage isolation:** team workflow persistence, demo session lookup, member-profile data, and following/hidden-content persistence now have repository adapters. Audit remaining feature UI and platform providers for direct browser storage access and migrate each remaining flow behind a port without changing stored keys or local journeys.
+3. **Separate presentation from orchestration:** Benefits now uses a data hook and a render-focused screen. Public member profiles use a UI hook, a presentation screen, and an identity repository. Apply this pattern to the remaining oversized screens where it materially reduces mixed responsibilities.
+4. **Validate architecture boundaries locally:** ESLint domain/application/UI import restrictions and coding standards are authored but have not been executed. Review any boundary false positives, then run the product owner's local lint/typecheck when requested. No source change in this pass is considered build-verified.
+
+New standards: `docs/architecture/coding-standards.md`. Architecture progress and transitional debt: `docs/architecture/ui-architecture.md`.
