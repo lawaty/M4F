@@ -545,3 +545,37 @@
 .workspace-primary-navigation{display:grid;gap:6px}
 .workspace-main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.workspace-skip-link{transition:none}}
+
+
+/* Keyboard, assistive-technology, and media-composition refinements */
+.workspace :is(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:3px solid var(--w-accent);
+  outline-offset:3px;
+}
+.workspace button:disabled,.workspace [aria-disabled="true"]{cursor:not-allowed;opacity:.58}
+.workspace :is(input,textarea,select){max-width:100%}
+.workspace :is(.workspace-card,.workspace-list-item,.workspace-product,.community-post){min-width:0}
+.workspace :is(p,small,b,strong,a){overflow-wrap:anywhere}
+.workspace .workspace-notice[role="status"],.workspace [role="alert"]{scroll-margin-top:90px}
+.composer-media-alt{display:grid;gap:7px;margin:12px 0;color:var(--w-muted);font-size:12px}
+.composer-media-alt input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--w-line);border-radius:10px;background:var(--w-card);color:var(--w-text)}
+.community-composer-preview{display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:14px;margin:14px 0}
+@media(max-width:680px){
+  .workspace-main{min-width:0}
+  .workspace-sidebar{padding-inline:8px;gap:2px}
+  .workspace-nav{flex:0 0 68px;min-width:60px;min-height:50px;font-size:9px;line-height:1.25;white-space:normal}
+  .workspace-nav>span{font-size:18px}
+  .workspace-card,.community-post{overflow-wrap:anywhere}
+  .workspace-review-actions{flex-wrap:wrap}
+  .workspace-review-actions .workspace-button{flex:1 1 130px}
+  .workspace-product-grid{grid-template-columns:minmax(0,1fr)}
+  .workspace-page-header{gap:12px;align-items:flex-start}
+  .workspace-page-header>.workspace-button{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .workspace *, .workspace *::before, .workspace *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(forced-colors:active){
+  .workspace :is(a,button,input,textarea,select):focus-visible{outline:2px solid Highlight}
+  .workspace .workspace-nav.active{border:1px solid Highlight}
+}
