@@ -67,10 +67,10 @@ export function NotificationsPopover(){
  function markOne(id:string){void persist(items.map(item=>item.id===id?markNotificationRead(item,new Date().toISOString()):item));}
  function markAll(){void persist(markAllNotificationsRead(items,new Date().toISOString()));}
  return <div className="notifications-popover" ref={root}>
-  <button ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+  <button ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-controls="notifications-panel" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    ♧{unread>0&&<span className="notifications-count" role="status" aria-live="polite" aria-label={unread+" إشعارات غير مقروءة"}>{unread>99?"99+":unread}</span>}
   </button>
-  {open&&<section ref={panel} className="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
+  {open&&<section id="notifications-panel" ref={panel} className="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
    <div className="notifications-panel-head"><b id="notifications-title">الإشعارات</b><button type="button" aria-label="إغلاق الإشعارات" onClick={()=>setOpen(false)}>×</button>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div><div className="notifications-filters"><button type="button" className={filter==="all"?"active":""} aria-pressed={filter==="all"} onClick={()=>setFilter("all")}>الكل ({items.length})</button><button type="button" className={filter==="unread"?"active":""} aria-pressed={filter==="unread"} onClick={()=>setFilter("unread")}>غير مقروءة ({unread})</button></div>
    {!principal.authenticated?<div className="notifications-empty">سجّل الدخول لمتابعة إشعاراتك.<p><Link href="/login" onClick={()=>setOpen(false)}>تسجيل الدخول</Link></p></div>
     :loading?<><p className="workspace-loading-label">جاري تحميل الإشعارات</p>{[1,2,3].map(index=><div className="notifications-item" key={index}><span className="workspace-skeleton" style={{width:36,height:36,borderRadius:20}}/><div className="notifications-item-content"><span className="workspace-skeleton workspace-skeleton-line medium"/><span className="workspace-skeleton workspace-skeleton-line long"/></div></div>)}</>
