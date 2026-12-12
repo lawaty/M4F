@@ -7,14 +7,14 @@ const applicant: Principal = { memberId: "member", authenticated: true, teamMemb
 
 describe("team application lifecycle [US-G02, US-G03]", () => {
   it("requires evidence before submission", () => expect(() => submitApplication({ ...draft, evidence: [] })).toThrow("application_evidence_required"));
-  it("submits a draft to pending review", () => expect(submitApplication(draft).status).toBe("pending"));
+  it("submits a draft to pending review and records the event", () => { const result=submitApplication(draft); expect(result.status).toBe("pending"); expect(result.history).toMatchObject([{action:"submitted",actorId:"member"}]); });
   it("requires an authorized reviewer and a reason", () => {
     expect(() => decideApplication({ ...draft, status: "pending" }, { ...reviewer, capabilities: [] }, "approve", "ok")).toThrow("permission_denied");
     expect(() => decideApplication({ ...draft, status: "pending" }, reviewer, "approve", " ")).toThrow("invalid_application_decision");
   });
   it("records a review decision and reviewer", () => {
     const result = decideApplication({ ...draft, status: "pending" }, reviewer, "approve", "Evidence reviewed");
-    expect(result).toMatchObject({ status: "approved", reviewedBy: "reviewer", decisionReason: "Evidence reviewed" });
+    expect(result).toMatchObject({ status: "approved", reviewedBy: "reviewer", decisionReason: "Evidence reviewed", history: [{action:"approved",actorId:"reviewer",reason:"Evidence reviewed"}] });
   });
   it("keeps application evidence private to applicant and authorized reviewers", () => {
     expect(canViewTeamApplication(draft, applicant)).toBe(true);
@@ -25,7 +25,7 @@ describe("team application lifecycle [US-G02, US-G03]", () => {
   });
   it("lets the applicant revise a request for more information", () => {
     const requested = decideApplication(submitApplication(draft), reviewer, "request_information", "Add evidence");
-    expect(reviseApplication(requested, applicant, ["new portfolio"]).status).toBe("pending");
+    const revised=reviseApplication(requested, applicant, ["new portfolio"]); expect(revised.status).toBe("pending"); expect(revised.history?.map(item=>item.action)).toEqual(["submitted","request_information","revised"]);
     expect(() => reviseApplication(requested, { ...applicant, memberId: "other" }, ["x"])).toThrow("application_owner_required");
     expect(() => reviseApplication(requested, applicant, [])).toThrow("application_revision_not_allowed");
     expect(() => reviseApplication(requested, applicant, ["  "])).toThrow("application_revision_not_allowed");
