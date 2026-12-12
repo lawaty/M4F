@@ -153,3 +153,6 @@ The Community workflow context now exposes only principal, social-post, topic, a
 
 
 Discovery now has its own memoized context containing only the principal and topic repository. Explore, Saved, and Topic detail pages consume it. Together with the Community, Guide, Team, and Moderation contexts, this narrows dependencies for the migrated feature screens. The aggregate compatibility context remains only for the four consumers listed in `NEXT.md` and must be removed after their migration.
+
+
+The Coaching, Identity, Notifications, and Store screens now consume their own memoized workflow contexts. A source-only scan of the 14 feature UI TSX files found no remaining aggregate-hook consumers. The aggregate context is retained only as a transitional composition-root artifact until a source-wide scan confirms no non-UI imports and it can be removed safely.
