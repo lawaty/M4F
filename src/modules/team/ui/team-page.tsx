@@ -54,10 +54,6 @@ export function TeamPage() {
  const [acceptedConduct,setAcceptedConduct]=useState(false);
  useEffect(()=>{let live=true;setItems(null);setLoadError(false);team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[team,retry]);
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
- useEffect(()=>{try{setReputationDecisions(teamGovernance.reputationDecisions());}catch{setReputationDecisions([])}},[teamGovernance]);
- useEffect(()=>{try{teamGovernance.saveReputationDecisions(reputationDecisions);}catch{setMessage("تعذر حفظ سجل قرارات السمعة محلياً.");}},[reputationDecisions,teamGovernance]);
- useEffect(()=>{if(rosterReady){if(!rosterStored)setRoster([membership]);return;}try{const saved=teamGovernance.roster(membership);setRoster(saved.members);setRosterStored(saved.persisted);setRosterAudits(saved.audits);}catch{setRoster([membership]);setRosterAudits([]);setRosterStored(false);}setRosterReady(true);},[membership,rosterReady,rosterStored,teamGovernance]);
- useEffect(()=>{if(!rosterReady)return;try{teamGovernance.saveRoster(roster,rosterAudits);setRosterStored(true);}catch{setMessage("تعذر حفظ سجل الفريق محلياً.");}},[roster,rosterAudits,rosterReady,teamGovernance]);
 
 
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
