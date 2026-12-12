@@ -155,3 +155,5 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Removed stale/unused screen wiring and a duplicated statement terminator found during source review.
 - A source-only scan of the 15 feature UI TSX files found no aggregate workflow hook imports, direct local/session storage API calls, or direct BrowserStorage key operations.
 - No build, lint, typecheck, tests, CI, or browser checks were run. All new code remains unverified until the product owner validates locally.
+
+- Extracted `TeamRosterPanel` and `GuideLibrary` as explicit-prop presentation components; team governance and guide-library actions are delegated through callbacks.
