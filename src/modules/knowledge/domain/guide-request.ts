@@ -49,3 +49,14 @@ export function cancelGuideRequest(request: GuideRequest, requester: Principal):
   if (request.status !== "requested") throw new Error("guide_request_not_cancellable");
   return { ...request, status: "cancelled" };
 }
+
+export function hasDuplicateGuideRequest(requests: GuideRequest[], input: { requesterId: string; title: string; category: string }): boolean {
+  const title = input.title.trim().toLocaleLowerCase();
+  const category = input.category.trim().toLocaleLowerCase();
+  return requests.some(request =>
+    request.requesterId === input.requesterId &&
+    (request.status === "requested" || request.status === "accepted") &&
+    request.title.trim().toLocaleLowerCase() === title &&
+    request.category.trim().toLocaleLowerCase() === category
+  );
+}
