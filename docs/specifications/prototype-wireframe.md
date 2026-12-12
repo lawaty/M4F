@@ -667,3 +667,21 @@ When a deferred capability is essential to a flow, show a clearly labelled demo 
 
 ### 15.3 Known product decisions not to invent
 The following require later product configuration/decisions and are intentionally not specified numerically: contribution scoring/reputation formula, engagement thresholds, exact benefit values/limits, coaching packaging/pricing, team eligibility scoring/evidence thresholds, review SLAs, patch data source, and notification channels.
+
+## 16. Current implementation mapping
+
+The initial modular UI foundation is being implemented separately from this screen/flow contract. The current authenticated workspace route prefix is `/workspace`; route files compose module screens and should remain thin.
+
+| Product area | Current workspace route | Module UI |
+|---|---|---|
+| Community feed | `/workspace/community` | `modules/community/ui` |
+| Official Guides | `/workspace/guides` | `modules/knowledge/ui` |
+| Benefits | `/workspace/benefits` | `modules/benefits/ui` |
+| Coaching | `/workspace/coaching` | `modules/coaching/ui` |
+| Store | `/workspace/store` | `modules/store/ui` |
+| M4F Expert Team | `/workspace/team` | `modules/team/ui` |
+| Profile | `/workspace/profile` | `modules/identity/ui` |
+
+Shared workspace composition and navigation live in `platform/ui`; UI-facing data contracts and provider injection live in `platform/data`. Current demo providers supply read models only. These routes are initial entry points, not evidence that every screen and interaction specified above is implemented.
+
+The public/authentication routes and detailed sub-flows in this document remain requirements. Do not collapse them into the workspace screens or treat a placeholder as a completed journey. See `docs/architecture/ui-architecture.md` for the intended dependency direction and adapter boundary.
