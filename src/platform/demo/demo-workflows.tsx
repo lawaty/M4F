@@ -55,50 +55,77 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const memberProfiles = repositories.memberProfiles;
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("m4f:team-workflows:v1");
-      if (raw) {
-        const saved = JSON.parse(raw) as {
-          application?: TeamApplication;
-          applications?: TeamApplication[];
-          guide?: Guide;
-          reports?: ContentReport[];
-          moderationDecisions?: ModerationDecision[];
-          membership?: TeamMembership;
-          membershipAudits?: MembershipAudit[];
-          teamOnboardedMemberIds?: string[];
-        };
-        if (saved.application?.id === "demo-application") setApplication(saved.application);
-        if (Array.isArray(saved.applications) && saved.applications.length) setApplications(saved.applications);
-        else if (saved.application?.id === "demo-application") setApplications(current => current.map(item => item.id === "demo-application" ? saved.application! : item));
-        if (saved.guide?.id === "demo-guide") setGuide(saved.guide.authorId==="demo-author"?{...saved.guide,authorId:"demo-expert"}:saved.guide);
-        if (saved.membership?.memberId === "demo-expert") setMembership(saved.membership);
-        if (Array.isArray(saved.membershipAudits)) setMembershipAudits(saved.membershipAudits);
-        if (Array.isArray(saved.teamOnboardedMemberIds)) setTeamOnboardedMemberIds(saved.teamOnboardedMemberIds.filter((id): id is string => typeof id === "string"));
-        else { const legacy=localStorage.getItem("m4f:team-governance:v1"); if(legacy){const old=JSON.parse(legacy) as {membership?:TeamMembership;membershipAudits?:MembershipAudit[];membershipAudit?:MembershipAudit|null};if(old.membership?.memberId==="demo-expert")setMembership(old.membership);setMembershipAudits(old.membershipAudits||(old.membershipAudit?[old.membershipAudit]:[]));} }
-        if (Array.isArray(saved.reports) && Array.isArray(saved.moderationDecisions)) {
-          moderationRepository.restore(saved.reports, saved.moderationDecisions);
-          setReports(moderationRepository.list());
-          setModerationDecisions(moderationRepository.listDecisions());
-        }
-      }
-    } catch {
-      try { localStorage.removeItem("m4f:team-workflows:v1"); } catch { /* storage may be unavailable */ }
-    } finally {
-      setHydrated(true);
+    const saved = repositories.teamWorkflows.load();
+
+    if (saved?.application?.id === "demo-application") {
+      setApplication(saved.application);
     }
-  }, [moderationRepository]);
+    if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
+      setApplications(saved.applications);
+    } else if (saved?.application?.id === "demo-application") {
+      setApplications((current) =>
+        current.map((item) =>
+          item.id === "demo-application" ? saved.application! : item,
+        ),
+      );
+    }
+    if (saved?.guide?.id === "demo-guide") {
+      setGuide(
+        saved.guide.authorId === "demo-author"
+          ? { ...saved.guide, authorId: "demo-expert" }
+          : saved.guide,
+      );
+    }
+    if (saved?.membership?.memberId === "demo-expert") {
+      setMembership(saved.membership);
+    }
+    if (Array.isArray(saved?.membershipAudits)) {
+      setMembershipAudits(saved.membershipAudits);
+    }
+    if (Array.isArray(saved?.teamOnboardedMemberIds)) {
+      setTeamOnboardedMemberIds(
+        saved.teamOnboardedMemberIds.filter(
+          (id): id is string => typeof id === "string",
+        ),
+      );
+    }
+    if (
+      Array.isArray(saved?.reports) &&
+      Array.isArray(saved.moderationDecisions)
+    ) {
+      moderationRepository.restore(saved.reports, saved.moderationDecisions);
+      setReports(moderationRepository.list());
+      setModerationDecisions(moderationRepository.listDecisions());
+    }
+
+    setHydrated(true);
+  }, [moderationRepository, repositories.teamWorkflows]);
 
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      localStorage.setItem("m4f:team-workflows:v1", JSON.stringify({
-        application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds
-      }));
-    } catch {
-      // Demo persistence is best-effort; domain state remains usable in memory.
-    }
-  }, [hydrated, application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds]);
+
+    repositories.teamWorkflows.save({
+      application,
+      applications,
+      guide,
+      reports,
+      moderationDecisions,
+      membership,
+      membershipAudits,
+      teamOnboardedMemberIds,
+    });
+  }, [
+    hydrated,
+    application,
+    applications,
+    guide,
+    reports,
+    moderationDecisions,
+    membership,
+    membershipAudits,
+    teamOnboardedMemberIds,
+    repositories.teamWorkflows,
+  ]);
   const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
   const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
   const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
