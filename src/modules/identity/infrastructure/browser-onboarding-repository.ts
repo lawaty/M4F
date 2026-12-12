@@ -7,8 +7,18 @@ export class BrowserOnboardingRepository implements OnboardingRepository {
   constructor(private readonly storage: BrowserStorage) {}
 
   async load(memberId: string): Promise<OnboardingProgress | null> {
-    const raw = this.storage.get(`m4f:onboarding:${memberId}:v1`) ?? this.storage.get("m4f:onboarding");
-    return raw ? restoreOnboardingProgress(raw) : null;
+    try {
+      this.storage.assertAvailable?.();
+      const raw = this.storage.get(`m4f:onboarding:${memberId}:v1`) ?? this.storage.get("m4f:onboarding");
+      if (raw === null) return null;
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("onboarding_storage_corrupt");
+      }
+      return restoreOnboardingProgress(raw);
+    } catch {
+      throw new Error("onboarding_storage_unavailable");
+    }
   }
 
   async save(memberId: string, progress: OnboardingProgress): Promise<void> {
