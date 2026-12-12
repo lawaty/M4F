@@ -14,7 +14,8 @@ const scenarios: Record<DemoScenario, Principal> = {
   member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
   "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },
   "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
-  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },\n  "guide-reviewer": { memberId: "demo-guide-reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] },
+  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },
+  "guide-reviewer": { memberId: "demo-guide-reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] },
   "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },
   "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },
   moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
@@ -28,7 +29,8 @@ type WorkflowContextValue = {
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("member");
-  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });\n  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
+  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
+  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
   const [onboarding] = useState(() => new DemoOnboardingRepository());
   const [socialPosts] = useState(() => new DemoSocialPostRepository());
   const value = useMemo<WorkflowContextValue>(() => ({
