@@ -582,3 +582,6 @@
 
 .auth-frame .onboarding-field{font-size:13px;color:#d9e0d8;cursor:text}
 .auth-frame .onboarding-field input{cursor:text}
+
+.workspace-upload-progress{display:grid;gap:8px;margin:14px 0;color:var(--w-muted);font-size:12px}
+.workspace-upload-progress progress{width:100%;height:9px;accent-color:var(--w-accent);border:0;border-radius:99px;overflow:hidden}
