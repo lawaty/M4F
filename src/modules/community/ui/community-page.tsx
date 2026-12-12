@@ -10,6 +10,7 @@ import { createCommunityComment, type CommunityComment } from "../domain/comment
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import type { SocialPost } from "../domain/social-post";
 import type {Topic} from "@/modules/discovery/domain/topic";
+import { useCommunityFeedState } from "./use-community-feed-state";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
 const intentLabels:Record<CommunityIntent,string>={general:"مشاركة",question:"سؤال",discussion:"نقاش",analysis_request:"طلب تحليل",analysis_share:"تحليل"};
@@ -35,12 +36,7 @@ function relativePublishedAt(value:string):number{
 export function CommunityPage(){
  const {community} = useM4FData();
  const {socialPosts,topics,principal,notifications,communityInteractions,contentVisibility}=useCommunityWorkflows();
- const [items,setItems]=useState<CommunityFeedItem[]>([]);
- const [availableTopics,setAvailableTopics]=useState<Topic[]>([]);
  const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
- const [loading,setLoading]=useState(true);
- const [loadError,setLoadError]=useState(false);
- const [feedRetry,setFeedRetry]=useState(0);
  const [filter,setFilter]=useState<"all"|CommunityContentType>("all");
  const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
  const [composerOpen,setComposerOpen]=useState(false);
@@ -55,22 +51,23 @@ export function CommunityPage(){
  const uploadReader=useRef<FileReader|null>(null);
  const [mediaKind,setMediaKind]=useState<"image"|"video">("image");
  const [error,setError]=useState("");
- const [liked,setLiked]=useState<string[]>([]);
- const [saved,setSaved]=useState<string[]>([]);
- const [following,setFollowing]=useState<string[]>([]);
+ const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
+  community,
+  socialPosts,
+  topics,
+  principal,
+  interactions: communityInteractions,
+  visibility: contentVisibility,
+  toFeedItem,
+  onError: setError,
+ });
  const [commentingOn,setCommentingOn]=useState<string|null>(null);
  const [commentDraft,setCommentDraft]=useState("");
  const [editingPostId,setEditingPostId]=useState<string|null>(null);
  const [editDraft,setEditDraft]=useState("");
- const [comments,setComments]=useState<Record<string,CommunityComment[]>>({});
  const [failedMedia,setFailedMedia]=useState<string[]>([]);
- const [ready,setReady]=useState(false);
- const [interactionLoadedFor,setInteractionLoadedFor]=useState<string|null>(null);
  useEffect(()=>()=>{const reader=uploadReader.current;uploadReader.current=null;reader?.abort();},[]);
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:readDemoDisplayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId]);
- useEffect(()=>{let live=true;setLoading(true);setLoadError(false);Promise.all([community.feed(),socialPosts.list(),topics.list()]).then(([data,repositoryPosts,topicItems])=>{if(!live)return;setAvailableTopics(topicItems);const own=communityInteractions.ownPosts();const hidden=new Set(contentVisibility.hiddenContentIds());setItems([...(own.length?own:repositoryPosts.map(toFeedItem)),...data].filter(item=>!hidden.has(item.id)));setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community,socialPosts,topics,communityInteractions,contentVisibility,feedRetry]);
- useEffect(()=>{if(!ready)return;try{communityInteractions.saveOwnPosts(items.filter(item=>item.id.startsWith("demo:")));if(interactionLoadedFor!==principal.memberId)return;communityInteractions.saveMemberInteractions(principal.memberId,{liked,saved,following});communityInteractions.saveComments(comments);}catch{setError("مساحة التخزين التجريبية ممتلئة؛ تعذر حفظ بعض التغييرات.");}},[items,ready,liked,saved,following,comments,interactionLoadedFor,principal.memberId,communityInteractions]);
- useEffect(()=>{setInteractionLoadedFor(null);try{const interactions=communityInteractions.memberInteractions(principal.memberId);setLiked(interactions.liked);setSaved(interactions.saved);setFollowing(interactions.following);setComments(communityInteractions.comments());}catch{setLiked([]);setSaved([]);setFollowing([]);setComments({});}setInteractionLoadedFor(principal.memberId);},[principal.memberId,communityInteractions]);
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].sort((a,b)=>relativePublishedAt(b.publishedAt)-relativePublishedAt(a.publishedAt));return result;},[filter,items,feedMode,following]);
  async function publish(){
   setError("");
