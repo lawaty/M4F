@@ -14,7 +14,7 @@ Current branch: `main`. The product owner will run and verify the source locally
 
 ## Latest implementation note
 
-- Corrected a malformed duplicate `async` declaration in the Community publisher found during static source review; this was a source-level compile blocker, but no build/typecheck was run afterward.
+- Discussion attribution now resolves member display names across post detail, feed comments, Explore, and topic feeds rather than exposing raw internal member IDs.\n- Reply, comment, analysis, and accepted-answer notifications carry the originating post route; notification destinations are centralized and covered by authored tests for internal-path safety and legacy feature fallbacks.\n- Added `docs/delivery/manual-verification-checklist.md` with a browser walkthrough for the implemented local journeys and explicit non-production boundaries.\n- Corrected a malformed duplicate `async` declaration in the Community publisher found during static source review; this was a source-level compile blocker, but no build/typecheck was run afterward.
 - Profile display-name changes now propagate to the shared shell, composer, and locally rendered authored posts. Community media descriptions entered by the author are now carried into the post media metadata instead of being replaced with generic text.
 - The language selector is intentionally not exposed: complete English copy and RTL/LTR route-preserving behavior are still unfinished. UI/E2E tests and manual browser/accessibility verification also remain outstanding.
 
