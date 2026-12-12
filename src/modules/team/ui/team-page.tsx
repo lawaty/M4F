@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useTeamWorkflows, useModerationWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
+import { useTeamWorkflows, useModerationWorkflows } from "@/platform/demo/demo-workflows";
 import { can } from "../domain/capabilities";
 import { useTeamGovernanceActions } from "./use-team-governance-actions";
 import { canViewTeamApplication } from "../domain/application";
@@ -12,26 +12,72 @@ import { useTeamGovernanceData } from "./use-team-governance-data";
 import { useTeamContributionPaths } from "./use-team-contribution-paths";
 import { TeamRosterPanel } from "./team-roster-panel";
 import { TeamApplicationReviewQueue } from "./team-application-review-queue";
-const scenarioLabels: Record<DemoScenario,string> = {
-  visitor: "زائر غير مسجّل",
-  unverified: "حساب غير مؤكّد",
-  member: "عضو عادي",
-  "team-member": "عضو فريق بدون صلاحيات خاصة",
-  "guide-author": "عضو فريق — كاتب أدلة",
-  "application-reviewer": "مراجع طلبات",
-  "applicant-02": "متقدم لفريق M4F — 02",
-  "applicant-03": "متقدم لفريق M4F — 03",
-  "guide-reviewer": "مراجع أدلة",
-  "guide-publisher": "مسؤول نشر الأدلة",
-  "reputation-reviewer": "مراجع السمعة",
-  moderator: "مشرف محتوى",
-  coach: "مسؤول التدريب",
-  "store-manager": "مسؤول المتجر",
-  administrator: "مدير المنصة (تجريبي)"
-};
 export function TeamPage() {
  const { team } = useM4FData();
- const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
+ const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
+ const { reports, moderationDecisions, moderate } = useModerationWorkflows();
+ const canViewApplication = canViewTeamApplication(application, principal);
+ const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
+ const { items, loadError, setRetry } = useTeamContributionPaths(team);
+ const [evidence,setEvidence]=useState("");
+ const [reason,setReason]=useState("");
+ const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
+ const [message,setMessage]=useState("");
+ const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
+ const [moderationReason,setModerationReason]=useState("");
+ const [reputationReason,setReputationReason]=useState("");
+ const [reversalReason,setReversalReason]=useState("");
+ const [reputationEvidence,setReputationEvidence]=useState("");
+ const [reputationMemberId,setReputationMemberId]=useState("demo-member");
+ const [membershipReason,setMembershipReason]=useState("");
+ const [newMemberId,setNewMemberId]=useState("");
+ const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("demo-expert");
+ const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
+ const [acceptedConduct,setAcceptedConduct]=useState(false);
+ const {
+  reverseDecision,
+  changeMembership,
+  changeCapability,
+  addMember,
+  issuePenalty,
+ } = useTeamGovernanceActions({
+  principal,
+  setReputationDecisions,
+  roster,
+  setRoster,
+  setRosterAudits,
+  setReversalReason,
+  setNewMemberId,
+  setSelectedRosterMemberId,
+  onMessage: setMessage,
+ });
+
+ useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
+
+
+ function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
+ function review(action:"approve"|"reject"|"request_information"){try{decide(action,reason);setMessage("تم تسجيل القرار التجريبي مع اسم المراجع والسبب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}
+
+ return <>
+  <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
+  <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
+"use client";
+import { useEffect, useState } from "react";
+import { useM4FData } from "@/platform/data/provider-context";
+import { useTeamWorkflows, useModerationWorkflows } from "@/platform/demo/demo-workflows";
+import { can } from "../domain/capabilities";
+import { useTeamGovernanceActions } from "./use-team-governance-actions";
+import { canViewTeamApplication } from "../domain/application";
+import type { TeamCapability } from "../domain/capabilities";
+import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
+import {WorkspaceError} from "@/platform/ui/workspace-error";
+import { useTeamGovernanceData } from "./use-team-governance-data";
+import { useTeamContributionPaths } from "./use-team-contribution-paths";
+import { TeamRosterPanel } from "./team-roster-panel";
+import { TeamApplicationReviewQueue } from "./team-application-review-queue";
+export function TeamPage() {
+ const { team } = useM4FData();
+ const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
