@@ -47,6 +47,8 @@ export function useStoreWorkflow({
   const [orders, setOrders] = useState<DemoOrder[]>([]);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [workflowLoadError, setWorkflowLoadError] = useState(false);
+  const [workflowRetry, setWorkflowRetry] = useState(0);
   const [quotePriceDrafts, setQuotePriceDrafts] = useState<Record<string, string>>({});
   const [quoteCurrencyDrafts, setQuoteCurrencyDrafts] = useState<Record<string, string>>({});
   const [recipientDrafts, setRecipientDrafts] = useState<
@@ -75,21 +77,28 @@ export function useStoreWorkflow({
   }, [store, retry]);
 
   useEffect(() => {
-    const saved = repository.load();
-    setQuotes(saved.quotes);
-    setOrders(saved.orders);
-    setReady(true);
-  }, [repository]);
+    setReady(false);
+    setWorkflowLoadError(false);
+    try {
+      const saved = repository.load();
+      setQuotes(saved.quotes);
+      setOrders(saved.orders);
+      setReady(true);
+    } catch {
+      setWorkflowLoadError(true);
+      setReady(true);
+    }
+  }, [repository, workflowRetry]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || workflowLoadError) return;
     try {
       repository.restore(quotes, orders);
       repository.persist();
     } catch {
       setMessage("تعذر حفظ حالة المتجر محلياً.");
     }
-  }, [ready, quotes, orders, repository]);
+  }, [ready, quotes, orders, repository, workflowLoadError]);
 
   function saveQuote(quote: StoreQuote): void {
     repository.saveQuote(quote);
@@ -102,6 +111,10 @@ export function useStoreWorkflow({
   }
 
   function requestQuote(): void {
+    if (workflowLoadError || !ready) {
+      setMessage("تعذر استعادة طلباتك المحفوظة. أعد المحاولة قبل إنشاء طلب جديد.");
+      return;
+    }
     if (!selected) return;
     if (!principal.authenticated || principal.verified === false) {
       setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب عرض سعر.");
@@ -281,6 +294,8 @@ export function useStoreWorkflow({
     selectedOrderId,
     setSelectedOrderId,
     ready,
+    workflowLoadError,
+    retryWorkflow: () => setWorkflowRetry((current) => current + 1),
     quotePriceDrafts,
     setQuotePriceDrafts,
     quoteCurrencyDrafts,
