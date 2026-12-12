@@ -1,6 +1,7 @@
 import type { CoachingRequest } from "../domain/coaching-request";
+import type { CoachingRequestRepository } from "../application/coaching-request-repository";
 
-export class DemoCoachingRequestRepository {
+export class DemoCoachingRequestRepository implements CoachingRequestRepository {
   private requests: CoachingRequest[] = [];
   list(): CoachingRequest[] {
     if (typeof window !== "undefined") {
