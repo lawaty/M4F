@@ -7,7 +7,7 @@
 | US-A01–A03 Public shell and shared states | — | Global readability/motion tokens, route skeleton, reusable data skeleton, error and not-found screens; no systematic UI/accessibility tests | Partial |
 | US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
-| US-B03 Sign in/out | — | Demo login and profile sign-out; no session/route-guard tests | Partial |
+| US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts` (internal destination allowlist and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; no full journey test | Partial |
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
