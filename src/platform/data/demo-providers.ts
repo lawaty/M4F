@@ -1,9 +1,16 @@
 import { LocalBrowserStorage } from "./local-browser-storage";
+import { BrowserProfileSettingsRepository } from "@/modules/identity/infrastructure/browser-profile-settings-repository";
+import { BrowserNotificationPreferencesRepository } from "@/modules/notifications/infrastructure/browser-notification-preferences-repository";
+import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/browser-appearance-preferences";
 import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
 const member={id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
+const browserStorage = new LocalBrowserStorage();
 export const demoProviders:M4FDataProviders={
- storage:new LocalBrowserStorage(),
+ storage:browserStorage,
+ profileSettings:new BrowserProfileSettingsRepository(browserStorage),
+ notificationPreferences:new BrowserNotificationPreferencesRepository(browserStorage),
+ appearance:new BrowserAppearancePreferencesRepository(browserStorage),
  identity:{async currentMember(){return member},async directory(){return DEMO_MEMBER_DIRECTORY.map(item=>({...item}))}},
  community:{async feed(){return [
  {id:"p1",intent:"general",contentType:"funny",title:"لما تقول للتيم آخر ماتش وبعدها تخسروا بالـ comeback 😂",excerpt:"الـ Lord كان في صفنا... تقريباً.",author:{...member,displayName:"Omar Khaled",avatarInitials:"O"},topic:"ميمز",publishedAt:"منذ ١٢ دقيقة",responseCount:24,likesCount:86,mediaUrl:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Gaming setup with colorful lighting"},
