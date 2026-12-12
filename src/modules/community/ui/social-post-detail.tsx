@@ -3,6 +3,7 @@ import { useState } from "react";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useModerationWorkflows, useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
@@ -10,6 +11,7 @@ import { useSocialPostDetailData } from "./use-social-post-detail-data";
 import { useSocialPostDetailActions } from "./use-social-post-detail-actions";
 export function SocialPostDetail({postId}:{postId:string}){
  const {community} = useM4FData();
+ const router=useRouter();
  const {principal,submitReport,notifications}=useModerationWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
  const [retry,setRetry]=useState(0);
@@ -21,7 +23,7 @@ export function SocialPostDetail({postId}:{postId:string}){
   postId,
   retry,
   onError: setError,
- })
+ });
  const {
   comment,setComment,editing,setEditing,editBody,setEditBody,editingCommentId,
   setEditingCommentId,commentEditDraft,setCommentEditDraft,reportReason,
