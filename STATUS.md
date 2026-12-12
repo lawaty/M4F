@@ -61,7 +61,7 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 ## Latest theme and navigation work
 - Workspace colors now consume semantic theme roles rather than per-component literals; root/global styles are aligned with the same Light/Dark palette tokens. Profile settings include persisted Lime, Ocean, Violet, and Rose accent presets.
-- The shared shell now detects internal link navigation and displays an accessible skeleton overlay after a short delay, avoiding flashes on fast transitions while providing feedback on slower ones. Route-level loading UI remains in place.
+- The shared shell now detects internal link navigation, shows an immediate accessible progress indicator, and adds a skeleton overlay if navigation takes longer than a short delay. The progress indicator has a minimum display duration for fast/prefetched routes. Route-level loading UI remains in place.
 - This is source implementation only. No local checks, screenshots, or browser verification were run; please review all accent palettes in both themes and navigation on the local machine.
 
 - Saved theme and accent preferences are now bootstrapped before the first paint, reducing the initial dark-to-light flash when System mode resolves to a light device preference.
