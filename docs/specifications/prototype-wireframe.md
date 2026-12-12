@@ -670,18 +670,18 @@ The following require later product configuration/decisions and are intentionall
 
 ## 16. Current implementation mapping
 
-The initial modular UI foundation is being implemented separately from this screen/flow contract. The current authenticated workspace route prefix is `/workspace`; route files compose module screens and should remain thin.
+The initial modular UI foundation is being implemented separately from this screen/flow contract. The unified application is mounted at `/`. Community is the root screen; feature route files compose module screens and should remain thin.
 
 | Product area | Current workspace route | Module UI |
 |---|---|---|
-| Community feed | `/workspace/community` | `modules/community/ui` |
-| Official Guides | `/workspace/guides` | `modules/knowledge/ui` |
-| Benefits | `/workspace/benefits` | `modules/benefits/ui` |
-| Coaching | `/workspace/coaching` | `modules/coaching/ui` |
-| Store | `/workspace/store` | `modules/store/ui` |
-| M4F Expert Team | `/workspace/team` | `modules/team/ui` |
-| Profile | `/workspace/profile` | `modules/identity/ui` |
+| Community feed | `/` | `modules/community/ui` |
+| Official Guides | `/guides` | `modules/knowledge/ui` |
+| Benefits | `/benefits` | `modules/benefits/ui` |
+| Coaching | `/coaching` | `modules/coaching/ui` |
+| Store | `/store` | `modules/store/ui` |
+| M4F Expert Team | `/team` | `modules/team/ui` |
+| Profile | `/profile` | `modules/identity/ui` |
 
-Shared workspace composition and navigation live in `platform/ui`; UI-facing data contracts and provider injection live in `platform/data`. Current demo providers supply read models only. These routes are initial entry points, not evidence that every screen and interaction specified above is implemented.
+The shared application shell lives in `platform/ui`; the single root composition and provider injection live in `app/layout.tsx` and `platform/data`. Legacy `/workspace/*` paths redirect to canonical routes. Current demo providers supply read models only. These routes are initial entry points, not evidence that every screen and interaction specified above is implemented.
 
 The public/authentication routes and detailed sub-flows in this document remain requirements. Do not collapse them into the workspace screens or treat a placeholder as a completed journey. See `docs/architecture/ui-architecture.md` for the intended dependency direction and adapter boundary.
