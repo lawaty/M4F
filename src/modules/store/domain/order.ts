@@ -10,8 +10,10 @@ export function createOrder(input: { id: string; memberId: string; productId: st
   return { ...input, unitPrice, payment: "not_started", fulfillment: "not_started" };
 }
 export function markPayment(order: DemoOrder, status: PaymentStatus): DemoOrder {
-  if (order.payment !== "not_started" && order.payment !== "pending") throw new Error("payment_terminal");
-  if (status === "paid" && order.payment !== "pending") throw new Error("payment_not_pending");
+  if (order.payment === "paid" || order.payment === "refunded") throw new Error("payment_terminal");
+  if (status === "pending" && order.payment !== "not_started" && order.payment !== "failed") throw new Error("payment_retry_not_allowed");
+  if ((status === "paid" || status === "failed") && order.payment !== "pending") throw new Error("payment_not_pending");
+  if (status === "refunded") throw new Error("refund_provider_required");
   return { ...order, payment: status };
 }
 export function updateFulfillment(order: DemoOrder, status: FulfillmentStatus): DemoOrder {
