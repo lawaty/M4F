@@ -60,7 +60,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ## 2. Public entry, authentication, and account lifecycle
 
-### 2.1 Landing page — `/`
+### 2.1 Public landing page — `/welcome`
 **Desktop composition**
 - Header as described in Public desktop layout.
 - Hero block: headline about improving at MLBB through shared knowledge and trusted guidance; concise supporting text; primary Create account CTA; secondary Explore community CTA. Hero artwork/illustration occupies the opposite column but must not obscure the message.
@@ -73,7 +73,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 **Mobile order:** header, hero, primary CTA, product-path cards stacked, how-it-works, community preview, guide preview, benefits preview, footer.
 
-**Actions:** Create account → /register; Sign in → /login; Explore community → public /community; Guides → /guides. If a visitor tries a member-only action, preserve the intended destination and route to sign-in/register.
+**Actions:** Create account → /register; Sign in → /login; Explore community → `/` (main Community feed); Guides → /guides. If a visitor tries a member-only action, preserve the intended destination and route to sign-in/register.
 
 ### 2.2 Registration — `/register`
 - Public shell; centered narrow form panel.
@@ -670,9 +670,9 @@ The following require later product configuration/decisions and are intentionall
 
 ## 16. Current implementation mapping
 
-The initial modular UI foundation is being implemented separately from this screen/flow contract. The unified application is mounted at `/`. Community is the root screen; feature route files compose module screens and should remain thin.
+The unified application is mounted at `/`. Community is the root screen; the public marketing/intro landing page is a separate `/welcome` route. Feature route files compose module screens and should remain thin.
 
-| Product area | Current workspace route | Module UI |
+| Product area | Canonical application route | Module UI |
 |---|---|---|
 | Community feed | `/` | `modules/community/ui` |
 | Official Guides | `/guides` | `modules/knowledge/ui` |
