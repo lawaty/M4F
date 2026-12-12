@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import { useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import Link from "next/link";
 import { createSocialPost } from "../domain/social-post";
@@ -38,7 +38,7 @@ function relativePublishedAt(value:string):number{
 
 export function CommunityPage(){
  const {community, storage } = useM4FData();
- const {socialPosts,topics,principal,notifications}=useDemoWorkflows();
+ const {socialPosts,topics,principal,notifications}=useCommunityWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [availableTopics,setAvailableTopics]=useState<Topic[]>([]);
  const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
