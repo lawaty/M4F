@@ -1,0 +1,1 @@
+import {LoginPage} from "@/modules/identity/ui/auth-pages";\nexport default function Page(){return <LoginPage/>;}\n
