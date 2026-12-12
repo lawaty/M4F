@@ -25,7 +25,8 @@ export function addApplicationReviewerNote(application: TeamApplication, princip
 }
 
 export function applicantApplicationView(application: TeamApplication): Omit<TeamApplication, "reviewerNotes"> {
-  const { reviewerNotes: _privateNotes, ...publicApplication } = application;
+  const publicApplication = { ...application };
+  delete publicApplication.reviewerNotes;
   return publicApplication;
 }
 
