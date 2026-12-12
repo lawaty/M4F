@@ -31,7 +31,7 @@ export function createDemoRepositories() {
     notifications: new DemoNotificationRepository(storage),
     guideRequests: new DemoGuideRequestRepository(storage),
     coachingRequests: new DemoCoachingRequestRepository(storage),
-    storeRepository: new DemoStoreRepository(storage),
+    storeRepository: new DemoStoreRepository([], [], storage),
     memberProfiles: new BrowserMemberProfileRepository(storage),
     contentVisibility: new BrowserContentVisibilityRepository(storage),
     memberFollows: new BrowserMemberFollowRepository(storage),
