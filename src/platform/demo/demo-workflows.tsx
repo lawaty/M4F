@@ -20,7 +20,6 @@ import { createTeamWorkflowActions } from "@/modules/team/application/team-workf
 
 import { createDemoRepositories } from "./demo-repositories";
 import { demoScenarios, type DemoScenario } from "./demo-scenarios";
-import type { DemoWorkflowState } from "./demo-workflow-contexts";
 import {
   TeamWorkflowContext,
   GuideWorkflowContext,
@@ -173,7 +172,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     ],
   );
 
-  const value = useMemo<DemoWorkflowState>(() => ({
+  const teamValue = useMemo(() => ({
     scenario,
     principal,
     selectScenario: setScenario,
@@ -184,149 +183,103 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     membership,
     membershipAudits,
     teamOnboardedMemberIds,
-    guide,
-    reports,
-    moderationDecisions,
-    onboarding,
-    socialPosts,
-    topics,
-    notifications,
-    guideRequests,
-    guideWorkspace,
-    coachingRequests,
-    storeRepository,
-    memberProfiles,
-    contentVisibility,
-    communityInteractions,
     teamGovernance,
-    discoveryPreferences,
     ...teamActions,
-    ...guideActions,
-    ...moderationActions,
   }), [
     scenario,
     principal,
     activeApplication,
     visibleApplications,
-    application,
     membership,
     membershipAudits,
     teamOnboardedMemberIds,
+    teamGovernance,
+    teamActions,
+  ]);
+
+  const guideValue = useMemo(() => ({
+    scenario,
+    principal,
+    selectScenario: setScenario,
     guide,
+    guideRequests,
+    guideWorkspace,
+    notifications,
+    ...guideActions,
+  }), [
+    scenario,
+    principal,
+    guide,
+    guideRequests,
+    guideWorkspace,
+    notifications,
+    guideActions,
+  ]);
+
+  const moderationValue = useMemo(() => ({
+    principal,
     reports,
     moderationDecisions,
-    onboarding,
-    socialPosts,
-    topics,
-    notifications,
-    guideRequests,
-    coachingRequests,
-    storeRepository,
-    memberProfiles,
     contentVisibility,
-    communityInteractions,
-    teamGovernance,
-    discoveryPreferences,
-    teamActions,
-    guideActions,
+    notifications,
+    ...moderationActions,
+  }), [
+    principal,
+    reports,
+    moderationDecisions,
+    contentVisibility,
+    notifications,
     moderationActions,
   ]);
 
-  const teamValue = useMemo<TeamDemoWorkflowState>(() => ({
-    scenario: value.scenario,
-    principal: value.principal,
-    selectScenario: value.selectScenario,
-    application: value.application,
-    applications: value.applications,
-    submit: value.submit,
-    decide: value.decide,
-    reviewApplication: value.reviewApplication,
-    addReviewerNote: value.addReviewerNote,
-    resubmit: value.resubmit,
-    withdraw: value.withdraw,
-    membership: value.membership,
-    membershipAudits: value.membershipAudits,
-    teamOnboardedMemberIds: value.teamOnboardedMemberIds,
-    completeTeamOnboarding: value.completeTeamOnboarding,
-    changeMembership: value.changeMembership,
-    changeTeamCapability: value.changeTeamCapability,
-    teamGovernance: value.teamGovernance,
+  const communityValue = useMemo(() => ({
+    principal,
+    socialPosts,
+    topics,
+    notifications,
+    contentVisibility,
+    communityInteractions,
+    memberFollows,
   }), [
-    value.scenario, value.principal, value.selectScenario, value.application,
-    value.applications, value.submit, value.decide, value.reviewApplication,
-    value.addReviewerNote, value.resubmit, value.withdraw, value.membership,
-    value.membershipAudits, value.teamOnboardedMemberIds,
-    value.completeTeamOnboarding, value.changeMembership, value.changeTeamCapability,
-    value.teamGovernance,
+    principal,
+    socialPosts,
+    topics,
+    notifications,
+    contentVisibility,
+    communityInteractions,
+    memberFollows,
   ]);
-  const guideValue = useMemo<GuideDemoWorkflowState>(() => ({
-    scenario: value.scenario,
-    principal: value.principal,
-    guide: value.guide,
-    saveGuideDraft: value.saveGuideDraft,
-    submitGuideDraft: value.submitGuideDraft,
-    reviewGuideDraft: value.reviewGuideDraft,
-    publishApprovedGuide: value.publishApprovedGuide,
-    retirePublishedGuide: value.retirePublishedGuide,
-    guideRequests: value.guideRequests,
-    guideWorkspace: value.guideWorkspace,
-    notifications: value.notifications,
-    selectScenario: value.selectScenario,
-  }), [
-    value.scenario, value.principal, value.guide, value.saveGuideDraft, value.submitGuideDraft,
-    value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
-    value.guideRequests, value.guideWorkspace, value.notifications, value.selectScenario,
-  ]);
-  const coachingValue = useMemo<CoachingDemoWorkflowState>(() => ({
-    scenario: value.scenario,
-    principal: value.principal,
-    selectScenario: value.selectScenario,
-    notifications: value.notifications,
-  }), [value.scenario, value.principal, value.selectScenario, value.notifications]);
-  const identityValue = useMemo<IdentityDemoWorkflowState>(() => ({
-    principal: value.principal,
-    memberProfiles: value.memberProfiles,
-  }), [value.principal, value.memberProfiles]);
-  const notificationValue = useMemo<NotificationDemoWorkflowState>(() => ({
-    principal: value.principal,
-    notifications: value.notifications,
-  }), [value.principal, value.notifications]);
-  const storeValue = useMemo<StoreDemoWorkflowState>(() => ({
-    scenario: value.scenario,
-    principal: value.principal,
-    selectScenario: value.selectScenario,
-    notifications: value.notifications,
-    storeRepository: value.storeRepository,
-  }), [value.scenario, value.principal, value.selectScenario, value.notifications, value.storeRepository]);
 
-  const discoveryValue = useMemo<DiscoveryDemoWorkflowState>(() => ({
-    principal: value.principal,
-    topics: value.topics,
-    discoveryPreferences: value.discoveryPreferences,
-  }), [value.principal, value.topics, value.discoveryPreferences]);
+  const discoveryValue = useMemo(() => ({
+    principal,
+    topics,
+    discoveryPreferences,
+  }), [principal, topics, discoveryPreferences]);
 
-  const communityValue = useMemo<CommunityDemoWorkflowState>(() => ({
-    principal: value.principal,
-    socialPosts: value.socialPosts,
-    topics: value.topics,
-    notifications: value.notifications,
-    contentVisibility: value.contentVisibility,
-    communityInteractions: value.communityInteractions,
-    memberFollows: value.memberFollows,
-  }), [value.principal, value.socialPosts, value.topics, value.notifications, value.contentVisibility, value.communityInteractions, value.memberFollows]);
+  const coachingValue = useMemo(() => ({
+    scenario,
+    principal,
+    selectScenario: setScenario,
+    notifications,
+  }), [scenario, principal, notifications]);
 
-  const moderationValue = useMemo<ModerationDemoWorkflowState>(() => ({
-    principal: value.principal,
-    reports: value.reports,
-    moderationDecisions: value.moderationDecisions,
-    moderate: value.moderate,
-    submitReport: value.submitReport,
-    contentVisibility: value.contentVisibility,
-    notifications: value.notifications,
-  }), [
-    value.principal, value.reports, value.moderationDecisions, value.moderate,
-    value.submitReport, value.contentVisibility, value.notifications,
-  ]);
+  const identityValue = useMemo(() => ({
+    principal,
+    memberProfiles,
+  }), [principal, memberProfiles]);
+
+  const notificationValue = useMemo(() => ({
+    principal,
+    notifications,
+  }), [principal, notifications]);
+
+  const storeValue = useMemo(() => ({
+    scenario,
+    principal,
+    selectScenario: setScenario,
+    notifications,
+    storeRepository,
+  }), [scenario, principal, notifications, storeRepository]);
 
   return (
       <TeamWorkflowContext.Provider value={teamValue}>
