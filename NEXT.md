@@ -1,32 +1,30 @@
 # Next task
 
-Continue the full user-story backlog in `docs/specifications/user-stories-and-journeys.md`. Current branch: `main`. The former feature branch has been fast-forwarded into main.
+Current branch: `main`. The broad demo journey pass is implemented, but it is not verified.
 
-## Immediate sequence
+## Release gate
 
-1. Pull `main` into a local checkout and run `npm install`, `npm run typecheck`, `npm run lint`, and `npm test`. Fix all failures before claiming the current implementation works. GitHub-only edits have not been locally verified.
-2. Complete Identity US-B01–US-B07: verification expiry/resend, session/route guards, reset-token simulation, browser persistence adapter contracts, profile privacy, and end-to-end registration → verification → onboarding → feed tests.
-3. Complete Community US-C01–US-C07 and US-D01–US-D05: post detail route, persistent comments/reactions/saves/follows, distinct answers, question lifecycle UI, analysis lifecycle UI, and tests.
-4. Complete Discovery US-E01–US-E03: canonical topics, follows, search, saved library, privacy isolation, and empty/error states.
-5. Complete Official Guides US-F01–US-F05: guide requests, revision history, persistent fake repository, and author/reviewer/publisher journey tests.
-6. Complete Team US-G01–US-G06: durable application adapter, applicant/reviewer privacy, capability administration, membership suspension/removal, and audit tests.
-7. Complete Reputation/Moderation US-H01–US-H04: report queue, appeals/reversal UI, contribution policy configuration, and audit persistence. Do not invent numeric scoring thresholds.
-8. Complete Benefits/Coaching/Store US-I01–US-I05: configured entitlement fixtures, coaching request adapter/statuses, verified price quotes, order/payment/fulfillment fake adapters, and error/conflict journeys. Do not invent prices or eligibility policy.
-9. Complete Notifications/Preferences/Privacy US-J01–US-J03: event-driven demo notifications, locale/theme persistence, privacy settings, and account-closure journey.
-10. Add UI and end-to-end tests for every story; update `docs/delivery/test-coverage.md` only with actual passing results.
+1. Pull the latest `main`.
+2. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
+3. Fix every failure before accepting the prototype as runnable.
+4. Add UI/component and browser journey tests for the critical paths: register → verify → onboarding → feed; publish → comment/answer → notification; guide request → review → publish; team application → request information → resubmit → decision; coaching request → provider schedule → completion; store quote → accepted order → simulated payment → fulfillment; report → moderation decision.
+5. Review Arabic RTL, responsive layouts, keyboard access, privacy boundaries, and every loading/empty/error/permission state.
 
-## Product and architecture constraints
+## Remaining product decisions / non-production boundaries
+
+- Do not invent reputation thresholds, benefits amounts, eligibility, product prices, or commercial terms. Benefits remain visibly unconfigured until these are approved.
+- Real authentication, email verification/reset delivery, secure sessions, server-side authorization, database persistence, media storage, payment, fulfillment, and coaching provider integrations require backend/provider decisions. Browser storage and demo codes are not substitutes.
+- English LTR parity and full accessibility verification remain unfinished.
+- Search is limited to loaded demo content; a real index/member directory is future backend work.
+- Moderation, team, guide, coaching, Store, and notification data are browser-local demo state; they are not shared across accounts/devices.
+- UI/E2E tests are not yet implemented. Domain/adapter test files have been authored but have not been executed.
+
+## Architecture constraints
 
 - Active repository: lawaty/M4F. Legacy reference only: lawaty/moba-4fun-legacy.
-- Product overview: `docs/product/product-overview.md`.
-- Domain model: `docs/domain/domain-model.md`.
-- Screen/interaction contract: `docs/specifications/product-interaction-specification.md`.
-- User stories/journeys: `docs/specifications/user-stories-and-journeys.md`.
-- TDD process: `docs/delivery/tdd-delivery-plan.md`.
-- Test traceability: `docs/delivery/test-coverage.md`.
-- Keep Community media-first. Content category, interaction intent, and media format are separate dimensions.
-- Team membership is not blanket authorization. Every privileged operation needs server/application enforcement and negative tests.
-- No automated reputation penalties. Human review requires evidence and reason.
-- Do not invent numeric reputation thresholds, benefit amounts, eligibility rules, prices, or availability.
-- No GitHub Actions workflow unless explicitly requested.
-- Record actual local verification results; never imply GitHub edits were built or tested.
+- Requirements: `docs/product/product-overview.md`, `docs/domain/domain-model.md`, `docs/specifications/product-interaction-specification.md`, and `docs/specifications/user-stories-and-journeys.md`.
+- Keep Community media-first. Category, intent, and media format are independent.
+- Team membership is not blanket authorization. Every privileged operation must enforce a capability.
+- No automated reputation penalties. Human decisions require evidence and reason.
+- No CI workflow unless explicitly requested.
+- Record actual command output in `STATUS.md`; authored tests are not passing tests.
