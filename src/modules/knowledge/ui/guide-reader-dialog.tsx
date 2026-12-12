@@ -79,6 +79,8 @@ export function GuideReaderDialog({
           <span>✦ محتوى راجعه فريق M4F</span>
           {guide.patchVersion && <span>نسخة اللعبة: {guide.patchVersion}</span>}
           {guide.topics?.map(topic => <span key={topic}>#{topic}</span>)}
+          {guide.hero && <span>البطل: {guide.hero}</span>}
+          {guide.role && <span>المركز: {guide.role}</span>}
           {guide.reviewedAt && <span>آخر مراجعة: {guide.reviewedAt}</span>}
         </div>
         <div className="guide-article-body">
