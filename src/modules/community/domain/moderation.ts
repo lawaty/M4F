@@ -10,3 +10,20 @@ export function decideReport(report: ContentReport, reviewer: { authenticated: b
   if (report.status !== "open" || !reason.trim()) throw new Error("invalid_moderation_decision");
   return { report: { ...report, status: action === "dismiss" ? "dismissed" : "actioned" }, decision: { reportId: report.id, reviewerId: reviewer.memberId, action, reason: reason.trim(), createdAt } };
 }
+
+export function submitContentReport(input: {
+  id: string;
+  targetId: string;
+  authorId: string;
+  reason: string;
+  reporter: { memberId: string; authenticated: boolean; verified?: boolean };
+}): ContentReport {
+  if (!input.reporter.authenticated || input.reporter.verified === false) throw new Error("verified_member_required");
+  if (input.reporter.memberId === input.authorId) throw new Error("cannot_report_own_content");
+  return createReport({
+    id: input.id,
+    reporterId: input.reporter.memberId,
+    targetId: input.targetId,
+    reason: input.reason
+  });
+}
