@@ -3,8 +3,8 @@
 Implement against the agreed product flows in docs/specifications/prototype-wireframe.md. Do not improvise additional screens or product behavior without updating the specification.
 
 ## Current UI foundation
-- Replaced the monolithic `/prototype` mock screen with a modular `/workspace/*` workspace.
-- Shared shell: `src/platform/ui/workspace-shell.tsx`; provider contracts/injection: `src/platform/data`; feature screens: `src/modules/*/ui`; thin Next.js routes: `src/app/workspace/*`.
+- Replaced the monolithic `/prototype` mock screen with one modular application mounted at `/`. Community is the root screen; other feature routes are `/guides`, `/benefits`, `/coaching`, `/store`, `/team`, and `/profile`.
+- Shared shell: `src/platform/ui/workspace-shell.tsx`; provider contracts/injection: `src/platform/data`; feature screens: `src/modules/*/ui`; root composition: `src/app/layout.tsx`.
 - Read-oriented demo providers currently supply Identity, Community, Guides, Benefits, Coaching, Store, and Team data.
 - Architecture details: `docs/architecture/ui-architecture.md`.
 - This is a starting UI architecture, not completed product behavior. Mutations, authentication, authorization, error states, and real adapters remain future vertical slices.
