@@ -1,4 +1,3 @@
-import type { CommunityFeedItem } from "@/platform/data/contracts";
 import type { ProfilePrivacy } from "../domain/profile-privacy";
 
 export interface PublicMemberProfile {
@@ -10,9 +9,6 @@ export interface PublicMemberProfile {
 }
 
 export interface MemberProfileRepository {
-  ownPosts(): CommunityFeedItem[];
-  hiddenPostIds(): string[];
-  hideContent(contentId: string): void;
   publicProfile(memberId: string): PublicMemberProfile | null;
   privacy(memberId: string, fallback: Partial<ProfilePrivacy> | null): ProfilePrivacy;
   following(memberId: string): string[];
