@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-import {useCoachingWorkflows, type DemoScenario} from "@/platform/demo/demo-workflows";
+import {useCoachingWorkflows} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import type { CoachingRequest } from "../domain/coaching-request";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
@@ -8,16 +8,10 @@ import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useCoachingData } from "./use-coaching-data";
 import { useCoachingActions } from "./use-coaching-actions";
 
-const scenarioLabels:Record<DemoScenario,string>={
- visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
- "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة",
- "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",
- coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
-};
 const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي",declined:"مرفوض"};
 
 export function CoachingPage(){
- const {scenario,principal,selectScenario,notifications}=useCoachingWorkflows();
+ const {principal,notifications}=useCoachingWorkflows();
  const { offerings: items, benefitItems, benefitError, offeringsError: loadError, retryOfferings, requests, setRequests, requestsLoaded, requestPersistenceError, requestsLoadError, retryRequests } = useCoachingData();
  const [open,setOpen]=useState(false);
  const [goal,setGoal]=useState("");
@@ -41,7 +35,6 @@ export function CoachingPage(){
 
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">PERSONAL COACHING</span><h1>التدريب الشخصي</h1><p>جلسات مخصصة تساعدك تطور قراراتك وأداءك داخل اللعبة.</p></div><button className="workspace-button" onClick={()=>setOpen(v=>!v)} disabled={!principal.authenticated||principal.verified===false||requestsLoadError}>طلب تدريب</button></header>
-  <section className="workspace-card"><h2>شخصية العرض التجريبي</h2><p>بدّل بين اللاعب ومسؤول التدريب لاختبار دورة الطلب. هذا محاكي محلي وليس نظام هوية إنتاجياً.</p><div className="workspace-form-field"><label htmlFor="coaching-scenario">الشخصية الحالية</label><select id="coaching-scenario" value={scenario} onChange={e=>selectScenario(e.target.value as DemoScenario)}>{Object.entries(scenarioLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div></section>
   <section className="workspace-feature"><h2>مش كورسات عامة — تدريب مرتبط بهدفك.</h2><p>اكتشف مجالات التدريب واطلب مساعدة تناسب دورك ومستواك والأهداف التي تعمل عليها. الأهلية والمزايا تُقرأ من Benefits Engine ولا تُحسب هنا.</p></section>
   <section className="workspace-notice" aria-live="polite"><b>الأهلية والمزايا:</b> {benefitError?"تعذر التحقق من إعدادات المزايا؛ لن نفترض وجود خصم أو أهلية.":benefitItems===null?"جاري التحقق من إعدادات المزايا...":benefitItems.length===0||benefitItems.every(item=>item.availability==="not_configured")?"لم تُعتمد قواعد الأهلية أو مزايا التدريب بعد. يمكنك إرسال طلب استفسار تجريبي، لكنه ليس حجزاً مؤكداً.":benefitItems.filter(item=>item.availability==="available").map(item=>item.title).join("، ")||"لا توجد مزايا تدريب متاحة لحسابك حالياً."}</section>
   {open&&<section className="workspace-card"><h2>طلب جلسة تدريب</h2><div className="workspace-form-field"><label htmlFor="coaching-goal">هدفك من التدريب</label><textarea id="coaching-goal" value={goal} onChange={e=>setGoal(e.target.value)} placeholder="مثلاً: تحسين قرارات الـ Jungle في منتصف المباراة"/></div><div className="workspace-form-field"><label htmlFor="coaching-role">دورك الأساسي</label><select id="coaching-role" value={role} onChange={e=>setRole(e.target.value)}>{["Jungle","Mid Lane","Gold Lane","EXP Lane","Roamer"].map(x=><option key={x}>{x}</option>)}</select></div><div className="workspace-form-field"><label htmlFor="coaching-heroes">الأبطال (افصل بينهم بفاصلة)</label><input id="coaching-heroes" value={heroes} onChange={e=>setHeroes(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="coaching-availability">الأوقات المناسبة</label><input id="coaching-availability" value={availability} onChange={e=>setAvailability(e.target.value)} placeholder="مثلاً: مساء الخميس والجمعة"/></div><button className="workspace-button" onClick={submit} disabled={!goal.trim()||!availability.trim()}>إرسال طلب تجريبي</button></section>}
