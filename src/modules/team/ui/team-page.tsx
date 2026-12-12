@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
+import { useTeamWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "../domain/capabilities";
 import { issueReputationPenalty, reverseReputationPenalty, type ReputationDecision } from "../domain/reputation";
 import { addTeamMember, changeCapability as changeRosterCapability, changeMembership as changeRosterMembership, type MembershipAudit as RosterAudit, type TeamMembership as RosterMember } from "../domain/membership";
@@ -29,7 +29,7 @@ const scenarioLabels: Record<DemoScenario,string> = {
 };
 export function TeamPage() {
  const { team , storage } = useM4FData();
- const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, reports, moderationDecisions, moderate, membership, membershipAudits, changeMembership, changeTeamCapability, teamOnboardedMemberIds, completeTeamOnboarding } = useDemoWorkflows();
+ const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, reports, moderationDecisions, moderate, membership, membershipAudits, changeMembership, changeTeamCapability, teamOnboardedMemberIds, completeTeamOnboarding } = useTeamWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const [items,setItems]=useState<TeamPath[]|null>(null);
