@@ -10,6 +10,19 @@ export class DemoStoreRepository {
     this.orders = orders.map(item => ({ ...item }));
   }
 
+  load(): { quotes: StoreQuote[]; orders: DemoOrder[] } {
+    if (typeof window !== "undefined") {
+      try { const raw=localStorage.getItem("m4f:store-workflows:v1"); if(raw){const saved=JSON.parse(raw) as {quotes?:StoreQuote[];orders?:DemoOrder[]};this.restore(saved.quotes||[],saved.orders||[]);} } catch { /* retain in-memory demo state */ }
+    }
+    return { quotes:this.listQuotes(), orders:this.listOrders() };
+  }
+  persist(): void {
+    if (typeof window !== "undefined") {
+      try { localStorage.setItem("m4f:store-workflows:v1",JSON.stringify({quotes:this.quotes,orders:this.orders})); }
+      catch { throw new Error("store_storage_unavailable"); }
+    }
+  }
+
   listQuotes(): StoreQuote[] { return this.quotes.map(item => ({ ...item })); }
   listOrders(): DemoOrder[] { return this.orders.map(item => ({ ...item })); }
 
