@@ -15,6 +15,7 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
     loading,
     loadError,
     retry,
+    actionError,
     canFollow,
     isOwnProfile,
     toggleFollow,
@@ -61,6 +62,7 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
           </Link>
         )) : null}
       </header>
+      {actionError&&<p role="alert" className="auth-error">{actionError}</p>}
 
       {profileDetails.bio || profileDetails.playerId || profileDetails.rank ? (
         <section className="workspace-card">
