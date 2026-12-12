@@ -2,7 +2,7 @@
 
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
-import { completeOnboarding, moveOnboarding, restoreOnboardingProgress, updateOnboardingProfile, type OnboardingProfile } from "@/modules/identity/domain/onboarding";
+import { completeOnboarding, moveOnboarding, updateOnboardingProfile, type OnboardingProfile } from "@/modules/identity/domain/onboarding";
 import { useIdentityWorkflows } from "@/platform/demo/demo-workflows";
 import { useM4FData } from "@/platform/data/provider-context";
 
@@ -21,12 +21,14 @@ export default function OnboardingPage(){
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
+ const [finishError,setFinishError]=useState("");
+ const [finishing,setFinishing]=useState(false);
  useEffect(()=>{let active=true;async function restore(){if(!auth.hasSession()){router.replace("/register");return;}try{const saved=await onboarding.load(principal.memberId);if(!active)return;if(saved){setData({...empty,...saved.profile});setStep(saved.step);}else{const account=auth.account();setData(current=>({...current,displayName:account?.displayName||current.displayName}));}}catch{if(active)setData(current=>({...empty,...current}));}if(active)setReady(true);}void restore();return()=>{active=false};},[auth,onboarding,principal.memberId,router]);
  useEffect(()=>{if(ready){void onboarding.save(principal.memberId,{step,profile:data,completedAt:null}).catch(()=>{});}},[step,data,ready,onboarding,principal.memberId]);
  function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>updateOnboardingProfile({step,profile:current,completedAt:null},{[key]:value} as Partial<OnboardingProfile>).profile);}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
  function next(){const next=moveOnboarding({step,profile:data,completedAt:null},"next");setStep(next.step);}
- async function finish(){try{const progress=completeOnboarding({step,profile:data,completedAt:null},new Date().toISOString());const completion={...progress.profile,completedAt:progress.completedAt};await onboarding.complete(principal.memberId,progress);auth.saveOnboardingComplete(completion);const account=auth.account();if(account)auth.saveAccount({...account,profile:completion});memberProfiles.savePublicProfile(principal.memberId,{...completion,privacy:{visibility:"public",showPlayerId:false,showRank:false}});auth.saveSession();window.dispatchEvent(new Event("m4f:session-changed"));const returnTo=auth.returnTo();auth.clearReturnTo();router.push(returnTo||"/");}catch{setReady(false);}}
+ async function finish(){if(finishing)return;setFinishing(true);setFinishError("");try{const progress=completeOnboarding({step,profile:data,completedAt:null},new Date().toISOString());const completion={...progress.profile,completedAt:progress.completedAt};await onboarding.complete(principal.memberId,progress);auth.saveOnboardingComplete(completion);const account=auth.account();if(account)auth.saveAccount({...account,profile:completion});memberProfiles.savePublicProfile(principal.memberId,{...completion,privacy:{visibility:"public",showPlayerId:false,showRank:false}});auth.saveSession();window.dispatchEvent(new Event("m4f:session-changed"));const returnTo=auth.returnTo();auth.clearReturnTo();router.push(returnTo||"/");}catch{setFinishError("تعذر حفظ إعداد حسابك. بياناتك ما زالت محفوظة محلياً؛ حاول مرة أخرى.");}finally{setFinishing(false);}}
  if(!ready)return <div className="onboarding-frame"><p>جاري استعادة تقدمك...</p></div>;
  return <main className="onboarding-frame">
   <header className="onboarding-top"><div className="onboarding-brand"><span>M</span>M4F</div><button className="onboarding-skip" onClick={()=>router.push("/")}>الخروج والحفظ للمتابعة لاحقاً</button></header>
@@ -51,7 +53,8 @@ export default function OnboardingPage(){
     <div><b>حساب اللعبة</b><p>{data.playerId?"ID: "+data.playerId+" · Server: "+(data.server||"غير محدد"):"لم تتم إضافة بيانات اللعبة"}</p><p>{[...data.roles,...data.heroes].join(" · ")||"لم تحدد أدواراً أو أبطالاً"}</p><button onClick={()=>setStep(1)}>تعديل</button></div>
     <div><b>أهدافك واهتماماتك</b><p>{[...data.goals,...data.topics].join(" · ")||"لم تحدد اهتمامات بعد"}</p><button onClick={()=>setStep(2)}>تعديل</button></div>
     <div><b>خبرتك</b><p>{data.experience||"لم تضف معلومات خبرة"}</p><p>{data.confidence||"لم تحدد جوانب خبرتك"}</p><button onClick={()=>setStep(3)}>تعديل</button></div></div><p className="workspace-muted">يمكنك إنهاء الإعداد الآن حتى لو تركت بعض الحقول الاختيارية فارغة.</p></>}
-   <div className="onboarding-footer"><button className="onboarding-skip" onClick={()=>step===0?router.push("/"):setStep(moveOnboarding({step,profile:data,completedAt:null},"previous").step)}>{step===0?"إلغاء":"رجوع"}</button>{step===4?<button className="workspace-button" onClick={finish} disabled={!data.displayName.trim()}>إنهاء والانتقال للمجتمع</button>:<div style={{display:"flex",gap:10}}>{(step===1||step===3)&&<button className="onboarding-skip" onClick={()=>setStep(moveOnboarding({step,profile:data,completedAt:null},"skip").step)}>تخطي الخطوة</button>}<button className="workspace-button" onClick={next} disabled={step===0&&!data.displayName.trim()}>متابعة ←</button></div>}</div>
+   {finishError&&<p role="alert" className="auth-error">{finishError}</p>}
+   <div className="onboarding-footer"><button className="onboarding-skip" onClick={()=>step===0?router.push("/"):setStep(moveOnboarding({step,profile:data,completedAt:null},"previous").step)}>{step===0?"إلغاء":"رجوع"}</button>{step===4?<button className="workspace-button" onClick={finish} disabled={!data.displayName.trim()||finishing}>{finishing?"جاري الحفظ...":"إنهاء والانتقال للمجتمع"}</button>:<div style={{display:"flex",gap:10}}>{(step===1||step===3)&&<button className="onboarding-skip" onClick={()=>setStep(moveOnboarding({step,profile:data,completedAt:null},"skip").step)}>تخطي الخطوة</button>}<button className="workspace-button" onClick={next} disabled={step===0&&!data.displayName.trim()}>متابعة ←</button></div>}</div>
   </section><aside className="onboarding-aside"><h3>ملفك بيتكوّن خطوة بخطوة</h3><p>تقدر تتخطى المعلومات الاختيارية وترجع لها بعدين.</p><ul className="onboarding-step-list">{steps.map((x,i)=><li key={x} className={i===step?"active":i<step?"done":""}>{i<step?"✓":i+1} · {x}</li>)}</ul><p>البيانات الذاتية لا تعني توثيق حساب اللعبة أو اعتماد الخبرة أو القبول في فريق M4F.</p></aside></div>
  </main>;
 }
