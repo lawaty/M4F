@@ -115,6 +115,7 @@ interface WorkflowContextValue {
   memberProfiles: MemberProfileRepository;
   contentVisibility: ContentVisibilityRepository;
   communityInteractions: CommunityInteractionRepository;
+  memberFollows: MemberFollowRepository;
   teamGovernance: TeamGovernanceRepository;
   discoveryPreferences: DiscoveryPreferencesRepository;
 }
