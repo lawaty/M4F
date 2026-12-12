@@ -111,7 +111,7 @@ export function useSocialPostDetailActions({
   function accept(answerId: string): void {
     if (!question) return;
     try {
-      const next = acceptAnswer(question, principal.memberId, answerId);
+      const next = acceptAnswer(question, principal, answerId);
       setQuestion(next);
       persistWorkflow({ question: next, answers });
       const answer = answers.find(item => item.id === answerId);
@@ -135,7 +135,7 @@ export function useSocialPostDetailActions({
   function resolve(): void {
     if (!question) return;
     try {
-      const next = resolveQuestion(question, principal.memberId);
+      const next = resolveQuestion(question, principal);
       setQuestion(next);
       persistWorkflow({ question: next, answers });
     } catch (error) {
