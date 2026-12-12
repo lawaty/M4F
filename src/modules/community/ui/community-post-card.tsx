@@ -5,6 +5,7 @@ import type { CommunityFeedItem } from "@/platform/data/contracts";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { CommunityComment } from "../domain/comment";
 import { intentLabels, typeLabels } from "./community-options";
+import { readDemoDisplayName } from "@/platform/demo/member-profile";
 
 interface CommunityPostCardProps {
   item: CommunityFeedItem;
@@ -199,7 +200,7 @@ export function CommunityPostCard({
               ? "أنت"
               : comment.authorId === "legacy"
                 ? "عضو سابق"
-                : comment.authorId}
+                : readDemoDisplayName(comment.authorId, comment.authorId)}
             :
           </b>{" "}
           {comment.body}
