@@ -9,7 +9,7 @@
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts`, `src/modules/identity/domain/login-throttle.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
-| US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; restore failures now retain the screen and offer retry, local save failures are surfaced; no full journey test | Partial |
+| US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/browser-onboarding-repository.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; restore failures now retain the screen and offer retry, local save failures are surfaced; no full journey test | Partial |
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts`, `src/modules/community/domain/media-upload.test.ts` (supported raster formats and 2 MB boundary authored; not run) | Media-first feed, category/intent/multi-topic association, local publish with pending/error states, accessible media descriptions, local file-preparation progress/cancellation and fallback, detail route; no component tests | Partial |
 | US-C05–C07 Reactions/comments/saves/follows | `src/modules/community/domain/comment.test.ts` (verified creation, author-only edit/delete authored; not run) | Local persisted interactions; comments are attributed and owners can edit/delete from detail; `src/modules/community/ui/community-post-card.test.tsx` covers visitor, unverified, and verified interaction gates; member-isolation and detail-page tests remain missing | Partial |
@@ -87,3 +87,9 @@
 - Question lifecycle: moderator capability now authorizes answer acceptance and resolution in both domain and UI; ordinary members remain denied; reopening remains question-author-only.
 - Coaching lifecycle: provider can reschedule an already scheduled session; a new future time is required.
 - Identity gates: private profiles are excluded from people search; protected Community, topic/member follow, guide save/request, Team application, Coaching, and Store actions route to sign-in/verification while preserving the destination through onboarding.
+
+
+## Browser persistence verification
+- Onboarding uses the browser repository mounted by the demo composition root; progress now survives repository remount/reload, distinguishes missing records from corrupt or inaccessible storage, and safely normalizes structurally incomplete fields.
+- Added `browser-onboarding-repository.test.ts` for cross-instance persistence, member isolation, structural normalization, malformed JSON, and unavailable storage.
+- Store and Coaching repositories now call the strict storage availability seam before restoring saved history, so the default browser adapter no longer disguises a blocked localStorage read as a first-use empty state.
