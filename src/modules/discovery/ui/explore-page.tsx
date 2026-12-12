@@ -1,11 +1,13 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {useDiscoveryWorkflows,useCommunityWorkflows,useIdentityWorkflows} from "@/platform/demo/demo-workflows";
+import {useDiscoveryWorkflows,useCommunityWorkflows,useIdentityWorkflows,useGuideWorkflows} from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import {useM4FData} from "@/platform/data/provider-context";
 import {searchTopics,type Topic} from "../domain/topic";
 import { canViewProfile } from "@/modules/identity/domain/profile-privacy";
+import { useGuideWorkspaceState } from "@/modules/knowledge/ui/use-guide-workspace-state";
+import { projectPublishedGuides } from "@/modules/knowledge/application/published-guide-projection";
 import type {CommunityFeedItem,CommunityIntent,OfficialGuide} from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
@@ -13,6 +15,9 @@ export function ExplorePage(){
  const {topics:repository,principal,discoveryPreferences}=useDiscoveryWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
  const {memberProfiles}=useIdentityWorkflows();
+ const {guideWorkspace}=useGuideWorkflows();
+ const [guideWorkspaceMessage,setGuideWorkspaceMessage]=useState("");
+ const {drafts:workspaceGuideDrafts,loadError:guideWorkspaceLoadError,retryLoad:retryGuideWorkspace}=useGuideWorkspaceState(guideWorkspace,principal.memberId,principal.authenticated,principal.verified,setGuideWorkspaceMessage);
  const {community,guides,identity,storage} = useM4FData();
  const [items,setItems]=useState<Topic[]>([]);
  const [posts,setPosts]=useState<CommunityFeedItem[]>([]);
@@ -66,7 +71,7 @@ export function ExplorePage(){
    <label>المركز<select value={guideRoleFilter} onChange={event=>setGuideRoleFilter(event.target.value)}><option value="all">كل المراكز</option>{guideRoles.map(role=><option key={role}>{role}</option>)}</select></label>
    <label>إصدار اللعبة<select value={guidePatchFilter} onChange={event=>setGuidePatchFilter(event.target.value)}><option value="all">كل الإصدارات</option>{guidePatches.map(patch=><option key={patch}>{patch}</option>)}</select></label>
   </section>}
-  {actionError&&<p role="alert" className="auth-error">{actionError}</p>}
+  {actionError&&<p role="alert" className="auth-error">{actionError}</p>}{guideWorkspaceMessage&&<p role="alert" className="auth-error">{guideWorkspaceMessage}</p>}{guideWorkspaceLoadError&&<WorkspaceError message="تعذر استعادة الأدلة المنشورة من مساحة العمل المحلية." onRetry={retryGuideWorkspace}/>}
   {loading?<WorkspaceSkeleton label="جاري تحميل نتائج الاستكشاف..."/>:error?<WorkspaceError message="تعذر تحميل بيانات الاستكشاف." onRetry={()=>setRetry(value=>value+1)}/>:<>
    {(activeTab==="all"||activeTab==="members")&&<section><h2>اللاعبون</h2>{matchingMembers.length===0?<div className="workspace-empty">{query.trim()?"لا يوجد لاعبون مطابقون.":"اكتب اسماً أو اسم مستخدم للبحث عن لاعب."}</div>:matchingMembers.map(member=><article className="workspace-card" key={member.id}><div className="workspace-list-item"><div><b>{readDemoDisplayName(member.id,storage,member.displayName)}</b><small>{member.handle} · {member.membershipLabel}</small></div><Link className="workspace-button" href={"/members/"+encodeURIComponent(member.id)}>عرض الملف</Link></div></article>)}</section>}
    {(activeTab==="all"||activeTab==="posts")&&<section><h2>المنشورات</h2>{matchingPosts.length===0?<div className="workspace-empty">{query.trim()?"لا توجد منشورات مطابقة.":"اكتب كلمة للبحث في المنشورات."}</div>:matchingPosts.map(post=><article className="workspace-card" key={post.id}><h3>{post.title}</h3><p>{post.excerpt}</p><span className="workspace-muted">{post.intent} · {readDemoDisplayName(post.author.id,storage,post.author.displayName)} · #{post.topic}</span><Link href={"/posts/"+post.id}>فتح المنشور ←</Link></article>)}</section>}
