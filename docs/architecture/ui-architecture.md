@@ -172,3 +172,14 @@ The earlier sections below describe the migration sequence and contain historica
 - `demo-workflows.tsx` still composes several feature state machines into an internal state object and remains a sizeable root coordinator. It is no longer exposed as a universal React context, but it can be split into smaller provider/composition functions.
 - Large page components still mix view markup with some interaction orchestration. Continue extracting focused hooks and presentation components, especially Community feed/post detail, Guides, Team, Profile, and Store.
 - No build, lint, typecheck, tests, CI, or browser validation was run in this migration.
+
+
+### Additional UI orchestration extraction — 2026-12-13
+
+- Community feed state, asynchronous loading, member interaction hydration, and browser persistence are delegated to `use-community-feed-state`.
+- Post-detail loading, hidden-content filtering, comment/question/analysis hydration, and persistence are delegated to `use-social-post-detail-data`.
+- Guide workspace hydration, draft persistence, cross-tab conflict subscription, and saved-guide preferences are delegated to `use-guide-workspace-state`.
+- Team roster/reputation persistence is delegated to `use-team-governance-data`.
+- Profile settings loading and local actions are delegated to `use-profile-settings`.
+- Store catalogue loading, quote/order state, and simulated quote/payment/fulfillment actions are delegated to `use-store-workflow`.
+- These hooks separate data/orchestration from page rendering, but Community and post-detail still contain some event handlers and several pages still have large inline presentation blocks. Further component decomposition remains.
