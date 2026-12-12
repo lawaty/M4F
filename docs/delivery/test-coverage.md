@@ -1,16 +1,16 @@
 # Story-to-Test Coverage
 
-**Status:** Partial implementation on `feature/m4f-user-journeys`. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
+**Status:** Broad demo implementation on `main`. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
 | US-A01–A03 Public shell and shared states | — | Unified shell; no systematic state/accessibility tests | Incomplete |
 | US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
-| US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Demo verification UI; expiry/resend not implemented | Partial |
+| US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Fixed demo code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | — | Demo login and profile sign-out; no session/route-guard tests | Partial |
-| US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral-response demo route; no real reset token | Partial |
+| US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; no full journey test | Partial |
-| US-B07 Profile | — | Browser-local self profile editing and public member profiles; no privacy/UI tests | Partial |
+| US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts` | Media-first feed, category/intent filters, local publish, detail route; no component tests | Partial |
 | US-C05–C07 Reactions/comments/saves/follows | — | Local persisted interactions and detail comments; no member-isolation tests | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
@@ -19,19 +19,19 @@
 | US-E02 Search content and people | — | Search posts, topics, and feed authors; no UI/journey tests or standalone member directory | Partial |
 | US-E03 Saved library | — | Browser-local saved posts page | Partial |
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
-| US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish demo UI | Partial |
-| US-F05 Guide requests | — | Not implemented | Not started |
-| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission + applicant/reviewer visibility cases authored; not run) | Applicant and authorized reviewer can view application details; other members are hidden in Team UI; no component test or durable adapter | Partial |
-| US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` | Capability-aware review and membership controls; no UI tests | Partial |
+| US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish, immutable submitted revision snapshots | Partial |
+| US-F05 Guide requests | `src/modules/knowledge/domain/guide-request.test.ts` | Member request, reviewer queue, accept/decline/complete, local persistence | Partial |
+| US-G01–G02 Team application | `src/modules/team/domain/application.test.ts` (submission, privacy, revision, withdrawal authored; not run) | Applicant can revise requested-information cases and withdraw open applications; local persistence; no component test | Partial |
+| US-G03–G06 Team governance/capabilities | `src/modules/team/domain/capabilities.test.ts`, `src/modules/team/domain/membership.test.ts` | Capability-aware governance; membership/reputation demo state persists locally; no UI tests | Partial |
 | US-H01 Reputation progress | — | Numeric policy intentionally not invented | Not started |
-| US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts`, `src/modules/community/infrastructure/demo-moderation-repository.test.ts` (auth, multi-report, decision/audit cases authored; not run) | Verified-member report form; capability-gated multi-report moderation queue in demo memory; no component test or durable adapter | Partial |
+| US-H02–H03 Reporting/moderation | `src/modules/community/domain/moderation.test.ts`, `src/modules/community/infrastructure/demo-moderation-repository.test.ts` (auth, multi-report, decision/audit cases authored; not run) | Verified-member report form; browser-persistent multi-report queue and human decisions; no component test/server adapter | Partial |
 | US-H04 Reputation decisions | `src/modules/team/domain/reputation.test.ts` | Evidence/reason review UI; no configured scoring policy | Partial |
 | US-I01 Benefits | `src/modules/benefits/domain/entitlement.test.ts` | Benefits show unconfigured fixture states | Domain only |
-| US-I02–I03 Coaching | `src/modules/coaching/domain/coaching-request.test.ts` | Local simulated request form; no provider booking | Partial |
-| US-I04–I05 Store/orders | `src/modules/store/domain/order.test.ts` | Product detail UI; checkout disabled without verified price/payment adapter | Domain only |
-| US-J01 Notifications | `src/modules/notifications/domain/notification.test.ts`, `src/modules/notifications/infrastructure/demo-notification-repository.test.ts` | Read/unread list and mark-all UI with browser persistence | Partial |
+| US-I02–I03 Coaching | `src/modules/coaching/domain/coaching-request.test.ts` (request/cancel/provider transitions authored; not run) | Browser-persistent request list, provider accept/schedule/complete, cancellation, notifications; no real booking provider | Partial |
+| US-I04–I05 Store/orders | `src/modules/store/domain/quote.test.ts`, `src/modules/store/domain/order.test.ts`, `src/modules/store/infrastructure/demo-store-repository.test.ts` (auth, quote, order, adapter cases authored; not run) | Browser-persistent quote → order → simulated payment → manager fulfillment; no real payment/fulfillment | Partial |
+| US-J01 Notifications | `src/modules/notifications/domain/notification.test.ts`, `src/modules/notifications/infrastructure/demo-notification-repository.test.ts` (event creation/member isolation authored; not run) | Read/unread, per-member storage, workflow events for replies, guides, team decisions, coaching and orders | Partial |
 | US-J02 Preferences | — | Dark/light/system theme preference; English locale not implemented | Partial |
-| US-J03 Privacy/account closure | — | Private email not shown on profile; privacy controls and closure not implemented | Incomplete |
+| US-J03 Privacy/account closure | `src/modules/identity/domain/profile-privacy.test.ts` | Public/private profile, opt-in game fields, explicit browser-local data closure; no backend deletion or UI test | Partial |
 
 ## Recording rules
 
