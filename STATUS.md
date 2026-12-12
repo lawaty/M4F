@@ -174,3 +174,9 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Completed the final stale aggregate-context migrations found during the route/hook source review: the shared shell and onboarding now use Identity context, and Coaching now receives its request repository through the scoped Coaching context. The discovered `useDemoWorkflows` consumers were removed from these paths.
 - All demo read providers and workflow repositories now share the same `demoBrowserStorage` instance; display-name lookup uses that same injected adapter. The community composer was updated to the storage-first helper contract.
+
+
+## 2026-12-13 — presentation decomposition update
+- Published guide reading is now a dedicated accessible dialog component with Escape dismissal, focus trapping, and focus restoration to the launch control.
+- Team application review queue is now a dedicated presentation component; reviewer actions and reviewer-only note persistence remain owned by the Team workflow composition.
+- No local checks were run. This remains an unverified browser-local prototype; backend integration and production security are not implied.
