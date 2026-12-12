@@ -159,3 +159,15 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Extracted `TeamRosterPanel` and `GuideLibrary` as explicit-prop presentation components; team governance and guide-library actions are delegated through callbacks.
 
 - After adding the GuideLibrary and TeamRosterPanel presentation components, the feature UI source scan covered 17 TSX files: no aggregate workflow hook imports, direct browser storage API calls, direct BrowserStorage key operations, or inline color literals were found. The shared application stylesheet also contains no literal color declarations; palette literals remain centralized in global theme tokens.
+
+## 2026-12-13 — journey and fake-adapter wiring continuation
+
+- Fixed the onboarding route to use the feature-scoped Identity workflow context and injected auth/profile repositories; removed its direct browser-storage key access and its stale aggregate-workflow import.
+- Added a browser-persistent onboarding adapter so onboarding progress is restored by member identity through the repository port, while preserving compatibility with the earlier local demo progress key.
+- Onboarding completion now persists the completed profile through the onboarding, auth, and public-profile repository contracts, preserves safe internal return-to navigation, and shows a recoverable save error instead of leaving the user on an indefinite loading state.
+- Fixed the shared workspace shell to consume the feature-scoped Identity context rather than the removed aggregate workflow hook.
+- Corrected a duplicate profile-settings binding and discovery memo dependencies; topic detail now excludes content hidden by moderation.
+- Migrated guide-request, coaching-request, Store, team-workflow, guide-workflow, and moderation-workflow demo adapters to the shared injected BrowserStorage abstraction. Their standalone adapter defaults remain available for isolated use; the Store repository constructor remains compatible with its existing test fixtures.
+- Moved demo display-name lookup behind injected BrowserStorage and updated the shell, feed, post card/detail, Explore, and topic screens to use it.
+- Source inspection found no remaining direct local/session storage access in the migrated feature UI and workflow adapter paths. This is a source review only, not a build, typecheck, lint, test, CI, or browser validation.
+- No backend was introduced. All workflows remain deterministic/local demo behavior and are not production authentication, authorization, delivery, payment, booking, or fulfillment.
