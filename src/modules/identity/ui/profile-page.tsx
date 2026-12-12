@@ -6,14 +6,14 @@ import type { NotificationKind } from "@/modules/notifications/domain/notificati
 import { useProfileSettings } from "./use-profile-settings";
 
 export function ProfilePage(){
- const {identity,profileSettings,appearance,notificationPreferences}=useM4FData();
+ const {identity,profileSettings,appearance,notificationPreferences:notificationPreferencesRepository}=useM4FData();
  const {principal}=useIdentityWorkflows();
  const {
   member,draft,setDraft,editing,setEditing,message,ready,theme,accent,privacy,
   notificationPreferences,closeConfirmation,setCloseConfirmation,closeError,
   save,signOut,changeTheme,changeAccent,savePrivacy,
   changeNotificationPreference,closeAccount,
- }=useProfileSettings(identity,profileSettings,appearance,notificationPreferences,principal);
+ }=useProfileSettings(identity,profileSettings,appearance,notificationPreferencesRepository,principal);
 
  if(!ready)return <WorkspaceSkeleton label="جاري تحميل الملف..."/>;
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض ملفك وإعداداتك. <a href="/login?next=/profile">تسجيل الدخول</a></div>;
