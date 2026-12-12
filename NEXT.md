@@ -133,3 +133,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Discovery now has the agreed All / Posts / Topics / Guides / Members tabs. Contextual filters are separate: post intent/topic; topic category; guide hero/role/patch. Official guide drafts/public metadata now include optional hero and role fields alongside category/topics/patch.
 
 - Closed the published-guide delivery gap: authoring-published guides now flow into the public library/detail reader through the browser-local workspace adapter. Published edits create a separate revision draft; the old public revision remains live until the new revision is approved and published, then the stable public guide identity is retained. Retirement removes the lineage from the public library.
+
+- Wired published authoring guides into Explore as well as the Guides library using a shared projection. Guide workspace corruption/unavailable storage now has a retry path and cannot silently overwrite drafts or saved-guide IDs with empty arrays; added repository tests.
