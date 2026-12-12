@@ -204,3 +204,8 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Identity journey now uses a neutral credential error for unknown accounts and incorrect passwords, with a persisted five-failure / one-minute demo lockout. This is only a browser-local prototype throttle, not a security boundary.
 - Verification links now carry safe return destinations and VerifyPage persists them, allowing onboarding completion to resume the original protected journey.
+
+- Official guides now support explicit final rejection, category/topic/patch metadata in authoring and immutable revision snapshots, plus optional public freshness metadata and outdated warnings.
+- Coaching now supports provider rescheduling of an already scheduled session, with future-date validation preserved.
+- Member search excludes private profiles; saved library requires a verified member; Community, discovery, guide, Team, Coaching, and Store protected actions link into login/verification with safe return destinations.
+- Question authors and explicitly authorized moderators can accept answers and resolve questions; ordinary members remain denied.
