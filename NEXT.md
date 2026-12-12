@@ -1,6 +1,6 @@
 # Next task
 
-Current branch: `main`. UX and workflow refinements have been committed directly to `main`; the prototype is still not verified.
+Current branch: `main`. The deliverable is a complete, coherent, locally runnable prototype source that the product owner will tune and verify on their machine. Do not spend implementation time running local validation or browser verification; focus on completing workflows and polished UX.
 
 ## Release gate
 
