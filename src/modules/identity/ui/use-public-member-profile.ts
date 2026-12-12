@@ -1,0 +1,121 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+import type {
+  CommunityFeedItem,
+  MemberSummary,
+} from "@/platform/data/contracts";
+import { useM4FData } from "@/platform/data/provider-context";
+import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import {
+  canViewProfile,
+  defaultProfilePrivacy,
+  publicProfileFields,
+} from "../domain/profile-privacy";
+
+export function usePublicMemberProfile(memberId: string) {
+  const { community, identity } = useM4FData();
+  const { principal, memberProfiles } = useDemoWorkflows();
+  const [posts, setPosts] = useState<CommunityFeedItem[]>([]);
+  const [member, setMember] = useState<MemberSummary | null>(null);
+  const [profileDetails, setProfileDetails] = useState<{
+    bio?: string;
+    playerId?: string;
+    rank?: string;
+  }>({});
+  const [following, setFollowing] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    setLoadError(false);
+    setMember(null);
+    setProfileDetails({});
+    setFollowing([]);
+    setLoading(true);
+
+    Promise.all([community.feed(), identity.directory()])
+      .then(([feed, directory]) => {
+        if (!active) return;
+
+        const hidden = new Set(memberProfiles.hiddenPostIds());
+        const allPosts = [...memberProfiles.ownPosts(), ...feed].filter(
+          (post) => !hidden.has(post.id),
+        );
+        setPosts(allPosts.filter((post) => post.author.id === memberId));
+
+        const author = allPosts.find((post) => post.author.id === memberId)?.author;
+        const directoryMember = directory.find((item) => item.id === memberId);
+        const publicData = memberProfiles.publicProfile(memberId);
+        const privacy = memberProfiles.privacy(
+          memberId,
+          publicData?.privacy ?? defaultProfilePrivacy,
+        );
+
+        if (canViewProfile(privacy, principal.memberId, memberId)) {
+          if (author || publicData?.displayName || directoryMember) {
+            setMember({
+              id: memberId,
+              displayName:
+                publicData?.displayName ||
+                author?.displayName ||
+                directoryMember?.displayName ||
+                "لاعب M4F",
+              handle: author?.handle || directoryMember?.handle || "@player",
+              avatarInitials:
+                author?.avatarInitials ||
+                directoryMember?.avatarInitials ||
+                (publicData?.displayName || "م").slice(0, 1),
+              membershipLabel:
+                author?.membershipLabel ||
+                directoryMember?.membershipLabel ||
+                "عضو في المجتمع",
+            });
+            setProfileDetails(publicProfileFields(publicData || {}, privacy));
+          }
+        }
+
+        setFollowing(memberProfiles.following(principal.memberId));
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) {
+          setLoadError(true);
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [community, identity, memberId, memberProfiles, principal.memberId, retry]);
+
+  const toggleFollow = useCallback(() => {
+    if (!principal.authenticated || principal.verified === false) return;
+
+    setFollowing((current) => {
+      const next = current.includes(memberId)
+        ? current.filter((id) => id !== memberId)
+        : [...current, memberId];
+      memberProfiles.saveFollowing(principal.memberId, next);
+      return next;
+    });
+  }, [memberId, memberProfiles, principal.authenticated, principal.memberId, principal.verified]);
+
+  return {
+    member,
+    posts,
+    profileDetails,
+    following,
+    loading,
+    loadError,
+    retry: () => setRetry((value) => value + 1),
+    canFollow: principal.authenticated && principal.verified !== false,
+    isOwnProfile: memberId === principal.memberId,
+    toggleFollow,
+  };
+}
