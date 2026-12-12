@@ -14,7 +14,6 @@ import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-top
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { M4FNotification } from "@/modules/notifications/domain/notification";
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "coach" | "store-manager" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
