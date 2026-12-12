@@ -1,7 +1,8 @@
 import type { StoreQuote } from "../domain/quote";
 import type { DemoOrder } from "../domain/order";
+import type { StoreRepository } from "../application/store-repository";
 
-export class DemoStoreRepository {
+export class DemoStoreRepository implements StoreRepository {
   private quotes: StoreQuote[];
   private orders: DemoOrder[];
 
