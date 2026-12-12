@@ -7,7 +7,7 @@ export type SocialPost = {
   id: string; authorId: string; title: string; caption: string; category: ContentCategory; intent: PostIntent;
   media: MediaAsset[]; topics: string[]; createdAt: string;
 };
-export type CreateSocialPostResult = { ok: true; post: SocialPost } | { ok: false; error: "content_required" | "title_required" | "topics_required" | "caption_too_long" | "too_many_media" | "invalid_media_url" | "invalid_media_kind" };
+export type CreateSocialPostResult = { ok: true; post: SocialPost } | { ok: false; error: "content_required" | "title_required" | "title_too_long" | "topics_required" | "caption_too_long" | "too_many_media" | "invalid_media_url" | "invalid_media_kind" };
 export function createSocialPost(input: {
   authorId: string; title?: string; caption: string; category: ContentCategory; intent: PostIntent;
   media?: MediaAsset[]; topics?: string[];
@@ -18,6 +18,7 @@ export function createSocialPost(input: {
   const media = input.media ?? [];
   if (!caption && media.length === 0) return { ok: false, error: "content_required" };
   if (input.intent === "question" && !title) return { ok: false, error: "title_required" };
+  if (title.length > 120) return { ok: false, error: "title_too_long" };
   if ((input.intent === "question" || input.intent === "analysis_request") && topics.length === 0) return { ok: false, error: "topics_required" };
   if (caption.length > 5000) return { ok: false, error: "caption_too_long" };
   if (media.length > 10) return { ok: false, error: "too_many_media" };
