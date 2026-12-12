@@ -512,3 +512,12 @@
 .store-order-timeline li.complete:before{background:var(--workspace-accent);}
 .store-order-timeline small{color:var(--workspace-muted);}
 @media(max-width:680px){.store-order-detail .workspace-list-item{align-items:flex-start;flex-direction:column;}.store-order-detail .workspace-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+/* Coaching request detail */
+.coaching-request-detail{animation:workspace-card-in .24s ease both;}
+.coaching-request-detail .workspace-product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;}
+.coaching-request-detail .workspace-product-grid>div{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--workspace-border);border-radius:14px;background:var(--workspace-surface-muted);}
+.coaching-request-detail h3{margin:18px 0 8px;}
+.coaching-request-detail p{line-height:1.85;}
+@media(max-width:680px){.coaching-request-detail .workspace-list-item{align-items:flex-start;flex-direction:column;}.coaching-request-detail .workspace-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
