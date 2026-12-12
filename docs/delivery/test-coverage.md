@@ -46,3 +46,4 @@
 - `src/modules/community/domain/comment.test.ts` covers verified creation, author-only editing, non-empty body validation, and author-only deletion. UI uses structured comments and migrates legacy strings as non-editable records.
 
 ## Team applications
+- Application domain tests cover reviewer-only notes and applicant-safe projections; multi-applicant queue UI remains unverified.
