@@ -15,7 +15,6 @@ describe("demo moderation repository [US-H02, US-H03]", () => {
     listed.pop();
     expect(repository.list()).toHaveLength(2);
   });
-
   it("prevents duplicate open reports for the same reporter and post", () => {
     const repository = new DemoModerationRepository([seed]);
     expect(() => repository.add(createReport({ id: "r2", reporterId: "member", targetId: "post", reason: "again" }))).toThrow("duplicate_open_report");
@@ -24,7 +23,6 @@ describe("demo moderation repository [US-H02, US-H03]", () => {
     const repository = new DemoModerationRepository([seed]);
     expect(() => repository.add(seed)).toThrow("duplicate_report_id");
   });
-
   it("records a capability-checked decision and keeps its audit record", () => {
     const repository = new DemoModerationRepository([seed]);
     expect(() => repository.decide("r1", { ...moderator, capabilities: [] }, "remove", "reason", "now")).toThrow("permission_denied");
@@ -32,9 +30,14 @@ describe("demo moderation repository [US-H02, US-H03]", () => {
     expect(result.report.status).toBe("actioned");
     expect(repository.listDecisions()).toMatchObject([{ reportId: "r1", reviewerId: "mod", action: "warn", reason: "Reviewed evidence" }]);
   });
-
   it("rejects decisions for missing reports", () => {
     const repository = new DemoModerationRepository();
     expect(() => repository.decide("missing", moderator, "dismiss", "reason", "now")).toThrow("report_not_found");
+  });
+  it("restores reports and decision history from persisted demo state", () => {
+    const repository = new DemoModerationRepository();
+    repository.restore([seed], [{ reportId: "r1", reviewerId: "mod", action: "warn", reason: "Reviewed", createdAt: "now" }]);
+    expect(repository.list()).toEqual([seed]);
+    expect(repository.listDecisions()).toMatchObject([{ reportId: "r1", reviewerId: "mod", action: "warn" }]);
   });
 });
