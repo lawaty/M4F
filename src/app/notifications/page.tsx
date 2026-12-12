@@ -1,2 +1,2 @@
-import {NotificationsPage} from "@/modules/notifications/ui/notifications-page";
-export default function Page(){return <NotificationsPage/>}
+import {redirect} from "next/navigation";
+export default function NotificationsRoute(){redirect("/")};
