@@ -19,6 +19,8 @@ interface UseGuideAuthoringActionsInput {
   body: string;
   category: string;
   topics: string;
+  hero: string;
+  role: string;
   patchVersion: string;
   reason: string;
   setReason: Dispatch<SetStateAction<string>>;
@@ -28,6 +30,8 @@ interface UseGuideAuthoringActionsInput {
   setBody: Dispatch<SetStateAction<string>>;
   setCategory: Dispatch<SetStateAction<string>>;
   setTopics: Dispatch<SetStateAction<string>>;
+  setHero: Dispatch<SetStateAction<string>>;
+  setRole: Dispatch<SetStateAction<string>>;
   setPatchVersion: Dispatch<SetStateAction<string>>;
   hasConflict: boolean;
   isDraftDirty: boolean;
@@ -42,6 +46,8 @@ export function useGuideAuthoringActions({
   body,
   category,
   topics,
+  hero,
+  role,
   patchVersion,
   reason,
   setReason,
@@ -51,6 +57,8 @@ export function useGuideAuthoringActions({
   setBody,
   setCategory,
   setTopics,
+  setHero,
+  setRole,
   setPatchVersion,
   hasConflict,
   isDraftDirty,
@@ -68,6 +76,8 @@ export function useGuideAuthoringActions({
       body: "",
       category: "General",
       topics: [],
+      hero: "",
+      role: "",
       patchVersion: "",
       status: "draft",
       revision: 0,
@@ -79,6 +89,8 @@ export function useGuideAuthoringActions({
     setBody("");
     setCategory("General");
     setTopics("");
+    setHero("");
+    setRole("");
     setPatchVersion("");
     onMessage("تم إنشاء مسودة جديدة.");
   }
@@ -86,12 +98,14 @@ export function useGuideAuthoringActions({
   function saveDraft(): void {
     if (hasConflict || !selectedDraft) return;
     try {
-      const updated = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
+      const updated = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), hero, role, patchVersion });
       replaceDraft(updated);
       setTitle(updated.title);
       setBody(updated.body);
       setCategory(updated.category || "General");
       setTopics((updated.topics || []).join(", "));
+      setHero(updated.hero || "");
+      setRole(updated.role || "");
       setPatchVersion(updated.patchVersion || "");
       onMessage("تم حفظ المسودة.");
     } catch (error) {
