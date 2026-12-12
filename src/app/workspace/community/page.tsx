@@ -1,2 +1,2 @@
 import {redirect} from "next/navigation";
-export default function LegacyWorkspaceRoute(){redirect("/community")}
+export default function LegacyWorkspaceRoute(){redirect("/")}
