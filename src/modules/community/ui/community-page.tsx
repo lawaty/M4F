@@ -34,6 +34,18 @@ export function CommunityPage(){
  const [filter,setFilter]=useState<"all"|CommunityContentType>("all");
  const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
  const [error,setError]=useState("");
+
+ const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
+  community,
+  socialPosts,
+  topics,
+  principal,
+  interactions: communityInteractions,
+  memberFollows,
+  visibility: contentVisibility,
+  toFeedItem,
+  onError: setError,
+ });
  const {
   composerOpen,setComposerOpen,publishing,body,setBody,contentType,setContentType,
   intent,setIntent,mediaUrl,setMediaUrl,mediaAlt,setMediaAlt,uploadingMedia,
@@ -47,17 +59,6 @@ export function CommunityPage(){
   setFilter,
   setFeedMode,
   onError:setError,
- });
- const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
-  community,
-  socialPosts,
-  topics,
-  principal,
-  interactions: communityInteractions,
-  memberFollows,
-  visibility: contentVisibility,
-  toFeedItem,
-  onError: setError,
  });
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:readDemoDisplayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId]);
  const {
