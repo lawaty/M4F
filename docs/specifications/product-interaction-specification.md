@@ -661,6 +661,13 @@ The unified application is mounted at `/`. Community is the root screen. There i
 | Product area | Canonical application route | Module UI |
 |---|---|---|
 | Community feed | `/` | `modules/community/ui` |
+| Post detail | `/posts/:postId` | `modules/community/ui` |
+| Explore and search | `/explore` | `modules/discovery/ui` |
+| Topic detail | `/topics/:slug` | `modules/discovery/ui` |
+| Saved library | `/saved` | `modules/discovery/ui` |
+| Public member profile | `/members/:memberId` | `modules/identity/ui` |
+| Registration / verification / sign-in / recovery | `/register`, `/verify`, `/login`, `/forgot-password` | `modules/identity/ui` |
+| First-run onboarding | `/onboarding` | `app/onboarding` |
 | Official Guides | `/guides` | `modules/knowledge/ui` |
 | Benefits | `/benefits` | `modules/benefits/ui` |
 | Coaching | `/coaching` | `modules/coaching/ui` |
