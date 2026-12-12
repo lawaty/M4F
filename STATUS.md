@@ -213,3 +213,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Verified the mounted browser onboarding adapter now survives repository remount/reload and surfaces malformed or inaccessible storage; structurally incomplete fields still recover safely. Store and Coaching restore paths also check actual browser storage availability before accepting an empty result.
 
 - Community composer now separates title from body, requires a title for Questions, requires at least one topic for Questions and Analysis Requests, and supports the five distinct intent cards. Added separate intent filter chips alongside Funny/Memes, Gameplay, Highlights, Guides/Tips, and General content filters. Discussion remains comment-based and does not enter question/analysis status workflows.
+
+- Discovery search now exposes All, Posts, Topics, Guides, and Members tabs with contextual filters: post intent/topic, topic category, and guide hero/role/patch. Member search excludes private profiles.
+- Official guide authoring and revision snapshots now include optional hero and role metadata; library/reader surfaces those values when configured.
