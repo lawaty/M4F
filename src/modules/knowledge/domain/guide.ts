@@ -2,6 +2,13 @@ import { requireCapability, type Principal } from "../../team/domain/capabilitie
 export type GuideStatus = "draft" | "in_review" | "changes_requested" | "approved" | "published" | "retired";
 export type GuideRevision = { revision: number; title: string; body: string; submittedBy: string; submittedAt: string | null };
 export type Guide = { id: string; authorId: string; status: GuideStatus; revision: number; title: string; body: string; revisions?: GuideRevision[]; reviewedBy?: string; reviewReason?: string };
+export function saveGuideDraft(guide: Guide, author: Principal, title: string, body: string): Guide {
+  requireCapability(author, "guide:author");
+  if (author.memberId !== guide.authorId) throw new Error("guide_owner_required");
+  if (guide.status !== "draft" && guide.status !== "changes_requested") throw new Error("guide_not_editable");
+  return { ...guide, title: title.trim(), body };
+}
+
 export function submitGuide(guide: Guide, submittedAt: string | null = null): Guide {
   if (!guide.title.trim() || !guide.body.trim()) throw new Error("guide_content_required");
   if (guide.status !== "draft" && guide.status !== "changes_requested") throw new Error("guide_not_editable");
