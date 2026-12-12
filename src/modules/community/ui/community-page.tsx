@@ -38,7 +38,7 @@ function relativePublishedAt(value:string):number{
 
 export function CommunityPage(){
  const {community}=useM4FData();
- const {socialPosts,topics,principal}=useDemoWorkflows();
+ const {socialPosts,topics,principal,notifications}=useDemoWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [availableTopics,setAvailableTopics]=useState<Topic[]>([]);
  const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
@@ -90,7 +90,7 @@ export function CommunityPage(){
  }
  function savePostEdit(postId:string){const value=editDraft.trim();if(!value){setError("لا يمكن حفظ منشور فارغ.");return;}setItems(current=>current.map(item=>item.id===postId&&item.author.id===principal.memberId?{...item,title:value.slice(0,90),excerpt:value}:item));setEditingPostId(null);setEditDraft("");setError("تم تحديث المنشور في بيانات العرض المحلية.");}
  function deletePost(postId:string){if(!window.confirm("هل تريد حذف هذا المنشور من بيانات العرض المحلية؟"))return;setItems(current=>current.filter(item=>!(item.id===postId&&item.author.id===principal.memberId)));setLiked(current=>current.filter(id=>id!==postId));setSaved(current=>current.filter(id=>id!==postId));setComments(current=>{const next={...current};delete next[postId];return next;});setError("تم حذف المنشور من بيانات العرض المحلية.");}
- function addComment(postId:string){try{const comment=createCommunityComment({id:crypto.randomUUID(),body:commentDraft,createdAt:new Date().toISOString()},principal);setComments(current=>({...current,[postId]:[...(current[postId]||[]),comment]}));setCommentDraft("");setCommentingOn(null);}catch(error){setError(error instanceof Error?error.message:"تعذر إضافة التعليق.");}}
+ function addComment(postId:string){try{const comment=createCommunityComment({id:crypto.randomUUID(),body:commentDraft,createdAt:new Date().toISOString()},principal);setComments(current=>({...current,[postId]:[...(current[postId]||[]),comment]}));setCommentDraft("");setCommentingOn(null);const target=items.find(item=>item.id===postId);if(target&&target.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:target.author.id,kind:"reply",title:"تعليق جديد على منشورك",body:comment.body.slice(0,180),createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}catch(error){setError(error instanceof Error?error.message:"تعذر إضافة التعليق.");}}
  async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/posts/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div>{principal.authenticated&&principal.verified!==false?<button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button>:<Link className="workspace-button" href="/login?next=/">سجّل الدخول للمشاركة</Link>}</header>
