@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
+import { useM4FData } from "@/platform/data/provider-context";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import type { SocialPostRepository } from "../application/social-post-repository";
 import { createSocialPost } from "../domain/social-post";
 import { validateDemoImageUpload } from "../domain/media-upload";
-import { readDemoDisplayName } from "@/platform/demo/member-profile";
 import { typeLabels, type FeedMode } from "./community-options";
 
 interface UseCommunityComposerInput {
@@ -29,6 +29,7 @@ export function useCommunityComposer({
   setFeedMode,
   onError,
 }: UseCommunityComposerInput) {
+  const { storage } = useM4FData();
   const [composerOpen, setComposerOpen] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [body, setBody] = useState("");
@@ -102,10 +103,7 @@ export function useCommunityComposer({
       excerpt: result.post.caption,
       author: {
         id: principal.memberId,
-        displayName: readDemoDisplayName(
-          principal.memberId,
-          principal.memberId === "demo-member" ? "Lawaty" : principal.memberId,
-        ),
+        displayName: principal.memberId === "demo-member" ? "Lawaty" : principal.memberId,
         handle: "@" + principal.memberId,
         avatarInitials: principal.memberId.slice(0, 1).toUpperCase(),
         membershipLabel: principal.teamMember ? "M4F Expert Team Member" : "عضو جديد",
