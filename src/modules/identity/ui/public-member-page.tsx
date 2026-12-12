@@ -4,6 +4,7 @@ import Link from "next/link";
 import {useM4FData} from "@/platform/data/provider-context";
 import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
 import type {CommunityFeedItem,MemberSummary} from "@/platform/data/contracts";
+import { canViewProfile, defaultProfilePrivacy, normalizeProfilePrivacy } from "../domain/profile-privacy";
 const followingKey="m4f:community:following:v1";
 export function PublicMemberPage({memberId}:{memberId:string}){
  const {community}=useM4FData();
@@ -12,7 +13,7 @@ export function PublicMemberPage({memberId}:{memberId:string}){
  const [member,setMember]=useState<MemberSummary|null>(null);
  const [following,setFollowing]=useState<string[]>([]);
  const [loading,setLoading]=useState(true);
- useEffect(()=>{let live=true;Promise.all([community.feed(),Promise.resolve().then(()=>JSON.parse(localStorage.getItem("m4f:community:posts:v2")||"[]") as CommunityFeedItem[])]).then(([feed,own])=>{if(!live)return;const all=[...own,...feed];setPosts(all.filter(item=>item.author.id===memberId));const author=all.find(item=>item.author.id===memberId)?.author;if(author)setMember({id:author.id,displayName:author.displayName,handle:author.handle,avatarInitials:author.avatarInitials,membershipLabel:author.membershipLabel});setLoading(false);}).catch(()=>setLoading(false));try{setFollowing(JSON.parse(localStorage.getItem(followingKey)||"[]"))}catch{setFollowing([])}return()=>{live=false}},[community,memberId]);
+ useEffect(()=>{let live=true;Promise.all([community.feed(),Promise.resolve().then(()=>JSON.parse(localStorage.getItem("m4f:community:posts:v2")||"[]") as CommunityFeedItem[])]).then(([feed,own])=>{if(!live)return;const all=[...own,...feed];setPosts(all.filter(item=>item.author.id===memberId));const author=all.find(item=>item.author.id===memberId)?.author;let privacy=defaultProfilePrivacy;try{const rawPrivacy=localStorage.getItem(`m4f:profile-privacy:${memberId}:v1`);privacy=normalizeProfilePrivacy(rawPrivacy?JSON.parse(rawPrivacy):null);}catch{}if(author&&canViewProfile(privacy,principal.memberId,memberId))setMember({id:author.id,displayName:author.displayName,handle:author.handle,avatarInitials:author.avatarInitials,membershipLabel:author.membershipLabel});setLoading(false);}).catch(()=>setLoading(false));try{setFollowing(JSON.parse(localStorage.getItem(followingKey)||"[]"))}catch{setFollowing([])}return()=>{live=false}},[community,memberId,principal.memberId]);
  function toggleFollow(){if(!principal.authenticated||principal.verified===false)return;setFollowing(current=>{const next=current.includes(memberId)?current.filter(x=>x!==memberId):[...current,memberId];localStorage.setItem(followingKey,JSON.stringify(next));return next;});}
  if(loading)return <div className="workspace-empty">جاري تحميل الملف العام...</div>;
  if(!member)return <section className="workspace-empty"><h1>الملف غير متاح</h1><Link href="/explore">العودة للاستكشاف</Link></section>;
