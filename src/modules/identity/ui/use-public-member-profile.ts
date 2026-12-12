@@ -28,6 +28,7 @@ export function usePublicMemberProfile(memberId: string) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -97,13 +98,17 @@ export function usePublicMemberProfile(memberId: string) {
   const toggleFollow = useCallback(() => {
     if (!principal.authenticated || principal.verified === false) return;
 
-    setFollowing((current) => {
-      const next = current.includes(memberId)
-        ? current.filter((id) => id !== memberId)
-        : [...current, memberId];
+    const current = memberFollows.following(principal.memberId);
+    const next = current.includes(memberId)
+      ? current.filter((id) => id !== memberId)
+      : [...current, memberId];
+    try {
       memberFollows.saveFollowing(principal.memberId, next);
-      return next;
-    });
+      setFollowing(next);
+      setActionError("");
+    } catch {
+      setActionError("تعذر حفظ متابعة اللاعب على هذا المتصفح. حاول مرة أخرى.");
+    }
   }, [memberId, memberFollows, principal.authenticated, principal.memberId, principal.verified]);
 
   return {
@@ -114,6 +119,7 @@ export function usePublicMemberProfile(memberId: string) {
     loading,
     loadError,
     retry: () => setRetry((value) => value + 1),
+    actionError,
     principal,
     canFollow: principal.authenticated && principal.verified !== false,
     isOwnProfile: memberId === principal.memberId,
