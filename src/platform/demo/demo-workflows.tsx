@@ -16,6 +16,7 @@ import type { MemberProfileRepository } from "@/modules/identity/application/mem
 export { type DemoScenario } from "./demo-scenarios";
 import { createDemoRepositories } from "./demo-repositories";
 import { demoScenarios, type DemoScenario } from "./demo-scenarios";
+import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -54,78 +55,26 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const storeRepository = repositories.storeRepository;
   const memberProfiles = repositories.memberProfiles;
 
-  useEffect(() => {
-    const saved = repositories.teamWorkflows.load();
-
-    if (saved?.application?.id === "demo-application") {
-      setApplication(saved.application);
-    }
-    if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
-      setApplications(saved.applications);
-    } else if (saved?.application?.id === "demo-application") {
-      setApplications((current) =>
-        current.map((item) =>
-          item.id === "demo-application" ? saved.application! : item,
-        ),
-      );
-    }
-    if (saved?.guide?.id === "demo-guide") {
-      setGuide(
-        saved.guide.authorId === "demo-author"
-          ? { ...saved.guide, authorId: "demo-expert" }
-          : saved.guide,
-      );
-    }
-    if (saved?.membership?.memberId === "demo-expert") {
-      setMembership(saved.membership);
-    }
-    if (Array.isArray(saved?.membershipAudits)) {
-      setMembershipAudits(saved.membershipAudits);
-    }
-    if (Array.isArray(saved?.teamOnboardedMemberIds)) {
-      setTeamOnboardedMemberIds(
-        saved.teamOnboardedMemberIds.filter(
-          (id): id is string => typeof id === "string",
-        ),
-      );
-    }
-    if (
-      Array.isArray(saved?.reports) &&
-      Array.isArray(saved.moderationDecisions)
-    ) {
-      moderationRepository.restore(saved.reports, saved.moderationDecisions);
-      setReports(moderationRepository.list());
-      setModerationDecisions(moderationRepository.listDecisions());
-    }
-
-    setHydrated(true);
-  }, [moderationRepository, repositories.teamWorkflows]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-
-    repositories.teamWorkflows.save({
-      application,
-      applications,
-      guide,
-      reports,
-      moderationDecisions,
-      membership,
-      membershipAudits,
-      teamOnboardedMemberIds,
-    });
-  }, [
+  useTeamWorkflowPersistence(repositories, {
     hydrated,
+    setHydrated,
     application,
+    setApplication,
     applications,
+    setApplications,
     guide,
+    setGuide,
     reports,
+    setReports,
     moderationDecisions,
+    setModerationDecisions,
     membership,
+    setMembership,
     membershipAudits,
+    setMembershipAudits,
     teamOnboardedMemberIds,
-    repositories.teamWorkflows,
-  ]);
+    setTeamOnboardedMemberIds,
+  });
   const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
   const activeApplication = applications.find(item => item.applicantId === principal.memberId) || application;
   const visibleApplications = can(principal,"application:review") ? applications : applications.filter(item=>item.applicantId===principal.memberId).map(applicantApplicationView);
