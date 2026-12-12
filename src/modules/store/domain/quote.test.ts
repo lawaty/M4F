@@ -11,6 +11,9 @@ describe("store quote lifecycle [US-I04]", () => {
     expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, { ...member, verified: false })).toThrow("verified_member_required");
     expect(() => createStoreQuoteRequest({ id: "q", memberId: "other", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("verified_member_required");
   });
+  it("requires both MLBB recipient identifiers before requesting a quote", () => {
+    expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("invalid_quote_request");
+  });
   it("requires a store manager to issue a non-invented quote", () => {
     expect(() => issueStoreQuote(request, member, 10, "USD", "now")).toThrow("permission_denied");
     expect(() => issueStoreQuote(request, manager, -1, "USD", "now")).toThrow("invalid_store_quote");
