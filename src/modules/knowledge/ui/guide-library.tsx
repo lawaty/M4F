@@ -32,6 +32,8 @@ export function GuideLibrary({
           <div className="guide-meta-row">
             <span>◷ {item.readingMinutes} دقائق قراءة</span>
             <span>✦ دليل رسمي منشور</span>
+            {item.patchVersion && <span>نسخة اللعبة: {item.patchVersion}</span>}
+            {item.reviewedAt && <span>آخر مراجعة: {item.reviewedAt}</span>}
           </div>
           <div className="workspace-review-actions">
             <button
