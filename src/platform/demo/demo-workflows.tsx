@@ -14,6 +14,7 @@ import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-top
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
+import type { M4FNotification } from "@/modules/notifications/domain/notification";
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
@@ -85,17 +86,17 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   }, [hydrated, application, guide, reports, moderationDecisions]);
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, reports, moderationDecisions, onboarding, socialPosts, topics, notifications,
-    moderate(reportId, action, reason) { moderationRepository.decide(reportId, scenarios[scenario], action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); },
+    moderate(reportId, action, reason) { const report=moderationRepository.list().find(item=>item.id===reportId); const result=moderationRepository.decide(reportId, scenarios[scenario], action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); if(report) void notifications.add({id:crypto.randomUUID(),memberId:report.reporterId,kind:"system",title:"تمت مراجعة بلاغك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); },
     submitReport(targetId, authorId, reason) {
       const reporter = scenarios[scenario];
       moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
       setReports(moderationRepository.list());
     },
     submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(submitGuide({ ...guide, title, body, authorId: scenarios[scenario].memberId })); },
-    reviewGuideDraft(decision, reason) { setGuide(reviewGuide(guide, scenarios[scenario], decision, reason)); },
-    publishApprovedGuide() { setGuide(publishGuide(guide, scenarios[scenario])); },
+    reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, scenarios[scenario], decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
+    publishApprovedGuide() { const published=publishGuide(guide, scenarios[scenario]); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
     submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); if (application.applicantId !== scenarios[scenario].memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
-    decide(decision, reason) { setApplication(decideApplication(application, scenarios[scenario], decision, reason)); },
+    decide(decision, reason) { const updated=decideApplication(application, scenarios[scenario], decision, reason); setApplication(updated); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
   }), [scenario, application, guide, reports, moderationDecisions, moderationRepository, onboarding, socialPosts, topics, notifications]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
