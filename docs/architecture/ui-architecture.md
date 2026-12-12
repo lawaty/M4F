@@ -130,3 +130,8 @@ The UI hook is a React presentation adapter, not the application layer. Domain c
 - The early theme script in the root layout is an intentional exception: it reads the theme before React hydration to avoid a first-paint flash. It is a bootstrap concern, not feature UI persistence.
 
 This improves ownership boundaries but does not complete the overall separation: the demo workflow context still combines scenario selection, team actions, guide actions, moderation actions, and repositories. Its next refactor should create feature-scoped contexts/use cases rather than adding more properties to the aggregate context.
+
+
+### Workflow action ownership
+
+Team application/membership, guide governance, and moderation actions are now defined as feature application services (`team-workflow-actions`, `guide-workflow-actions`, and `moderation-workflow-actions`). The demo provider composes them with injected repositories and state-update ports. The provider is still an aggregate compatibility context; feature-specific contexts and consumer migration remain future work.
