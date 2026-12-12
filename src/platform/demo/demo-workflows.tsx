@@ -6,7 +6,7 @@ import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/memb
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import type { Guide } from "@/modules/knowledge/domain/guide";
-import { submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
+import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
 import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
@@ -21,6 +21,7 @@ import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
 import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
 import { useTeamWorkflowActions } from "@/modules/team/ui/use-team-workflow-actions";
 import { useGuideWorkflowActions } from "@/modules/knowledge/ui/use-guide-workflow-actions";
+import { useModerationWorkflowActions } from "@/modules/community/ui/use-moderation-workflow-actions";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -111,17 +112,20 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     setGuide,
     notifications,
   );
+  const moderationActions = useModerationWorkflowActions({
+    principal,
+    repository: moderationRepository,
+    memberProfiles,
+    notifications,
+    setReports,
+    setDecisions: setModerationDecisions,
+  });
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles,
     ...teamActions,
-    moderate(reportId, action, reason) { const report=moderationRepository.list().find(item=>item.id===reportId); const result=moderationRepository.decide(reportId, principal, action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); if(action==="remove"&&report){memberProfiles.hideContent(report.targetId);} if(report) void notifications.add({id:crypto.randomUUID(),memberId:report.reporterId,kind:"system",title:"تمت مراجعة بلاغك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); if(report?.authorId&&action!=="dismiss")void notifications.add({id:crypto.randomUUID(),memberId:report.authorId,kind:"system",title:action==="remove"?"تمت إزالة محتوى بعد مراجعته":"تمت مراجعة محتواك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); },
-    submitReport(targetId, authorId, reason) {
-      const reporter = principal;
-      moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
-      setReports(moderationRepository.list());
-    },
+    ...moderationActions,
     ...guideActions,
-  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles, teamActions, guideActions]);
+  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles, teamActions, guideActions, moderationActions]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
