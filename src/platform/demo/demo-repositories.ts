@@ -20,23 +20,24 @@ import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infra
 import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 
 export function createDemoRepositories() {
+  const storage = new LocalBrowserStorage();
   return {
     onboarding: new DemoOnboardingRepository(),
     session: new BrowserDemoSessionRepository(),
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
-    discoveryPreferences: new BrowserDiscoveryPreferencesRepository(new LocalBrowserStorage()),
-    notifications: new DemoNotificationRepository(new LocalBrowserStorage()),
+    discoveryPreferences: new BrowserDiscoveryPreferencesRepository(storage),
+    notifications: new DemoNotificationRepository(storage),
     guideRequests: new DemoGuideRequestRepository(),
     coachingRequests: new DemoCoachingRequestRepository(),
     storeRepository: new DemoStoreRepository(),
-    memberProfiles: new BrowserMemberProfileRepository(new LocalBrowserStorage()),
-    contentVisibility: new BrowserContentVisibilityRepository(new LocalBrowserStorage()),
-    communityInteractions: new BrowserCommunityInteractionRepository(new LocalBrowserStorage()),
+    memberProfiles: new BrowserMemberProfileRepository(storage),
+    contentVisibility: new BrowserContentVisibilityRepository(storage),
+    communityInteractions: new BrowserCommunityInteractionRepository(storage),
     teamWorkflows: new BrowserTeamWorkflowRepository(),
-    teamGovernance: new BrowserTeamGovernanceRepository(new LocalBrowserStorage()),
+    teamGovernance: new BrowserTeamGovernanceRepository(storage),
     guideWorkflows: new BrowserGuideWorkflowRepository(),
-    guideWorkspace: new BrowserGuideWorkspaceRepository(new LocalBrowserStorage()),
+    guideWorkspace: new BrowserGuideWorkspaceRepository(storage),
     moderationWorkflows: new BrowserModerationWorkflowRepository(),
     moderation: new DemoModerationRepository([
       createReport({
