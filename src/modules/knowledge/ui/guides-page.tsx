@@ -29,6 +29,7 @@ export function GuidesPage(){
  const [requestResponse,setRequestResponse]=useState("");
  const [savedGuideIds,setSavedGuideIds]=useState<string[]>([]);
  useEffect(()=>{let live=true;guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides]);
+ useEffect(()=>{if(guide.title)setTitle(guide.title);if(guide.body)setBody(guide.body);},[guide.title,guide.body]);
  useEffect(()=>{try{setRequests(requestRepository.list());}catch{setRequests([])}setRequestsReady(true);},[requestRepository]);
  useEffect(()=>{setSavedGuideIds([]);try{setSavedGuideIds(JSON.parse(localStorage.getItem(`m4f:guides:saved:${principal.memberId}:v1`)||"[]"));}catch{setSavedGuideIds([])}},[principal.memberId]);
  function toggleSavedGuide(id:string){if(!principal.authenticated||principal.verified===false)return;setSavedGuideIds(current=>{const next=current.includes(id)?current.filter(item=>item!==id):[...current,id];try{localStorage.setItem(`m4f:guides:saved:${principal.memberId}:v1`,JSON.stringify(next));}catch{setMessage("تعذر حفظ مكتبة الأدلة محلياً.");}return next;});}
