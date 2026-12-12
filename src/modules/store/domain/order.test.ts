@@ -29,7 +29,8 @@ describe("store order lifecycle [US-I04, US-I05]", () => {
     expect(() => startDemoPayment(order, { ...member, memberId: "other" })).toThrow("order_owner_required");
     const pending = startDemoPayment(order, member);
     expect(completeDemoPayment(pending, member).payment).toBe("paid");
-    expect(fulfillPaidOrder(completeDemoPayment(pending, member), manager).fulfillment).toBe("fulfilled");
+    const paid = completeDemoPayment(pending, member);
+    expect(fulfillPaidOrder(setOrderFulfillment(paid, manager, "pending"), manager).fulfillment).toBe("fulfilled");
   });
   it("records failed demo payments as terminal", () => {
     const order = createOrder({ id: "o-fail", memberId: "member", productId: "p", quantity: 1, unitPrice: 1, currency: "USD" });
