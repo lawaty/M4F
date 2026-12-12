@@ -20,6 +20,16 @@
 ## Not required initially
 Production auth/email delivery, real MLBB verification, real payment/distributor/fulfilment, real notification delivery, advanced recommendation ranking, automated moderation penalties, microservices/complex infrastructure, or final numeric reputation/benefit/commercial policies.
 
+## Current UI foundation
+The initial UI workspace is organized by product module rather than a single prototype page:
+- Next.js route files under `src/app/workspace/` select feature screens.
+- Shared shell components live in `src/platform/ui/`.
+- UI-facing provider contracts and dependency injection live in `src/platform/data/`.
+- Demo providers currently supply read models for Identity, Community, Knowledge/Guides, Benefits, Coaching, Store, and Team.
+- Feature screens live under `src/modules/*/ui/`.
+
+This establishes presentation and data-provider boundaries only. The current screens are not complete implementations of the included flows. See `docs/architecture/ui-architecture.md`.
+
 ## Engineering constraints
 - Modular application; no premature microservices.
 - Domain rules do not live only in React components.
