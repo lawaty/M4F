@@ -1,1 +1,2 @@
-import {StorePage} from "@/modules/store/ui/store-page"; export default function Page(){return <StorePage/>}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceRoute(){redirect("/store")}
