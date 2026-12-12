@@ -83,6 +83,8 @@ export function useCommunityComposer({
           ? "رابط الصورة أو الفيديو غير صالح."
           : result.error === "title_required"
             ? "اكتب عنواناً واضحاً للسؤال."
+            : result.error === "title_too_long"
+            ? "عنوان المشاركة أطول من 120 حرفاً."
             : result.error === "topics_required"
               ? "اختر موضوعاً واحداً على الأقل لهذا النوع من المشاركة."
               : result.error === "caption_too_long"
