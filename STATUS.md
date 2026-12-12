@@ -77,3 +77,14 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - The UI-to-infrastructure import scan from the prior source review found no direct imports in feature UI files. This is not a full architecture compliance claim.
 - **Still incomplete:** `demo-workflows.tsx` remains a large cross-feature state coordinator; several other screens still mix UI state, orchestration, and presentation; remaining storage access has not been exhaustively audited. Continue by extracting feature-scoped application services/providers and migrating remaining screens gradually.
 - **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. The user will validate locally. Source changes are not verified as compiling or behaving correctly.
+
+
+## Architecture refactor — continued
+
+- Split workflow persistence contracts by owning feature: Team, Knowledge/Guides, and Community/Moderation now have separate application ports and browser adapters. The prior combined `m4f:team-workflows:v1` data is read for migration; each feature writes to its own new key so the old shared snapshot is not overwritten before all feature adapters can read it.
+- Split hydration/persistence into three focused hooks: `use-team-workflow-persistence`, `use-guide-workflow-persistence`, and `use-moderation-workflow-persistence`. The central demo provider no longer contains the cross-feature persistence implementation.
+- Coaching now separates data loading/request persistence (`use-coaching-data`) from request creation and transitions (`use-coaching-actions`). The page delegates these responsibilities to the hooks.
+- Added a platform browser-storage contract and browser adapter, injected through `M4FDataProviders`. Migrated all 17 feature UI TSX files in the current tree away from direct `localStorage` / `sessionStorage` access. A source scan after migration found no such references in those UI files.
+- The inline theme bootstrap in `app/layout.tsx` remains an intentional pre-hydration script so theme/accent can be applied before first paint. Browser event/DOM APIs used for focus management, navigation, and interaction are not storage access.
+- **Still incomplete:** `demo-workflows.tsx` remains a cross-feature state/action coordinator and should be split into narrower contexts/application services. Several feature screens remain overly dense and need presentation-component extraction and formatting. Browser storage is now injected, but some UI workflows still own their data mapping and orchestration.
+- **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. All changes remain unverified until local validation.
