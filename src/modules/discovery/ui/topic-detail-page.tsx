@@ -2,25 +2,25 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useM4FData} from "@/platform/data/provider-context";
-import {useDiscoveryWorkflows} from "@/platform/demo/demo-workflows";
+import {useDiscoveryWorkflows,useCommunityWorkflows} from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import type {CommunityFeedItem} from "@/platform/data/contracts";
 import type {Topic} from "../domain/topic";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 
-const followedKey=(memberId:string)=>`m4f:community:following-topics:${memberId}:v1`;
 export function TopicDetailPage({slug}:{slug:string}){
- const {community, storage } = useM4FData();
- const {topics,principal}=useDiscoveryWorkflows();
+ const {community} = useM4FData();
+ const {topics,principal,discoveryPreferences}=useDiscoveryWorkflows();
+ const {communityInteractions}=useCommunityWorkflows();
  const [topic,setTopic]=useState<Topic|null>(null);
  const [posts,setPosts]=useState<CommunityFeedItem[]>([]);
  const [followed,setFollowed]=useState<string[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState(false);
  const [retry,setRetry]=useState(0);
- useEffect(()=>{let live=true;setLoading(true);setError(false);Promise.all([topics.list(),community.feed()]).then(([allTopics,feed])=>{if(!live)return;let own:CommunityFeedItem[]=[];try{own=JSON.parse(storage.get("m4f:community:posts:v2")||"[]");}catch{}const selected=allTopics.find(item=>item.slug===slug);setTopic(selected||null);if(selected){const terms=[selected.name.toLocaleLowerCase(),selected.slug.toLocaleLowerCase()];setPosts([...own,...feed].filter(post=>(post.topics?.length?post.topics:[post.topic]).some(value=>terms.includes(value.toLocaleLowerCase()))));}setLoading(false);}).catch(()=>{if(live){setError(true);setLoading(false);}});try{setFollowed(JSON.parse(storage.get(followedKey(principal.memberId))||(principal.memberId==="demo-member"?storage.get("m4f:community:following-topics:v1"):null)||"[]"));}catch{setFollowed([])}return()=>{live=false}},[topics,community,slug,principal.memberId,retry]);
- function toggleFollow(){if(!principal.authenticated||principal.verified===false||!topic)return;setFollowed(current=>{const next=current.includes(topic.id)?current.filter(id=>id!==topic.id):[...current,topic.id];try{storage.set(followedKey(principal.memberId),JSON.stringify(next));}catch{}return next;});}
+ useEffect(()=>{let live=true;setLoading(true);setError(false);setFollowed(discoveryPreferences.followedTopicIds(principal.memberId));Promise.all([topics.list(),community.feed()]).then(([allTopics,feed])=>{if(!live)return;const own=communityInteractions.ownPosts();const selected=allTopics.find(item=>item.slug===slug);setTopic(selected||null);if(selected){const terms=[selected.name.toLocaleLowerCase(),selected.slug.toLocaleLowerCase()];setPosts([...own,...feed].filter(post=>(post.topics?.length?post.topics:[post.topic]).some(value=>terms.includes(value.toLocaleLowerCase()))));}setLoading(false);}).catch(()=>{if(live){setError(true);setLoading(false);}});return()=>{live=false}},[topics,community,communityInteractions,discoveryPreferences,slug,principal.memberId,retry]);
+ function toggleFollow(){if(!principal.authenticated||principal.verified===false||!topic)return;setFollowed(current=>{const next=current.includes(topic.id)?current.filter(id=>id!==topic.id):[...current,topic.id];try{discoveryPreferences.saveFollowedTopicIds(principal.memberId,next);}catch{}return next;});}
  if(loading)return <WorkspaceSkeleton label="جاري تحميل الموضوع..."/>;
  if(error)return <WorkspaceError message="تعذر تحميل الموضوع." onRetry={()=>setRetry(value=>value+1)}/>;
  if(!topic)return <section className="workspace-empty"><h1>الموضوع غير متاح</h1><Link href="/explore">العودة للاستكشاف</Link></section>;
