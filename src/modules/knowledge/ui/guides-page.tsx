@@ -66,7 +66,7 @@ export function GuidesPage(){
    }
    if(guide.status!=="published")return;
    merged.set(lineageId,{
-    id:guide.id,
+    id:lineageId,
     title:guide.title,
     summary:guide.body.replace(/[#*_>`]/g,"").slice(0,220),
     body:guide.body,
