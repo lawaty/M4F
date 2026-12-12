@@ -31,7 +31,7 @@ export function ProfilePage(){
  function changeTheme(value:string){setTheme(value);storage.set("m4f:theme",value);window.dispatchEvent(new Event("m4f:preferences-changed"));}
  function changeAccent(value:string){const safe=["lime","ocean","violet","rose"].includes(value)?value:"lime";setAccent(safe);storage.set("m4f:accent",safe);window.dispatchEvent(new Event("m4f:preferences-changed"));}
  function savePrivacy(next:ProfilePrivacy){setPrivacy(next);try{storage.set(`m4f:profile-privacy:${principal.memberId}:v1`,JSON.stringify(next));storage.set(`m4f:public-profile:${principal.memberId}:v1`,JSON.stringify({...draft,privacy:next}));setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");}catch{setMessage("تعذر حفظ إعدادات الخصوصية.");}}
- function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index)).filter((key):key is string=>Boolean(key&&key.startsWith("m4f:")));for(const key of keys)storage.remove(key);window.location.assign("/register");}
+ function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=storage.removeByPrefix("m4f:");window.location.assign("/register");}
 
  if(!ready)return <WorkspaceSkeleton label="جاري تحميل الملف..."/>;
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض ملفك وإعداداتك. <a href="/login?next=/profile">تسجيل الدخول</a></div>;
