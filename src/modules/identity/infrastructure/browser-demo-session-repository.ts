@@ -1,10 +1,12 @@
 import type { DemoSessionRepository } from "../application/demo-session-repository";
+import type { BrowserStorage } from "@/platform/data/storage";
 
 export class BrowserDemoSessionRepository implements DemoSessionRepository {
+  constructor(private readonly storage: BrowserStorage) {}
+
   hasActiveSession(): boolean {
-    if (typeof window === "undefined") return false;
     try {
-      return localStorage.getItem("m4f:session") === "demo";
+      return this.storage.get("m4f:session") === "demo";
     } catch {
       return false;
     }
