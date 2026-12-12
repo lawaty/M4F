@@ -1,34 +1,34 @@
 # Project status
 
-**Status:** Unified application with a media-led Community feed foundation and a first Identity slice: demo registration, contact verification, sign-in, and resumable five-step onboarding. Product interaction specification remains the scope contract. Local verification remains pending.
+**Status:** Unified Next.js application with a demo Identity/onboarding flow and a media-led Community feed. Product stories and journeys are now catalogued; implementation is incomplete and not yet TDD-complete. Local verification remains pending.
 
 ## Repository boundaries
 - Active implementation: lawaty/M4F.
 - Renamed original Store/mobile funnel repository: lawaty/moba-4fun-legacy (legacy/reference only).
-- Current product documentation is the requirements source.
+- The current product docs and story catalogue are the requirements source.
 - Legacy M4F code/architecture are not a foundation.
-- Store capabilities may be selectively referenced; Store UI and journeys are to be rebuilt.
 
 ## Established
-- Fresh Next.js/TypeScript foundation and Arabic/RTL-first responsive home page.
-- Community feed now distinguishes content type from interaction intent and presents image-led social posts with filters for funny, gameplay, highlights, guides, and general content.
-- Identity demo flow now includes registration, six-digit contact-verification simulation, sign-in on the same browser, and a five-step onboarding wizard with browser-local resume.
-- Product overview, domain model, product interaction specification, and delivery scope documents added under docs/.
-- Product flows now specify registration, verification, resumable onboarding, profile, feed, questions/analysis lifecycle, official guides, Benefits, team application/approval/onboarding, Coaching, Store, notifications, and settings.
-- M4F Expert Team Member is the approved team role; no separate Verified Expert role.
-- Official guides are separate governed content, not a community post type.
+- Fresh Next.js/TypeScript foundation with Arabic/RTL-first application shell.
+- Root Community feed has demo image-led content and category filters for Funny/Memes, Gameplay, Highlights, Guides/Tips, and General.
+- Community contract separates content category from interaction intent; media format is separately represented.
+- Browser-local demo registration, contact-verification simulation, sign-in, and five-step resumable onboarding UI exist.
+- Product overview, domain model, interaction specification, user-story/journey catalogue, TDD delivery plan, and test-coverage matrix are documented.
+- Stories cover visitors, unverified/new/established members, content authors, capability-scoped team members, guide authors/reviewers/publishers, application/reputation reviewers, moderators, and administrators.
+- M4F Expert Team Member is an approved organizational status; membership does not automatically grant every privileged capability.
+- Official Guides are governed resources, separate from community posts.
 
 ## Known limitations
-- Build, lint, typecheck, tests, and browser behavior have not been run locally; do not treat existing commits as verified.
-- The earlier `/community` implementation used browser localStorage; `/community` redirects to the canonical root Community route. The obsolete `/workspace` route tree has been removed. The workspace feed currently uses provider fixtures, not that repository.
-- Demo identity is shared within a browser profile.
-- Media is currently URL-based; managed upload/storage is not implemented.
-- The unified application at `/` uses read-oriented demo providers injected through the root `DataProvider`; it is not connected to real APIs/application services. Feature routes share one application shell.
-- Light/dark/system theme and English locale switching are not yet implemented in the UI.
-- Community composer and reactions are currently local UI state; posts do not survive a refresh and actions such as comments/share are not yet implemented. Media uses URLs only; no managed upload or real video playback pipeline exists.
-- Authentication and onboarding are browser-local demo flows only. Email delivery, password recovery, sessions, server-side identity, route protection, and production security are not implemented. Onboarding saves a profile snapshot locally, not to a backend.
-- The feed still needs proper post detail, canonical topics/follows, separate answers, response lifecycle, and authorization.
-- Existing older discussion-specific prototype files remain and need review before removal.
+- No local typecheck, lint, test, build, or browser verification has been run for the current repository state.
+- Existing onboarding is a browser-local page implementation, not yet extracted into tested domain/application use cases.
+- Existing community feed is a demo read model with session-only composer/reaction state. It is not a complete social product.
+- Media is URL-based; managed upload, media processing, moderation, and storage are not implemented.
+- Root feature providers are read-oriented fixtures; mutation ports and production adapters are incomplete.
+- Password recovery, secure sessions, server-side identity, route protection, and production security are not implemented.
+- Topic following, saved content, full search, answer/comment distinction, and question/analysis lifecycle are incomplete.
+- Official guide author/review/publish operations and team application/review/capability management are incomplete.
+- Benefits, coaching, commerce, notifications, preferences, moderation, and audit workflows are not fully implemented.
+- Existing older discussion-specific files need review against the new story/domain contracts.
 
 ## Current next priority
-Treat `docs/specifications/product-interaction-specification.md` as the screen/flow contract and `docs/architecture/ui-architecture.md` as the UI dependency contract. First run local checks and fix integration issues. Then complete the Identity vertical slice (registration, verification simulation, sign-in, onboarding persistence, and profile) and finish the Community vertical slice (persistent composer, media handling, post detail, topics, comments/answers, and lifecycle rules).
+Follow `docs/delivery/tdd-delivery-plan.md`. First complete Identity US-B01–US-B07 as a tested vertical slice with deterministic fake adapters. Then implement Community US-C01–US-C07 and US-D01–US-D05. Use `docs/delivery/test-coverage.md` to track proof, not visual progress.
