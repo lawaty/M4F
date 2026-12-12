@@ -12,6 +12,7 @@ import {
 
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { MemberProfileRepository } from "@/modules/identity/application/member-profile-repository";
+import type { ContentVisibilityRepository } from "@/modules/community/application/content-visibility-repository";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
@@ -107,6 +108,7 @@ interface WorkflowContextValue {
   coachingRequests: CoachingRequestRepository;
   storeRepository: StoreRepository;
   memberProfiles: MemberProfileRepository;
+  contentVisibility: ContentVisibilityRepository;
 }
 
 type TeamWorkflowContextValue = Pick<WorkflowContextValue,
@@ -143,7 +145,7 @@ type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
 
 type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
   | "principal" | "reports" | "moderationDecisions" | "moderate"
-  | "submitReport" | "memberProfiles" | "notifications"
+  | "submitReport" | "contentVisibility" | "notifications"
 >;
 
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
@@ -501,11 +503,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     moderationDecisions: value.moderationDecisions,
     moderate: value.moderate,
     submitReport: value.submitReport,
-    memberProfiles: value.memberProfiles,
+    contentVisibility: value.contentVisibility,
     notifications: value.notifications,
   }), [
     value.principal, value.reports, value.moderationDecisions, value.moderate,
-    value.submitReport, value.memberProfiles, value.notifications,
+    value.submitReport, value.contentVisibility, value.notifications,
   ]);
 
   return (
