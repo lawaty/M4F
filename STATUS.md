@@ -37,7 +37,7 @@
 - Team application demo scenarios include two sample applicants; reviewer notes are not included in applicant-facing application projections. Store recipients can be corrected by the owner until a quote is issued. Coaching scheduling passes the selected appointment into the domain transition and rejects invalid/past times.
 
 ## Latest source-review fixes
-- Fixed a malformed duplicate `async` keyword in the Community publish handler discovered during static source review. This was not followed by a build or typecheck.
+- Community discussion now displays profile names for comments, answers, and analysis contributions; Explore and topic feeds resolve the current display name instead of exposing internal member IDs.\n- Comment/reply/analysis/accepted-answer notifications deep-link to the originating post. A centralized notification destination policy rejects external/protocol-relative targets; focused domain tests were authored but not run.\n- Added `docs/delivery/manual-verification-checklist.md` for the product owner's local browser walkthrough.\n- Fixed a malformed duplicate `async` keyword in the Community publish handler discovered during static source review. This was not followed by a build or typecheck.
 - Saved profile display names now refresh the shared workspace identity and the author's visible local community posts; the composer uses the current display-name initial.
 - The media description entered during composition is now preserved as the media alternative text on the created post.
 
