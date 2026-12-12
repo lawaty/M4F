@@ -19,7 +19,7 @@
 - Profile editing, demo sign-out, privacy controls for public visibility and self-reported game fields, and explicit browser-local account-data closure.
 - Capability-based team authorization; team membership is separate from privileges.
 - Root demo scenario provider includes visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, coach, store manager, and administrator.
-- Team applications support submit, review, request-information, applicant revision, withdrawal, and applicant/reviewer visibility rules. Membership administration and reputation review are browser-persistent demo workflows.
+- Team applications support submit, review, request-information, applicant revision, withdrawal, and applicant/reviewer visibility rules. Membership administration updates the governed expert persona permissions immediately and retains browser-persistent audit history; reputation review and reasoned reversals are also persisted.
 - Official guide requests have member submission, reviewer queue, accept/decline/complete states, and guide revisions are preserved. Canonical topic discovery/following, saved-post library, public member profiles, and search remain demo-scoped.
 - Coaching has member request, cancellation, provider accept/schedule/complete, and notifications. Store has member quote requests, store-manager price quotes, quote acceptance/decline, simulated payment, and manager fulfillment. Benefits intentionally remain unconfigured until policy values are agreed.
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
