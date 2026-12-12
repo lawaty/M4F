@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import {useNotificationWorkflows} from "@/platform/demo/demo-workflows";
 import { useM4FData } from "@/platform/data/provider-context";
 import {markAllNotificationsRead,markNotificationRead,type M4FNotification} from "../domain/notification";
 import {notificationDestination} from "../domain/destination";
@@ -18,7 +18,7 @@ function relativeTime(value:string){
  return `منذ ${Math.floor(hours/24)} يوم`;
 }
 export function NotificationsPopover(){
- const {notifications,principal}=useDemoWorkflows();
+ const {notifications,principal}=useNotificationWorkflows();
  const { storage } = useM4FData();
  const [open,setOpen]=useState(false);
  const [items,setItems]=useState<M4FNotification[]>([]);
