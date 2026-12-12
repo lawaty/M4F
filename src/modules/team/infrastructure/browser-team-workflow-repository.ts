@@ -1,4 +1,5 @@
 import type { BrowserStorage } from "@/platform/data/storage";
+import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 import type { TeamWorkflowRepository, TeamWorkflowSnapshot } from "../application/team-workflow-repository";
 
 const STORAGE_KEY = "m4f:team-workflow:v2";
@@ -11,7 +12,7 @@ function read<T>(storage: BrowserStorage, key: string): T | null {
 }
 
 export class BrowserTeamWorkflowRepository implements TeamWorkflowRepository {
-  constructor(private readonly storage: BrowserStorage) {}
+  constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
 
   load(): TeamWorkflowSnapshot | null {
     const current = read<TeamWorkflowSnapshot>(this.storage, STORAGE_KEY);
