@@ -73,9 +73,10 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
 
   memberInteractions(memberId: string): MemberCommunityInteractions {
     const read = (kind: keyof MemberCommunityInteractions): string[] => {
-      const key = `m4f:community:${kind}:${memberId}:v1`;
+      const storageKind = kind === "liked" ? "likes" : kind;
+      const key = `m4f:community:${storageKind}:${memberId}:v1`;
       const legacy = memberId === "demo-member"
-        ? readJson<unknown>(this.storage, `m4f:community:${kind}:v1`, [])
+        ? readJson<unknown>(this.storage, `m4f:community:${storageKind}:v1`, [])
         : [];
       const value = readJson<unknown>(this.storage, key, legacy);
       return Array.isArray(value)
@@ -92,7 +93,7 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
   saveMemberInteractions(memberId: string, interactions: MemberCommunityInteractions): void {
     for (const kind of ["liked", "saved", "following"] as const) {
       this.storage.set(
-        `m4f:community:${kind}:${memberId}:v1`,
+        `m4f:community:${kind === "liked" ? "likes" : kind}:${memberId}:v1`,
         JSON.stringify(interactions[kind]),
       );
     }
