@@ -1,6 +1,6 @@
 # Project status
 
-**Status:** Unified M4F application on feature branch `feature/m4f-user-journeys`. Broad user-story implementation is in progress. Several domain rules and demo UI workflows have been added, but the product backlog is not complete and no local checks have been run.
+**Status:** Unified M4F application on `feature/m4f-user-journeys`; draft PR #1 is open. Broad user-story implementation is in progress. Several domain rules and demo UI workflows have been added, but the product backlog is not complete and no local checks have been run.
 
 ## Repository boundaries
 - Active implementation: lawaty/M4F.
@@ -9,34 +9,34 @@
 - Legacy M4F code/architecture are not a foundation.
 
 ## Implemented foundations on this branch
-- Arabic/RTL-first unified application and larger typography.
+- Arabic/RTL-first unified application with larger typography and persisted Light/Dark/System theme selection.
 - Media-led Community feed with Funny/Memes, Gameplay, Highlights, Guides/Tips, and General categories.
 - Feed composer separates content category from interaction intent and media kind; demo posts use a social-post domain factory and fake repository.
-- Demo feed includes media cards, category filters, For You/Following/Latest modes, local follows, likes, comments, saves, and share action. Some interaction state is still browser/session-local.
+- Demo feed supports category filters, main/following/latest modes, local likes/comments/saves/follows, share links, post detail, media fallback, and empty/error handling.
+- Social post detail supports comments, question answers/accept/resolve/reopen, and analysis contributions/conclude/reopen, with local browser persistence.
 - Identity domain rules for registration validation, activation, password-reset response, onboarding progress, and safe restoration; domain and adapter tests authored.
-- Onboarding wizard now uses tested domain transitions and mounted demo repository, with browser-local persistence for refresh/resume.
+- Onboarding wizard uses tested domain transitions and mounted demo repository, with browser-local persistence for refresh/resume.
 - Profile editing and demo sign-out; password recovery entry with neutral response. No real reset email/token.
-- Question and analysis-request lifecycle domain rules and tests.
-- Capability-based team authorization; membership is explicitly separate from privileges.
-- Demo scenario provider mounted at root with visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, and administrator.
-- Team application submit/review UI and guide draft/review/publish UI use domain policies.
-- Human moderation and reputation review demo panels require explicit capabilities, evidence, and reason.
-- Benefits entitlement, coaching request, and Store order lifecycle domain rules and tests.
+- Capability-based team authorization; team membership is separate from privileges.
+- Root demo scenario provider includes visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, and administrator.
+- Team application submit/review UI, capability-scoped guide draft/review/publish UI, membership administration, moderation, and evidence-based reputation review use domain policies.
+- Benefits entitlement, coaching request, Store order, and guide/question/analysis/moderation/team domain policies have tests authored.
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
+- Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
 
 ## Important limitations
 - No local typecheck, lint, test, build, or browser verification has been run for this branch. Some integration/type errors may remain.
-- The demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
+- Draft PR #1 is for review only and must not be merged until local checks pass and remaining stories are implemented.
+- Demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
 - Registration, verification, session, password recovery, and profile persistence are browser-local demo behavior. Email delivery, real reset tokens, secure sessions, account recovery, route guards, and production security are not implemented.
-- Media is URL-based; upload/storage, moderation pipeline, image processing, video transcoding, and production CDN are not implemented.
-- Feed interactions such as likes, comments, saves, and follows are not all persisted through repository ports or isolated per authenticated account. The current social feed is not a production social network.
-- Question and analysis lifecycle rules have domain tests but are not yet integrated into a complete post-detail/answer UI.
+- Media is URL-based; upload/storage, media processing, moderation pipeline, and production CDN are not implemented.
+- Feed interactions are demo/local-browser behavior, not isolated by real authenticated server identities. UI and journey tests are still missing.
+- Question and analysis workflows are now exposed on the post detail UI, but their UI/authorization journey tests and durable adapters are missing.
 - Topics, robust search, saved library, guide requests, and notification workflows remain incomplete.
-- Team application and guide workflow UI use mounted in-memory demo state; they are not yet durable, fully audited application services.
-- Reputation decision UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
-- Benefits remain unconfigured; coaching requests are local simulations; Store checkout is not enabled without verified prices and payment/fulfillment adapters.
-- Theme/locale preferences, privacy controls, account closure, accessibility review, and comprehensive empty/loading/error/permission UI tests remain incomplete.
-- Older discussion-specific components still exist and need reconciliation with the social-post model.
+- Team application, guide, moderation, and membership workflows use in-memory demo state; durable repositories and comprehensive audit persistence are not implemented.
+- Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
+- Benefits remain unconfigured; coaching requests are local simulations; Store checkout is disabled without verified prices and payment/fulfillment adapters.
+- English locale parity, full privacy controls, account closure, accessibility review, and comprehensive empty/loading/error/permission UI tests remain incomplete.
 
 ## Current next priority
-Continue completing the story catalogue in vertical slices, not by adding disconnected screens. First reconcile and run the current branch locally; then finish Identity end-to-end tests and durable fake adapters, complete Community post detail/answer/comment persistence, and implement topic/search/saved-content journeys. Update `docs/delivery/test-coverage.md` only with evidence actually verified.
+Pull branch `feature/m4f-user-journeys`, run local checks, and fix integration failures. Then finish missing journeys and add UI/E2E tests according to `NEXT.md` and `docs/delivery/test-coverage.md`. Do not mark stories complete without passing evidence.
