@@ -1,3 +1,5 @@
+import { requireCapability, type Principal } from "@/modules/team/domain/capabilities";
+import type { StoreQuote } from "./quote";
 export type PaymentStatus = "not_started" | "pending" | "paid" | "failed" | "refunded";
 export type FulfillmentStatus = "not_started" | "pending" | "fulfilled" | "failed";
 export type DemoOrder = { id: string; memberId: string; productId: string; quantity: number; unitPrice: number; currency: string; payment: PaymentStatus; fulfillment: FulfillmentStatus };
@@ -15,4 +17,24 @@ export function markPayment(order: DemoOrder, status: PaymentStatus): DemoOrder 
 export function updateFulfillment(order: DemoOrder, status: FulfillmentStatus): DemoOrder {
   if (order.payment !== "paid") throw new Error("order_not_paid");
   return { ...order, fulfillment: status };
+}
+
+export function createOrderFromAcceptedQuote(quote: StoreQuote, orderId: string): DemoOrder {
+  if (quote.status !== "accepted" || quote.unitPrice === null || !quote.currency) throw new Error("accepted_quote_required");
+  return createOrder({ id: orderId, memberId: quote.memberId, productId: quote.productId, quantity: quote.quantity, unitPrice: quote.unitPrice, currency: quote.currency });
+}
+
+export function startDemoPayment(order: DemoOrder, member: Principal): DemoOrder {
+  if (!member.authenticated || member.memberId !== order.memberId) throw new Error("order_owner_required");
+  return markPayment(order, "pending");
+}
+
+export function completeDemoPayment(order: DemoOrder, member: Principal): DemoOrder {
+  if (!member.authenticated || member.memberId !== order.memberId) throw new Error("order_owner_required");
+  return markPayment(order, "paid");
+}
+
+export function fulfillPaidOrder(order: DemoOrder, manager: Principal): DemoOrder {
+  requireCapability(manager, "store:manage");
+  return updateFulfillment(order, "fulfilled");
 }
