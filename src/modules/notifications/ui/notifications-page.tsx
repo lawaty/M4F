@@ -1,6 +1,5 @@
 "use client";
 import {useEffect,useState} from "react";
-import {Link} from "next/link";
 import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
 import {markAllNotificationsRead,markNotificationRead,type M4FNotification} from "../domain/notification";
 const labels={reply:"رد",accepted_answer:"إجابة مقبولة",guide_update:"دليل رسمي",team_application:"طلب الفريق",order_update:"طلب متجر",system:"النظام"};
