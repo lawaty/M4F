@@ -26,6 +26,9 @@ export interface PasswordResetChallenge {
 }
 
 export interface IdentityAuthRepository {
+  loginThrottle(): import("../domain/login-throttle").LoginThrottleState;
+  saveLoginThrottle(state: import("../domain/login-throttle").LoginThrottleState): void;
+  clearLoginThrottle(): void;
   account(): DemoAccountRecord | null;
   saveAccount(account: DemoAccountRecord): void;
   pendingAccount(): PendingAccountRecord | null;
