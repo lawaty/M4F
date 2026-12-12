@@ -26,6 +26,15 @@ describe("official guide governance [US-F02, US-F03, US-F04]", () => {
     expect(revised.revisions?.[0]).toMatchObject({ revision: 1, title: "Jungle", submittedAt: "2026-12-12T10:00:00Z" });
     expect(revised.revisions?.[1]).toMatchObject({ revision: 2, title: "Jungle v2", submittedAt: "2026-12-13T10:00:00Z" });
   });
+  it("creates a new draft revision without removing the currently published version", () => {
+    const submitted = submitGuide(draft, "2026-12-13T10:00:00Z");
+    const approved = reviewGuide(submitted, reviewer, "approve", "Ready.", "2026-12-13T10:01:00Z");
+    const published = publishGuide(approved, publisher);
+    const next = createGuideRevisionDraft(published, author, "guide-revision-2");
+    expect(next).toMatchObject({ id: "guide-revision-2", supersedesId: published.id, status: "draft", revision: 1, title: published.title, body: published.body });
+    expect(published.status).toBe("published");
+    expect(() => createGuideRevisionDraft(draft, author, "invalid")).toThrow("published_guide_required");
+  });
   it("records a final rejection and blocks publication", () => {
     const rejected = reviewGuide(submitGuide(draft), reviewer, "reject", "The evidence does not support publication.", "2026-12-13T10:00:00Z");
     expect(rejected).toMatchObject({ status: "rejected", reviewedBy: "reviewer", reviewedAt: "2026-12-13T10:00:00Z", reviewReason: "The evidence does not support publication." });
