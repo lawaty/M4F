@@ -11,7 +11,7 @@ Implement against the agreed product flows in docs/specifications/prototype-wire
 - No local install, typecheck, lint, test, build, or browser verification has been performed.
 
 ## Immediate sequence
-1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding. Resolve integration issues in the new workspace before adding more screens.
+1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding. Resolve integration issues in the unified root application before adding more screens.
 2. Reconcile Community domain/UI with the documented intents: general, question, discussion, analysis_request, analysis_share. Remove official guide as a community post type if present.
 3. Add canonical topic associations and topic follows.
 4. Separate question answers from comments; implement accepted answer, resolve, and reopen transitions.
