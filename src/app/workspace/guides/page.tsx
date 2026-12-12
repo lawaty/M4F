@@ -1,1 +1,2 @@
-import {GuidesPage} from "@/modules/knowledge/ui/guides-page"; export default function Page(){return <GuidesPage/>}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceRoute(){redirect("/guides")}
