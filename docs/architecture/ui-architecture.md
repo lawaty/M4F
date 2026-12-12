@@ -21,7 +21,6 @@ src/
     store/page.tsx
     team/page.tsx
     profile/page.tsx
-    workspace/                 # legacy URL redirects only
     community/page.tsx         # legacy URL redirect to /
     application.css            # shared application shell styles
   platform/
