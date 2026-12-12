@@ -4,7 +4,7 @@
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
-| US-A01–A03 Public shell and shared states | `src/platform/data/demo-providers.test.ts` covers seeded, empty, partial, delayed, failed, and denied fake read-adapter outcomes | Global readability/motion tokens, route skeleton, reusable data skeleton, error and not-found screens; no systematic UI/accessibility tests | Partial |
+| US-A01–A03 Public shell and shared states | `src/platform/data/demo-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `src/platform/ui/demo-actor-switcher.test.tsx` verifies the shared actor inventory; shared empty/error/loading states still lack broad component/accessibility coverage | Partial |
 | US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
@@ -12,7 +12,7 @@
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; restore failures now retain the screen and offer retry, local save failures are surfaced; no full journey test | Partial |
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts`, `src/modules/community/domain/media-upload.test.ts` (supported raster formats and 2 MB boundary authored; not run) | Media-first feed, category/intent/multi-topic association, local publish with pending/error states, accessible media descriptions, local file-preparation progress/cancellation and fallback, detail route; no component tests | Partial |
-| US-C05–C07 Reactions/comments/saves/follows | `src/modules/community/domain/comment.test.ts` (verified creation, author-only edit/delete authored; not run) | Local persisted interactions; comments are attributed and owners can edit/delete from detail; no component/member-isolation tests | Partial |
+| US-C05–C07 Reactions/comments/saves/follows | `src/modules/community/domain/comment.test.ts` (verified creation, author-only edit/delete authored; not run) | Local persisted interactions; comments are attributed and owners can edit/delete from detail; `src/modules/community/ui/community-post-card.test.tsx` covers visitor, unverified, and verified interaction gates; member-isolation and detail-page tests remain missing | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
@@ -58,3 +58,9 @@
 ## Cross-route demo actor coverage
 - `src/platform/ui/demo-actor-switcher.tsx` exposes all 15 demo personas from the shared header on every route; feature-local persona controls were removed from Team, Guides, Coaching, and Store.
 - `src/platform/demo/demo-scenarios.test.ts` guards the actor inventory and capability separation. Tests are authored, not run.
+
+
+## UI journey tests added in this pass
+- `src/modules/community/ui/community-post-card.test.tsx` server-renders the feed card for visitor, unverified, and verified actors and asserts that protected actions route into sign-in/verification rather than silently doing nothing.
+- `src/platform/ui/demo-actor-switcher.test.tsx` asserts that all demo actors are available through the shared application header.
+- Vitest now includes `.test.tsx` files. These UI tests are authored but not executed.
