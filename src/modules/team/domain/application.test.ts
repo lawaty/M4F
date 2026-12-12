@@ -3,6 +3,8 @@ import { canViewTeamApplication, decideApplication, reviseApplication, submitApp
 import type { Principal } from "./capabilities";
 const draft: TeamApplication = { id: "a1", applicantId: "member", evidence: ["portfolio"], status: "draft" };
 const reviewer: Principal = { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] };
+const applicant: Principal = { memberId: "member", authenticated: true, teamMember: false, capabilities: [] };
+
 describe("team application lifecycle [US-G02, US-G03]", () => {
   it("requires evidence before submission", () => expect(() => submitApplication({ ...draft, evidence: [] })).toThrow("application_evidence_required"));
   it("submits a draft to pending review", () => expect(submitApplication(draft).status).toBe("pending"));
@@ -14,12 +16,24 @@ describe("team application lifecycle [US-G02, US-G03]", () => {
     const result = decideApplication({ ...draft, status: "pending" }, reviewer, "approve", "Evidence reviewed");
     expect(result).toMatchObject({ status: "approved", reviewedBy: "reviewer", decisionReason: "Evidence reviewed" });
   });
-  it("keeps application evidence private to the applicant and authorized reviewers [US-G02, US-G03]", () => {
-    expect(canViewTeamApplication(draft, { memberId: "member", authenticated: true, teamMember: false, capabilities: [] })).toBe(true);
+  it("keeps application evidence private to applicant and authorized reviewers", () => {
+    expect(canViewTeamApplication(draft, applicant)).toBe(true);
     expect(canViewTeamApplication(draft, reviewer)).toBe(true);
     expect(canViewTeamApplication(draft, { memberId: "other", authenticated: true, teamMember: false, capabilities: [] })).toBe(false);
-    expect(canViewTeamApplication(draft, { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: [] })).toBe(false);
+    expect(canViewTeamApplication(draft, { memberId: "team", authenticated: true, teamMember: true, capabilities: [] })).toBe(false);
     expect(canViewTeamApplication(draft, { memberId: "member", authenticated: false, teamMember: false, capabilities: [] })).toBe(false);
   });
-
+  it("lets the applicant revise a request for more information", () => {
+    const requested = decideApplication(submitApplication(draft), reviewer, "request_information", "Add evidence");
+    expect(reviseApplication(requested, applicant, ["new portfolio"]).status).toBe("pending");
+    expect(() => reviseApplication(requested, { ...applicant, memberId: "other" }, ["x"])).toThrow("application_owner_required");
+    expect(() => reviseApplication(requested, applicant, [])).toThrow("application_revision_not_allowed");
+    expect(() => reviseApplication(requested, applicant, ["  "])).toThrow("application_revision_not_allowed");
+  });
+  it("lets the applicant withdraw an open request but not a final decision", () => {
+    const pending = submitApplication(draft);
+    expect(withdrawApplication(pending, applicant).status).toBe("withdrawn");
+    const approved = decideApplication(pending, reviewer, "approve", "Approved");
+    expect(() => withdrawApplication(approved, applicant)).toThrow("application_not_withdrawable");
+  });
 });
