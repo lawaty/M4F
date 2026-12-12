@@ -48,7 +48,7 @@ export function GuideLibrary({
             </button>
             {canSave ? <button className="workspace-button secondary" onClick={() => onToggleSaved(item.id)}>
               {savedGuideIds.includes(item.id) ? "إزالة من المحفوظات" : "حفظ الدليل"}
-            </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول للحفظ</Link>}
+            </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول أو تأكيد الحساب للحفظ</Link>}
           </div>
         </article>
       ))}
