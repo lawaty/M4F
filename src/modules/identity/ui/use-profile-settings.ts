@@ -3,37 +3,21 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { MemberSummary, IdentityDataProvider } from "@/platform/data/contracts";
-import type { BrowserStorage } from "@/platform/data/storage";
+import type { ProfileSettingsRepository, ProfileDetails } from "../application/profile-settings-repository";
+import type { AppearancePreferencesRepository } from "@/platform/preferences/appearance-preferences";
+import type { NotificationPreferencesRepository } from "@/modules/notifications/application/notification-preferences-repository";
 import type { Principal } from "@/modules/team/domain/capabilities";
-import {
-  defaultProfilePrivacy,
-  normalizeProfilePrivacy,
-  type ProfilePrivacy,
-} from "../domain/profile-privacy";
-import {
-  defaultNotificationPreferences,
-  normalizeNotificationPreferences,
-  type NotificationPreferences,
-} from "@/modules/notifications/domain/preferences";
+import type { ProfilePrivacy } from "../domain/profile-privacy";
+import type { NotificationPreferences } from "@/modules/notifications/domain/preferences";
 import type { NotificationKind } from "@/modules/notifications/domain/notification";
 
-export interface ProfileDraft {
-  displayName: string;
-  bio: string;
-  playerId: string;
-  rank: string;
-}
-
-const emptyProfile: ProfileDraft = {
-  displayName: "",
-  bio: "",
-  playerId: "",
-  rank: "",
-};
+export type ProfileDraft = ProfileDetails;
 
 export function useProfileSettings(
   identity: IdentityDataProvider,
-  storage: BrowserStorage,
+  profileSettings: ProfileSettingsRepository,
+  appearance: AppearancePreferencesRepository,
+  notificationPreferencesRepository: NotificationPreferencesRepository,
   principal: Principal,
 ) {
   const router = useRouter();
@@ -60,44 +44,17 @@ export function useProfileSettings(
         if (live) setMember(null);
       });
 
-    try {
-      const raw = storage.get("m4f:account");
-      const account = raw ? JSON.parse(raw) : null;
-      const profile = account?.profile || {};
-      setDraft({
-        displayName: profile.displayName || account?.displayName || "",
-        bio: profile.bio || "",
-        playerId: profile.playerId || "",
-        rank: profile.rank || "",
-      });
-    } catch {
-      setDraft(emptyProfile);
-    }
-
-    setTheme(storage.get("m4f:theme") || "dark");
-    setAccent(storage.get("m4f:accent") || "lime");
-
-    try {
-      const raw = storage.get(`m4f:notification-preferences:${principal.memberId}:v1`);
-      setNotificationPreferences(
-        normalizeNotificationPreferences(raw ? JSON.parse(raw) : null),
-      );
-    } catch {
-      setNotificationPreferences(defaultNotificationPreferences);
-    }
-
-    try {
-      const raw = storage.get(`m4f:profile-privacy:${principal.memberId}:v1`);
-      setPrivacy(normalizeProfilePrivacy(raw ? JSON.parse(raw) : null));
-    } catch {
-      setPrivacy(defaultProfilePrivacy);
-    }
+    setDraft(profileSettings.loadProfile());
+    setTheme(appearance.theme());
+    setAccent(appearance.accent());
+    setNotificationPreferences(notificationPreferencesRepository.load(principal.memberId));
+    setPrivacy(profileSettings.privacy(principal.memberId));
 
     setReady(true);
     return () => {
       live = false;
     };
-  }, [identity, storage, principal.memberId]);
+  }, [identity, profileSettings, appearance, notificationPreferencesRepository, principal.memberId]);
 
   function save(): void {
     if (!draft.displayName.trim()) {
@@ -106,19 +63,8 @@ export function useProfileSettings(
     }
 
     try {
-      const raw = storage.get("m4f:account");
-      const account = raw ? JSON.parse(raw) : {};
-      const profile = { ...(account.profile || {}), ...draft };
-      storage.set("m4f:account", JSON.stringify({
-        ...account,
-        displayName: draft.displayName.trim(),
-        profile,
-      }));
-      storage.set(
-        `m4f:public-profile:${principal.memberId}:v1`,
-        JSON.stringify({ ...profile, privacy }),
-      );
-      setDraft(profile);
+      profileSettings.saveProfile(principal.memberId, draft, privacy);
+      setDraft({ ...draft, displayName: draft.displayName.trim() });
       window.dispatchEvent(new Event("m4f:profile-changed"));
       setEditing(false);
       setMessage("تم حفظ التغييرات في ملف العرض التجريبي.");
@@ -128,33 +74,28 @@ export function useProfileSettings(
   }
 
   function signOut(): void {
-    storage.remove("m4f:return-to");
-    storage.remove("m4f:session");
+    profileSettings.signOut();
     window.dispatchEvent(new Event("m4f:session-changed"));
     router.push("/login");
   }
 
   function changeTheme(value: string): void {
     setTheme(value);
-    storage.set("m4f:theme", value);
+    appearance.saveTheme(value);
     window.dispatchEvent(new Event("m4f:preferences-changed"));
   }
 
   function changeAccent(value: string): void {
     const safe = ["lime", "ocean", "violet", "rose"].includes(value) ? value : "lime";
     setAccent(safe);
-    storage.set("m4f:accent", safe);
+    appearance.saveAccent(safe);
     window.dispatchEvent(new Event("m4f:preferences-changed"));
   }
 
   function savePrivacy(next: ProfilePrivacy): void {
     setPrivacy(next);
     try {
-      storage.set(`m4f:profile-privacy:${principal.memberId}:v1`, JSON.stringify(next));
-      storage.set(
-        `m4f:public-profile:${principal.memberId}:v1`,
-        JSON.stringify({ ...draft, privacy: next }),
-      );
+      profileSettings.savePrivacy(principal.memberId, draft, next);
       setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");
     } catch {
       setMessage("تعذر حفظ إعدادات الخصوصية.");
@@ -165,10 +106,7 @@ export function useProfileSettings(
     const next = { ...notificationPreferences, [kind]: enabled };
     setNotificationPreferences(next);
     try {
-      storage.set(
-        `m4f:notification-preferences:${principal.memberId}:v1`,
-        JSON.stringify(next),
-      );
+      notificationPreferencesRepository.save(principal.memberId, next);
       setMessage("تم حفظ تفضيلات الإشعارات.");
     } catch {
       setMessage("تعذر حفظ تفضيلات الإشعارات.");
@@ -180,7 +118,7 @@ export function useProfileSettings(
       setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");
       return;
     }
-    storage.removeByPrefix("m4f:");
+    profileSettings.clearLocalAccount();
     window.location.assign("/register");
   }
 
