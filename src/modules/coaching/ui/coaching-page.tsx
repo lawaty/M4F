@@ -10,7 +10,7 @@ const scenarioLabels:Record<DemoScenario,string>={
  visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
  "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",
- coach:"مسؤول التدريب",administrator:"مدير المنصة"
+ coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
 };
 const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي"};
 
