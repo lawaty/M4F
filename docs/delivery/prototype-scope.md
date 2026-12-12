@@ -21,9 +21,9 @@
 Production auth/email delivery, real MLBB verification, real payment/distributor/fulfilment, real notification delivery, advanced recommendation ranking, automated moderation penalties, microservices/complex infrastructure, or final numeric reputation/benefit/commercial policies.
 
 ## Current UI foundation
-The initial UI workspace is organized by product module rather than a single prototype page:
-- Next.js route files under `src/app/workspace/` select feature screens.
-- Shared shell components live in `src/platform/ui/`.
+The initial UI is one application mounted at `/`, organized by product module rather than a separate prototype/workspace mode:
+- Next.js route files under `src/app/` select feature screens; Community is the root route.
+- The root layout composes the shared shell from `src/platform/ui/` for the entire application.
 - UI-facing provider contracts and dependency injection live in `src/platform/data/`.
 - Demo providers currently supply read models for Identity, Community, Knowledge/Guides, Benefits, Coaching, Store, and Team.
 - Feature screens live under `src/modules/*/ui/`.
