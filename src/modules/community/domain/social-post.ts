@@ -19,7 +19,7 @@ export function createSocialPost(input: {
   if (media.length > 10) return { ok: false, error: "too_many_media" };
   for (const asset of media) {
     if (asset.kind !== "image" && asset.kind !== "video") return { ok: false, error: "invalid_media_kind" };
-    try { const url = new URL(asset.url); if (url.protocol !== "https:" && url.protocol !== "http:") return { ok: false, error: "invalid_media_url" }; }
+    if (asset.kind === "image" && asset.url.startsWith("data:image/")) { if (asset.url.length > 2_800_000) return { ok: false, error: "invalid_media_url" }; continue; }\n    try { const url = new URL(asset.url); if (url.protocol !== "https:" && url.protocol !== "http:") return { ok: false, error: "invalid_media_url" }; }
     catch { return { ok: false, error: "invalid_media_url" }; }
   }
   return { ok: true, post: { id, authorId: input.authorId, caption, category: input.category, intent: input.intent, media: [...media], topics: [...new Set((input.topics ?? []).map(x => x.trim()).filter(Boolean))], createdAt } };
