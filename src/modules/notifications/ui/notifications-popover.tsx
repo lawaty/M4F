@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
 import {markAllNotificationsRead,markNotificationRead,type M4FNotification} from "../domain/notification";
+import {safeReturnPath} from "@/modules/identity/domain/return-path";
 
 const labels:Record<M4FNotification["kind"],string>={reply:"رد جديد",accepted_answer:"إجابة مقبولة",guide_update:"دليل رسمي",team_application:"طلب الفريق",order_update:"طلب متجر",system:"تحديث"};
 function relativeTime(value:string){
@@ -29,7 +30,7 @@ export function NotificationsPopover(){
  const wasOpen=useRef(false);
  const unread=items.filter(item=>!item.readAt).length;
  const visibleItems=filter==="unread"?items.filter(item=>!item.readAt):items;
- const destination=(item:M4FNotification)=>item.targetPath|| (item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile");
+ const destination=(item:M4FNotification)=>safeReturnPath(item.targetPath)||(item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile");
  useEffect(()=>{
   if(!principal.authenticated){setItems([]);setLoading(false);return;}
   let active=true;
