@@ -4,6 +4,7 @@ import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {NotificationsPopover} from "@/modules/notifications/ui/notifications-popover";
 import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import { useM4FData } from "@/platform/data/provider-context";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 const navigation=[{href:"/",label:"المجتمع",icon:"◈"},{href:"/explore",label:"اكتشف",icon:"⌕"},{href:"/saved",label:"المحفوظات",icon:"☆"},{href:"/guides",label:"الأدلة الرسمية",icon:"▤"},{href:"/benefits",label:"مزاياك وتقدمك",icon:"✳"},{href:"/coaching",label:"التدريب",icon:"◎"},{href:"/store",label:"المتجر",icon:"▣"},{href:"/team",label:"فريق M4F",icon:"✦"}];
 type Theme="light"|"dark"|"system";
@@ -11,6 +12,7 @@ function resolveTheme(theme:Theme){if(theme!=="system")return theme;return windo
 export function WorkspaceShell({children}:{children:ReactNode}){
  const pathname=usePathname();
  const {principal}=useDemoWorkflows();
+ const { storage } = useM4FData();
  const [theme,setTheme]=useState<Theme>("dark");
  const [accent,setAccent]=useState("lime");
  const [routeLoading,setRouteLoading]=useState(false);
@@ -23,7 +25,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
  const [displayName,setDisplayName]=useState("زائر");
  useEffect(()=>{const refresh=()=>setDisplayName(principal.authenticated?readDemoDisplayName(principal.memberId,principal.memberId==="demo-member"?"Lawaty":principal.memberId):"زائر");refresh();window.addEventListener("m4f:profile-changed",refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener("m4f:profile-changed",refresh);window.removeEventListener("storage",refresh);};},[principal.authenticated,principal.memberId]);
  useEffect(()=>{
-  const apply=()=>{try{const stored=(localStorage.getItem("m4f:theme")||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";const selectedAccent=localStorage.getItem("m4f:accent")||"lime";const safeAccent=["lime","ocean","violet","rose"].includes(selectedAccent)?selectedAccent:"lime";setTheme(resolveTheme(safe));setAccent(safeAccent);document.documentElement.dataset.theme=resolveTheme(safe);document.documentElement.dataset.accent=safeAccent;}catch{document.documentElement.dataset.theme="dark";document.documentElement.dataset.accent="lime";}};
+  const apply=()=>{try{const stored=(storage.get("m4f:theme")||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";const selectedAccent=storage.get("m4f:accent")||"lime";const safeAccent=["lime","ocean","violet","rose"].includes(selectedAccent)?selectedAccent:"lime";setTheme(resolveTheme(safe));setAccent(safeAccent);document.documentElement.dataset.theme=resolveTheme(safe);document.documentElement.dataset.accent=safeAccent;}catch{document.documentElement.dataset.theme="dark";document.documentElement.dataset.accent="lime";}};
   const media=window.matchMedia("(prefers-color-scheme: light)");apply();window.addEventListener("m4f:preferences-changed",apply);media.addEventListener("change",apply);return()=>{window.removeEventListener("m4f:preferences-changed",apply);media.removeEventListener("change",apply);};
  },[]);
  useEffect(()=>{if(!routePendingRef.current)return;if(routeTimer.current!==undefined)window.clearTimeout(routeTimer.current);if(routeFallbackTimer.current!==undefined)window.clearTimeout(routeFallbackTimer.current);const remaining=Math.max(0,220-(Date.now()-routeStartedAt.current));routeFinishTimer.current=window.setTimeout(()=>{routePendingRef.current=false;setRoutePending(false);setRouteLoading(false);},remaining);},[pathname]);
