@@ -108,7 +108,29 @@ interface WorkflowContextValue {
   memberProfiles: MemberProfileRepository;
 }
 
+type TeamWorkflowContextValue = Pick<WorkflowContextValue,
+  | "scenario" | "principal" | "selectScenario"
+  | "application" | "applications" | "submit" | "decide" | "reviewApplication"
+  | "addReviewerNote" | "resubmit" | "withdraw"
+  | "membership" | "membershipAudits" | "teamOnboardedMemberIds"
+  | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
+>;
+
+type GuideWorkflowContextValue = Pick<WorkflowContextValue,
+  | "principal" | "guide" | "saveGuideDraft" | "submitGuideDraft"
+  | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
+  | "guideRequests" | "notifications"
+>;
+
+type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
+  | "principal" | "reports" | "moderationDecisions" | "moderate"
+  | "submitReport" | "memberProfiles" | "notifications"
+>;
+
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
+const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null);
+const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
+const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);
 
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
@@ -370,9 +392,68 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     moderationActions,
   ]);
 
+  const teamValue = useMemo<TeamWorkflowContextValue>(() => ({
+    scenario: value.scenario,
+    principal: value.principal,
+    selectScenario: value.selectScenario,
+    application: value.application,
+    applications: value.applications,
+    submit: value.submit,
+    decide: value.decide,
+    reviewApplication: value.reviewApplication,
+    addReviewerNote: value.addReviewerNote,
+    resubmit: value.resubmit,
+    withdraw: value.withdraw,
+    membership: value.membership,
+    membershipAudits: value.membershipAudits,
+    teamOnboardedMemberIds: value.teamOnboardedMemberIds,
+    completeTeamOnboarding: value.completeTeamOnboarding,
+    changeMembership: value.changeMembership,
+    changeTeamCapability: value.changeTeamCapability,
+  }), [
+    value.scenario, value.principal, value.selectScenario, value.application,
+    value.applications, value.submit, value.decide, value.reviewApplication,
+    value.addReviewerNote, value.resubmit, value.withdraw, value.membership,
+    value.membershipAudits, value.teamOnboardedMemberIds,
+    value.completeTeamOnboarding, value.changeMembership, value.changeTeamCapability,
+  ]);
+  const guideValue = useMemo<GuideWorkflowContextValue>(() => ({
+    principal: value.principal,
+    guide: value.guide,
+    saveGuideDraft: value.saveGuideDraft,
+    submitGuideDraft: value.submitGuideDraft,
+    reviewGuideDraft: value.reviewGuideDraft,
+    publishApprovedGuide: value.publishApprovedGuide,
+    retirePublishedGuide: value.retirePublishedGuide,
+    guideRequests: value.guideRequests,
+    notifications: value.notifications,
+  }), [
+    value.principal, value.guide, value.saveGuideDraft, value.submitGuideDraft,
+    value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
+    value.guideRequests, value.notifications,
+  ]);
+  const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
+    principal: value.principal,
+    reports: value.reports,
+    moderationDecisions: value.moderationDecisions,
+    moderate: value.moderate,
+    submitReport: value.submitReport,
+    memberProfiles: value.memberProfiles,
+    notifications: value.notifications,
+  }), [
+    value.principal, value.reports, value.moderationDecisions, value.moderate,
+    value.submitReport, value.memberProfiles, value.notifications,
+  ]);
+
   return (
     <WorkflowContext.Provider value={value}>
-      {children}
+      <TeamWorkflowContext.Provider value={teamValue}>
+        <GuideWorkflowContext.Provider value={guideValue}>
+          <ModerationWorkflowContext.Provider value={moderationValue}>
+            {children}
+          </ModerationWorkflowContext.Provider>
+        </GuideWorkflowContext.Provider>
+      </TeamWorkflowContext.Provider>
     </WorkflowContext.Provider>
   );
 }
@@ -383,4 +464,24 @@ export function useDemoWorkflows() {
     throw new Error("DemoWorkflowProvider is missing");
   }
   return value;
+}
+
+function useRequiredContext<T>(context: React.Context<T | null>, name: string): T {
+  const value = useContext(context);
+  if (!value) {
+    throw new Error(`${name} is missing`);
+  }
+  return value;
+}
+
+export function useTeamWorkflows(): TeamWorkflowContextValue {
+  return useRequiredContext(TeamWorkflowContext, "DemoWorkflowProvider");
+}
+
+export function useGuideWorkflows(): GuideWorkflowContextValue {
+  return useRequiredContext(GuideWorkflowContext, "DemoWorkflowProvider");
+}
+
+export function useModerationWorkflows(): ModerationWorkflowContextValue {
+  return useRequiredContext(ModerationWorkflowContext, "DemoWorkflowProvider");
 }
