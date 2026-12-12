@@ -17,12 +17,18 @@ interface UseGuideAuthoringActionsInput {
   selectedDraft: Guide | null;
   title: string;
   body: string;
+  category: string;
+  topics: string;
+  patchVersion: string;
   reason: string;
   setReason: Dispatch<SetStateAction<string>>;
   setDrafts: Dispatch<SetStateAction<Guide[]>>;
   setSelectedDraftId: Dispatch<SetStateAction<string | null>>;
   setTitle: Dispatch<SetStateAction<string>>;
   setBody: Dispatch<SetStateAction<string>>;
+  setCategory: Dispatch<SetStateAction<string>>;
+  setTopics: Dispatch<SetStateAction<string>>;
+  setPatchVersion: Dispatch<SetStateAction<string>>;
   hasConflict: boolean;
   isDraftDirty: boolean;
   onMessage(message: string): void;
@@ -34,12 +40,18 @@ export function useGuideAuthoringActions({
   selectedDraft,
   title,
   body,
+  category,
+  topics,
+  patchVersion,
   reason,
   setReason,
   setDrafts,
   setSelectedDraftId,
   setTitle,
   setBody,
+  setCategory,
+  setTopics,
+  setPatchVersion,
   hasConflict,
   isDraftDirty,
   onMessage,
@@ -54,6 +66,9 @@ export function useGuideAuthoringActions({
       authorId: principal.memberId,
       title: "",
       body: "",
+      category: "General",
+      topics: [],
+      patchVersion: "",
       status: "draft",
       revision: 0,
       revisions: [],
@@ -62,13 +77,16 @@ export function useGuideAuthoringActions({
     setSelectedDraftId(draft.id);
     setTitle("");
     setBody("");
+    setCategory("General");
+    setTopics("");
+    setPatchVersion("");
     onMessage("تم إنشاء مسودة جديدة.");
   }
 
   function saveDraft(): void {
     if (hasConflict || !selectedDraft) return;
     try {
-      const updated = saveGuideDraft(selectedDraft, principal, title, body);
+      const updated = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
       replaceDraft(updated);
       onMessage("تم حفظ المسودة.");
     } catch (error) {
