@@ -54,7 +54,7 @@ export function TeamPage() {
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
  useEffect(()=>{try{const raw=localStorage.getItem("m4f:team-reputation:v1")||localStorage.getItem("m4f:team-governance:v1");if(raw){const saved=JSON.parse(raw) as {reputationDecisions?:ReputationDecision[];reputationDecision?:ReputationDecision|null};setReputationDecisions(saved.reputationDecisions||(saved.reputationDecision?[saved.reputationDecision]:[]));}}catch{setReputationDecisions([])}},[]);
  useEffect(()=>{try{localStorage.setItem("m4f:team-reputation:v1",JSON.stringify(reputationDecisions));}catch{setMessage("تعذر حفظ سجل قرارات السمعة محلياً.");}},[reputationDecisions]);
- useEffect(()=>{try{const raw=localStorage.getItem("m4f:team-roster:v1");const saved=raw?JSON.parse(raw) as {members?:RosterMember[];audits?:RosterAudit[]}:null;setRoster(saved?.members?.length?saved.members:[membership]);setRosterAudits(saved?.audits||[]);}catch{setRoster([membership]);setRosterAudits([]);}setRosterReady(true);},[membership]);
+ useEffect(()=>{try{const raw=localStorage.getItem("m4f:team-roster:v1");const saved=raw?JSON.parse(raw) as {members?:RosterMember[];audits?:RosterAudit[]}:null;setRoster(saved?.members?.length?saved.members:[membership]);setRosterAudits(saved?.audits||[]);}catch{setRoster([membership]);setRosterAudits([]);}setRosterReady(true);},[]);
  useEffect(()=>{if(!rosterReady)return;try{localStorage.setItem("m4f:team-roster:v1",JSON.stringify({members:roster,audits:rosterAudits}));}catch{setMessage("تعذر حفظ سجل الفريق محلياً.");}},[roster,rosterAudits,rosterReady]);
 
 
