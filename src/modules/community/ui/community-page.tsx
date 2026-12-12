@@ -6,7 +6,7 @@ import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import Link from "next/link";
 import { createSocialPost } from "../domain/social-post";
 import { validateDemoImageUpload } from "../domain/media-upload";
-import { createCommunityComment, type CommunityComment } from "../domain/comment";
+import { createCommunityComment } from "../domain/comment";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import type { SocialPost } from "../domain/social-post";
 import type {Topic} from "@/modules/discovery/domain/topic";
