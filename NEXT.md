@@ -27,7 +27,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 ## Remaining architecture work
 
 1. Finish splitting the large inline composer/feed/detail markup into smaller presentation components. Most Community loading, persistence, and action orchestration is now in focused hooks; keep domain transitions in domain/application modules.
-2. Decompose the remaining large Guide and Team governance views into focused presentation components. Profile settings and Store workflows already delegate orchestration to feature hooks; their inline view markup can still be refined.
+2. Decompose the remaining large Guide and Team governance views into focused presentation components. Guide workspace state, authoring transitions, and guide-request lifecycle orchestration now live in dedicated hooks; the screen still owns substantial view markup. Team persistence is extracted, but its governance view and action composition still need focused components/hooks.
 3. Continue simplifying the demo composition root's action-service wiring where it improves clarity. Feature state and context contracts are already split; do not reintroduce a universal context.
 4. Audit non-UI hooks and platform composition for remaining storage-key ownership. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
 5. Review architecture boundaries and formatting locally when requested. No source change in this pass is build-verified.
@@ -62,3 +62,11 @@ The remaining UI debt is mostly presentation decomposition and further splitting
 ## Latest Community presentation/action split
 
 Community composer/media upload, feed actions, post-card rendering, post-detail data loading, and post-detail actions have been separated into focused hooks/components. Remaining UI work is now primarily polishing and splitting the large inline composer/feed sections and post-detail sections into smaller presentation components, plus doing the same for Guide and Team governance views. Do not mark the pages fully decomposed yet.
+
+
+## Guide workflow extraction — 2026-12-13
+
+- Guide authoring transitions (create, save, submit, review, publish, retire) now live in `use-guide-authoring-actions`; the hook delegates state transitions to the Guide domain and uses the centralized capability policy.
+- Guide request loading, duplicate prevention, submission, review, completion, cancellation, persistence, and notification side effects now live in `use-guide-request-workflow`.
+- GuidesPage now composes these hooks and renders the workflow. Its large inline authoring, request, and library markup remains a presentation-decomposition task.
+- No build, lint, typecheck, tests, CI, or browser verification was run.
