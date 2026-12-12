@@ -1,5 +1,5 @@
 export type ReportStatus = "open" | "dismissed" | "actioned";
-export type ContentReport = { id: string; reporterId: string; targetId: string; reason: string; status: ReportStatus };
+export type ContentReport = { id: string; reporterId: string; targetId: string; authorId?: string; reason: string; status: ReportStatus };
 export type ModerationDecision = { reportId: string; reviewerId: string; action: "dismiss" | "remove" | "warn"; reason: string; createdAt: string };
 export function createReport(input: Omit<ContentReport, "status">): ContentReport {
   if (!input.reporterId || !input.targetId || !input.reason.trim()) throw new Error("report_fields_required");
@@ -24,6 +24,7 @@ export function submitContentReport(input: {
     id: input.id,
     reporterId: input.reporter.memberId,
     targetId: input.targetId,
+    authorId: input.authorId,
     reason: input.reason
   });
 }
