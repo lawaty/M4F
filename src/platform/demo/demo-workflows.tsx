@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
   type ReactNode,
+  type Context,
 } from "react";
 
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
@@ -118,7 +119,7 @@ type TeamWorkflowContextValue = Pick<WorkflowContextValue,
 >;
 
 type GuideWorkflowContextValue = Pick<WorkflowContextValue,
-  | "principal" | "guide" | "saveGuideDraft" | "submitGuideDraft"
+  | "scenario" | "principal" | "selectScenario" | "guide" | "saveGuideDraft" | "submitGuideDraft"
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
   | "guideRequests" | "notifications"
 >;
@@ -423,6 +424,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     value.reports, value.moderationDecisions, value.moderate,
   ]);
   const guideValue = useMemo<GuideWorkflowContextValue>(() => ({
+    scenario: value.scenario,
     principal: value.principal,
     guide: value.guide,
     saveGuideDraft: value.saveGuideDraft,
@@ -432,10 +434,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     retirePublishedGuide: value.retirePublishedGuide,
     guideRequests: value.guideRequests,
     notifications: value.notifications,
+    selectScenario: value.selectScenario,
   }), [
-    value.principal, value.guide, value.saveGuideDraft, value.submitGuideDraft,
+    value.scenario, value.principal, value.guide, value.saveGuideDraft, value.submitGuideDraft,
     value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
-    value.guideRequests, value.notifications,
+    value.guideRequests, value.notifications, value.selectScenario,
   ]);
   const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
     principal: value.principal,
@@ -471,7 +474,7 @@ export function useDemoWorkflows() {
   return value;
 }
 
-function useRequiredContext<T>(context: React.Context<T | null>, name: string): T {
+function useRequiredContext<T>(context: Context<T | null>, name: string): T {
   const value = useContext(context);
   if (!value) {
     throw new Error(`${name} is missing`);
