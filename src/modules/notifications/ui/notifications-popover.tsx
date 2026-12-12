@@ -24,6 +24,9 @@ export function NotificationsPopover(){
  const [filter,setFilter]=useState<"all"|"unread">("all");
  const [reloadVersion,setReloadVersion]=useState(0);
  const root=useRef<HTMLDivElement>(null);
+ const trigger=useRef<HTMLButtonElement>(null);
+ const panel=useRef<HTMLElement>(null);
+ const wasOpen=useRef(false);
  const unread=items.filter(item=>!item.readAt).length;
  const visibleItems=filter==="unread"?items.filter(item=>!item.readAt):items;
  const destination=(item:M4FNotification)=>item.kind==="guide_update"?"/guides":item.kind==="team_application"?"/team":item.kind==="order_update"?"/store":item.kind==="reply"||item.kind==="accepted_answer"?"/":"/profile";
@@ -39,11 +42,22 @@ export function NotificationsPopover(){
   return()=>{active=false;window.removeEventListener("m4f:notifications-changed",load);window.removeEventListener("storage",load)};
  },[principal.authenticated,principal.memberId,notifications,reloadVersion]);
  useEffect(()=>{
-  if(!open)return;
+  if(!open){if(wasOpen.current)trigger.current?.focus();wasOpen.current=false;return;}
+  wasOpen.current=true;
+  const first=panel.current?.querySelector<HTMLElement>("button:not([disabled]),a[href],[tabindex='0']");
+  first?.focus();
   const outside=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)};
-  const escape=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false)};
-  document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);
-  return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape)};
+  const keyboard=(event:KeyboardEvent)=>{
+   if(event.key==="Escape"){event.preventDefault();setOpen(false);return;}
+   if(event.key!=="Tab"||!panel.current)return;
+   const controls=Array.from(panel.current.querySelectorAll<HTMLElement>("button:not([disabled]),a[href],[tabindex='0']")).filter(item=>item.offsetParent!==null);
+   if(!controls.length)return;
+   const firstControl=controls[0],lastControl=controls[controls.length-1];
+   if(event.shiftKey&&document.activeElement===firstControl){event.preventDefault();lastControl.focus();}
+   else if(!event.shiftKey&&document.activeElement===lastControl){event.preventDefault();firstControl.focus();}
+  };
+  document.addEventListener("pointerdown",outside);document.addEventListener("keydown",keyboard);
+  return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",keyboard)};
  },[open]);
  async function persist(next:M4FNotification[]){
   setItems(next);setError(false);
@@ -53,11 +67,11 @@ export function NotificationsPopover(){
  function markOne(id:string){void persist(items.map(item=>item.id===id?markNotificationRead(item,new Date().toISOString()):item));}
  function markAll(){void persist(markAllNotificationsRead(items,new Date().toISOString()));}
  return <div className="notifications-popover" ref={root}>
-  <button type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+  <button type="button" ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    ♧{unread>0&&<span className="notifications-count">{unread>99?"99+":unread}</span>}
   </button>
-  {open&&<section className="notifications-panel" role="dialog" aria-label="الإشعارات">
-   <div className="notifications-panel-head"><b>الإشعارات</b>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div><div className="notifications-filters"><button type="button" className={filter==="all"?"active":""} onClick={()=>setFilter("all")}>الكل ({items.length})</button><button type="button" className={filter==="unread"?"active":""} onClick={()=>setFilter("unread")}>غير مقروءة ({unread})</button></div>
+  {open&&<section ref={panel} className="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
+   <div className="notifications-panel-head"><b id="notifications-title">الإشعارات</b><button type="button" aria-label="إغلاق الإشعارات" onClick={()=>setOpen(false)}>×</button>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div><div className="notifications-filters"><button type="button" className={filter==="all"?"active":""} onClick={()=>setFilter("all")}>الكل ({items.length})</button><button type="button" className={filter==="unread"?"active":""} onClick={()=>setFilter("unread")}>غير مقروءة ({unread})</button></div>
    {!principal.authenticated?<div className="notifications-empty">سجّل الدخول لمتابعة إشعاراتك.<p><Link href="/login" onClick={()=>setOpen(false)}>تسجيل الدخول</Link></p></div>
     :loading?<><p className="workspace-loading-label">جاري تحميل الإشعارات</p>{[1,2,3].map(index=><div className="notifications-item" key={index}><span className="workspace-skeleton" style={{width:36,height:36,borderRadius:20}}/><div className="notifications-item-content"><span className="workspace-skeleton workspace-skeleton-line medium"/><span className="workspace-skeleton workspace-skeleton-line long"/></div></div>)}</>
     :error?<div className="notifications-empty">تعذر تحميل الإشعارات. <button type="button" className="notifications-item-action" onClick={()=>setReloadVersion(value=>value+1)}>إعادة المحاولة</button></div>
