@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
+import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import Link from "next/link";
 import { createSocialPost } from "../domain/social-post";
 import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
@@ -13,7 +15,7 @@ type FeedMode="for-you"|"following"|"latest";
 const mediaKey="m4f:community:posts:v2";
 export function CommunityPage(){
  const {community}=useM4FData();
- const {socialPosts}=useDemoWorkflows();
+ const {socialPosts,principal}=useDemoWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [loading,setLoading]=useState(true);
  const [loadError,setLoadError]=useState(false);
@@ -49,7 +51,7 @@ export function CommunityPage(){
  function addComment(postId:string){const value=commentDraft.trim();if(!value)return;setComments(current=>({...current,[postId]:[...(current[postId]||[]),value]}));setCommentDraft("");setCommentingOn(null);}
  async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/posts/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
  return <>
-  <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div><button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button></header>
+  <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div>{principal.authenticated&&principal.verified!==false?<button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button>:<Link className="workspace-button" href="/login">سجّل الدخول للمشاركة</Link>}</header>
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
    <button className="community-story story-funny" onClick={()=>setFilter("funny")}><span>😂</span><b>ميمز وضحك</b></button><button className="community-story story-gameplay" onClick={()=>setFilter("gameplay")}><span>🎮</span><b>Gameplay</b></button><button className="community-story story-highlight" onClick={()=>setFilter("highlight")}><span>🔥</span><b>Highlights</b></button><button className="community-story story-guides" onClick={()=>setFilter("guide")}><span>🧠</span><b>Tips & Guides</b></button>
   </section>
