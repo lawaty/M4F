@@ -108,3 +108,7 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Hardened Coaching and Store workflow restore: malformed or unavailable local history no longer becomes a false empty state or triggers an empty overwrite. Both journeys expose retry; new submissions are gated while restore is unavailable.
 - Added repository tests for corrupt and unavailable Coaching/Store persistence.
 - No backend work. No build, lint, typecheck, test, CI, or browser verification was run; all new tests remain unverified until the product owner runs them locally.
+
+
+- Consolidated demo actor selection into the shared application header. Every route can now switch among visitor, unverified, member, applicant, capability-specific team actors, and administrator; removed the duplicate page-local persona selectors from Team, Guides, Coaching, and Store.
+- Added a demo actor-matrix test that guards against accidental capability inheritance (especially team membership without capabilities).
