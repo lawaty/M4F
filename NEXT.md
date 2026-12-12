@@ -26,9 +26,9 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 
 ## Remaining architecture work
 
-1. Decompose `community-page.tsx` and `social-post-detail.tsx` into feature hooks and focused presentation components. Keep domain transitions in domain/application modules.
-2. Decompose `guides-page.tsx`, `team-page.tsx`, `profile-page.tsx`, and `store-page.tsx`. Avoid moving business rules into presentation components.
-3. Split the internal demo composition coordinator into smaller feature state providers/composition functions without reintroducing a universal context.
+1. Finish splitting the large inline composer/feed/detail markup into smaller presentation components. Most Community loading, persistence, and action orchestration is now in focused hooks; keep domain transitions in domain/application modules.
+2. Decompose the remaining large Guide and Team governance views into focused presentation components. Profile settings and Store workflows already delegate orchestration to feature hooks; their inline view markup can still be refined.
+3. Continue simplifying the demo composition root's action-service wiring where it improves clarity. Feature state and context contracts are already split; do not reintroduce a universal context.
 4. Audit non-UI hooks and platform composition for remaining storage-key ownership. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
 5. Review architecture boundaries and formatting locally when requested. No source change in this pass is build-verified.
 
