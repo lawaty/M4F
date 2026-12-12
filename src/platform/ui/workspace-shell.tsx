@@ -12,7 +12,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
  const [theme,setTheme]=useState<Theme>("dark");
  useEffect(()=>{
   const apply=()=>{try{const stored=(localStorage.getItem("m4f:theme")||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";setTheme(resolveTheme(safe));document.documentElement.dataset.theme=resolveTheme(safe);}catch{document.documentElement.dataset.theme="dark";}};
-  apply();window.addEventListener("m4f:preferences-changed",apply);return()=>window.removeEventListener("m4f:preferences-changed",apply);
+  const media=window.matchMedia("(prefers-color-scheme: light)");apply();window.addEventListener("m4f:preferences-changed",apply);media.addEventListener("change",apply);return()=>{window.removeEventListener("m4f:preferences-changed",apply);media.removeEventListener("change",apply);};
  },[]);
  return <div className="workspace" dir="rtl" data-theme={theme}>
   <header className="workspace-header"><Link href="/" className="workspace-brand"><span>M</span><b>M4F</b></Link><Link href="/explore" className="workspace-search">⌕ <span>ابحث عن لاعب، موضوع، أو دليل...</span></Link><div className="workspace-header-actions"><Link href="/notifications" aria-label="الإشعارات">♧</Link><Link href={principal.authenticated?"/profile":"/login"} aria-label={principal.authenticated?"الملف الشخصي":"تسجيل الدخول"} className="workspace-avatar">{principal.authenticated?(principal.memberId==="demo-member"?"ل":principal.memberId.slice(0,1).toUpperCase()):"↗"}</Link></div></header>
