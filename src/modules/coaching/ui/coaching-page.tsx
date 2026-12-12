@@ -1,12 +1,22 @@
 "use client";
 import {useEffect,useState} from "react";
 import {useM4FData} from "@/platform/data/provider-context";
+import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
+import {can} from "@/modules/team/domain/capabilities";
 import {createCoachingRequest,transitionCoachingRequest,type CoachingRequest} from "../domain/coaching-request";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
 import type {CoachingOffering} from "@/platform/data/contracts";
+
+const scenarioLabels:Record<DemoScenario,string>={
+ visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
+ "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
+ "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",
+ coach:"مسؤول التدريب",administrator:"مدير المنصة"
+};
+const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي"};
+
 export function CoachingPage(){
  const {coaching}=useM4FData();
- const {principal}=useDemoWorkflows();
+ const {scenario,principal,selectScenario}=useDemoWorkflows();
  const [items,setItems]=useState<CoachingOffering[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [open,setOpen]=useState(false);
@@ -15,19 +25,34 @@ export function CoachingPage(){
  const [heroes,setHeroes]=useState("");
  const [availability,setAvailability]=useState("");
  const [requests,setRequests]=useState<CoachingRequest[]>([]);
+ const [requestsLoaded,setRequestsLoaded]=useState(false);
  const [message,setMessage]=useState("");
- const [requestsLoadedFor,setRequestsLoadedFor]=useState<string|null>(null);
- useEffect(()=>{let live=true;coaching.offerings().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[coaching]);
- useEffect(()=>{setRequestsLoadedFor(null);try{const raw=localStorage.getItem(`m4f:coaching-requests:${principal.memberId}:v1`);setRequests(raw?JSON.parse(raw) as CoachingRequest[]:[]);}catch{setRequests([])}setRequestsLoadedFor(principal.memberId);},[principal.memberId]);
- useEffect(()=>{if(requestsLoadedFor!==principal.memberId)return;try{localStorage.setItem(`m4f:coaching-requests:${principal.memberId}:v1`,JSON.stringify(requests));}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsLoadedFor,principal.memberId]);
- function submit(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب التدريب.");return;}try{const request=createCoachingRequest({id:crypto.randomUUID(),memberId:principal.memberId,goal,role,heroes:heroes.split(",").map(x=>x.trim()).filter(Boolean),availability});setRequests(v=>[request,...v]);setMessage("تم تسجيل طلبك محلياً. لم يتم تأكيد حجز أو إرسال الطلب إلى مدرب فعلي.");setOpen(false);setGoal("");setHeroes("");setAvailability("");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}}
+ const [canManage,setCanManage]=useState(false);
+ const manager=can(principal,"coaching:manage");
+
+ useEffect(()=>{let live=true;coaching.offerings().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[coaching]);
+ useEffect(()=>{try{const raw=localStorage.getItem("m4f:coaching-requests:v1");setRequests(raw?JSON.parse(raw) as CoachingRequest[]:[]);}catch{setRequests([])}setRequestsLoaded(true);},[]);
+ useEffect(()=>{if(!requestsLoaded)return;try{localStorage.setItem("m4f:coaching-requests:v1",JSON.stringify(requests));}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsLoaded]);
+
+ function submit(){
+  if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب التدريب.");return;}
+  try{const request=createCoachingRequest({id:crypto.randomUUID(),memberId:principal.memberId,goal,role,heroes:heroes.split(",").map(x=>x.trim()).filter(Boolean),availability});setRequests(v=>[request,...v]);setMessage("تم تسجيل طلبك محلياً. لم يتم إرسال الطلب إلى مدرب فعلي.");setOpen(false);setGoal("");setHeroes("");setAvailability("");}
+  catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}
+ }
+ function transition(request:CoachingRequest,next:CoachingRequest["status"],actor:"member"|"provider"){
+  try{const updated=transitionCoachingRequest(request,next,actor);setRequests(current=>current.map(item=>item.id===request.id?updated:item));setMessage("تم تحديث حالة طلب التدريب.");}
+  catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث الطلب.");}
+ }
+ const visibleRequests=requests.filter(request=>manager||request.memberId===principal.memberId);
+
  return <>
-  <header className="workspace-page-header"><div><span className="workspace-eyebrow">PERSONAL COACHING</span><h1>التدريب الشخصي</h1><p>جلسات مخصصة تساعدك تطور قراراتك وأداءك داخل اللعبة.</p></div><button className="workspace-button" onClick={()=>setOpen(v=>!v)}>طلب تدريب</button></header>
+  <header className="workspace-page-header"><div><span className="workspace-eyebrow">PERSONAL COACHING</span><h1>التدريب الشخصي</h1><p>جلسات مخصصة تساعدك تطور قراراتك وأداءك داخل اللعبة.</p></div><button className="workspace-button" onClick={()=>setOpen(v=>!v)} disabled={!principal.authenticated||principal.verified===false}>طلب تدريب</button></header>
+  <section className="workspace-card"><h2>شخصية العرض التجريبي</h2><p>بدّل بين اللاعب ومسؤول التدريب لاختبار دورة الطلب. هذا محاكي محلي وليس نظام هوية إنتاجياً.</p><div className="workspace-form-field"><label htmlFor="coaching-scenario">الشخصية الحالية</label><select id="coaching-scenario" value={scenario} onChange={e=>selectScenario(e.target.value as DemoScenario)}>{Object.entries(scenarioLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div></section>
   <section className="workspace-feature"><h2>مش كورسات عامة — تدريب مرتبط بهدفك.</h2><p>اكتشف مجالات التدريب واطلب مساعدة تناسب دورك ومستواك والأهداف التي تعمل عليها. الأهلية والمزايا تُقرأ من Benefits Engine ولا تُحسب هنا.</p></section>
-  {open&&!principal.authenticated&&<section className="workspace-notice">سجّل الدخول لطلب التدريب. <a href="/login">تسجيل الدخول</a></section>}
-  {open&&principal.authenticated&&<section className="workspace-card"><h2>طلب جلسة تدريب</h2><div className="workspace-form-field"><label htmlFor="coaching-goal">هدفك من التدريب</label><textarea id="coaching-goal" value={goal} onChange={e=>setGoal(e.target.value)} placeholder="مثلاً: تحسين قرارات الـ Jungle في منتصف المباراة"/></div><div className="workspace-form-field"><label htmlFor="coaching-role">دورك الأساسي</label><select id="coaching-role" value={role} onChange={e=>setRole(e.target.value)}>{["Jungle","Mid Lane","Gold Lane","EXP Lane","Roamer"].map(x=><option key={x}>{x}</option>)}</select></div><div className="workspace-form-field"><label htmlFor="coaching-heroes">الأبطال (افصل بينهم بفاصلة)</label><input id="coaching-heroes" value={heroes} onChange={e=>setHeroes(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="coaching-availability">الأوقات المناسبة</label><input id="coaching-availability" value={availability} onChange={e=>setAvailability(e.target.value)} placeholder="مثلاً: مساء الخميس والجمعة"/></div><button className="workspace-button" onClick={submit}>إرسال طلب تجريبي</button></section>}
+  {open&&<section className="workspace-card"><h2>طلب جلسة تدريب</h2><div className="workspace-form-field"><label htmlFor="coaching-goal">هدفك من التدريب</label><textarea id="coaching-goal" value={goal} onChange={e=>setGoal(e.target.value)} placeholder="مثلاً: تحسين قرارات الـ Jungle في منتصف المباراة"/></div><div className="workspace-form-field"><label htmlFor="coaching-role">دورك الأساسي</label><select id="coaching-role" value={role} onChange={e=>setRole(e.target.value)}>{["Jungle","Mid Lane","Gold Lane","EXP Lane","Roamer"].map(x=><option key={x}>{x}</option>)}</select></div><div className="workspace-form-field"><label htmlFor="coaching-heroes">الأبطال (افصل بينهم بفاصلة)</label><input id="coaching-heroes" value={heroes} onChange={e=>setHeroes(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="coaching-availability">الأوقات المناسبة</label><input id="coaching-availability" value={availability} onChange={e=>setAvailability(e.target.value)} placeholder="مثلاً: مساء الخميس والجمعة"/></div><button className="workspace-button" onClick={submit} disabled={!goal.trim()||!availability.trim()}>إرسال طلب تجريبي</button></section>}
   {items===null?<div className="workspace-empty">جاري تحميل مجالات التدريب...</div>:loadError?<div className="workspace-empty">تعذر تحميل عروض التدريب.</div>:items.length===0?<div className="workspace-empty">لا توجد عروض تدريب متاحة حالياً.</div>:items.map(item=><article className="workspace-card" key={item.id}><div className="workspace-list-item"><div><b>{item.title}</b><small>{item.description}</small></div><span className="workspace-tag">{item.format}</span></div></article>)}
-  {requests.map(request=><article className="workspace-card" key={request.id}><b>طلب تدريب · {({requested:"مُرسل",accepted:"مقبول",scheduled:"مجدول",completed:"مكتمل",cancelled:"ملغي"} as const)[request.status]}</b><p>{request.goal} · {request.role} · {request.availability}</p><span className="workspace-muted">محفوظ على هذا المتصفح فقط — لا يوجد مدرب فعلي متصل.</span>{request.status==="requested"&&request.memberId===principal.memberId&&<button className="workspace-button secondary" onClick={()=>{try{setRequests(v=>v.map(item=>item.id===request.id?transitionCoachingRequest(item,"cancelled","member"):item));}catch(error){setMessage(error instanceof Error?error.message:"تعذر إلغاء الطلب.");}}}>إلغاء الطلب</button>}</article>)}
+  <section className="workspace-card"><h2>{manager?"طلبات التدريب — قائمة المدرب":"طلباتي للتدريب"}</h2>{!requestsLoaded?<div className="workspace-empty">جاري تحميل الطلبات...</div>:visibleRequests.length===0?<div className="workspace-empty">لا توجد طلبات تدريب حالياً.</div>:visibleRequests.map(request=><article className="workspace-list-item" key={request.id}><div><b>{request.goal}</b><small>{request.memberId} · {request.role} · {request.heroes.join("، ")||"لم يحدد أبطالاً"}</small><small>{request.availability} · {statusLabels[request.status]}</small></div><div className="workspace-review-actions">{manager&&request.status==="requested"&&<button className="workspace-button" onClick={()=>transition(request,"accepted","provider")}>قبول الطلب</button>}{manager&&request.status==="accepted"&&<button className="workspace-button" onClick={()=>transition(request,"scheduled","provider")}>تحديد الموعد</button>}{manager&&request.status==="scheduled"&&<button className="workspace-button" onClick={()=>transition(request,"completed","provider")}>إنهاء الجلسة</button>}{!manager&&request.memberId===principal.memberId&&(request.status==="requested"||request.status==="accepted")&&<button className="workspace-button secondary" onClick={()=>transition(request,"cancelled","member")}>إلغاء الطلب</button>}</div></article>)}</section>
+  <p className="workspace-muted">حالات الطلب محفوظة في هذا المتصفح فقط. لا يوجد مدرب فعلي أو نظام جدولة أو دفع متصل.</p>
   {message&&<p role="status" className="workspace-notice">{message}</p>}
  </>;
 }
