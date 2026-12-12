@@ -10,7 +10,7 @@ export class DemoCoachingRequestRepository implements CoachingRequestRepository 
   list(): CoachingRequest[] {
     try {
       const raw = this.storage.get(STORAGE_KEY);
-      if (raw) {
+      if (raw !== null) {
         const parsed: unknown = JSON.parse(raw);
         if (!Array.isArray(parsed)) throw new Error("coaching_storage_corrupt");
         this.requests = parsed as CoachingRequest[];
