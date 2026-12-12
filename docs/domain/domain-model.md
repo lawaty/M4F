@@ -30,7 +30,7 @@ Account lifecycle: Visitor → Registration started → Account created → Cont
 Registration and contact verification are distinct. Onboarding progress is resumable. Profile fields and interests can be edited later. A game account link is optional unless a specific feature requires it. Self-reported skill does not establish official expertise or award reputation.
 
 ## Community content
-A CommunityPost has an author, intent, content/media, canonical topic IDs, timestamps, visibility/moderation state, and optional response tracking.
+A CommunityPost has an author, intent, content type, content/media, canonical topic IDs, timestamps, visibility/moderation state, and optional response tracking. Intent and content type are independent: intent defines the interaction lifecycle; content type describes what the post is about or how it is presented.\n\nContent types include funny/memes, gameplay, highlights, guides/tips, and general. Posts may contain text, one or more images, or video. A gameplay clip can also be a question; a funny post can include an image. Media is not restricted to educational posts.
 
 Intents:
 - general
