@@ -13,7 +13,7 @@ const scenarioNames: Record<DemoScenario,string> = {
 };
 export function GuidesPage(){
  const {guides}=useM4FData();
- const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide,retirePublishedGuide}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide,retirePublishedGuide,notifications}=useDemoWorkflows();
  const [items,setItems]=useState<OfficialGuide[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [title,setTitle]=useState("دليل تحسين الـ Jungle Rotation");
@@ -35,7 +35,7 @@ export function GuidesPage(){
  function toggleSavedGuide(id:string){if(!principal.authenticated||principal.verified===false)return;setSavedGuideIds(current=>{const next=current.includes(id)?current.filter(item=>item!==id):[...current,id];try{localStorage.setItem(`m4f:guides:saved:${principal.memberId}:v1`,JSON.stringify(next));}catch{setMessage("تعذر حفظ مكتبة الأدلة محلياً.");}return next;});}
  function persistRequests(next:GuideRequest[]){try{requestRepository.save(next);setRequests(next);}catch{setMessage("تعذر حفظ طلبات الأدلة محلياً.");}}
  function submitRequest(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب دليل.");return;}try{if(hasDuplicateGuideRequest(requests,{requesterId:principal.memberId,title:requestTitle,category:requestCategory}))throw new Error("duplicate_guide_request");const request=createGuideRequest({id:crypto.randomUUID(),requesterId:principal.memberId,title:requestTitle,description:requestDescription,category:requestCategory,createdAt:new Date().toISOString()});persistRequests([request,...requests]);setRequestTitle("");setRequestDescription("");setMessage("تم إرسال طلب الدليل لفريق المحتوى.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
- function updateRequest(request:GuideRequest,action:"accept"|"decline"|"complete"|"cancel"){try{const next=action==="cancel"?cancelGuideRequest(request,principal):action==="complete"?completeGuideRequest(request,principal,requestResponse):reviewGuideRequest(request,principal,action,requestResponse);persistRequests(requests.map(item=>item.id===request.id?next:item));setRequestResponse("");setMessage("تم تحديث طلب الدليل.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث طلب الدليل.");}}
+ function updateRequest(request:GuideRequest,action:"accept"|"decline"|"complete"|"cancel"){try{const next=action==="cancel"?cancelGuideRequest(request,principal):action==="complete"?completeGuideRequest(request,principal,requestResponse):reviewGuideRequest(request,principal,action,requestResponse);persistRequests(requests.map(item=>item.id===request.id?next:item));if(action!=="cancel")void notifications.add({id:crypto.randomUUID(),memberId:request.requesterId,kind:"guide_update",title:"تحديث طلب الدليل",body:next.response||"تم تحديث حالة طلبك.",createdAt:new Date().toISOString(),readAt:null});setRequestResponse("");setMessage("تم تحديث طلب الدليل.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تحديث طلب الدليل.");}}
  function run(action:()=>void){try{action();setMessage("تم تنفيذ الإجراء في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ الإجراء.");}}
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">OFFICIAL KNOWLEDGE</span><h1>أدلة M4F الرسمية</h1><p>محتوى معرفي يراجعه فريق M4F قبل النشر.</p></div></header>
