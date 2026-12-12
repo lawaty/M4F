@@ -10,13 +10,13 @@
 | US-B03 Sign in/out | — | Demo login and profile sign-out; no session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral-response demo route; no real reset token | Partial |
 | US-B05–B06 Onboarding/resume | `src/modules/identity/domain/onboarding.test.ts`, `src/modules/identity/infrastructure/demo-onboarding-repository.test.ts` | Domain transitions used by wizard; no full journey test | Partial |
-| US-B07 Profile | — | Browser-local profile editing; no privacy/UI tests | Partial |
+| US-B07 Profile | — | Browser-local self profile editing and public member profiles; no privacy/UI tests | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts` | Media-first feed, category/intent filters, local publish, detail route; no component tests | Partial |
 | US-C05–C07 Reactions/comments/saves/follows | — | Local persisted interactions and detail comments; no member-isolation tests | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
-| US-E02 Search content and people | — | Topic-only search; content/member search not implemented | Incomplete |
+| US-E02 Search content and people | — | Search posts, topics, and feed authors; no UI/journey tests or standalone member directory | Partial |
 | US-E03 Saved library | — | Browser-local saved posts page | Partial |
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish demo UI | Partial |
