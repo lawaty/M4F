@@ -4,7 +4,11 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "@/modules/team/domain/capabilities";
 import type { OfficialGuide } from "@/platform/data/contracts";
-const scenarioNames: Partial<Record<DemoScenario,string>> = {"member":"عضو عادي","team-member":"عضو فريق","guide-author":"كاتب أدلة","guide-reviewer":"مراجع أدلة","guide-publisher":"مسؤول نشر","administrator":"مدير المنصة"};
+const scenarioNames: Record<DemoScenario,string> = {
+  visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
+  "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة",
+  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",administrator:"مدير المنصة"
+};
 export function GuidesPage(){
  const {guides}=useM4FData();
  const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide}=useDemoWorkflows();
