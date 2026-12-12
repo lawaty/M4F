@@ -144,3 +144,14 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 
 - Community composition was decomposed further: feed composer and media upload are in `use-community-composer`; feed edit/delete/comment/like/save/follow/share actions are in `use-community-feed-actions`; post-card rendering is in `community-post-card`; post-detail Q&A/analysis/comment/report actions are in `use-social-post-detail-actions`. Page components now coordinate feature hooks and presentation components rather than containing those workflows.
+
+
+## 2026-12-13 — continued UI orchestration refactor
+
+- Guide authoring actions are delegated to `use-guide-authoring-actions`; domain transitions and capability policy remain in the domain layer.
+- Guide request lifecycle orchestration is delegated to `use-guide-request-workflow`, including repository persistence and notifications.
+- Team roster/capability changes and human-reviewed reputation decisions are delegated to `use-team-governance-actions`.
+- Team contribution-path loading and retry are delegated to `use-team-contribution-paths`.
+- Removed stale/unused screen wiring and a duplicated statement terminator found during source review.
+- A source-only scan of the 15 feature UI TSX files found no aggregate workflow hook imports, direct local/session storage API calls, or direct BrowserStorage key operations.
+- No build, lint, typecheck, tests, CI, or browser checks were run. All new code remains unverified until the product owner validates locally.
