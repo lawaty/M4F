@@ -74,3 +74,13 @@ Not every module needs every directory. Add a layer when it has a real responsib
 ### Browser storage access
 
 Feature UI must not call `localStorage` or `sessionStorage` directly. Use the injected `BrowserStorage` provider for browser-local prototype state. Prefer a feature-owned repository when the data has domain meaning, lifecycle rules, migration behavior, or multiple consumers. The generic storage provider is a low-level adapter, not a replacement for feature repositories. The only intentional direct-storage exception is the root layout's pre-hydration theme bootstrap.
+
+
+### Feature ownership and scoped composition
+
+- Do not expose a universal feature-workflow context. Screens should consume the narrowest feature context or application repository they need.
+- A composition root may assemble multiple feature providers, but its internal state object is not a public cross-feature API. Keep the composition root focused on wiring and avoid moving domain rules into it.
+- Community owns social relationships, member follows, content visibility, authored posts, comments, Q&A, analysis, likes, saves, and moderation visibility. Identity owns profile and privacy data.
+- Knowledge owns official-guide authoring workspaces and saved-guide preferences. Team owns membership governance, roster/audit, and reputation review state. Discovery owns topic-follow preferences.
+- Keep serialization, legacy-key migration, and browser-storage failure handling inside infrastructure adapters. UI hooks may orchestrate loading and React state but must not own storage keys or serialization formats.
+- Feature UI must not import infrastructure adapters or access browser storage APIs directly.
