@@ -32,6 +32,7 @@ export function GuidesPage(){
    {guide.reviewReason&&<p className="workspace-muted">آخر ملاحظة: {guide.reviewReason} · المراجع: {guide.reviewedBy}</p>}
    {message&&<p role="status" className="workspace-notice">{message}</p>}
   </section>
+  {guide.status==="published"&&<article className="workspace-card"><span className="workspace-tag">نُشر في هذه الجلسة التجريبية</span><h2>{guide.title}</h2><p>{guide.body}</p><small className="workspace-muted">الإصدار {guide.revision} · المراجعة: {guide.reviewedBy}</small></article>}
   <div className="workspace-page-header"><h2>مكتبة الأدلة المنشورة</h2><span className="workspace-muted">{items?.length??"—"} دليل</span></div>
   {items===null?<div className="workspace-empty">جاري تحميل الأدلة...</div>:loadError?<div className="workspace-empty">تعذر تحميل الأدلة. حاول مرة أخرى.</div>:items.length===0?<div className="workspace-empty">لا توجد أدلة منشورة بعد. يمكن لفريق المحتوى إنشاء أول دليل.</div>:items.map(item=><article className="workspace-card" key={item.id}><div className="workspace-list-item"><div><b>{item.title}</b><small>{item.summary}</small></div><span className="workspace-tag">{item.category}</span></div><span className="workspace-muted">{item.readingMinutes} دقائق قراءة · منشور رسمي</span></article>)}
  </>;
