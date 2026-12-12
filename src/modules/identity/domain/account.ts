@@ -17,3 +17,12 @@ export function activateAccount(account: DemoAccount): DemoAccount {
 export function passwordResetResponse(_email: string): { accepted: true; message: "If an account exists, instructions will be sent." } {
   return { accepted: true, message: "If an account exists, instructions will be sent." };
 }
+
+export type PasswordResetChallenge = { email: string; code: string; expiresAt: number };
+export type PasswordResetError = "challenge_expired" | "code_invalid" | "email_mismatch";
+export function validatePasswordResetChallenge(challenge: PasswordResetChallenge, input: { email: string; code: string }, now: number): PasswordResetError | null {
+  if (now >= challenge.expiresAt) return "challenge_expired";
+  if (input.email.trim().toLowerCase() !== challenge.email.trim().toLowerCase()) return "email_mismatch";
+  if (input.code !== challenge.code) return "code_invalid";
+  return null;
+}
