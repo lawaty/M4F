@@ -28,6 +28,7 @@
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
 - Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
 
+- Coaching now reads entitlement/eligibility information from the Benefits provider and explicitly distinguishes configured benefits from unconfigured/error states; demo requests are labeled as inquiries, not confirmed bookings, while policy is unconfigured.
 - Store checkout now shows the verified quoted unit price and calculated order total before acceptance, and order history shows the same total. The calculation validates quantity/price and has a domain test authored; execution remains unverified.
 
 ## Important limitations
