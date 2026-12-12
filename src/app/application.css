@@ -585,3 +585,8 @@
 /* Delayed route feedback: keep fast transitions clean, show a destination-shaped skeleton on slower ones. */
 .workspace-route-loading{position:absolute;z-index:20;inset:0;padding:18px;border-radius:14px;background:var(--w-bg);animation:workspace-enter .12s ease both;}
 .workspace-route-loading .workspace-skeleton-card{background:var(--w-panel);}
+
+.workspace-route-progress{position:fixed;z-index:1000;top:0;inset-inline:0;height:3px;overflow:hidden;background:color-mix(in srgb,var(--w-accent) 16%,transparent);pointer-events:none;}
+.workspace-route-progress:after{content:"";display:block;width:32%;height:100%;border-radius:99px;background:var(--w-accent);animation:workspace-route-progress 1s ease-in-out infinite;}
+@keyframes workspace-route-progress{from{transform:translateX(-110%)}to{transform:translateX(420%)}}
+@media(prefers-reduced-motion:reduce){.workspace-route-progress:after{width:100%;animation:none;transform:none}}
