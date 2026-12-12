@@ -16,15 +16,11 @@ const intentLabels:Record<CommunityIntent,string>={general:"مشاركة",questi
 const contentTypes:CommunityContentType[]=["funny","gameplay","highlight","guide","general"];
 const intents:CommunityIntent[]=["general","question","discussion","analysis_request","analysis_share"];
 type FeedMode="for-you"|"following"|"latest";
-const mediaKey="m4f:community:posts:v2";
 function toFeedItem(post:SocialPost):CommunityFeedItem{
  const contentType:CommunityContentType=post.category==="guide_tip"?"guide":post.category;
  const media=post.media[0];
  return {id:post.id,intent:post.intent,contentType,title:post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:readDemoDisplayName(post.authorId,post.authorId==="demo-member"?"Lawaty":post.authorId),handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",topics:post.topics,publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
 }
-const commentsKey="m4f:community:comments:v1";
-function normalizeComments(value:unknown):Record<string,CommunityComment[]>{if(!value||typeof value!=="object")return {};const result:Record<string,CommunityComment[]>={};for(const [postId,entries] of Object.entries(value as Record<string,unknown>)){if(!Array.isArray(entries))continue;result[postId]=entries.flatMap((entry,index)=>typeof entry==="string"?[{id:"legacy:"+postId+":"+index,authorId:"legacy",body:entry,createdAt:""}]:entry&&typeof entry==="object"&&typeof (entry as CommunityComment).body==="string"?[entry as CommunityComment]:[]);}return result;}
-const memberStorageKey=(name:string,memberId:string)=>`m4f:community:${name}:${memberId}:v1`;
 function relativePublishedAt(value:string):number{
  const direct=Date.parse(value);if(Number.isFinite(direct))return direct;
  const normalized=value.replace(/[٠-٩]/g,digit=>String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
@@ -37,8 +33,8 @@ function relativePublishedAt(value:string):number{
 }
 
 export function CommunityPage(){
- const {community, storage } = useM4FData();
- const {socialPosts,topics,principal,notifications}=useCommunityWorkflows();
+ const {community} = useM4FData();
+ const {socialPosts,topics,principal,notifications,communityInteractions,contentVisibility}=useCommunityWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [availableTopics,setAvailableTopics]=useState<Topic[]>([]);
  const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
@@ -72,9 +68,9 @@ export function CommunityPage(){
  const [interactionLoadedFor,setInteractionLoadedFor]=useState<string|null>(null);
  useEffect(()=>()=>{const reader=uploadReader.current;uploadReader.current=null;reader?.abort();},[]);
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:readDemoDisplayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId]);
- useEffect(()=>{let live=true;setLoading(true);setLoadError(false);Promise.all([community.feed(),socialPosts.list(),topics.list()]).then(([data,repositoryPosts,topicItems])=>{if(!live)return;setAvailableTopics(topicItems);try{const stored=storage.get(mediaKey);const own=stored?JSON.parse(stored) as CommunityFeedItem[]:repositoryPosts.map(toFeedItem);let hidden:string[]=[];try{hidden=JSON.parse(storage.get("m4f:moderation:hidden-content:v1")||"[]");}catch{}const removed=new Set(hidden);setItems([...own,...data].filter(item=>!removed.has(item.id)));}catch{setItems([...repositoryPosts.map(toFeedItem),...data]);}setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community,socialPosts,topics,feedRetry]);
- useEffect(()=>{if(ready){try{storage.set(mediaKey,JSON.stringify(items.filter(item=>item.id.startsWith("demo:"))));if(interactionLoadedFor!==principal.memberId)return;storage.set(memberStorageKey("likes",principal.memberId),JSON.stringify(liked));storage.set(memberStorageKey("saved",principal.memberId),JSON.stringify(saved));storage.set(memberStorageKey("following",principal.memberId),JSON.stringify(following));storage.set(commentsKey,JSON.stringify(comments));}catch{setError("مساحة التخزين التجريبية ممتلئة؛ تعذر حفظ بعض التغييرات.");}}},[items,ready,liked,saved,following,comments,interactionLoadedFor,principal.memberId]);
- useEffect(()=>{setInteractionLoadedFor(null);try{const legacy=(name:string)=>principal.memberId==="demo-member"?storage.get(`m4f:community:${name}:v1`):null;setLiked(JSON.parse(storage.get(memberStorageKey("likes",principal.memberId))||legacy("likes")||"[]"));setSaved(JSON.parse(storage.get(memberStorageKey("saved",principal.memberId))||legacy("saved")||"[]"));setFollowing(JSON.parse(storage.get(memberStorageKey("following",principal.memberId))||legacy("following")||"[]"));setComments(normalizeComments(JSON.parse(storage.get(commentsKey)||"{}")));}catch{setLiked([]);setSaved([]);setFollowing([]);setComments({});}setInteractionLoadedFor(principal.memberId);},[principal.memberId]);
+ useEffect(()=>{let live=true;setLoading(true);setLoadError(false);Promise.all([community.feed(),socialPosts.list(),topics.list()]).then(([data,repositoryPosts,topicItems])=>{if(!live)return;setAvailableTopics(topicItems);const own=communityInteractions.ownPosts();const hidden=new Set(contentVisibility.hiddenContentIds());setItems([...(own.length?own:repositoryPosts.map(toFeedItem)),...data].filter(item=>!hidden.has(item.id)));setLoading(false);setReady(true);}).catch(()=>{if(live){setLoadError(true);setLoading(false);}});return()=>{live=false}},[community,socialPosts,topics,communityInteractions,contentVisibility,feedRetry]);
+ useEffect(()=>{if(!ready)return;try{communityInteractions.saveOwnPosts(items.filter(item=>item.id.startsWith("demo:")));if(interactionLoadedFor!==principal.memberId)return;communityInteractions.saveMemberInteractions(principal.memberId,{liked,saved,following});communityInteractions.saveComments(comments);}catch{setError("مساحة التخزين التجريبية ممتلئة؛ تعذر حفظ بعض التغييرات.");}},[items,ready,liked,saved,following,comments,interactionLoadedFor,principal.memberId,communityInteractions]);
+ useEffect(()=>{setInteractionLoadedFor(null);try{const interactions=communityInteractions.memberInteractions(principal.memberId);setLiked(interactions.liked);setSaved(interactions.saved);setFollowing(interactions.following);setComments(communityInteractions.comments());}catch{setLiked([]);setSaved([]);setFollowing([]);setComments({});}setInteractionLoadedFor(principal.memberId);},[principal.memberId,communityInteractions]);
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].sort((a,b)=>relativePublishedAt(b.publishedAt)-relativePublishedAt(a.publishedAt));return result;},[filter,items,feedMode,following]);
  async function publish(){
   setError("");
