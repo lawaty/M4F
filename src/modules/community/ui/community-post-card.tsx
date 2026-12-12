@@ -202,7 +202,7 @@ export function CommunityPostCard({
               ? "أنت"
               : comment.authorId === "legacy"
                 ? "عضو سابق"
-                : readDemoDisplayName(comment.authorId, comment.authorId, storage)}
+                : readDemoDisplayName(comment.authorId, storage, comment.authorId)}
             :
           </b>{" "}
           {comment.body}
