@@ -38,3 +38,13 @@ export function fulfillPaidOrder(order: DemoOrder, manager: Principal): DemoOrde
   requireCapability(manager, "store:manage");
   return updateFulfillment(order, "fulfilled");
 }
+
+export function failDemoPayment(order: DemoOrder, member: Principal): DemoOrder {
+  if (!member.authenticated || member.memberId !== order.memberId) throw new Error("order_owner_required");
+  return markPayment(order, "failed");
+}
+
+export function setOrderFulfillment(order: DemoOrder, manager: Principal, status: Exclude<FulfillmentStatus, "not_started">): DemoOrder {
+  requireCapability(manager, "store:manage");
+  return updateFulfillment(order, status);
+}
