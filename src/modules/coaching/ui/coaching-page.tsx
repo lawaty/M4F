@@ -14,7 +14,7 @@ const scenarioLabels:Record<DemoScenario,string>={
  "guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",
  coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"
 };
-const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي"};
+const statusLabels={requested:"طلب جديد",accepted:"مقبول",scheduled:"موعد محدد",completed:"مكتمل",cancelled:"ملغي",declined:"مرفوض"};
 
 export function CoachingPage(){
  const {coaching}=useM4FData();
