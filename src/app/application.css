@@ -600,9 +600,9 @@
  --w-accent-soft-strong:color-mix(in srgb,var(--w-accent) 16%,var(--w-panel));
  --w-avatar-bg:color-mix(in srgb,var(--w-accent) 18%,var(--w-panel));
  --w-story-surface:linear-gradient(135deg,color-mix(in srgb,var(--w-accent) 18%,var(--w-panel)),var(--w-panel));
- --w-media-bg:color-mix(in srgb,var(--w-bg) 92%,#000);
+ --w-media-bg:color-mix(in srgb,var(--w-bg) 92%,rgb(0 0 0));
  --w-overlay:rgb(0 0 0 / 56%);
- --w-overlay-text:#fff;
+ --w-overlay-text:rgb(255 255 255);
  --w-backdrop:rgb(0 0 0 / 72%);
  --w-shadow:rgb(0 0 0 / 32%);
  --w-shadow-strong:rgb(0 0 0 / 52%);
@@ -616,6 +616,13 @@
  --w-notice-text:color-mix(in srgb,var(--w-accent) 40%,var(--w-text));
  --w-secondary-bg:color-mix(in srgb,var(--w-text) 14%,var(--w-panel));
  --w-secondary-text:var(--w-text);
+ --workspace-border:var(--w-line);
+ --workspace-border-strong:var(--w-line-strong);
+ --workspace-surface:var(--w-panel);
+ --workspace-surface-muted:var(--w-card);
+ --workspace-accent:var(--w-accent);
+ --workspace-muted:var(--w-muted);
+ --workspace-text:var(--w-text);
 }
 .workspace[data-theme="light"]{
  --w-accent-contrast:#26351a;
