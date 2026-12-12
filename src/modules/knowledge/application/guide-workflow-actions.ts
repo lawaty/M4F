@@ -30,14 +30,14 @@ export function createGuideWorkflowActions(
       setGuide(submitGuide({ ...guide, title, body }, new Date().toISOString()));
     },
 
-    reviewGuideDraft(decision: "approve" | "request_changes", reason: string) {
+    reviewGuideDraft(decision: "approve" | "request_changes" | "reject", reason: string) {
       const updated = reviewGuide(guide, principal, decision, reason);
       setGuide(updated);
       void notifications.add({
         id: crypto.randomUUID(),
         memberId: guide.authorId,
         kind: "guide_update",
-        title: decision === "approve" ? "تم اعتماد دليلك" : "تحتاج مسودتك إلى تعديلات",
+        title: decision === "approve" ? "تم اعتماد دليلك" : decision === "reject" ? "تم رفض دليلك" : "تحتاج مسودتك إلى تعديلات",
         body: updated.reviewReason || "",
         createdAt: new Date().toISOString(),
         readAt: null,
