@@ -10,5 +10,10 @@ describe("capability authorization [US-G04, US-G06]", () => {
   it("rejects unauthenticated principals even if a capability is present", () => {
     expect(can({ ...member, authenticated: false }, "guide:author")).toBe(false);
   });
+  it("keeps coaching and store privileges scoped to their assigned operators", () => {
+    expect(can({ ...member, capabilities: ["coaching:manage"] }, "coaching:manage")).toBe(true);
+    expect(can({ ...member, capabilities: ["coaching:manage"] }, "store:manage")).toBe(false);
+    expect(can({ ...member, capabilities: ["store:manage"] }, "store:manage")).toBe(true);
+  });
   it("throws on a forbidden operation", () => expect(() => requireCapability(member, "reputation:review")).toThrow("permission_denied"));
 });
