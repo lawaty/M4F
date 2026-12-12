@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useM4FData } from "@/platform/data/provider-context";
+import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
 import { acceptAnswer, reopenQuestion, resolveQuestion, type Question } from "../domain/question";
 import { addAnalysisContribution, concludeAnalysis, reopenAnalysis, type AnalysisRequest } from "../domain/analysis-request";
@@ -11,6 +12,7 @@ type Answer={id:string;body:string};
 type AnalysisEntry={id:string;body:string};
 export function SocialPostDetail({postId}:{postId:string}){
  const {community}=useM4FData();
+ const {principal}=useDemoWorkflows();
  const [post,setPost]=useState<CommunityFeedItem|null>(null);
  const [loading,setLoading]=useState(true);
  const [comment,setComment]=useState("");
@@ -24,14 +26,14 @@ export function SocialPostDetail({postId}:{postId:string}){
  const [analysisEntries,setAnalysisEntries]=useState<AnalysisEntry[]>([]);
  useEffect(()=>{let live=true;Promise.all([community.feed(),Promise.resolve().then(()=>{const raw=localStorage.getItem("m4f:community:posts:v2");return raw?JSON.parse(raw) as CommunityFeedItem[]:[];})]).then(([feed,own])=>{if(!live)return;const found=[...own,...feed].find(item=>item.id===postId)||null;setPost(found);try{const stored=JSON.parse(localStorage.getItem(commentsKey)||"{}") as Record<string,string[]>;setComments(stored[postId]||[]);const workflows=JSON.parse(localStorage.getItem(workflowKey)||"{}") as Record<string,{question?:Question;answers?:Answer[];analysis?:AnalysisRequest;analysisEntries?:AnalysisEntry[]}>;const saved=workflows[postId];if(found?.intent==="question"){setQuestion(saved?.question||{id:postId,authorId:found.author.id,status:"open",acceptedAnswerId:null});setAnswers(saved?.answers||[]);}if(found?.intent==="analysis_request"){setAnalysis(saved?.analysis||{id:postId,authorId:found.author.id,status:"open",contributionIds:[]});setAnalysisEntries(saved?.analysisEntries||[]);}}catch{setComments([]);}setLoading(false);}).catch(()=>{if(live){setError("تعذر تحميل المنشور.");setLoading(false);}});return()=>{live=false}},[community,postId]);
  function persistWorkflow(next:{question?:Question;answers?:Answer[];analysis?:AnalysisRequest;analysisEntries?:AnalysisEntry[]}){try{const stored=JSON.parse(localStorage.getItem(workflowKey)||"{}") as Record<string,unknown>;localStorage.setItem(workflowKey,JSON.stringify({...stored,[postId]:next}));}catch{setError("تعذر حفظ التغيير محلياً.");}}
- function addAnswer(){const body=answerDraft.trim();if(!body||!question)return;const answer={id:crypto.randomUUID(),body};const nextAnswers=[...answers,answer];setAnswers(nextAnswers);setAnswerDraft("");persistWorkflow({question,answers:nextAnswers});}
+ function addAnswer(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للإجابة.");return;}const body=answerDraft.trim();if(!body||!question)return;const answer={id:crypto.randomUUID(),body};const nextAnswers=[...answers,answer];setAnswers(nextAnswers);setAnswerDraft("");persistWorkflow({question,answers:nextAnswers});}
  function accept(answerId:string){if(!question)return;try{const next=acceptAnswer(question,"demo-member",answerId);setQuestion(next);persistWorkflow({question:next,answers});}catch(e){setError(e instanceof Error?e.message:"تعذر قبول الإجابة.");}}
  function resolve(){if(!question)return;try{const next=resolveQuestion(question,"demo-member");setQuestion(next);persistWorkflow({question:next,answers});}catch(e){setError(e instanceof Error?e.message:"تعذر حل السؤال.");}}
  function reopen(){if(!question)return;const next=reopenQuestion(question,"demo-member");setQuestion(next);persistWorkflow({question:next,answers});}
- function addAnalysis(){const body=analysisDraft.trim();if(!body||!analysis)return;const id=crypto.randomUUID();const next=addAnalysisContribution(analysis,id);const entries=[...analysisEntries,{id,body}];setAnalysis(next);setAnalysisEntries(entries);setAnalysisDraft("");persistWorkflow({analysis:next,analysisEntries:entries});}
+ function addAnalysis(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للمساهمة.");return;}const body=analysisDraft.trim();if(!body||!analysis)return;const id=crypto.randomUUID();const next=addAnalysisContribution(analysis,id);const entries=[...analysisEntries,{id,body}];setAnalysis(next);setAnalysisEntries(entries);setAnalysisDraft("");persistWorkflow({analysis:next,analysisEntries:entries});}
  function conclude(){if(!analysis)return;try{const next=concludeAnalysis(analysis,"demo-member");setAnalysis(next);persistWorkflow({analysis:next,analysisEntries});}catch(e){setError(e instanceof Error?e.message:"تعذر إنهاء طلب التحليل.");}}
  function reopenAnalysisRequest(){if(!analysis)return;const next=reopenAnalysis(analysis,"demo-member");setAnalysis(next);persistWorkflow({analysis:next,analysisEntries});}
- function addComment(){const value=comment.trim();if(!value)return;const next=[...comments,value];setComments(next);setComment("");try{const stored=JSON.parse(localStorage.getItem(commentsKey)||"{}") as Record<string,string[]>;localStorage.setItem(commentsKey,JSON.stringify({...stored,[postId]:next}));}catch{setError("تعذر حفظ التعليق محلياً.");}}
+ function addComment(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للتعليق.");return;}const value=comment.trim();if(!value)return;const next=[...comments,value];setComments(next);setComment("");try{const stored=JSON.parse(localStorage.getItem(commentsKey)||"{}") as Record<string,string[]>;localStorage.setItem(commentsKey,JSON.stringify({...stored,[postId]:next}));}catch{setError("تعذر حفظ التعليق محلياً.");}}
  if(loading)return <div className="workspace-empty">جاري تحميل المنشور...</div>;
  if(error&&!post)return <div className="workspace-empty">{error}</div>;
  if(!post)return <section className="workspace-card"><h1>المنشور غير متاح</h1><p>قد يكون الرابط غير صحيح أو المنشور غير موجود في بيانات العرض الحالية.</p><Link className="workspace-button" href="/">العودة للمجتمع</Link></section>;
