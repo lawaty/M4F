@@ -28,8 +28,8 @@ export function StorePage(){
  const manager=can(principal,"store:manage");
 
  useEffect(()=>{let live=true;store.catalogue().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setError(true);setItems([])}});return()=>{live=false}},[store]);
- useEffect(()=>{try{const raw=localStorage.getItem("m4f:store-workflows:v1");if(raw){const saved=JSON.parse(raw) as {quotes?:StoreQuote[];orders?:DemoOrder[]};repository.restore(saved.quotes||[],saved.orders||[]);}setQuotes(repository.listQuotes());setOrders(repository.listOrders());}catch{repository.restore([],[]);setQuotes([]);setOrders([]);}setReady(true);},[repository]);
- useEffect(()=>{if(!ready)return;try{localStorage.setItem("m4f:store-workflows:v1",JSON.stringify({quotes,orders}));}catch{setMessage("تعذر حفظ حالة المتجر محلياً.");}},[ready,quotes,orders]);
+ useEffect(()=>{const saved=repository.load();setQuotes(saved.quotes);setOrders(saved.orders);setReady(true);},[repository]);
+ useEffect(()=>{if(!ready)return;try{repository.restore(quotes,orders);repository.persist();}catch{setMessage("تعذر حفظ حالة المتجر محلياً.");}},[ready,quotes,orders,repository]);
  function saveQuote(quote:StoreQuote){repository.saveQuote(quote);setQuotes(repository.listQuotes());}
  function saveOrder(order:DemoOrder){repository.saveOrder(order);setOrders(repository.listOrders());}
  function requestQuote(){if(!selected)return;if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب عرض سعر.");return;}try{const quote=createStoreQuoteRequest({id:crypto.randomUUID(),memberId:principal.memberId,productId:selected.id,quantity:Number(quantity),createdAt:new Date().toISOString()},principal);saveQuote(quote);setMessage("تم إرسال طلب عرض السعر. لا يوجد سعر مؤكد حتى يراجعه مسؤول المتجر.");setSelected(null);setQuantity("1");}catch(e){setMessage(e instanceof Error?e.message:"تعذر إرسال الطلب.");}}
