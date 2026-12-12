@@ -16,10 +16,10 @@ export function CoachingPage(){
  const [availability,setAvailability]=useState("");
  const [requests,setRequests]=useState<CoachingRequest[]>([]);
  const [message,setMessage]=useState("");
- const [requestsReady,setRequestsReady]=useState(false);
+ const [requestsLoadedFor,setRequestsLoadedFor]=useState<string|null>(null);
  useEffect(()=>{let live=true;coaching.offerings().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[coaching]);
- useEffect(()=>{setRequestsReady(false);try{const raw=localStorage.getItem(`m4f:coaching-requests:${principal.memberId}:v1`);setRequests(raw?JSON.parse(raw) as CoachingRequest[]:[]);}catch{setRequests([])}setRequestsReady(true);},[principal.memberId]);
- useEffect(()=>{if(!requestsReady)return;try{localStorage.setItem(`m4f:coaching-requests:${principal.memberId}:v1`,JSON.stringify(requests));}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsReady,principal.memberId]);
+ useEffect(()=>{setRequestsLoadedFor(null);try{const raw=localStorage.getItem(`m4f:coaching-requests:${principal.memberId}:v1`);setRequests(raw?JSON.parse(raw) as CoachingRequest[]:[]);}catch{setRequests([])}setRequestsLoadedFor(principal.memberId);},[principal.memberId]);
+ useEffect(()=>{if(requestsLoadedFor!==principal.memberId)return;try{localStorage.setItem(`m4f:coaching-requests:${principal.memberId}:v1`,JSON.stringify(requests));}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsLoadedFor,principal.memberId]);
  function submit(){if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب التدريب.");return;}try{const request=createCoachingRequest({id:crypto.randomUUID(),memberId:principal.memberId,goal,role,heroes:heroes.split(",").map(x=>x.trim()).filter(Boolean),availability});setRequests(v=>[request,...v]);setMessage("تم تسجيل طلبك محلياً. لم يتم تأكيد حجز أو إرسال الطلب إلى مدرب فعلي.");setOpen(false);setGoal("");setHeroes("");setAvailability("");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إنشاء الطلب.");}}
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">PERSONAL COACHING</span><h1>التدريب الشخصي</h1><p>جلسات مخصصة تساعدك تطور قراراتك وأداءك داخل اللعبة.</p></div><button className="workspace-button" onClick={()=>setOpen(v=>!v)}>طلب تدريب</button></header>
