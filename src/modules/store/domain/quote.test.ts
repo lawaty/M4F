@@ -12,6 +12,8 @@ describe("store quote lifecycle [US-I04]", () => {
     expect(() => createStoreQuoteRequest({ id: "q", memberId: "other", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("verified_member_required");
   });
   it("requires both MLBB recipient identifiers before requesting a quote", () => {
+    expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "1234x", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("invalid_quote_request");
+    expect(() => updateStoreRecipient(request,member,{playerId:"123x",serverId:"1234"})).toThrow("invalid_quote_recipient");
     expect(() => createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "", serverId: "1234" }, quantity: 1, createdAt: "now" }, member)).toThrow("invalid_quote_request");
   });
   it("lets the owner correct recipient details before a quote is issued only", () => { expect(updateStoreRecipient(request,member,{playerId:"87654321",serverId:"9876"}).recipient).toEqual({playerId:"87654321",serverId:"9876"}); const quoted=issueStoreQuote(request,manager,10,"USD","now"); expect(()=>updateStoreRecipient(quoted,member,{playerId:"1",serverId:"2"})).toThrow("recipient_locked_after_quote"); expect(()=>updateStoreRecipient(request,{...member,memberId:"other"},{playerId:"1",serverId:"2"})).toThrow("quote_owner_required"); });
