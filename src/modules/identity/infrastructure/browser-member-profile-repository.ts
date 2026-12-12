@@ -33,6 +33,17 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
     return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
   }
 
+  hideContent(contentId: string): void {
+    if (typeof window === "undefined" || !contentId) return;
+    const hidden = new Set(this.hiddenPostIds());
+    hidden.add(contentId);
+    try {
+      localStorage.setItem(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
+    } catch {
+      // Moderation visibility is best-effort in the browser-only prototype.
+    }
+  }
+
   publicProfile(memberId: string): PublicMemberProfile | null {
     return readJson<PublicMemberProfile | null>(`m4f:public-profile:${memberId}:v1`, null);
   }
