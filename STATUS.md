@@ -11,7 +11,7 @@
 ## Implemented foundations on main
 - Arabic/RTL-first unified application with a larger global reading scale, improved muted-text contrast, persisted Light/Dark/System theme selection, shared transition/hover motion, reduced-motion support, route-level skeletons, reusable data skeletons, and recoverable route error/404 screens.
 - Media-led Community feed with Funny/Memes, Gameplay, Highlights, Guides/Tips, and General categories.
-- Feed composer separates content category from interaction intent and media kind, and supports multiple canonical topic associations; demo posts use a social-post domain factory and fake repository.
+- Feed composer separates content category from interaction intent and media kind, and supports multiple canonical topic associations, displays all selected tags, and carries them through topic detail/search; demo posts use a social-post domain factory and fake repository.
 - Demo feed supports category filters, main/following/latest modes, local likes/comments/saves/follows, share links, post detail, media fallback, and empty/error handling.
 - Social post detail supports attributed comments with author-only edit/delete, question answers/accept/resolve/reopen, and analysis contributions/conclude/reopen, with local browser persistence. Authors can edit/delete their own locally created posts from feed and detail.
 - Identity registration with local duplicate-email/display-name rejection, expiring randomized demo verification and password-reset codes, verification resend with a 30-second cooldown/email correction, and password update with local-session invalidation, onboarding resume, profile editing, public/private profile visibility, and local account-data closure; domain tests authored.
