@@ -1,0 +1,32 @@
+import type { StoreQuote } from "../domain/quote";
+import type { DemoOrder } from "../domain/order";
+
+export class DemoStoreRepository {
+  private quotes: StoreQuote[];
+  private orders: DemoOrder[];
+
+  constructor(quotes: StoreQuote[] = [], orders: DemoOrder[] = []) {
+    this.quotes = quotes.map(item => ({ ...item }));
+    this.orders = orders.map(item => ({ ...item }));
+  }
+
+  listQuotes(): StoreQuote[] { return this.quotes.map(item => ({ ...item })); }
+  listOrders(): DemoOrder[] { return this.orders.map(item => ({ ...item })); }
+
+  saveQuote(quote: StoreQuote): void {
+    this.quotes = this.quotes.some(item => item.id === quote.id)
+      ? this.quotes.map(item => item.id === quote.id ? { ...quote } : item)
+      : [...this.quotes, { ...quote }];
+  }
+
+  saveOrder(order: DemoOrder): void {
+    this.orders = this.orders.some(item => item.id === order.id)
+      ? this.orders.map(item => item.id === order.id ? { ...order } : item)
+      : [...this.orders, { ...order }];
+  }
+
+  restore(quotes: StoreQuote[], orders: DemoOrder[]): void {
+    this.quotes = quotes.map(item => ({ ...item }));
+    this.orders = orders.map(item => ({ ...item }));
+  }
+}
