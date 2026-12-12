@@ -12,6 +12,12 @@ Current branch: `main`. The product owner will run and verify the source locally
 6. **Coaching and Store:** Store recipient correction is available until quote issuance; recipient IDs are numeric-validated and manager pricing drafts are isolated per quote. Coaching schedule input is wired into the domain transition, drafts are isolated per request, and past/invalid appointment times are rejected. Provider and manager workflows now cover coaching request review, accept/decline, scheduling, completion, quote issuance, payment simulation, and fulfillment transitions. Remaining: dedicated UI journey coverage and real provider integrations. Do not invent prices, availability, benefits, or payment/shipping outcomes.
 7. **UI states and accessibility:** ensure all feature screens have useful loading, empty, error/retry, permission-denied, and success states; continue a manual screen-reader/keyboard/small-screen review. The shell now has a skip link and semantic navigation; notifications and the official guide reader have dialog focus management; visible focus, reduced motion, forced-colors, accessible selected states, and media-description support were added.
 
+## Latest implementation note
+
+- Corrected a malformed duplicate `async` declaration in the Community publisher found during static source review; this was a source-level compile blocker, but no build/typecheck was run afterward.
+- Profile display-name changes now propagate to the shared shell, composer, and locally rendered authored posts. Community media descriptions entered by the author are now carried into the post media metadata instead of being replaced with generic text.
+- The language selector is intentionally not exposed: complete English copy and RTL/LTR route-preserving behavior are still unfinished. UI/E2E tests and manual browser/accessibility verification also remain outstanding.
+
 ## Product decisions and non-production boundaries
 
 - Do not invent reputation thresholds, benefits amounts, eligibility, product prices, stock, coaching availability, or commercial terms. Benefits remain unconfigured until policy is approved.
