@@ -5,8 +5,14 @@ export class DemoModerationRepository {
   private reports: ContentReport[];
   private decisions: ModerationDecision[] = [];
 
-  constructor(seed: ContentReport[] = []) {
+  constructor(seed: ContentReport[] = [], decisions: ModerationDecision[] = []) {
     this.reports = seed.map(report => ({ ...report }));
+    this.decisions = decisions.map(decision => ({ ...decision }));
+  }
+
+  restore(reports: ContentReport[], decisions: ModerationDecision[] = []): void {
+    this.reports = reports.map(report => ({ ...report }));
+    this.decisions = decisions.map(decision => ({ ...decision }));
   }
 
   list(): ContentReport[] {
