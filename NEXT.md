@@ -21,7 +21,7 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 - Moved Team roster and reputation persistence behind a Team-owned governance repository and extracted its React persistence hook.
 - Moved discovery topic-follow preferences behind a Discovery-owned repository.
 - Removed Community content visibility, authored-post, and member-follow responsibilities from the Identity profile repository. Identity now owns public profile and privacy concerns.
-- Injected the shared `BrowserStorage` adapter into member profile, session, and notification infrastructure adapters. Feature UI no longer calls browser storage APIs directly; the root layout's pre-hydration theme bootstrap remains intentional.
+- Injected one shared `BrowserStorage` adapter into onboarding, guide requests/workflows/workspace, coaching requests, Store workflows, team workflows/governance, moderation workflows, community interactions/visibility/follows, profile/auth/session, notification preferences, and appearance adapters. Demo display-name resolution also uses the injected storage contract. The root layout's pre-hydration theme bootstrap remains intentional.
 - Extracted Guide workspace state and Team governance persistence into feature hooks. Coaching data/actions and public-member-profile orchestration were already separated.
 
 ## Remaining architecture work
@@ -29,8 +29,8 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 1. Finish splitting the large inline composer/feed/detail markup into smaller presentation components. Most Community loading, persistence, and action orchestration is now in focused hooks; keep domain transitions in domain/application modules.
 2. Decompose the remaining large Guide and Team governance views into focused presentation components. Guide workspace state, authoring transitions, and guide-request lifecycle orchestration now live in dedicated hooks; the screen still owns substantial view markup. Team contribution-path loading, roster/reputation persistence, and roster/reputation actions are now extracted, but the governance view and applicant/reviewer journeys still need focused presentation components.
 3. Continue simplifying the demo composition root's action-service wiring where it improves clarity. Feature state and context contracts are already split; do not reintroduce a universal context.
-4. Audit non-UI hooks and platform composition for remaining storage-key ownership. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
-5. Review architecture boundaries and formatting locally when requested. No source change in this pass is build-verified.
+4. Continue reviewing the demo composition root and non-UI hooks for ownership clarity; source review now shows feature workflow persistence is routed through injected infrastructure adapters. Keep the generic `BrowserStorage` provider as a low-level adapter, not a feature-facing persistence API.
+5. Complete focused presentation decomposition for the remaining Guide and Team views without changing their accepted journeys. No source change in this pass is build-verified.
 
 ## Product decisions and non-production boundaries
 
@@ -78,3 +78,12 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Reputation domain transitions now call the shared `requireCapability` policy, so an unverified or non-team principal cannot issue or reverse a decision merely by carrying a capability string. The domain test fixture was updated and negative cases were authored; tests were not run.
 - The latest source-only scan covered 17 feature UI TSX files and found no direct browser-storage API/key access, aggregate workflow hook imports, or inline color literals. This is not a build or typecheck.
+
+
+## 2026-12-13 — onboarding and persistence alignment
+
+- Onboarding now loads/saves/completes through its Identity repository and the scoped Identity workflow context; its page no longer reads or writes browser-storage keys directly.
+- The shared workspace shell no longer imports the removed aggregate workflow hook.
+- Guide-request, coaching-request, Store, team, guide-governance, moderation, and display-name adapters use injected BrowserStorage. Existing isolated repository tests retain no-argument/default construction compatibility; Store test construction remains source-compatible.
+- Topic detail respects moderated hidden-content state. Profile settings binding and Explore memo dependencies were corrected.
+- This is an implementation/source-review update only. No builds, lint, typechecks, tests, CI, or browser checks were run, as requested.
