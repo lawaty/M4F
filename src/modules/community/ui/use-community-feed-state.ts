@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type {
-  CommunityContentType,
   CommunityFeedItem,
 } from "@/platform/data/contracts";
 import type { CommunityDataProvider } from "@/platform/data/contracts";
