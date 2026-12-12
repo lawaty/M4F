@@ -20,7 +20,7 @@
 - Capability-based team authorization; team membership is separate from privileges.
 - Root demo scenario provider includes visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, and administrator.
 - Team application submit/review UI, capability-scoped guide draft/review/publish UI, membership administration, moderation, and evidence-based reputation review use domain policies.
-- Canonical topic discovery, topic following, saved-post library, and notifications read/unread workflows now have demo adapters and domain tests.
+- Canonical topic discovery/following, saved-post library, notifications read/unread, search across feed posts/topics/authors, and public member profiles now have initial demo UI and adapters/domain tests.
 - Benefits entitlement, coaching request, Store order, and guide/question/analysis/moderation/team domain policies have tests authored.
 - Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
 - Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
@@ -33,7 +33,7 @@
 - Community supports browser-local raster image uploads up to 2MB and remote image/video URLs. Server upload/storage, video file upload/transcoding, moderation pipeline, and production CDN are not implemented.
 - Feed interactions are demo/local-browser behavior, not isolated by real authenticated server identities. UI and journey tests are still missing.
 - Question and analysis workflows are now exposed on the post detail UI, but their UI/authorization journey tests and durable adapters are missing.
-- Topic discovery/following, saved posts, and notification read states have initial demo UI. Full content/member search, saved guides, guide requests, notification event generation/delivery, and robust permission/error journeys remain incomplete.
+- Search currently covers only the loaded demo feed, its authors, and seeded topics; it is not a full index or member directory. Saved guides, guide requests, notification event generation/delivery, and robust permission/error journeys remain incomplete.
 - Team application, guide, moderation, and membership workflows use in-memory demo state; durable repositories and comprehensive audit persistence are not implemented.
 - Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
 - Benefits remain unconfigured; coaching requests are local simulations; Store checkout is disabled without verified prices and payment/fulfillment adapters.
