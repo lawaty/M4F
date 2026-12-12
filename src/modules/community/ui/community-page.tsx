@@ -4,7 +4,6 @@ import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import Link from "next/link";
 import { createSocialPost } from "../domain/social-post";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 
 const typeLabels:Record<CommunityContentType,string>={funny:"ضحك وميمز",gameplay:"Gameplay",highlight:"Highlights",guide:"نصائح وأدلة",general:"عام"};
@@ -41,6 +40,7 @@ export function CommunityPage(){
  const visible=useMemo(()=>{let result=filter==="all"?items:items.filter(item=>item.contentType===filter);if(feedMode==="following")result=result.filter(item=>following.includes(item.author.id));if(feedMode==="latest")result=[...result].reverse();return result;},[filter,items,feedMode,following]);
  async function publish(){
   setError("");
+  if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب قبل المشاركة.");return;}
   const domainCategory=contentType==="guide"?"guide_tip":contentType;
   const result=createSocialPost({authorId:"demo-member",caption:body,category:domainCategory as "funny"|"gameplay"|"highlight"|"guide_tip"|"general",intent,media:mediaUrl.trim()?[{kind:mediaKind,url:mediaUrl.trim(),alt:"محتوى MLBB مشارك من المجتمع"}]:[]},crypto.randomUUID(),new Date().toISOString());
   if(!result.ok){setError(result.error==="invalid_media_url"?"رابط الصورة أو الفيديو غير صالح.":result.error==="caption_too_long"?"النص أطول من المسموح.":"أضف نصاً أو صورة أو فيديو قبل النشر.");return;}
