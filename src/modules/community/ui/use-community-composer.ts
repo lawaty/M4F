@@ -17,6 +17,7 @@ interface UseCommunityComposerInput {
   availableTopics: Topic[];
   setItems: Dispatch<SetStateAction<CommunityFeedItem[]>>;
   setFilter: Dispatch<SetStateAction<"all" | CommunityContentType>>;
+  setIntentFilter: Dispatch<SetStateAction<"all" | CommunityIntent>>;
   setFeedMode: Dispatch<SetStateAction<FeedMode>>;
   onError(message: string): void;
 }
@@ -27,6 +28,7 @@ export function useCommunityComposer({
   availableTopics,
   setItems,
   setFilter,
+  setIntentFilter,
   setFeedMode,
   onError,
 }: UseCommunityComposerInput) {
@@ -136,6 +138,7 @@ export function useCommunityComposer({
     setSelectedTopicIds([]);
     setComposerOpen(false);
     setFilter("all");
+    setIntentFilter("all");
     setFeedMode("for-you");
   }
 
