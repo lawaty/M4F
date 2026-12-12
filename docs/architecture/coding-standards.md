@@ -69,3 +69,8 @@ Not every module needs every directory. Add a layer when it has a real responsib
 - Tests should cover domain invariants and important application workflows; UI journey tests should cover critical user paths.
 - During the current prototype phase, source changes may be committed without running local validation at the product owner's request. In that case, explicitly report that builds, lint, typecheck, tests, and browser verification were not run.
 - Do not add backend behavior, production security claims, or real-world commercial outcomes to browser-local demo flows.
+
+
+### Browser storage access
+
+Feature UI must not call `localStorage` or `sessionStorage` directly. Use the injected `BrowserStorage` provider for browser-local prototype state. Prefer a feature-owned repository when the data has domain meaning, lifecycle rules, migration behavior, or multiple consumers. The generic storage provider is a low-level adapter, not a replacement for feature repositories. The only intentional direct-storage exception is the root layout's pre-hydration theme bootstrap.
