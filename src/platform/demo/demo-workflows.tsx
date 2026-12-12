@@ -8,10 +8,15 @@ import type { OnboardingRepository } from "@/modules/identity/application/onboar
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
+  visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
+  unverified: { memberId: "unverified-member", authenticated: true, teamMember: false, capabilities: [] },
   member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
-  "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },\n  "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
+  "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },
+  "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
   "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },
-  "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },\n  "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },\n  moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
+  "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },
+  "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },
+  moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
   administrator: { memberId: "demo-admin", authenticated: true, teamMember: true, capabilities: ["application:review", "guide:author", "guide:review", "guide:publish", "reputation:review", "content:moderate", "team:manage"] },
 };
 type WorkflowContextValue = {
