@@ -12,7 +12,7 @@ const scenarioNames: Record<DemoScenario,string> = {
 };
 export function GuidesPage(){
  const {guides}=useM4FData();
- const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,guide,submitGuideDraft,reviewGuideDraft,publishApprovedGuide,retirePublishedGuide}=useDemoWorkflows();
  const [items,setItems]=useState<OfficialGuide[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [title,setTitle]=useState("دليل تحسين الـ Jungle Rotation");
@@ -40,6 +40,7 @@ export function GuidesPage(){
    {can(principal,"guide:author")&&(guide.status==="draft"||guide.status==="changes_requested")&&<><div className="workspace-form-field"><label htmlFor="guide-title">عنوان الدليل</label><input id="guide-title" value={title} onChange={e=>setTitle(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="guide-body">محتوى الدليل</label><textarea id="guide-body" value={body} onChange={e=>setBody(e.target.value)}/></div><button className="workspace-button" onClick={()=>run(()=>submitGuideDraft(title,body))}>إرسال للمراجعة</button></>}
    {can(principal,"guide:review")&&guide.status==="in_review"&&<><div className="workspace-form-field"><label htmlFor="guide-review-reason">ملاحظات المراجعة (مطلوبة)</label><textarea id="guide-review-reason" value={reason} onChange={e=>setReason(e.target.value)}/></div><div className="workspace-review-actions"><button className="workspace-button" disabled={!reason.trim()} onClick={()=>run(()=>reviewGuideDraft("approve",reason))}>اعتماد</button><button className="workspace-button secondary" disabled={!reason.trim()} onClick={()=>run(()=>reviewGuideDraft("request_changes",reason))}>طلب تعديلات</button></div></>}
    {can(principal,"guide:publish")&&guide.status==="approved"&&<button className="workspace-button" onClick={()=>run(publishApprovedGuide)}>نشر النسخة المعتمدة</button>}
+   {can(principal,"guide:publish")&&guide.status==="published"&&<button className="workspace-button danger" onClick={()=>run(retirePublishedGuide)}>إحالة الدليل للتقاعد</button>}
    {guide.reviewReason&&<p className="workspace-muted">آخر ملاحظة: {guide.reviewReason} · المراجع: {guide.reviewedBy}</p>}
    {!!guide.revisions?.length&&<div className="workspace-subsection"><h3>سجل الإصدارات</h3>{guide.revisions.map(revision=><article className="workspace-list-item" key={revision.revision}><div><b>الإصدار {revision.revision} · {revision.title}</b><small>{revision.submittedAt||"وقت الإرسال غير مسجل"} · بواسطة {revision.submittedBy}</small><p>{revision.body}</p></div></article>)}</div>}
    {message&&<p role="status" className="workspace-notice">{message}</p>}
