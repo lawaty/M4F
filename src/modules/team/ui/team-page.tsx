@@ -5,8 +5,16 @@ import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workfl
 import { can } from "../domain/capabilities";
 import type { TeamPath } from "@/platform/data/contracts";
 const scenarioLabels: Record<DemoScenario,string> = {
-  member: "عضو عادي", "guide-author": "عضو فريق — كاتب أدلة",
-  "application-reviewer": "مراجع طلبات", "guide-publisher": "مسؤول نشر الأدلة", "reputation-reviewer": "مراجع السمعة", moderator: "مشرف محتوى", administrator: "مدير المنصة (تجريبي)"
+  visitor: "زائر غير مسجّل",
+  unverified: "حساب غير مؤكّد",
+  member: "عضو عادي",
+  "team-member": "عضو فريق بدون صلاحيات خاصة",
+  "guide-author": "عضو فريق — كاتب أدلة",
+  "application-reviewer": "مراجع طلبات",
+  "guide-publisher": "مسؤول نشر الأدلة",
+  "reputation-reviewer": "مراجع السمعة",
+  moderator: "مشرف محتوى",
+  administrator: "مدير المنصة (تجريبي)"
 };
 export function TeamPage() {
  const { team } = useM4FData();
