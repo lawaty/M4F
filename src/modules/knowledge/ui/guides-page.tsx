@@ -58,8 +58,14 @@ export function GuidesPage(){
  const publishedGuides=useMemo(()=>{
   if(!items)return [];
   const merged=new Map<string,OfficialGuide>(items.map(guide=>[guide.id,guide] as const));
-  authoringGuides.filter(guide=>guide.status==="published").forEach(guide=>{
-   merged.set(guide.id,{
+  [...authoringGuides].sort((left,right)=>left.revision-right.revision).forEach(guide=>{
+   const lineageId=guide.supersedesId||guide.id;
+   if(guide.status==="retired"){
+    merged.delete(lineageId);
+    return;
+   }
+   if(guide.status!=="published")return;
+   merged.set(lineageId,{
     id:guide.id,
     title:guide.title,
     summary:guide.body.replace(/[#*_>`]/g,"").slice(0,220),
