@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createOrder, markPayment, updateFulfillment } from "./order";
+import { completeDemoPayment, createOrder, createOrderFromAcceptedQuote, fulfillPaidOrder, markPayment, startDemoPayment, updateFulfillment } from "./order";
+import { acceptStoreQuote, createStoreQuoteRequest, issueStoreQuote } from "./quote";
+import type { Principal } from "@/modules/team/domain/capabilities";
 describe("store order lifecycle [US-I04, US-I05]", () => {
   it("refuses to invent or accept an unknown price", () => expect(() => createOrder({ id: "o", memberId: "m", productId: "p", quantity: 1, unitPrice: null, currency: "" })).toThrow("verified_price_required"));
   it("requires a pending payment before marking paid", () => {
