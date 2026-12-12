@@ -1,10 +1,10 @@
-import type { TeamApplication } from "./application";
 import {
   addApplicationReviewerNote,
   decideApplication,
   reviseApplication,
   submitApplication,
   withdrawApplication,
+  type TeamApplication,
 } from "./application";
 import {
   activateApprovedMembership,
