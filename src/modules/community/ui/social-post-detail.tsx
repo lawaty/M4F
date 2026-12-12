@@ -52,7 +52,7 @@ export function SocialPostDetail({postId}:{postId:string}){
   persistComments,
   routerPush: path => router.push(path),
   onError: setError,
- });;
+ });
  if(loading)return <WorkspaceSkeleton label="جاري تحميل المنشور..."/>;
  if(loadError)return <WorkspaceError message="تعذر تحميل المنشور." onRetry={()=>setRetry(value=>value+1)}/>;
  if(error&&!post)return <div className="workspace-empty">{error}</div>;
