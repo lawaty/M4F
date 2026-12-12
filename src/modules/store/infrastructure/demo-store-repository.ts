@@ -13,8 +13,8 @@ export class DemoStoreRepository implements StoreRepository {
     this.orders = orders.map(item => ({ ...item }));
   }
   load(): { quotes: StoreQuote[]; orders: DemoOrder[] } {
-    try { const raw = this.storage.get(STORAGE_KEY); if (raw) { const saved = JSON.parse(raw) as { quotes?: StoreQuote[]; orders?: DemoOrder[] }; this.restore(saved.quotes || [], saved.orders || []); } }
-    catch { /* retain in-memory demo state */ }
+    try { const raw = this.storage.get(STORAGE_KEY); if (raw) { const saved: unknown = JSON.parse(raw); if (!saved || typeof saved !== "object" || !Array.isArray((saved as { quotes?: unknown }).quotes) || !Array.isArray((saved as { orders?: unknown }).orders)) throw new Error("store_storage_corrupt"); const state = saved as { quotes: StoreQuote[]; orders: DemoOrder[] }; this.restore(state.quotes, state.orders); } }
+    catch { throw new Error("store_storage_unavailable"); }
     return { quotes: this.listQuotes(), orders: this.listOrders() };
   }
   persist(): void {
