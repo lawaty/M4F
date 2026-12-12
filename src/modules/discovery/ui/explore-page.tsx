@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import {useDiscoveryWorkflows} from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import {useM4FData} from "@/platform/data/provider-context";
 import {searchTopics,type Topic} from "../domain/topic";
@@ -10,7 +10,7 @@ import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 const followedKey=(memberId:string)=>`m4f:community:following-topics:${memberId}:v1`;
 export function ExplorePage(){
- const {topics:repository,principal}=useDemoWorkflows();
+ const {topics:repository,principal}=useDiscoveryWorkflows();
  const {community,guides,identity, storage } = useM4FData();
  const [items,setItems]=useState<Topic[]>([]);
  const [posts,setPosts]=useState<CommunityFeedItem[]>([]);
