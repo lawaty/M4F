@@ -19,6 +19,8 @@ export function useCoachingData() {
   const [requests, setRequests] = useState<CoachingRequest[]>([]);
   const [requestsLoaded, setRequestsLoaded] = useState(false);
   const [requestPersistenceError, setRequestPersistenceError] = useState(false);
+  const [requestsLoadError, setRequestsLoadError] = useState(false);
+  const [requestRetry, setRequestRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -60,18 +62,28 @@ export function useCoachingData() {
   }, [benefits]);
 
   useEffect(() => {
+    let active = true;
+    setRequestsLoaded(false);
+    setRequestsLoadError(false);
     try {
-      setRequests(coachingRequests.list());
-      setRequestPersistenceError(false);
+      const saved = coachingRequests.list();
+      if (active) {
+        setRequests(saved);
+        setRequestPersistenceError(false);
+        setRequestsLoadError(false);
+      }
     } catch {
-      setRequests([]);
-      setRequestPersistenceError(true);
+      if (active) {
+        setRequests([]);
+        setRequestsLoadError(true);
+      }
     }
-    setRequestsLoaded(true);
-  }, [coachingRequests]);
+    if (active) setRequestsLoaded(true);
+    return () => { active = false; };
+  }, [coachingRequests, requestRetry]);
 
   useEffect(() => {
-    if (!requestsLoaded) return;
+    if (!requestsLoaded || requestsLoadError) return;
 
     try {
       coachingRequests.save(requests);
@@ -79,7 +91,7 @@ export function useCoachingData() {
     } catch {
       setRequestPersistenceError(true);
     }
-  }, [coachingRequests, requests, requestsLoaded]);
+  }, [coachingRequests, requests, requestsLoaded, requestsLoadError]);
 
   return {
     offerings,
@@ -91,5 +103,7 @@ export function useCoachingData() {
     setRequests,
     requestsLoaded,
     requestPersistenceError,
+    requestsLoadError,
+    retryRequests: () => setRequestRetry((current) => current + 1),
   };
 }
