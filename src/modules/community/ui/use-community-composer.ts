@@ -8,7 +8,7 @@ import type { SocialPostRepository } from "../application/social-post-repository
 import { createSocialPost } from "../domain/social-post";
 import { validateDemoImageUpload } from "../domain/media-upload";
 import { readDemoDisplayName } from "@/platform/demo/member-profile";
-import { contentTypes, typeLabels, type FeedMode } from "./community-options";
+import { typeLabels, type FeedMode } from "./community-options";
 
 interface UseCommunityComposerInput {
   principal: Principal;
@@ -39,6 +39,7 @@ export function useCommunityComposer({
   const [uploadingMedia, setUploadingMedia] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [mediaKind, setMediaKind] = useState<"image" | "video">("image");
+  const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
   const uploadReader = useRef<FileReader | null>(null);
 
   useEffect(() => () => {
@@ -129,8 +130,6 @@ export function useCommunityComposer({
     setFilter("all");
     setFeedMode("for-you");
   }
-
-  const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
 
   function handleImageFile(file: File | undefined): void {
     if (!file) return;
