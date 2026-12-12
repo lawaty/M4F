@@ -28,8 +28,8 @@ const scenarioLabels: Record<DemoScenario,string> = {
   administrator: "مدير المنصة (تجريبي)"
 };
 export function TeamPage() {
- const { team , storage } = useM4FData();
- const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, membershipAudits, changeMembership, changeTeamCapability, teamOnboardedMemberIds, completeTeamOnboarding } = useTeamWorkflows();
+ const { team } = useM4FData();
+ const { scenario, principal, selectScenario, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, membershipAudits, changeMembership, changeTeamCapability, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
@@ -57,10 +57,10 @@ export function TeamPage() {
  const [acceptedConduct,setAcceptedConduct]=useState(false);
  useEffect(()=>{let live=true;setItems(null);setLoadError(false);team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[team,retry]);
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
- useEffect(()=>{try{const raw=storage.get("m4f:team-reputation:v1")||storage.get("m4f:team-governance:v1");if(raw){const saved=JSON.parse(raw) as {reputationDecisions?:ReputationDecision[];reputationDecision?:ReputationDecision|null};setReputationDecisions(saved.reputationDecisions||(saved.reputationDecision?[saved.reputationDecision]:[]));}}catch{setReputationDecisions([])}},[]);
- useEffect(()=>{try{storage.set("m4f:team-reputation:v1",JSON.stringify(reputationDecisions));}catch{setMessage("تعذر حفظ سجل قرارات السمعة محلياً.");}},[reputationDecisions]);
- useEffect(()=>{if(rosterReady){if(!rosterStored)setRoster([membership]);return;}try{const raw=storage.get("m4f:team-roster:v1");const saved=raw?JSON.parse(raw) as {members?:RosterMember[];audits?:RosterAudit[]}:null;setRoster(saved?.members?.length?saved.members:[membership]);setRosterStored(Boolean(saved?.members?.length));setRosterAudits(saved?.audits||[]);}catch{setRoster([membership]);setRosterAudits([]);setRosterStored(false);}setRosterReady(true);},[membership,rosterReady,rosterStored]);
- useEffect(()=>{if(!rosterReady)return;try{storage.set("m4f:team-roster:v1",JSON.stringify({members:roster,audits:rosterAudits}));setRosterStored(true);}catch{setMessage("تعذر حفظ سجل الفريق محلياً.");}},[roster,rosterAudits,rosterReady]);
+ useEffect(()=>{try{setReputationDecisions(teamGovernance.reputationDecisions());}catch{setReputationDecisions([])}},[teamGovernance]);
+ useEffect(()=>{try{teamGovernance.saveReputationDecisions(reputationDecisions);}catch{setMessage("تعذر حفظ سجل قرارات السمعة محلياً.");}},[reputationDecisions,teamGovernance]);
+ useEffect(()=>{if(rosterReady){if(!rosterStored)setRoster([membership]);return;}try{const saved=teamGovernance.roster(membership);setRoster(saved.members);setRosterStored(saved.persisted);setRosterAudits(saved.audits);}catch{setRoster([membership]);setRosterAudits([]);setRosterStored(false);}setRosterReady(true);},[membership,rosterReady,rosterStored,teamGovernance]);
+ useEffect(()=>{if(!rosterReady)return;try{teamGovernance.saveRoster(roster,rosterAudits);setRosterStored(true);}catch{setMessage("تعذر حفظ سجل الفريق محلياً.");}},[roster,rosterAudits,rosterReady,teamGovernance]);
 
 
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
