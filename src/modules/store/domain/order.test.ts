@@ -8,26 +8,26 @@ const manager: Principal = { memberId: "manager", authenticated: true, teamMembe
 
 describe("store order lifecycle [US-I04, US-I05]", () => {
   it("refuses to invent or accept an unknown price", () => {
-    expect(() => createOrder({ id: "o", memberId: "m", productId: "p", quantity: 1, unitPrice: null, currency: "" })).toThrow("verified_price_required");
+    expect(() => createOrder({ id: "o", memberId: "m", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: null, currency: "" })).toThrow("verified_price_required");
   });
   it("calculates the confirmed order total and rejects invalid quantities", () => {
-    const order = createOrder({ id: "o-total", memberId: "member", productId: "p", quantity: 3, unitPrice: 12.5, currency: "USD" });
+    const order = createOrder({ id: "o-total", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 3, unitPrice: 12.5, currency: "USD" });
     expect(calculateOrderTotal(order)).toBe(37.5);
     expect(() => calculateOrderTotal({ ...order, quantity: 0 })).toThrow("invalid_order_amount");
   });
   it("requires a pending payment before marking paid", () => {
-    const order = createOrder({ id: "o", memberId: "member", productId: "p", quantity: 2, unitPrice: 10, currency: "USD" });
+    const order = createOrder({ id: "o", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 2, unitPrice: 10, currency: "USD" });
     expect(() => markPayment(order, "paid")).toThrow("payment_not_pending");
     const pending = markPayment(order, "pending");
     const paid = markPayment(pending, "paid");
     expect(paid.payment).toBe("paid");
   });
   it("does not fulfill an unpaid order", () => {
-    const order = createOrder({ id: "o", memberId: "member", productId: "p", quantity: 1, unitPrice: 10, currency: "USD" });
+    const order = createOrder({ id: "o", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: 10, currency: "USD" });
     expect(() => updateFulfillment(order, "pending")).toThrow("order_not_paid");
   });
   it("creates an order only from an accepted quote and enforces member ownership", () => {
-    const requested = createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", quantity: 1, createdAt: "now" }, member);
+    const requested = createStoreQuoteRequest({ id: "q", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, createdAt: "now" }, member);
     expect(() => createOrderFromAcceptedQuote(requested, "o")).toThrow("accepted_quote_required");
     const accepted = acceptStoreQuote(issueStoreQuote(requested, manager, 12.5, "USD", "now"), member);
     const order = createOrderFromAcceptedQuote(accepted, "o");
@@ -38,7 +38,7 @@ describe("store order lifecycle [US-I04, US-I05]", () => {
     expect(fulfillPaidOrder(setOrderFulfillment(paid, manager, "pending"), manager).fulfillment).toBe("fulfilled");
   });
   it("allows an explicit retry after a failed demo payment", () => {
-    const order = createOrder({ id: "o-fail", memberId: "member", productId: "p", quantity: 1, unitPrice: 1, currency: "USD" });
+    const order = createOrder({ id: "o-fail", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: 1, currency: "USD" });
     const failed = failDemoPayment(startDemoPayment(order, member), member);
     expect(failed.payment).toBe("failed");
     expect(() => completeDemoPayment(failed, member)).toThrow("payment_not_pending");
@@ -47,7 +47,7 @@ describe("store order lifecycle [US-I04, US-I05]", () => {
     expect(completeDemoPayment(retry, member).payment).toBe("paid");
   });
   it("enforces explicit fulfillment transitions and manager capability", () => {
-    const order = createOrder({ id: "o-status", memberId: "member", productId: "p", quantity: 1, unitPrice: 1, currency: "USD" });
+    const order = createOrder({ id: "o-status", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: 1, currency: "USD" });
     const paid = markPayment(markPayment(order, "pending"), "paid");
     expect(() => setOrderFulfillment(paid, manager, "fulfilled")).toThrow("invalid_fulfillment_transition");
     const pending = setOrderFulfillment(paid, manager, "pending");
