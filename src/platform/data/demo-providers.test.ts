@@ -15,10 +15,11 @@ describe("demo data provider scenarios", () => {
   });
 
   it("[US-A03] can produce a genuine first-use empty state", async () => {
-    const providers = createDemoProviders({ community: "empty", guides: "empty" });
+    const providers = createDemoProviders({ community: "empty", guides: "empty", identity: "empty" });
 
     await expect(providers.community.feed()).resolves.toEqual([]);
     await expect(providers.guides.publishedGuides()).resolves.toEqual([]);
+    await expect(providers.identity.currentMember()).resolves.toBeNull();
   });
 
   it("[US-A03] can produce partial directory and catalogue responses", async () => {
@@ -28,7 +29,7 @@ describe("demo data provider scenarios", () => {
     const products = await providers.store.catalogue();
 
     expect(members.length).toBeGreaterThan(0);
-    expect(members.length).toBeLessThan(8);
+    expect(members.length).toBeLessThan(7);
     expect(products).toHaveLength(2);
   });
 
