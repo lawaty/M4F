@@ -75,7 +75,8 @@ export function GuideReaderDialog({
           <span>◷ {guide.readingMinutes} دقائق قراءة</span>
           <span>✦ محتوى راجعه فريق M4F</span>
           {guide.patchVersion && <span>نسخة اللعبة: {guide.patchVersion}</span>}
-          {guide.reviewedAt && <span>آخر مراجعة: {new Date(guide.reviewedAt).toLocaleDateString("ar-EG")}</span>}
+          {guide.topics?.map(topic => <span key={topic}>#{topic}</span>)}
+          {guide.reviewedAt && <span>آخر مراجعة: {guide.reviewedAt}</span>}
         </div>
         <div className="guide-article-body">
           {guide.body
