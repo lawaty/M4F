@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import { useM4FData } from "@/platform/data/provider-context";
 import {markAllNotificationsRead,markNotificationRead,type M4FNotification} from "../domain/notification";
 import {notificationDestination} from "../domain/destination";
 
@@ -18,6 +19,7 @@ function relativeTime(value:string){
 }
 export function NotificationsPopover(){
  const {notifications,principal}=useDemoWorkflows();
+ const { storage } = useM4FData();
  const [open,setOpen]=useState(false);
  const [items,setItems]=useState<M4FNotification[]>([]);
  const [loading,setLoading]=useState(false);
@@ -62,7 +64,7 @@ export function NotificationsPopover(){
  },[open]);
  async function persist(next:M4FNotification[]){
   setItems(next);setError(false);
-  try{await notifications.save(next);localStorage.setItem(`m4f:notifications:${principal.memberId}:v1`,JSON.stringify(next));}
+  try{await notifications.save(next);storage.set(`m4f:notifications:${principal.memberId}:v1`,JSON.stringify(next));}
   catch{setError(true)}
  }
  function markOne(id:string){void persist(items.map(item=>item.id===id?markNotificationRead(item,new Date().toISOString()):item));}
