@@ -117,3 +117,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Corrected protected interaction entry points: feed like/comment/save/follow, post-detail comments/answers/analysis, topic follows, public-member follows, and the Expert Team application entry now guide visitors/unverified users into the appropriate authentication or verification journey.
 
 - Completed missing guide-governance branches: reviewers can now reject a submitted guide as a final decision (distinct from requesting changes), and authors/reviewers can work with category, topics, and optional patch metadata preserved in immutable revision snapshots. Public guide readers display configured freshness/version metadata and flag explicitly outdated guides.
+
+- Corrected the question lifecycle authorization branch: the question author or an explicitly authorized `content:moderate` actor may accept an answer and resolve the question; ordinary members remain denied. Reopen remains author-owned.
