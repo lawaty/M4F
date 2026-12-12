@@ -54,6 +54,7 @@ export function CommunityPage(){
  async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/posts/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div>{principal.authenticated&&principal.verified!==false?<button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button>:<Link className="workspace-button" href="/login">سجّل الدخول للمشاركة</Link>}</header>
+  {error&&!composerOpen&&<p role="status" className="workspace-notice">{error}</p>}
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
    <button className="community-story story-funny" onClick={()=>setFilter("funny")}><span>😂</span><b>ميمز وضحك</b></button><button className="community-story story-gameplay" onClick={()=>setFilter("gameplay")}><span>🎮</span><b>Gameplay</b></button><button className="community-story story-highlight" onClick={()=>setFilter("highlight")}><span>🔥</span><b>Highlights</b></button><button className="community-story story-guides" onClick={()=>setFilter("guide")}><span>🧠</span><b>Tips & Guides</b></button>
   </section>
