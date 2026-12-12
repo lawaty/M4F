@@ -114,6 +114,7 @@ type TeamWorkflowContextValue = Pick<WorkflowContextValue,
   | "addReviewerNote" | "resubmit" | "withdraw"
   | "membership" | "membershipAudits" | "teamOnboardedMemberIds"
   | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
+  | "reports" | "moderationDecisions" | "moderate"
 >;
 
 type GuideWorkflowContextValue = Pick<WorkflowContextValue,
@@ -410,12 +411,16 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     completeTeamOnboarding: value.completeTeamOnboarding,
     changeMembership: value.changeMembership,
     changeTeamCapability: value.changeTeamCapability,
+    reports: value.reports,
+    moderationDecisions: value.moderationDecisions,
+    moderate: value.moderate,
   }), [
     value.scenario, value.principal, value.selectScenario, value.application,
     value.applications, value.submit, value.decide, value.reviewApplication,
     value.addReviewerNote, value.resubmit, value.withdraw, value.membership,
     value.membershipAudits, value.teamOnboardedMemberIds,
     value.completeTeamOnboarding, value.changeMembership, value.changeTeamCapability,
+    value.reports, value.moderationDecisions, value.moderate,
   ]);
   const guideValue = useMemo<GuideWorkflowContextValue>(() => ({
     principal: value.principal,
