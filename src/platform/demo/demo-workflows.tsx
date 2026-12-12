@@ -32,7 +32,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
+  application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
   changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
@@ -46,6 +46,11 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { const sync = () => setScenario(localStorage.getItem("m4f:session") === "demo" ? "member" : "visitor"); sync(); window.addEventListener("m4f:session-changed", sync); return () => window.removeEventListener("m4f:session-changed", sync); }, []);
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
+  const [applications, setApplications] = useState<TeamApplication[]>([
+    { id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" },
+    { id: "demo-application-2", applicantId: "demo-applicant-02", evidence: ["تحليل مباراة Ranked مع شرح القرارات", "مساهمات في نقاشات الـ Macro"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-02", createdAt: "2026-12-08T12:00:00.000Z" }] },
+    { id: "demo-application-3", applicantId: "demo-applicant-03", evidence: ["مجموعة أدلة تعليمية", "مراجعات لمحتوى لاعبين جدد"], status: "pending", history: [{ action: "submitted", actorId: "demo-applicant-03", createdAt: "2026-12-10T09:30:00.000Z" }] },
+  ]);
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-expert", title: "", body: "", status: "draft", revision: 0 });
   const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
   const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
@@ -64,6 +69,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       if (raw) {
         const saved = JSON.parse(raw) as {
           application?: TeamApplication;
+          applications?: TeamApplication[];
           guide?: Guide;
           reports?: ContentReport[];
           moderationDecisions?: ModerationDecision[];
@@ -72,6 +78,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
           teamOnboardedMemberIds?: string[];
         };
         if (saved.application?.id === "demo-application") setApplication(saved.application);
+        if (Array.isArray(saved.applications) && saved.applications.length) setApplications(saved.applications);
+        else if (saved.application?.id === "demo-application") setApplications(current => current.map(item => item.id === "demo-application" ? saved.application! : item));
         if (saved.guide?.id === "demo-guide") setGuide(saved.guide.authorId==="demo-author"?{...saved.guide,authorId:"demo-expert"}:saved.guide);
         if (saved.membership?.memberId === "demo-expert") setMembership(saved.membership);
         if (Array.isArray(saved.membershipAudits)) setMembershipAudits(saved.membershipAudits);
@@ -94,15 +102,15 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     try {
       localStorage.setItem("m4f:team-workflows:v1", JSON.stringify({
-        application, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds
+        application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds
       }));
     } catch {
       // Demo persistence is best-effort; domain state remains usable in memory.
     }
-  }, [hydrated, application, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds]);
+  }, [hydrated, application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds]);
   const principal = useMemo<Principal>(() => { const base=scenarios[scenario]; if(base.memberId===membership.memberId){if(!hydrated)return {...base,teamMember:false,capabilities:[]};return membership.status==="active"?{...base,teamMember:true,capabilities:membership.capabilities}:{...base,teamMember:false,capabilities:[]};} if(teamOnboardedMemberIds.includes(base.memberId))return {...base,teamMember:true,capabilities:[]};return base; },[scenario,membership,hydrated,teamOnboardedMemberIds]);
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal, selectScenario: setScenario, application, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications,
+    scenario, principal, selectScenario: setScenario, application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications,
     completeTeamOnboarding(acceptedCodeOfConduct) { const activated=activateApprovedMembership(application,principal,acceptedCodeOfConduct);setTeamOnboardedMemberIds(current=>current.includes(activated.memberId)?current:[...current,activated.memberId]); },
     moderate(reportId, action, reason) { const report=moderationRepository.list().find(item=>item.id===reportId); const result=moderationRepository.decide(reportId, principal, action, reason, new Date().toISOString()); setReports(moderationRepository.list()); setModerationDecisions(moderationRepository.listDecisions()); if(action==="remove"&&report){try{const hidden=JSON.parse(localStorage.getItem("m4f:moderation:hidden-content:v1")||"[]") as string[];if(!hidden.includes(report.targetId))localStorage.setItem("m4f:moderation:hidden-content:v1",JSON.stringify([...hidden,report.targetId]));}catch{}} if(report) void notifications.add({id:crypto.randomUUID(),memberId:report.reporterId,kind:"system",title:"تمت مراجعة بلاغك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); if(report?.authorId&&action!=="dismiss")void notifications.add({id:crypto.randomUUID(),memberId:report.authorId,kind:"system",title:action==="remove"?"تمت إزالة محتوى بعد مراجعته":"تمت مراجعة محتواك",body:result.decision.reason,createdAt:new Date().toISOString(),readAt:null}); },
     submitReport(targetId, authorId, reason) {
@@ -115,13 +123,14 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, principal, decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     publishApprovedGuide() { const published=publishGuide(guide, principal); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
     retirePublishedGuide() { setGuide(retireGuide(guide, principal)); },
-    submit(evidence) { if (!principal.authenticated || principal.verified === false) throw new Error("verified_member_required"); if (application.applicantId !== principal.memberId) throw new Error("application_owner_required"); setApplication(submitApplication({ ...application, evidence })); },
-    decide(decision, reason) { const updated=decideApplication(application, principal, decision, reason); setApplication(updated); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
-    resubmit(evidence) { setApplication(reviseApplication(application, principal, evidence)); },
-    withdraw() { setApplication(withdrawApplication(application, principal)); },
+    submit(evidence) { if (!principal.authenticated || principal.verified === false) throw new Error("verified_member_required"); if (application.applicantId !== principal.memberId) throw new Error("application_owner_required"); const updated=submitApplication({ ...application, evidence }); setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
+    decide(decision, reason) { const updated=decideApplication(application, principal, decision, reason); setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); void notifications.add({id:crypto.randomUUID(),memberId:application.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
+    reviewApplication(id, decision, reason) { const target=applications.find(item=>item.id===id); if(!target)throw new Error("application_not_found"); const updated=decideApplication(target,principal,decision,reason); setApplications(current=>current.map(item=>item.id===id?updated:item)); void notifications.add({id:crypto.randomUUID(),memberId:target.applicantId,kind:"team_application",title:"تحديث طلب الانضمام لفريق M4F",body:updated.decisionReason||"",createdAt:new Date().toISOString(),readAt:null}); },
+    resubmit(evidence) { const updated=reviseApplication(application, principal, evidence); setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
+    withdraw() { const updated=withdrawApplication(application, principal); setApplication(updated); setApplications(current=>current.map(item=>item.id===updated.id?updated:item)); },
     changeMembership(action, reason) { const result=changeTeamMembership(membership,principal,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث حالة عضوية فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
     changeTeamCapability(capability, action, reason) { const result=changeTeamCapability(membership,principal,capability,action,reason);setMembership(result.membership);setMembershipAudits(current=>[result.audit,...current]);void notifications.add({id:crypto.randomUUID(),memberId:membership.memberId,kind:"system",title:"تحديث صلاحيات فريق M4F",body:reason,createdAt:new Date().toISOString(),readAt:null}); },
-  }), [scenario, principal, application, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications]);
+  }), [scenario, principal, application, applications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
