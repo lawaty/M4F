@@ -11,6 +11,8 @@ describe("identity account rules [US-B01, US-B02, US-B04]", () => {
     expect(validateRegistration(valid)).toBeNull();
     expect(validateRegistration({ ...valid, email: "P@EXAMPLE.COM" }, ["p@example.com"])).toBe("email_already_registered");
     expect(validateRegistration(valid, ["other@example.com"])).toBeNull();
+    expect(validateRegistration({ ...valid, displayName: "PLAYER" }, [], ["Player"])).toBe("display_name_already_used");
+    expect(validateRegistration(valid, [], ["Another Player"])).toBeNull();
   });
   it("activates only unverified accounts", () => {
     expect(activateAccount({ id: "1", displayName: "P", email: "p@example.com", status: "unverified" }).status).toBe("active");
