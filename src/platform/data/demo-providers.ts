@@ -1,4 +1,4 @@
-import { LocalBrowserStorage } from "./local-browser-storage";
+import { demoBrowserStorage } from "./demo-storage";
 import { BrowserProfileSettingsRepository } from "@/modules/identity/infrastructure/browser-profile-settings-repository";
 import { BrowserIdentityAuthRepository } from "@/modules/identity/infrastructure/browser-identity-auth-repository";
 import { BrowserNotificationPreferencesRepository } from "@/modules/notifications/infrastructure/browser-notification-preferences-repository";
@@ -6,7 +6,7 @@ import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/b
 import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
 const member={id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
-const browserStorage = new LocalBrowserStorage();
+const browserStorage = demoBrowserStorage;
 export const demoProviders:M4FDataProviders={
  storage:browserStorage,
  profileSettings:new BrowserProfileSettingsRepository(browserStorage),
