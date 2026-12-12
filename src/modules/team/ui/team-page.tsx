@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "../domain/capabilities";
+import { issueReputationPenalty, type ReputationDecision } from "../domain/reputation";
 import type { TeamPath } from "@/platform/data/contracts";
 const scenarioLabels: Record<DemoScenario,string> = {
   visitor: "زائر غير مسجّل",
@@ -19,11 +20,11 @@ const scenarioLabels: Record<DemoScenario,string> = {
 };
 export function TeamPage() {
  const { team } = useM4FData();
- const { scenario, principal, selectScenario, application, submit, decide } = useDemoWorkflows();
+ const { scenario, principal, selectScenario, application, submit, decide, report, moderationDecision, moderate } = useDemoWorkflows();
  const [items,setItems]=useState<TeamPath[]|null>(null);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
- const [message,setMessage]=useState("");
+ const [message,setMessage]=useState("");\n const [moderationReason,setModerationReason]=useState("");\n const [reputationReason,setReputationReason]=useState("");\n const [reputationEvidence,setReputationEvidence]=useState("");\n const [reputationDecision,setReputationDecision]=useState<ReputationDecision|null>(null);
  useEffect(()=>{let live=true;team.contributionPaths().then(x=>{if(live)setItems(x)}).catch(()=>{if(live)setItems([])});return()=>{live=false}},[team]);
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
  function review(action:"approve"|"reject"|"request_information"){try{decide(action,reason);setMessage("تم تسجيل القرار التجريبي مع اسم المراجع والسبب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}
@@ -41,6 +42,9 @@ export function TeamPage() {
    {message&&<p role="status" className="workspace-notice">{message}</p>}
    {application.status==="pending"&&!can(principal,"application:review")&&<p className="workspace-muted">هذا الطلب خاص بالمراجع المخوّل. لا يمكن لهذه الشخصية الاطلاع على قرار المراجعة أو اتخاذه.</p>}
   </section>
+  {can(principal,"content:moderate")&&<section className="workspace-card"><h2>مراجعة بلاغ محتوى</h2><p>البلاغ لا يسبب عقوبة تلقائية. المراجع البشري يراجع المحتوى ويسجل سبب القرار.</p><div className="workspace-notice">بلاغ: {report.reason} · الحالة: {report.status}</div>{report.status==="open"&&<><div className="workspace-form-field"><label htmlFor="moderation-reason">سبب القرار</label><textarea id="moderation-reason" value={moderationReason} onChange={e=>setModerationReason(e.target.value)}/></div><div className="workspace-review-actions"><button className="workspace-button" disabled={!moderationReason.trim()} onClick={()=>{try{moderate("dismiss",moderationReason);setMessage("تم حفظ قرار إغلاق البلاغ.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ القرار.");}}}>رفض البلاغ</button><button className="workspace-button danger" disabled={!moderationReason.trim()} onClick={()=>{try{moderate("remove",moderationReason);setMessage("تم حفظ قرار الإزالة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ القرار.");}}}>إزالة المحتوى</button><button className="workspace-button secondary" disabled={!moderationReason.trim()} onClick={()=>{try{moderate("warn",moderationReason);setMessage("تم حفظ قرار التنبيه.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ القرار.");}}}>تنبيه</button></div></>}{moderationDecision&&<p className="workspace-muted">قرار بواسطة {moderationDecision.reviewerId}: {moderationDecision.reason}</p>}</section>}
+  {can(principal,"reputation:review")&&<section className="workspace-card"><h2>قرار سمعة بمراجعة بشرية</h2><p>لا توجد عقوبة تلقائية بسبب عدم الإعجاب أو الاختلاف. أي قرار يتطلب دليلاً وسبباً ومراجعاً مخولاً.</p><div className="workspace-form-field"><label htmlFor="reputation-evidence">الدليل</label><textarea id="reputation-evidence" value={reputationEvidence} onChange={e=>setReputationEvidence(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="reputation-reason">السبب</label><textarea id="reputation-reason" value={reputationReason} onChange={e=>setReputationReason(e.target.value)}/></div><button className="workspace-button danger" disabled={!reputationEvidence.trim()||!reputationReason.trim()} onClick={()=>{try{setReputationDecision(issueReputationPenalty({memberId:"demo-member",reviewer:principal,evidence:[reputationEvidence],reason:reputationReason,points:1,id:crypto.randomUUID(),createdAt:new Date().toISOString()}));setMessage("تم تسجيل قرار السمعة التجريبي.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}>تسجيل قرار يدوي</button>{reputationDecision&&<p className="workspace-muted">تم التسجيل بواسطة {reputationDecision.reviewerId}: {reputationDecision.reason}</p>}</section>}
+  {message&&<p role="status" className="workspace-notice">{message}</p>}
   <h2 style={{fontSize:16}}>مسارات المساهمة</h2>
   {items===null?<div className="workspace-empty">جاري تحميل المسارات...</div>:items.length===0?<div className="workspace-empty">لا توجد مسارات متاحة حالياً.</div>:items.map(item=><article className="workspace-card" key={item.id}><h2>{item.title}</h2><p>{item.description}</p></article>)}
  </>;
