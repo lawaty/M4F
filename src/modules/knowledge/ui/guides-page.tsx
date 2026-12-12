@@ -6,7 +6,6 @@ import { can } from "@/modules/team/domain/capabilities";
 import { saveGuideDraft as saveGuideDraftDomain, submitGuide as submitGuideDomain, reviewGuide as reviewGuideDomain, publishGuide as publishGuideDomain, retireGuide as retireGuideDomain, type Guide } from "../domain/guide";
 import type { OfficialGuide } from "@/platform/data/contracts";
 import { cancelGuideRequest, completeGuideRequest, createGuideRequest, hasDuplicateGuideRequest, reviewGuideRequest, type GuideRequest } from "../domain/guide-request";
-import { DemoGuideRequestRepository } from "../infrastructure/demo-guide-request-repository";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 const scenarioNames: Record<DemoScenario,string> = {
@@ -16,7 +15,7 @@ const scenarioNames: Record<DemoScenario,string> = {
 };
 export function GuidesPage(){
  const {guides}=useM4FData();
- const {scenario,principal,selectScenario,notifications}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications,guideRequests:requestRepository}=useDemoWorkflows();
  const [items,setItems]=useState<OfficialGuide[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [retry,setRetry]=useState(0);
@@ -25,7 +24,6 @@ export function GuidesPage(){
  const [reason,setReason]=useState("");
  const [message,setMessage]=useState("");
  const [requests,setRequests]=useState<GuideRequest[]>([]);
- const [requestRepository]=useState(()=>new DemoGuideRequestRepository());
  const [requestsReady,setRequestsReady]=useState(false);
  const [requestTitle,setRequestTitle]=useState("");
  const [requestDescription,setRequestDescription]=useState("");
