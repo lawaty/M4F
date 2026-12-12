@@ -1,6 +1,6 @@
 # Project status
 
-**Status:** Unified M4F application on `main`; the former feature branch was fast-forwarded into main and its draft PR is superseded. The agreed demo journeys have received a broad implementation pass. The application is still an unverified browser-local prototype, not a production service; no local checks have been run.
+**Status:** Unified M4F application on `main`; the former feature branch was fast-forwarded into main and its draft PR is superseded. A further UX and journey-completion pass has been committed: larger global type and stronger contrast, shared motion/skeleton states, an in-app notifications popover, and additional guide/team/coaching/store transitions. The application is still an unverified browser-local prototype, not a production service; no local checks have been run.
 
 ## Repository boundaries
 - Active implementation: lawaty/M4F.
@@ -9,7 +9,7 @@
 - Legacy M4F code/architecture are not a foundation.
 
 ## Implemented foundations on main
-- Arabic/RTL-first unified application with larger typography and persisted Light/Dark/System theme selection.
+- Arabic/RTL-first unified application with a larger global reading scale, improved muted-text contrast, persisted Light/Dark/System theme selection, shared transition/hover motion, reduced-motion support, route-level skeletons, reusable data skeletons, and recoverable route error/404 screens.
 - Media-led Community feed with Funny/Memes, Gameplay, Highlights, Guides/Tips, and General categories.
 - Feed composer separates content category from interaction intent and media kind; demo posts use a social-post domain factory and fake repository.
 - Demo feed supports category filters, main/following/latest modes, local likes/comments/saves/follows, share links, post detail, media fallback, and empty/error handling.
@@ -21,8 +21,8 @@
 - Root demo scenario provider includes visitor, unverified member, ordinary member, team member without special capability, guide author/reviewer/publisher, application reviewer, reputation reviewer, moderator, coach, store manager, and administrator.
 - Team applications support submit, review, request-information, applicant revision, withdrawal, and applicant/reviewer visibility rules. Membership administration updates the governed expert persona permissions immediately and retains browser-persistent audit history; reputation review and reasoned reversals are also persisted.
 - Official guide requests have member submission, reviewer queue, accept/decline/complete states, and guide revisions are preserved. Canonical topic discovery/following, saved-post library, public member profiles, and search remain demo-scoped.
-- Coaching has member request, cancellation, provider accept/schedule/complete, and notifications. Store has member quote requests, store-manager price quotes, quote acceptance/decline, simulated payment, and manager fulfillment. Benefits intentionally remain unconfigured until policy values are agreed.
-- Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
+- Coaching has member request/cancellation, provider accept/decline/schedule/complete, and notifications. Store has quote request/issue/accept/decline, simulated payment with explicit retry after failure, and manager fulfillment. Benefits intentionally remain unconfigured until policy values are agreed.
+- Approved team applicants now have a conduct-acceptance onboarding step before demo membership activation; activation grants no blanket capabilities. Guide authors can save an incomplete draft before submitting a revision for review.\n- Notifications are now a header popover with unread badge, All/Unread filters, mark-one/mark-all, event-driven refresh, retry, and destination navigation; `/notifications` redirects to the feed rather than rendering a separate page.\n- Latest feed mode sorts relative publication timestamps rather than reusing the default order.\n- Product interaction spec, full user-story/journey catalogue, TDD plan, and story-to-test matrix documented.
 - Superseded text-only discussion/post UI and duplicate domain/repository files were removed; social-post is the canonical community model.
 
 ## Important limitations
@@ -40,4 +40,4 @@
 - English locale parity, full accessibility review, systematic UI/E2E tests, backend adapters, real email/payment/coaching integrations, and cross-user durable persistence remain incomplete. Account closure only clears M4F-prefixed browser storage.
 
 ## Current next priority
-The next gate is to run typecheck, lint, tests, and build on the current `main` head, then fix all failures and add UI/E2E coverage. Do not mark stories complete without passing evidence.
+The next gate is still to run typecheck, lint, tests, and build on the current `main` head, then fix all failures and add UI/E2E coverage. Major spec areas still need dedicated route/detail experiences, full settings/locale parity, multi-record governance, and complete retry/error/permission testing. Do not mark stories complete without passing evidence.
