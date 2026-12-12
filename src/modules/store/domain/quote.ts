@@ -22,6 +22,15 @@ export function createStoreQuoteRequest(input: { id: string; memberId: string; p
   return { ...input, status: "requested", unitPrice: null, currency: null };
 }
 
+export function updateStoreRecipient(quote: StoreQuote, member: Principal, recipient: StoreRecipient): StoreQuote {
+  if (!member.authenticated || member.verified === false || member.memberId !== quote.memberId) throw new Error("quote_owner_required");
+  if (quote.status !== "requested") throw new Error("recipient_locked_after_quote");
+  const playerId = recipient.playerId.trim();
+  const serverId = recipient.serverId.trim();
+  if (!playerId || !serverId) throw new Error("invalid_quote_recipient");
+  return { ...quote, recipient: { playerId, serverId } };
+}
+
 export function issueStoreQuote(quote: StoreQuote, manager: Principal, unitPrice: number, currency: string, quotedAt: string): StoreQuote {
   requireCapability(manager, "store:manage");
   if (quote.status !== "requested" || !Number.isFinite(unitPrice) || unitPrice < 0 || !currency.trim()) throw new Error("invalid_store_quote");
