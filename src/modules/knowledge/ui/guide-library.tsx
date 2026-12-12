@@ -36,6 +36,8 @@ export function GuideLibrary({
           <div className="guide-meta-row">
             <span>◷ {item.readingMinutes} دقائق قراءة</span>
             <span>✦ دليل رسمي منشور</span>
+            {item.hero && <span>البطل: {item.hero}</span>}
+            {item.role && <span>المركز: {item.role}</span>}
             {item.patchVersion && <span>نسخة اللعبة: {item.patchVersion}</span>}
             {item.reviewedAt && <span>آخر مراجعة: {item.reviewedAt}</span>}
           </div>
