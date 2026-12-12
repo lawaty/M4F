@@ -34,7 +34,7 @@ export function GuidesPage(){
  const [savedGuideIds,setSavedGuideIds]=useState<string[]>([]);
  const [selectedGuide,setSelectedGuide]=useState<OfficialGuide|null>(null);
  useEffect(()=>{let live=true;setLoadError(false);setItems(null);guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides,retry]);
- useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem("m4f:guide-authoring:v1")||"[]") as Guide[];setAuthoringGuides(Array.isArray(saved)?saved:[]);}catch{setAuthoringGuides([])}setAuthoringReady(true);},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem("m4f:guide-authoring:v1");if(raw){const saved=JSON.parse(raw) as Guide[];setAuthoringGuides(Array.isArray(saved)?saved:[]);}else{const legacy=JSON.parse(localStorage.getItem("m4f:team-workflows:v1")||"{}") as {guide?:Guide};setAuthoringGuides(legacy.guide?.id?[legacy.guide]:[]);}}catch{setAuthoringGuides([])}setAuthoringReady(true);},[]);
  useEffect(()=>{if(!authoringReady)return;try{localStorage.setItem("m4f:guide-authoring:v1",JSON.stringify(authoringGuides));}catch{setMessage("تعذر حفظ مساحة إعداد الأدلة محلياً.");}},[authoringGuides,authoringReady]);
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
