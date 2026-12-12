@@ -6,10 +6,12 @@ describe("safe post-authentication return paths", () => {
     expect(safeReturnPath("/posts/post-123")).toBe("/posts/post-123");
     expect(safeReturnPath("/team?tab=applications")).toBe("/team?tab=applications");
   });
-  it("rejects external, protocol-relative, malformed, and auth-loop destinations", () => {
-    for (const value of ["https://example.com", "//example.com", "javascript:alert(1)", "/\\\\example.com", "/login", "/register?next=/team", "/verify", "/forgot-password", "/onboarding"]) {
+  it("rejects external, encoded protocol-relative, malformed, and auth-loop destinations", () => {
+    for (const value of ["https://example.com", "//example.com", "javascript:alert(1)", "/\\\\example.com", "/%2F%2Fevil.example", "/%5C%5Cevil.example", "/%ZZ", "/login", "/register?next=/team", "/verify", "/forgot-password", "/onboarding"]) {
       expect(safeReturnPath(value)).toBe("/");
     }
     expect(safeReturnPath(null)).toBe("/");
+    expect(safeReturnPath("/posts/%E0%A4%A")).toBe("/");
+    expect(safeReturnPath("/posts/123?tab=comments")).toBe("/posts/123?tab=comments");
   });
 });
