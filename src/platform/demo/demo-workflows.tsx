@@ -7,7 +7,7 @@ import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo
 import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-import { publishGuide, retireGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
+import { publishGuide, retireGuide, reviewGuide, saveGuideDraft as persistGuideDraft, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
 import { createReport, submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
 import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
 import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
@@ -32,7 +32,7 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
+  application: TeamApplication; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
   changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
   changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
@@ -106,6 +106,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
       setReports(moderationRepository.list());
     },
+    saveGuideDraft(title, body) { setGuide(persistGuideDraft(guide, principal, title, body)); },
     submitGuideDraft(title, body) { requireCapability(principal, "guide:author"); if(principal.memberId!==guide.authorId)throw new Error("guide_owner_required"); setGuide(submitGuide({ ...guide, title, body }, new Date().toISOString())); },
     reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, principal, decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
     publishApprovedGuide() { const published=publishGuide(guide, principal); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
