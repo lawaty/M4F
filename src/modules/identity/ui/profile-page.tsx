@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { MemberSummary } from "@/platform/data/contracts";
 import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import { defaultProfilePrivacy, normalizeProfilePrivacy, type ProfilePrivacy } from "../domain/profile-privacy";
+import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 type ProfileDraft={displayName:string;bio:string;playerId:string;rank:string};
 const empty:ProfileDraft={displayName:"",bio:"",playerId:"",rank:""};
 export function ProfilePage(){
@@ -27,7 +28,7 @@ export function ProfilePage(){
  function savePrivacy(next:ProfilePrivacy){setPrivacy(next);try{localStorage.setItem(`m4f:profile-privacy:${principal.memberId}:v1`,JSON.stringify(next));localStorage.setItem(`m4f:public-profile:${principal.memberId}:v1`,JSON.stringify({...draft,privacy:next}));setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");}catch{setMessage("تعذر حفظ إعدادات الخصوصية.");}}
  function closeAccount(){if(closeConfirmation!=="حذف حسابي"){setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");return;}const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index)).filter((key):key is string=>Boolean(key&&key.startsWith("m4f:")));for(const key of keys)localStorage.removeItem(key);window.location.assign("/register");}
 
- if(!ready)return <div className="workspace-empty">جاري تحميل الملف...</div>;
+ if(!ready)return <WorkspaceSkeleton label="جاري تحميل الملف..."/>;
  if(!principal.authenticated)return <div className="workspace-empty">سجّل الدخول لعرض ملفك وإعداداتك. <a href="/login">تسجيل الدخول</a></div>;
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">YOUR ACCOUNT</span><h1>ملفك الشخصي</h1><p>معلوماتك العامة وإعدادات تجربتك.</p></div><button className="workspace-button" onClick={()=>setEditing(v=>!v)}>{editing?"إلغاء التعديل":"تعديل الملف"}</button></header>
