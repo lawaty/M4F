@@ -1,5 +1,6 @@
 "use client";
-import {useState} from "react";\nimport type {FormEvent,ReactNode} from "react";
+import {useState} from "react";
+import type {FormEvent,ReactNode} from "react";
 import {useRouter} from "next/navigation";
 
 async function digest(value:string){const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");}
