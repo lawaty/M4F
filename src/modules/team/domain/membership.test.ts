@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { changeCapability, changeMembership, type TeamMembership } from "./membership";
+import { activateApprovedMembership, changeCapability, changeMembership, type TeamMembership } from "./membership";
+import type { TeamApplication } from "./application";
 import type { Principal } from "./capabilities";
 const admin: Principal = { memberId: "admin", authenticated: true, teamMember: true, capabilities: ["team:manage"] };
 const membership: TeamMembership = { memberId: "expert", status: "active", capabilities: ["guide:author"], contributionHistoryRetained: true };
 describe("team membership administration [US-G05]", () => {
+  it("activates only an approved applicant after conduct acceptance with no blanket capabilities", () => {
+    const application: TeamApplication = { id: "app", applicantId: "member", evidence: ["work sample"], status: "approved" };
+    expect(() => activateApprovedMembership(application, { ...admin, memberId: "other" }, true)).toThrow("application_owner_required");
+    expect(() => activateApprovedMembership({ ...application, status: "pending" }, { ...admin, memberId: "member" }, true)).toThrow("application_not_approved");
+    expect(() => activateApprovedMembership(application, { ...admin, memberId: "member" }, false)).toThrow("code_of_conduct_acceptance_required");
+    expect(activateApprovedMembership(application, { ...admin, memberId: "member" }, true)).toMatchObject({ memberId: "member", status: "active", capabilities: [], contributionHistoryRetained: true });
+  });
   it("requires team management capability and a reason", () => {
     expect(() => changeMembership(membership, { ...admin, capabilities: [] }, "suspend", "reason")).toThrow("permission_denied");
     expect(() => changeMembership(membership, admin, "suspend", " ")).toThrow("reason_required");
