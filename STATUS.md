@@ -113,3 +113,18 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 
 - Added scoped Coaching, Identity, Notifications, and Store contexts and migrated their remaining feature screens. A source-only scan of all 14 feature UI TSX files found no remaining `useDemoWorkflows` imports. The aggregate context remains temporarily available in the composition root but has no feature-screen consumers.
+
+
+## Architecture refactor — latest continuation
+
+- Removed the feature-facing aggregate workflow React context and `useDemoWorkflows` hook. A source scan of all 14 feature UI TSX files found no remaining aggregate-hook consumers and no direct `localStorage` / `sessionStorage` references.
+- TeamPage now consumes Team and Moderation contexts independently. Moderation actions are no longer part of the Team context contract.
+- Added Community-owned repositories for content visibility, member follows, and browser-persisted community interactions (authored posts, comments, question/analysis workflows, likes, saves, and following). Community feed, post detail, Explore, Saved, Topic detail, and public-member-profile orchestration now consume those repositories.
+- Removed authored-post, content-visibility, and member-follow responsibilities from the Identity profile repository. Identity profile data and privacy remain in Identity; social relationships and content state now belong to Community.
+- Added a Knowledge guide-workspace repository for multiple authoring drafts, cross-tab change notifications, and saved guide IDs. GuidesPage delegates workspace persistence/state to a feature hook.
+- Added Team governance repository for roster/audit and reputation-decision persistence. TeamPage delegates hydration and persistence to a feature hook.
+- Added Discovery preferences repository for followed topics.
+- Injected the shared BrowserStorage adapter into member-profile, demo-session, and notification infrastructure adapters. The root layout pre-hydration theme bootstrap remains the only intentional direct browser-storage exception.
+- Extracted feature hooks for Team governance and Guide workspace state. The large page components are not yet fully decomposed into presentation components; this remains outstanding.
+- The central demo provider no longer exposes an aggregate context, but it still builds an internal `DemoWorkflowState` object and remains a sizeable composition coordinator. Further decomposition should preserve feature-owned contexts and avoid recreating a universal context.
+- **Validation:** no build, lint, typecheck, tests, CI, or browser checks were run. Changes are committed but remain unverified. The product owner will validate locally.
