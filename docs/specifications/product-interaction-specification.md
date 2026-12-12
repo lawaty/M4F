@@ -527,14 +527,15 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ## 10. Notifications
 
-### 10.1 Notification center — `/notifications`
-- Page header with Mark all as read.
-- Tabs/filters: All, Unread.
-- Notification row: icon/type, concise message, timestamp, read state, destination.
-- Potential event categories only when implemented: answer/comment, accepted answer, followed topic content, guide published/updated, coaching request/session, Store order, team application, governance decision.
-- Clicking navigates to the relevant destination and marks read.
-- Empty states for no notifications/unread notifications.
-- Do not show simulated notifications as real delivery.
+### 10.1 In-app notifications popover — application header
+- Notifications are opened from the header icon; there is no separate notification-center page.
+- The trigger shows the current unread count and exposes an accessible popover/dialog.
+- Filters: All and Unread. Include Mark all as read and per-item Mark as read.
+- Each row shows type, concise message, timestamp, read state, and a relevant destination.
+- Clicking a row marks it read and navigates to the destination.
+- Empty states distinguish no notifications from no unread notifications; loading uses skeleton rows and recoverable failures expose Retry.
+- Only in-app delivery is implemented. Do not show email/push controls or imply external delivery.
+- The legacy `/notifications` URL redirects to the Community feed.
 
 ### 10.2 Notification preferences — `/settings/notifications`
 - Group toggles by event category and delivery channel.
