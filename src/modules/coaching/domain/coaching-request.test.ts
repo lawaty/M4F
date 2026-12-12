@@ -12,14 +12,19 @@ describe("coaching request lifecycle [US-I02, US-I03]", () => {
   it("supports provider acceptance, scheduling, and completion", () => {
     expect(transitionCoachingRequest(request, "declined", "provider").status).toBe("declined");
     const accepted = transitionCoachingRequest(request, "accepted", "provider");
-    const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider");
+    const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider", "2027-01-15T18:00:00.000Z");
     expect(scheduled.status).toBe("scheduled");
     expect(transitionCoachingRequest(scheduled, "completed", "provider").status).toBe("completed");
+  });
+  it("requires and stores an explicit schedule date", () => {
+    const accepted = transitionCoachingRequest(request, "accepted", "provider");
+    expect(() => transitionCoachingRequest(accepted, "scheduled", "provider")).toThrow("coaching_schedule_required");
+    expect(transitionCoachingRequest(accepted, "scheduled", "provider", "2027-01-15T18:00:00.000Z").scheduledAt).toBe("2027-01-15T18:00:00.000Z");
   });
   it("does not allow a provider to cancel or a member to complete", () => {
     const accepted = transitionCoachingRequest(request, "accepted", "provider");
     expect(() => transitionCoachingRequest(accepted, "cancelled", "provider")).toThrow("permission_denied");
-    const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider");
+    const scheduled = transitionCoachingRequest(accepted, "scheduled", "provider", "2027-01-15T18:00:00.000Z");
     expect(() => transitionCoachingRequest(scheduled, "completed", "member")).toThrow("permission_denied");
   });
 });
