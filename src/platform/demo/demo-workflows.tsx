@@ -1,11 +1,11 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { applicantApplicationView, type TeamApplication } from "@/modules/team/domain/application";
-import { can, requireCapability, type Principal, type TeamCapability } from "@/modules/team/domain/capabilities";
+import { can, type Principal, type TeamCapability } from "@/modules/team/domain/capabilities";
 import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/membership";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-import { publishGuide, retireGuide, reviewGuide, saveGuideDraft as persistGuideDraft, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
+import type { Guide } from "@/modules/knowledge/domain/guide";
 import { submitContentReport, type ContentReport, type ModerationDecision } from "@/modules/community/domain/moderation";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
 import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
@@ -20,6 +20,7 @@ import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
 import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
 import { useTeamWorkflowActions } from "@/modules/team/ui/use-team-workflow-actions";
+import { useGuideWorkflowActions } from "@/modules/knowledge/ui/use-guide-workflow-actions";
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
   application: TeamApplication; applications: TeamApplication[]; reviewApplication(id: string, decision: "approve" | "reject" | "request_information", reason: string): void; addReviewerNote(id: string, body: string): void; guide: Guide; reports: ContentReport[]; moderationDecisions: ModerationDecision[]; membership: TeamMembership; membershipAudits: MembershipAudit[]; teamOnboardedMemberIds: string[]; completeTeamOnboarding(acceptedCodeOfConduct: boolean): void; moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; topics: TopicRepository; notifications: NotificationRepository; guideRequests: GuideRequestRepository; coachingRequests: CoachingRequestRepository; storeRepository: StoreRepository; memberProfiles: MemberProfileRepository; submit(evidence: string[]): void; saveGuideDraft(title: string, body: string): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void; retirePublishedGuide(): void;
@@ -104,6 +105,12 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     setTeamOnboardedMemberIds,
     notifications,
   });
+  const guideActions = useGuideWorkflowActions(
+    principal,
+    guide,
+    setGuide,
+    notifications,
+  );
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal, selectScenario: setScenario, application: can(principal,"application:review")?activeApplication:applicantApplicationView(activeApplication), applications: visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles,
     ...teamActions,
@@ -113,12 +120,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
       moderationRepository.add(submitContentReport({ id: crypto.randomUUID(), reporter, authorId, targetId, reason }));
       setReports(moderationRepository.list());
     },
-    saveGuideDraft(title, body) { setGuide(persistGuideDraft(guide, principal, title, body)); },
-    submitGuideDraft(title, body) { requireCapability(principal, "guide:author"); if(principal.memberId!==guide.authorId)throw new Error("guide_owner_required"); setGuide(submitGuide({ ...guide, title, body }, new Date().toISOString())); },
-    reviewGuideDraft(decision, reason) { const updated=reviewGuide(guide, principal, decision, reason); setGuide(updated); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null}); },
-    publishApprovedGuide() { const published=publishGuide(guide, principal); setGuide(published); void notifications.add({id:crypto.randomUUID(),memberId:guide.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:guide.title,createdAt:new Date().toISOString(),readAt:null}); },
-    retirePublishedGuide() { setGuide(retireGuide(guide, principal)); },
-  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles, teamActions]);
+    ...guideActions,
+  }), [scenario, principal, application, activeApplication, applications, visibleApplications, guide, reports, moderationDecisions, membership, membershipAudits, teamOnboardedMemberIds, moderationRepository, onboarding, socialPosts, topics, notifications, guideRequests, coachingRequests, storeRepository, memberProfiles, teamActions, guideActions]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
