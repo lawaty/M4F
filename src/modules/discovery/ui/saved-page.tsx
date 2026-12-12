@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useM4FData} from "@/platform/data/provider-context";
-import {useDemoWorkflows} from "@/platform/demo/demo-workflows";
+import {useDiscoveryWorkflows} from "@/platform/demo/demo-workflows";
 import type {CommunityFeedItem,OfficialGuide} from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
@@ -11,7 +11,7 @@ const savedGuidesKey=(memberId:string)=>`m4f:guides:saved:${memberId}:v1`;
 
 export function SavedPage(){
  const {community,guides, storage } = useM4FData();
- const {principal}=useDemoWorkflows();
+ const {principal}=useDiscoveryWorkflows();
  const [items,setItems]=useState<CommunityFeedItem[]>([]);
  const [savedPosts,setSavedPosts]=useState<string[]>([]);
  const [guideItems,setGuideItems]=useState<OfficialGuide[]>([]);
