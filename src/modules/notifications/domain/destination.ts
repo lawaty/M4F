@@ -1,5 +1,5 @@
 import type { M4FNotification } from "./notification";
-import { safeReturnPath } from "@/modules/identity/domain/return-path";
+import { safeReturnPath } from "../../identity/domain/return-path";
 
 export function notificationDestination(item: M4FNotification): string {
   if (item.targetPath) return safeReturnPath(item.targetPath);
