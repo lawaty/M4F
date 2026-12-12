@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completeDemoPayment, createOrder, createOrderFromAcceptedQuote, fulfillPaidOrder, markPayment, startDemoPayment, updateFulfillment } from "./order";
+import { completeDemoPayment, createOrder, createOrderFromAcceptedQuote, failDemoPayment, fulfillPaidOrder, markPayment, setOrderFulfillment, startDemoPayment, updateFulfillment } from "./order";
 import { acceptStoreQuote, createStoreQuoteRequest, issueStoreQuote } from "./quote";
 import type { Principal } from "@/modules/team/domain/capabilities";
 describe("store order lifecycle [US-I04, US-I05]", () => {
