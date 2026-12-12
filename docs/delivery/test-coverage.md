@@ -16,7 +16,7 @@
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
-| US-E02 Search content and people | — | Search posts, topics, feed authors, and published guides; no UI/journey tests or standalone member directory | Partial |
+| US-E02 Search content and people | — | Search posts, topics, seeded member directory/feed authors, and published guides; no UI/journey tests or server-backed member index | Partial |
 | US-E03 Saved library | — | Browser-local saved posts and official guides, isolated by demo member; no UI tests | Partial |
 | US-F01 Official guides | — | Published guide fixtures include article bodies; library opens a full reader with author/reviewer and revision metadata; no UI tests | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` (draft save, permission, review, revision, publish cases authored; not run) | Capability-scoped multi-guide draft creation/save/submit/review/publish/retire, immutable submitted revision snapshots, author/reviewer/publisher queues and author notifications | Partial |
