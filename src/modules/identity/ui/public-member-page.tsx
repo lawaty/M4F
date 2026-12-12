@@ -4,11 +4,9 @@ import Link from "next/link";
 
 import { WorkspaceError } from "@/platform/ui/workspace-error";
 import { WorkspaceSkeleton } from "@/platform/ui/workspace-skeleton";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
 import { usePublicMemberProfile } from "./use-public-member-profile";
 
 export function PublicMemberPage({ memberId }: { memberId: string }) {
-  const { principal } = useDemoWorkflows();
   const {
     member,
     posts,
