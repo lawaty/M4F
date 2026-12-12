@@ -60,3 +60,12 @@ New standards: `docs/architecture/coding-standards.md`. Architecture progress an
 3. Continue decomposing dense UI files (`community-page`, `social-post-detail`, `guides-page`, `team-page`, `profile-page`) into focused presentation components and feature hooks. Keep page components as composition layers.
 4. Move remaining cross-screen browser persistence into feature-owned repositories. The generic browser-storage provider is a platform adapter, not a substitute for domain-specific repositories.
 5. Apply consistent formatting and accessible component conventions. Do not claim full code-quality compliance until local lint/typecheck and user-run journeys pass.
+
+
+## Architecture migration — next batch
+
+1. Migrate the remaining multi-feature consumers off `useDemoWorkflows`; split the community feed's social-post, topic, identity, notification, and moderation dependencies into explicit feature hooks/contexts.
+2. Remove moderation responsibilities from TeamPage's context contract by extracting the cross-feature moderation/reputation panels into their owning screens or dedicated components.
+3. Decompose the dense community feed and post-detail components into feature hooks and focused presentation components. Move question/analysis/comment persistence behind community-owned repositories rather than raw browser storage calls.
+4. Continue separating identity-owned member profile data from community-owned content visibility and moderation concerns.
+5. Review the remaining platform composition root and feature UI for layer violations; update documentation only after source changes are complete. Local build/lint/typecheck and manual journey validation remain the user's validation step.
