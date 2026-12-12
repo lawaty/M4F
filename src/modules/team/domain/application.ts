@@ -1,7 +1,8 @@
 import { can, requireCapability, type Principal } from "./capabilities";
 export type ApplicationStatus = "draft" | "pending" | "more_information" | "approved" | "rejected" | "withdrawn";
+export type ApplicationReviewerNote = { id: string; authorId: string; body: string; createdAt: string };
 export type ApplicationHistoryEntry = { action: "submitted" | "approved" | "rejected" | "request_information" | "revised" | "withdrawn"; actorId: string; reason?: string; createdAt: string };
-export type TeamApplication = { id: string; applicantId: string; evidence: string[]; status: ApplicationStatus; decisionReason?: string; reviewedBy?: string; history?: ApplicationHistoryEntry[] };
+export type TeamApplication = { id: string; applicantId: string; evidence: string[]; status: ApplicationStatus; decisionReason?: string; reviewedBy?: string; history?: ApplicationHistoryEntry[]; reviewerNotes?: ApplicationReviewerNote[] };
 export type ApplicationDecision = "approve" | "reject" | "request_information";
 export function submitApplication(application: TeamApplication): TeamApplication {
   if (!application.applicantId || application.evidence.length === 0) throw new Error("application_evidence_required");
@@ -13,6 +14,19 @@ export function decideApplication(application: TeamApplication, principal: Princ
   if (application.status !== "pending" || !reason.trim()) throw new Error("invalid_application_decision");
   const status: ApplicationStatus = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "more_information";
   return { ...application, status, decisionReason: reason.trim(), reviewedBy: principal.memberId, history: [...(application.history || []), { action: decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "request_information", actorId: principal.memberId, reason: reason.trim(), createdAt: new Date().toISOString() }] };
+}
+
+
+export function addApplicationReviewerNote(application: TeamApplication, principal: Principal, body: string, id: string, createdAt: string): TeamApplication {
+  requireCapability(principal, "application:review");
+  const cleanBody = body.trim();
+  if (!cleanBody || !id) throw new Error("reviewer_note_required");
+  return { ...application, reviewerNotes: [...(application.reviewerNotes || []), { id, authorId: principal.memberId, body: cleanBody, createdAt }] };
+}
+
+export function applicantApplicationView(application: TeamApplication): Omit<TeamApplication, "reviewerNotes"> {
+  const { reviewerNotes: _privateNotes, ...publicApplication } = application;
+  return publicApplication;
 }
 
 export function canViewTeamApplication(application: TeamApplication, principal: Principal): boolean {
