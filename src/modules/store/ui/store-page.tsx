@@ -5,7 +5,6 @@ import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows
 import {can} from "@/modules/team/domain/capabilities";
 import {acceptStoreQuote,createStoreQuoteRequest,declineStoreQuote,issueStoreQuote,updateStoreRecipient,type StoreQuote} from "../domain/quote";
 import {completeDemoPayment,createOrderFromAcceptedQuote,failDemoPayment,setOrderFulfillment,startDemoPayment,type DemoOrder, calculateOrderTotal} from "../domain/order";
-import {DemoStoreRepository} from "../infrastructure/demo-store-repository";
 import type {StoreProduct} from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
@@ -18,7 +17,7 @@ function formatAmount(value:number,currency:string){return new Intl.NumberFormat
 
 export function StorePage(){
  const {store}=useM4FData();
- const {scenario,principal,selectScenario,notifications}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications,storeRepository:repository}=useDemoWorkflows();
  const [items,setItems]=useState<StoreProduct[]|null>(null);
  const [error,setError]=useState(false);
  const [retry,setRetry]=useState(0);
@@ -29,7 +28,6 @@ export function StorePage(){
  const [quotes,setQuotes]=useState<StoreQuote[]>([]);
  const [orders,setOrders]=useState<DemoOrder[]>([]);
  const [selectedOrderId,setSelectedOrderId]=useState<string|null>(null);
- const [repository]=useState(()=>new DemoStoreRepository());
  const [ready,setReady]=useState(false);
  const [quotePriceDrafts,setQuotePriceDrafts]=useState<Record<string,string>>({});
  const [quoteCurrencyDrafts,setQuoteCurrencyDrafts]=useState<Record<string,string>>({});
