@@ -2,13 +2,16 @@
 
 Implement against the agreed product flows in docs/specifications/prototype-wireframe.md. Do not improvise additional screens or product behavior without updating the specification.
 
-## Current UI design progress
-- Added `/prototype`, an interactive high-fidelity RTL workspace with responsive desktop/mobile shell and first-pass screens for Community, Official Guides, Benefits, Coaching, Store, Team, and Profile.
-- This is a visual foundation, not completion of the documented journeys. Next: replace illustrative values with domain-backed demo data, implement actual route-specific screens and interactions, and add registration/sign-in/onboarding plus team application/review flows.
-- Run install, typecheck, lint, tests, and build in the local checkout before treating the implementation as verified.
+## Current UI foundation
+- Replaced the monolithic `/prototype` mock screen with a modular `/workspace/*` workspace.
+- Shared shell: `src/platform/ui/workspace-shell.tsx`; provider contracts/injection: `src/platform/data`; feature screens: `src/modules/*/ui`; thin Next.js routes: `src/app/workspace/*`.
+- Read-oriented demo providers currently supply Identity, Community, Guides, Benefits, Coaching, Store, and Team data.
+- Architecture details: `docs/architecture/ui-architecture.md`.
+- This is a starting UI architecture, not completed product behavior. Mutations, authentication, authorization, error states, and real adapters remain future vertical slices.
+- No local install, typecheck, lint, test, build, or browser verification has been performed.
 
 ## Immediate sequence
-1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding.
+1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding. Resolve integration issues in the new workspace before adding more screens.
 2. Reconcile Community domain/UI with the documented intents: general, question, discussion, analysis_request, analysis_share. Remove official guide as a community post type if present.
 3. Add canonical topic associations and topic follows.
 4. Separate question answers from comments; implement accepted answer, resolve, and reopen transitions.
