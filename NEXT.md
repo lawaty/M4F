@@ -98,3 +98,13 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Extracted the team application reviewer queue into `TeamApplicationReviewQueue`. It owns reviewer-only queue presentation, internal-note editing, application history display, and review action controls; the Team page supplies capability-gated visibility and action callbacks.
 - These are presentation-boundary changes only. They preserve existing domain/application workflows and browser-local demo semantics.
 - No build, lint, typecheck, tests, CI, or browser verification was run. Product-owner local verification remains pending.
+
+
+## 2026-12-13 — UI journey hardening and fake adapter controls
+
+- Added injectable deterministic read-provider outcomes through `createDemoProviders`: seeded success (default), empty, partial, delayed, error, and access-denied. This reuses the existing `DataProvider` injection seam; no runtime backend or API integration was added.
+- Added provider-outcome tests covering the shared empty/loading/error/denied/partial states and the intentionally unconfigured Benefits policy.
+- Hardened onboarding restore: failed progress reads no longer silently start a blank wizard; the user gets a retry path. Local autosave failures are visible without discarding the in-memory form.
+- Hardened Coaching and Store workflow restore: malformed or unavailable local history no longer becomes a false empty state or triggers an empty overwrite. Both journeys expose retry; new submissions are gated while restore is unavailable.
+- Added repository tests for corrupt and unavailable Coaching/Store persistence.
+- No backend work. No build, lint, typecheck, test, CI, or browser verification was run; all new tests remain unverified until the product owner runs them locally.
