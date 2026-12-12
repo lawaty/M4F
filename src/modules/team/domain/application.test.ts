@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canViewTeamApplication, decideApplication, submitApplication, type TeamApplication } from "./application";
+import { canViewTeamApplication, decideApplication, reviseApplication, submitApplication, withdrawApplication, type TeamApplication } from "./application";
 import type { Principal } from "./capabilities";
 const draft: TeamApplication = { id: "a1", applicantId: "member", evidence: ["portfolio"], status: "draft" };
 const reviewer: Principal = { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] };
