@@ -28,5 +28,5 @@ export function useTeamContributionPaths(team: TeamDataProvider) {
     };
   }, [team, retry]);
 
-  return { items, loadError, retry, setRetry };
+  return { items, loadError, setRetry };
 }
