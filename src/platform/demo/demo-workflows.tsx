@@ -124,6 +124,10 @@ type GuideWorkflowContextValue = Pick<WorkflowContextValue,
   | "guideRequests" | "notifications"
 >;
 
+type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
+  | "principal" | "socialPosts" | "topics" | "notifications"
+>;
+
 type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
   | "principal" | "reports" | "moderationDecisions" | "moderate"
   | "submitReport" | "memberProfiles" | "notifications"
@@ -132,7 +136,7 @@ type ModerationWorkflowContextValue = Pick<WorkflowContextValue,
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 const TeamWorkflowContext = createContext<TeamWorkflowContextValue | null>(null);
 const GuideWorkflowContext = createContext<GuideWorkflowContextValue | null>(null);
-const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);
+const ModerationWorkflowContext = createContext<ModerationWorkflowContextValue | null>(null);\nconst CommunityWorkflowContext = createContext<CommunityWorkflowContextValue | null>(null);
 
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
@@ -440,6 +444,13 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
     value.guideRequests, value.notifications, value.selectScenario,
   ]);
+  const communityValue = useMemo<CommunityWorkflowContextValue>(() => ({
+    principal: value.principal,
+    socialPosts: value.socialPosts,
+    topics: value.topics,
+    notifications: value.notifications,
+  }), [value.principal, value.socialPosts, value.topics, value.notifications]);
+
   const moderationValue = useMemo<ModerationWorkflowContextValue>(() => ({
     principal: value.principal,
     reports: value.reports,
@@ -492,4 +503,8 @@ export function useGuideWorkflows(): GuideWorkflowContextValue {
 
 export function useModerationWorkflows(): ModerationWorkflowContextValue {
   return useRequiredContext(ModerationWorkflowContext, "DemoWorkflowProvider");
+}
+
+export function useCommunityWorkflows(): CommunityWorkflowContextValue {
+  return useRequiredContext(CommunityWorkflowContext, "DemoWorkflowProvider");
 }
