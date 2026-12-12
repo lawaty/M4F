@@ -3,10 +3,10 @@ import {useEffect,useState} from "react";
 import type {FormEvent,ReactNode} from "react";
 import {useRouter} from "next/navigation";
 import { activateAccount, passwordResetResponse, validatePasswordResetChallenge, validateRegistration } from "../domain/account";
+import { safeReturnPath } from "../domain/return-path";
 
 async function digest(value:string){const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");}
 const DEMO_VERIFICATION_TTL_MS=10*60*1000;
-function safeReturnPath(value:string|null|undefined){if(!value||!value.startsWith("/")||value.startsWith("//")||["/login","/register","/verify","/forgot-password","/onboarding"].some(path=>value===path||value.startsWith(path+"?")))return "/";return value;}
 function requestedReturnPath(){return safeReturnPath(new URLSearchParams(window.location.search).get("next"));}
 const DEMO_RESEND_COOLDOWN_MS=30*1000;
 function createDemoVerificationCode(){const random=new Uint32Array(1);crypto.getRandomValues(random);return String(random[0]%1000000).padStart(6,"0");}
