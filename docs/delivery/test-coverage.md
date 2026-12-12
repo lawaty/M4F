@@ -15,7 +15,7 @@
 | US-C05–C07 Reactions/comments/saves/follows | — | Local persisted interactions and detail comments; no member-isolation tests | Partial |
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
-| US-E01–E03 Topics/search/saved library | — | Not implemented | Not started |
+| US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |\n| US-E02 Search content and people | — | Topic-only search; content/member search not implemented | Incomplete |\n| US-E03 Saved library | — | Browser-local saved posts page | Partial |
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish demo UI | Partial |
 | US-F05 Guide requests | — | Not implemented | Not started |
@@ -27,7 +27,7 @@
 | US-I01 Benefits | `src/modules/benefits/domain/entitlement.test.ts` | Benefits show unconfigured fixture states | Domain only |
 | US-I02–I03 Coaching | `src/modules/coaching/domain/coaching-request.test.ts` | Local simulated request form; no provider booking | Partial |
 | US-I04–I05 Store/orders | `src/modules/store/domain/order.test.ts` | Product detail UI; checkout disabled without verified price/payment adapter | Domain only |
-| US-J01 Notifications | — | Not implemented | Not started |
+| US-J01 Notifications | `src/modules/notifications/domain/notification.test.ts`, `src/modules/notifications/infrastructure/demo-notification-repository.test.ts` | Read/unread list and mark-all UI with browser persistence | Partial |
 | US-J02 Preferences | — | Dark/light/system theme preference; English locale not implemented | Partial |
 | US-J03 Privacy/account closure | — | Private email not shown on profile; privacy controls and closure not implemented | Incomplete |
 
