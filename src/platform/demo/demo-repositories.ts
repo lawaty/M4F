@@ -9,10 +9,12 @@ import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-r
 import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
 import { createReport } from "@/modules/community/domain/moderation";
 import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/browser-team-workflow-repository";
+import { BrowserDemoSessionRepository } from "@/modules/identity/infrastructure/browser-demo-session-repository";
 
 export function createDemoRepositories() {
   return {
     onboarding: new DemoOnboardingRepository(),
+    session: new BrowserDemoSessionRepository(),
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
     notifications: new DemoNotificationRepository(),
