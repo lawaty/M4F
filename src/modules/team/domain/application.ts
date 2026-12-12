@@ -20,8 +20,9 @@ export function canViewTeamApplication(application: TeamApplication, principal: 
 
 export function reviseApplication(application: TeamApplication, principal: Principal, evidence: string[]): TeamApplication {
   if (!principal.authenticated || principal.memberId !== application.applicantId) throw new Error("application_owner_required");
-  if (application.status !== "more_information" || evidence.length === 0) throw new Error("application_revision_not_allowed");
-  return { ...application, evidence: evidence.filter(item => item.trim()).map(item => item.trim()), status: "pending", decisionReason: undefined, reviewedBy: undefined };
+  const cleanEvidence = evidence.map(item => item.trim()).filter(Boolean);
+  if (application.status !== "more_information" || cleanEvidence.length === 0) throw new Error("application_revision_not_allowed");
+  return { ...application, evidence: cleanEvidence, status: "pending", decisionReason: undefined, reviewedBy: undefined };
 }
 
 export function withdrawApplication(application: TeamApplication, principal: Principal): TeamApplication {
