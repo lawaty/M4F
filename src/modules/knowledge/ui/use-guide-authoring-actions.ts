@@ -88,6 +88,11 @@ export function useGuideAuthoringActions({
     try {
       const updated = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
       replaceDraft(updated);
+      setTitle(updated.title);
+      setBody(updated.body);
+      setCategory(updated.category || "General");
+      setTopics((updated.topics || []).join(", "));
+      setPatchVersion(updated.patchVersion || "");
       onMessage("تم حفظ المسودة.");
     } catch (error) {
       onMessage(error instanceof Error ? error.message : "تعذر حفظ المسودة.");
@@ -100,6 +105,11 @@ export function useGuideAuthoringActions({
       const prepared = saveGuideDraft(selectedDraft, principal, title, body, { category, topics: topics.split(","), patchVersion });
       const updated = submitGuide(prepared, new Date().toISOString());
       replaceDraft(updated);
+      setTitle(updated.title);
+      setBody(updated.body);
+      setCategory(updated.category || "General");
+      setTopics((updated.topics || []).join(", "));
+      setPatchVersion(updated.patchVersion || "");
       onMessage("تم إرسال الإصدار للمراجعة.");
     } catch (error) {
       onMessage(error instanceof Error ? error.message : "تعذر إرسال الدليل.");
