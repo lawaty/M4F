@@ -5,7 +5,7 @@ import {WorkspaceError} from "@/platform/ui/workspace-error";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import { useModerationWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
 import { acceptAnswer, reopenQuestion, resolveQuestion, type Question } from "../domain/question";
@@ -19,7 +19,7 @@ type AnalysisEntry={id:string;body:string;authorId?:string};
 export function SocialPostDetail({postId}:{postId:string}){
  const {community, storage } = useM4FData();
  const router=useRouter();
- const {principal,submitReport,notifications}=useDemoWorkflows();
+ const {principal,submitReport,notifications}=useModerationWorkflows();
  const [post,setPost]=useState<CommunityFeedItem|null>(null);
  const [loading,setLoading]=useState(true);
  const [loadError,setLoadError]=useState(false);
