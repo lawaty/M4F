@@ -16,8 +16,8 @@ export function VerifyPage(){
  const [code,setCode]=useState("");
  const [error,setError]=useState("");
  const [notice,setNotice]=useState("");
- const [email,setEmail]=useState(()=>{if(typeof window==="undefined")return "";try{return (JSON.parse(localStorage.getItem("m4f:pending-account")||"{}") as {email?:string}).email||"";}catch{return "";}});
- const [demoCode,setDemoCode]=useState(()=>typeof window==="undefined"?"":localStorage.getItem("m4f:demo-verification-code")||"");
+ const [email,setEmail]=useState("");
+ const [demoCode,setDemoCode]=useState("");
  useEffect(()=>{try{const pending=JSON.parse(localStorage.getItem("m4f:pending-account")||"{}") as {email?:string};setEmail(pending.email||"");setDemoCode(localStorage.getItem("m4f:demo-verification-code")||"");}catch{setEmail("");setDemoCode("");}},[]);
  function rotateCode(){const next=createDemoVerificationCode();localStorage.setItem("m4f:demo-verification-code",next);localStorage.setItem("m4f:demo-verification-expires",String(Date.now()+10*60*1000));setDemoCode(next);setCode("");}
  function verify(){const pending=localStorage.getItem("m4f:pending-account");if(!pending){router.push("/register");return;}const expiresAt=Number(localStorage.getItem("m4f:demo-verification-expires")||0);if(Date.now()>=expiresAt){setError("انتهت صلاحية الكود. اطلب كوداً جديداً.");return;}if(code!==localStorage.getItem("m4f:demo-verification-code")){setError("الكود غير صحيح. تحقق منه وحاول مرة أخرى.");return;}try{const account=JSON.parse(pending) as {email:string;displayName:string;passwordHash:string};const active=activateAccount({id:account.email,displayName:account.displayName,email:account.email,status:"unverified"});localStorage.setItem("m4f:account",JSON.stringify({...account,verified:active.status==="active"}));localStorage.removeItem("m4f:pending-account");localStorage.removeItem("m4f:demo-verification-code");localStorage.removeItem("m4f:demo-verification-expires");localStorage.setItem("m4f:session","demo");window.dispatchEvent(new Event("m4f:session-changed"));router.push("/onboarding");}catch{setError("تعذر إكمال التحقق. ارجع للتسجيل وابدأ المحاولة من جديد.");}}
