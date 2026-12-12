@@ -47,7 +47,7 @@ export function CommunityPage(){
   setItems(current=>[item,...current]);setBody("");setMediaUrl("");setMediaKind("image");setComposerOpen(false);setFilter("all");setFeedMode("for-you");
  }
  function addComment(postId:string){const value=commentDraft.trim();if(!value)return;setComments(current=>({...current,[postId]:[...(current[postId]||[]),value]}));setCommentDraft("");setCommentingOn(null);}
- async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/community/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
+ async function share(item:CommunityFeedItem){const url=typeof window!=="undefined"?window.location.origin+"/posts/"+item.id:"";try{await navigator.clipboard.writeText(url);setError("تم نسخ رابط المشاركة.");}catch{setError(url?"تعذر النسخ تلقائياً. انسخ الرابط من شريط العنوان بعد فتح المنشور.":"تعذر إنشاء رابط المشاركة.");}}
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div><button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button></header>
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
