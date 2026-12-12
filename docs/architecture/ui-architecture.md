@@ -183,3 +183,6 @@ The earlier sections below describe the migration sequence and contain historica
 - Profile settings loading and local actions are delegated to `use-profile-settings`.
 - Store catalogue loading, quote/order state, and simulated quote/payment/fulfillment actions are delegated to `use-store-workflow`.
 - These hooks separate data/orchestration from page rendering, but Community and post-detail still contain some event handlers and several pages still have large inline presentation blocks. Further component decomposition remains.
+
+
+The demo composition root has been reduced again. Team application/membership state, Guide governance state, and Moderation state/hydration are delegated to dedicated demo hooks. Feature context contracts, provider instances, and consumer hooks live in `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on composition and action-service wiring. The root remains a cross-feature composition point, but no longer owns all feature state directly or exposes an aggregate context.
