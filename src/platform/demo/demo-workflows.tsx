@@ -40,8 +40,9 @@ type WorkflowContextValue = {
 };
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
-  const [scenario, setScenario] = useState<DemoScenario>("member");
+  const [scenario, setScenario] = useState<DemoScenario>("visitor");
   const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { const sync = () => setScenario(localStorage.getItem("m4f:session") === "demo" ? "member" : "visitor"); sync(); window.addEventListener("m4f:session-changed", sync); return () => window.removeEventListener("m4f:session-changed", sync); }, []);
   const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
   const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
   const [moderationRepository] = useState(() => new DemoModerationRepository([createReport({ id: "demo-report", reporterId: "demo-member", targetId: "sample-post", reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية" })]));
