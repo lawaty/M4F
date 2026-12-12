@@ -13,16 +13,17 @@ This is a modular monolith boundary, not a commitment to microservices.
 ```text
 src/
   app/
-    workspace/                 # Next.js routes and shared workspace layout
-      layout.tsx               # composition root for UI providers + shell
-      workspace.css            # workspace design tokens and responsive shell
-      community/page.tsx       # route -> module UI
-      guides/page.tsx
-      benefits/page.tsx
-      coaching/page.tsx
-      store/page.tsx
-      team/page.tsx
-      profile/page.tsx
+    layout.tsx                 # single application composition root + shell
+    page.tsx                   # Community feed at /
+    guides/page.tsx            # route -> module UI
+    benefits/page.tsx
+    coaching/page.tsx
+    store/page.tsx
+    team/page.tsx
+    profile/page.tsx
+    workspace/                 # legacy URL redirects only
+    community/page.tsx         # legacy URL redirect to /
+    workspace/workspace.css    # shared application shell styles
   platform/
     data/
       contracts.ts             # provider-facing read models and interfaces
@@ -55,7 +56,7 @@ Next.js route
 - Module UI owns presentation and interaction state for its feature.
 - Provider contracts expose UI-facing read models and use cases; UI must not import demo fixtures directly.
 - Demo providers are replaceable implementations, not the source of domain truth.
-- The workspace layout is the composition root. It injects the current provider set using `DataProvider`.
+- The root application layout (`app/layout.tsx`) is the single composition root. It injects the current provider set using `DataProvider` and renders the shared shell around every application route.
 - A future API adapter can implement the same interfaces and be supplied to `DataProvider`; the module UI should not need to know whether data came from HTTP, an application service, or fixtures.
 - Shared shell components belong in `platform/ui`; feature-specific components belong inside their module.
 
@@ -63,7 +64,7 @@ Next.js route
 
 1. Implement the relevant interface from `platform/data/contracts.ts` in an infrastructure adapter.
 2. Map API/application-service responses into the provider read models. Do not pass database/ORM entities directly to UI.
-3. Compose the real adapter set in `app/workspace/layout.tsx` and pass it to `DataProvider`.
+3. Compose the real adapter set in `app/layout.tsx` and pass it to `DataProvider`.
 4. Keep loading, empty, error, and permission states in the module UI.
 5. Put mutations behind explicit provider methods/use cases before making the corresponding controls active.
 
