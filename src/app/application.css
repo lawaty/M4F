@@ -531,3 +531,10 @@
 .guide-article-body p:last-child{margin-bottom:0;}
 .guide-detail-panel{max-height:min(88vh,920px);overflow:auto;}
 .guide-detail-panel .guide-meta-row{flex-wrap:wrap;gap:10px 18px;}
+
+
+/* Team roster and notification preferences */
+.workspace-card .auth-check{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;}
+.workspace-card .auth-check input{width:18px;height:18px;accent-color:var(--workspace-accent);flex:0 0 auto;}
+.workspace-card .workspace-subsection{margin-top:22px;padding-top:18px;border-top:1px solid var(--workspace-border);}
+.workspace-card .workspace-subsection h3{margin:0 0 12px;}
