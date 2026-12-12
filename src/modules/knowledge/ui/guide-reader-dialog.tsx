@@ -100,7 +100,7 @@ export function GuideReaderDialog({
         <div className="workspace-review-actions">
           {canSave ? <button className="workspace-button secondary" onClick={onToggleSaved}>
             {isSaved ? "إزالة من المحفوظات" : "حفظ الدليل"}
-          </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول للحفظ</Link>}
+          </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول أو تأكيد الحساب للحفظ</Link>}
           <button className="workspace-button" onClick={onClose}>العودة للمكتبة</button>
         </div>
       </section>
