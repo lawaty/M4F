@@ -1,1 +1,2 @@
-import {BenefitsPage} from "@/modules/benefits/ui/benefits-page"; export default function Page(){return <BenefitsPage/>}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceRoute(){redirect("/benefits")}
