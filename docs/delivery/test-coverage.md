@@ -93,3 +93,9 @@
 - Onboarding uses the browser repository mounted by the demo composition root; progress now survives repository remount/reload, distinguishes missing records from corrupt or inaccessible storage, and safely normalizes structurally incomplete fields.
 - Added `browser-onboarding-repository.test.ts` for cross-instance persistence, member isolation, structural normalization, malformed JSON, and unavailable storage.
 - Store and Coaching repositories now call the strict storage availability seam before restoring saved history, so the default browser adapter no longer disguises a blocked localStorage read as a first-use empty state.
+
+
+## Community intent and composer completeness
+- The composer exposes separate content-category and intent controls. Question requires a distinct title and at least one topic; Analysis Request requires at least one topic; other intents keep title optional.
+- The feed exposes intent filters independently from content-category filters. Discussion and Analysis Share remain comment-based; only Question and Analysis Request enter their dedicated lifecycles.
+- Domain tests cover required title/topics, discussion lifecycle separation, title length, and category/intent independence. Tests are authored, not run.
