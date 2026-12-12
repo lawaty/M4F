@@ -61,3 +61,18 @@
 .onboarding-step-list{padding:0;list-style:none;margin:18px 0}.onboarding-step-list li{padding:9px 0;border-bottom:1px solid var(--w-line);font-size:12px;color:var(--w-muted)}.onboarding-step-list li.active{color:var(--w-accent)}.onboarding-step-list li.done{color:#d8e5cf}
 .onboarding-skip{background:none;border:0;color:var(--w-muted);font:12px 'Cairo';cursor:pointer}
 @media(max-width:760px){.community-stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.community-story{min-height:90px}.composer-fields{grid-template-columns:1fr}.community-post{padding:13px}.community-media{margin-inline:-13px}.community-post h3{font-size:15px}.community-post-actions{gap:12px}.onboarding-frame{padding:18px 14px 40px}.onboarding-layout{grid-template-columns:1fr}.onboarding-aside{order:-1}.onboarding-panel{padding:18px}.onboarding-panel h1{font-size:22px}}
+
+.auth-frame{max-width:540px;margin:0 auto;padding:42px 20px 70px}
+.auth-frame>.onboarding-brand{margin-bottom:28px}
+.auth-frame .onboarding-panel{padding:30px}
+.auth-frame .onboarding-panel h1{font-size:27px;margin:8px 0}
+.auth-frame .onboarding-panel>p{font-size:13px;color:var(--w-muted);line-height:1.9}
+.auth-frame input:not([type=checkbox]){width:100%;background:#0c120e;border:1px solid var(--w-line);border-radius:8px;padding:12px;color:var(--w-text);font:14px 'Cairo'}
+.auth-check{display:flex;align-items:center;gap:9px;color:#b9c4b9;font-size:12px;margin:16px 0}
+.auth-submit{width:100%;justify-content:center;margin-top:15px;min-height:44px}
+.auth-foot{font-size:12px;color:var(--w-muted);text-align:center;margin:18px 0 0}
+.auth-foot a{color:var(--w-accent)}
+.auth-demo-note{font-size:11px!important;color:#a7b68e!important;background:#20291c;padding:11px;border-radius:8px;margin-top:16px!important}
+.auth-demo-code{background:#20291c;border:1px dashed #536b3f;border-radius:8px;padding:13px;color:#c9d8b5;font-size:13px;margin:12px 0}
+.auth-demo-code b{font:700 18px Inter;letter-spacing:.15em;margin-inline-start:8px;color:var(--w-accent)}
+.auth-error{color:#ff9a8c!important;font-size:12px!important}
