@@ -11,14 +11,13 @@ Implement against the agreed product flows in docs/specifications/product-intera
 - No local install, typecheck, lint, test, build, or browser verification has been performed.
 
 ## Immediate sequence
-1. In the local checkout, run npm install, typecheck, lint, tests, and build; fix existing issues before expanding. Resolve integration issues in the unified root application before adding more screens.
-2. Reconcile Community domain/UI with the documented intents: general, question, discussion, analysis_request, analysis_share. Remove official guide as a community post type if present.
-3. Add canonical topic associations and topic follows.
-4. Separate question answers from comments; implement accepted answer, resolve, and reopen transitions.
-5. Implement analysis-request lifecycle without accepted-answer semantics.
-6. Build registration, sign-in, verification simulation, resumable onboarding, and shared profile.
-7. Continue with official guide library and permission-scoped team author/review/publish workflow.
-8. Add Benefits and team application/approval/onboarding flows, then Coaching and Store vertical slices.
+1. Run local typecheck, lint, tests, and build; GitHub edits have not been verified in a local runtime.
+2. Complete Identity: password recovery, profile editing, session handling, route protection, and backend persistence. Registration, contact-verification simulation, sign-in, and resumable onboarding are browser-local demo flows.
+3. Complete Community: persist posts, support managed image/video uploads, proper intent filters, post detail, comments, answers, reactions, saves, canonical topics, and follows. Current composer and reactions are session-only.
+4. Implement question and analysis-request lifecycles with domain tests and authorization.
+5. Complete Official Guides and permission-scoped team author/review/publish workflows.
+6. Implement Benefits and team application/approval/onboarding flows.
+7. Implement Coaching, Store, notifications, and settings vertical slices.
 
 ## Constraints
 - Active repository: lawaty/M4F.
