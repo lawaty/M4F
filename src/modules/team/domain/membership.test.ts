@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activateApprovedMembership, changeCapability, changeMembership, type TeamMembership } from "./membership";
+import { activateApprovedMembership, addTeamMember, changeCapability, changeMembership, type TeamMembership } from "./membership";
 import type { TeamApplication } from "./application";
 import type { Principal } from "./capabilities";
 const admin: Principal = { memberId: "admin", authenticated: true, teamMember: true, capabilities: ["team:manage"] };
@@ -20,6 +20,14 @@ describe("team membership administration [US-G05]", () => {
     const result = changeMembership(membership, admin, "revoke", "Membership ended");
     expect(result.membership).toMatchObject({ status: "revoked", capabilities: [], contributionHistoryRetained: true });
     expect(result.audit).toMatchObject({ actorId: "admin", action: "revoke" });
+  });
+  it("adds a member with no default capabilities and an auditable reason", () => {
+    expect(addTeamMember("new-member", admin, "Approved application")).toMatchObject({
+      membership: { memberId: "new-member", status: "active", capabilities: [], contributionHistoryRetained: true },
+      audit: { actorId: "admin", targetMemberId: "new-member", action: "add_member", reason: "Approved application" },
+    });
+    expect(() => addTeamMember(" ", admin, "reason")).toThrow("member_and_reason_required");
+    expect(() => addTeamMember("new-member", { ...admin, capabilities: [] }, "reason")).toThrow("permission_denied");
   });
   it("grants and revokes capabilities only for active members", () => {
     const granted = changeCapability({ ...membership, capabilities: [] }, admin, "guide:review", "grant_capability", "Assigned reviewer duty");
