@@ -11,7 +11,7 @@ export function transitionCoachingRequest(request: CoachingRequest, next: Coachi
   if (!allowed[request.status].includes(next)) throw new Error("invalid_coaching_transition");
   if (next === "cancelled" && actor !== "member") throw new Error("permission_denied");
   if (next !== "cancelled" && actor !== "provider") throw new Error("permission_denied");
-  if (next === "scheduled" && scheduledAt && Number.isNaN(Date.parse(scheduledAt))) throw new Error("invalid_coaching_schedule");
+  if (next === "scheduled" && scheduledAt && (!Number.isFinite(Date.parse(scheduledAt)) || Date.parse(scheduledAt) <= Date.now())) throw new Error("invalid_coaching_schedule");
   if (next === "scheduled" && !scheduledAt?.trim()) throw new Error("coaching_schedule_required");
   return { ...request, status: next, ...(next === "scheduled" ? { scheduledAt } : {}) };
 }
