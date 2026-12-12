@@ -24,6 +24,10 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
     return readJson<PublicMemberProfile | null>(this.storage, `m4f:public-profile:${memberId}:v1`, null);
   }
 
+  savePublicProfile(memberId: string, profile: PublicMemberProfile): void {
+    this.storage.set(`m4f:public-profile:${memberId}:v1`, JSON.stringify(profile));
+  }
+
   privacy(
     memberId: string,
     fallback: Partial<ProfilePrivacy> | null,
