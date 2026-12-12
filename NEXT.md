@@ -69,3 +69,11 @@ New standards: `docs/architecture/coding-standards.md`. Architecture progress an
 3. Decompose the dense community feed and post-detail components into feature hooks and focused presentation components. Move question/analysis/comment persistence behind community-owned repositories rather than raw browser storage calls.
 4. Continue separating identity-owned member profile data from community-owned content visibility and moderation concerns.
 5. Review the remaining platform composition root and feature UI for layer violations; update documentation only after source changes are complete. Local build/lint/typecheck and manual journey validation remain the user's validation step.
+
+
+## Remaining scoped-context work
+
+1. Migrate remaining `useDemoWorkflows` consumers (including coaching, store, profile, and other multi-domain screens) to narrow contexts or direct feature repositories.
+2. Split the Team console's moderation/reputation surfaces out so Team workflow context no longer exposes moderation actions.
+3. Extract community interactions (comments, Q&A, analysis contributions, saved/follow state) from page-owned local-storage orchestration into community-owned repositories.
+4. Continue decomposing oversized page components. Keep the aggregate context only as a temporary compatibility adapter, then remove it after all consumers migrate.
