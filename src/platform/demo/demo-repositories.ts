@@ -1,0 +1,33 @@
+import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo-onboarding-repository";
+import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
+import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
+import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
+import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
+import { DemoGuideRequestRepository } from "@/modules/knowledge/infrastructure/demo-guide-request-repository";
+import { DemoCoachingRequestRepository } from "@/modules/coaching/infrastructure/demo-coaching-request-repository";
+import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-repository";
+import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
+import { createReport } from "@/modules/community/domain/moderation";
+
+export function createDemoRepositories() {
+  return {
+    onboarding: new DemoOnboardingRepository(),
+    socialPosts: new DemoSocialPostRepository(),
+    topics: new DemoTopicRepository(),
+    notifications: new DemoNotificationRepository(),
+    guideRequests: new DemoGuideRequestRepository(),
+    coachingRequests: new DemoCoachingRequestRepository(),
+    storeRepository: new DemoStoreRepository(),
+    memberProfiles: new BrowserMemberProfileRepository(),
+    moderation: new DemoModerationRepository([
+      createReport({
+        id: "demo-report",
+        reporterId: "demo-member",
+        targetId: "sample-post",
+        reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية",
+      }),
+    ]),
+  };
+}
+
+export type DemoRepositories = ReturnType<typeof createDemoRepositories>;
