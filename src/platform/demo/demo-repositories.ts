@@ -10,6 +10,8 @@ import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructur
 import { createReport } from "@/modules/community/domain/moderation";
 import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/browser-team-workflow-repository";
 import { BrowserDemoSessionRepository } from "@/modules/identity/infrastructure/browser-demo-session-repository";
+import { BrowserGuideWorkflowRepository } from "@/modules/knowledge/infrastructure/browser-guide-workflow-repository";
+import { BrowserModerationWorkflowRepository } from "@/modules/community/infrastructure/browser-moderation-workflow-repository";
 
 export function createDemoRepositories() {
   return {
@@ -23,6 +25,8 @@ export function createDemoRepositories() {
     storeRepository: new DemoStoreRepository(),
     memberProfiles: new BrowserMemberProfileRepository(),
     teamWorkflows: new BrowserTeamWorkflowRepository(),
+    guideWorkflows: new BrowserGuideWorkflowRepository(),
+    moderationWorkflows: new BrowserModerationWorkflowRepository(),
     moderation: new DemoModerationRepository([
       createReport({
         id: "demo-report",
