@@ -109,15 +109,15 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 
 - Added a Discovery context and migrated Explore, Saved, and Topic detail screens. Discovery screens now consume only principal and topic-repository dependencies.
-- A source-only scan of all 14 feature UI TSX files shows the aggregate hook remains in Coaching, Identity/Profile, Notifications, and Store screens; the migrated Community, Discovery, Guides, and Team screens use scoped contexts. This is a source scan, not a typecheck.
+- A source-only scan of all 15 feature UI TSX files shows the aggregate hook remains in Coaching, Identity/Profile, Notifications, and Store screens; the migrated Community, Discovery, Guides, and Team screens use scoped contexts. This is a source scan, not a typecheck.
 
 
-- Added scoped Coaching, Identity, Notifications, and Store contexts and migrated their remaining feature screens. A source-only scan of all 14 feature UI TSX files found no remaining `useDemoWorkflows` imports. The aggregate context remains temporarily available in the composition root but has no feature-screen consumers.
+- Added scoped Coaching, Identity, Notifications, and Store contexts and migrated their remaining feature screens. A source-only scan of all 15 feature UI TSX files found no remaining `useDemoWorkflows` imports. The aggregate context remains temporarily available in the composition root but has no feature-screen consumers.
 
 
 ## Architecture refactor — latest continuation
 
-- Removed the feature-facing aggregate workflow React context and `useDemoWorkflows` hook. A source scan of all 14 feature UI TSX files found no remaining aggregate-hook consumers and no direct `localStorage` / `sessionStorage` references.
+- Removed the feature-facing aggregate workflow React context and `useDemoWorkflows` hook. A source scan of all 15 feature UI TSX files found no remaining aggregate-hook consumers and no direct `localStorage` / `sessionStorage` references.
 - TeamPage now consumes Team and Moderation contexts independently. Moderation actions are no longer part of the Team context contract.
 - Added Community-owned repositories for content visibility, member follows, and browser-persisted community interactions (authored posts, comments, question/analysis workflows, likes, saves, and following). Community feed, post detail, Explore, Saved, Topic detail, and public-member-profile orchestration now consume those repositories.
 - Removed authored-post, content-visibility, and member-follow responsibilities from the Identity profile repository. Identity profile data and privacy remain in Identity; social relationships and content state now belong to Community.
@@ -134,13 +134,13 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Guide workspace state, external-draft conflict subscription, and saved-guide preferences now live in `use-guide-workspace-state`; Team roster/reputation hydration and persistence live in `use-team-governance-data`.
 - Profile settings orchestration (profile/preferences/privacy loading and updates, sign-out, local account-data closure) now lives in `use-profile-settings`.
 - Store catalogue loading, quote/order state, and quote/payment/fulfillment transitions now live in `use-store-workflow`. StorePage is now primarily a screen composition/presentation layer.
-- A fresh source scan still found no aggregate workflow hook imports or direct browser storage API calls in the 14 feature UI TSX files. This is a source scan only, not a build/typecheck.
+- A fresh source scan still found no aggregate workflow hook imports or direct browser storage API calls in the 15 feature UI TSX files. This is a source scan only, not a build/typecheck.
 
 
 - Further reduced the demo composition root: Team application/membership state, Guide governance state, and Moderation state/hydration now live in separate demo hooks. Feature context types, providers, and consumer hooks were moved into `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on assembling repositories, scenario/principal, application services, and providers.
 
 - Identity authentication and account settings persistence now have feature-owned browser repositories: registration/verification/password-reset/session/return-path state, profile/privacy, and account closure. Notification preferences and appearance settings have separate repositories; the workspace shell consumes appearance preferences rather than storage keys.
-- The 14 feature UI TSX files now have no direct browser storage API calls, no injected BrowserStorage key reads/writes, and no aggregate workflow hook imports in the latest source scan. This does not establish that every non-UI hook has been scanned or that the app compiles.
+- The 15 feature UI TSX files now have no direct browser storage API calls, no injected BrowserStorage key reads/writes, and no aggregate workflow hook imports in the latest source scan. This does not establish that every non-UI hook has been scanned or that the app compiles.
 
 
 - Community composition was decomposed further: feed composer and media upload are in `use-community-composer`; feed edit/delete/comment/like/save/follow/share actions are in `use-community-feed-actions`; post-card rendering is in `community-post-card`; post-detail Q&A/analysis/comment/report actions are in `use-social-post-detail-actions`. Page components now coordinate feature hooks and presentation components rather than containing those workflows.
