@@ -24,7 +24,7 @@ export function createDemoRepositories() {
   const storage = new LocalBrowserStorage();
   return {
     onboarding: new DemoOnboardingRepository(),
-    session: new BrowserDemoSessionRepository(),
+    session: new BrowserDemoSessionRepository(storage),
     socialPosts: new DemoSocialPostRepository(),
     topics: new DemoTopicRepository(),
     discoveryPreferences: new BrowserDiscoveryPreferencesRepository(storage),
