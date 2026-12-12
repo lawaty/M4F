@@ -36,23 +36,5 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
     return normalizeProfilePrivacy(fallback ?? stored ?? defaultProfilePrivacy);
   }
 
-  following(memberId: string): string[] {
-    const currentKey = `m4f:community:following:${memberId}:v1`;
-    const legacy = memberId === "demo-member"
-      ? readJson<string[] | null>(this.storage, "m4f:community:following:v1", null)
-      : null;
-    const ids = readJson<unknown>(this.storage, currentKey, legacy ?? []);
-    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
-  }
 
-  saveFollowing(memberId: string, followedMemberIds: string[]): void {
-    try {
-      this.storage.set(
-        `m4f:community:following:${memberId}:v1`,
-        JSON.stringify(followedMemberIds),
-      );
-    } catch {
-      // The in-memory interaction remains available when browser storage is unavailable.
-    }
-  }
 }
