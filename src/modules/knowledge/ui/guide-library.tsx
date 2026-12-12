@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
+
 import type { OfficialGuide } from "@/platform/data/contracts";
 
 interface GuideLibraryProps {
   items: OfficialGuide[];
   savedGuideIds: string[];
   canSave: boolean;
+  saveHref: string;
   onOpen(guide: OfficialGuide, trigger: HTMLButtonElement): void;
   onToggleSaved(guideId: string): void;
 }
@@ -14,6 +17,7 @@ export function GuideLibrary({
   items,
   savedGuideIds,
   canSave,
+  saveHref,
   onOpen,
   onToggleSaved,
 }: GuideLibraryProps) {
@@ -42,13 +46,9 @@ export function GuideLibrary({
             >
               عرض التفاصيل
             </button>
-            <button
-              className="workspace-button secondary"
-              disabled={!canSave}
-              onClick={() => onToggleSaved(item.id)}
-            >
+            {canSave ? <button className="workspace-button secondary" onClick={() => onToggleSaved(item.id)}>
               {savedGuideIds.includes(item.id) ? "إزالة من المحفوظات" : "حفظ الدليل"}
-            </button>
+            </button> : <Link className="workspace-button secondary" href={saveHref}>تسجيل الدخول للحفظ</Link>}
           </div>
         </article>
       ))}
