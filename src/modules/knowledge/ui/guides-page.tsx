@@ -10,6 +10,7 @@ import { useGuideRequestWorkflow } from "./use-guide-request-workflow";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useGuideWorkspaceState } from "./use-guide-workspace-state";
+import { projectPublishedGuides } from "../application/published-guide-projection";
 import { GuideLibrary } from "./guide-library";
 import { GuideReaderDialog } from "./guide-reader-dialog";
 export function GuidesPage(){
@@ -55,36 +56,7 @@ export function GuidesPage(){
  useEffect(()=>{let live=true;setLoadError(false);setItems(null);guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides,retry]);
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
- const publishedGuides=useMemo(()=>{
-  if(!items)return [];
-  const merged=new Map<string,OfficialGuide>(items.map(guide=>[guide.id,guide] as const));
-  [...authoringGuides].sort((left,right)=>left.revision-right.revision).forEach(guide=>{
-   const lineageId=guide.supersedesId||guide.id;
-   if(guide.status==="retired"){
-    merged.delete(lineageId);
-    return;
-   }
-   if(guide.status!=="published")return;
-   merged.set(lineageId,{
-    id:lineageId,
-    title:guide.title,
-    summary:guide.body.replace(/[#*_>`]/g,"").slice(0,220),
-    body:guide.body,
-    author:guide.authorId,
-    reviewedBy:guide.reviewedBy,
-    reviewedAt:guide.reviewedAt,
-    revision:guide.revision,
-    category:guide.category||"General",
-    topics:guide.topics||[],
-    hero:guide.hero,
-    role:guide.role,
-    patchVersion:guide.patchVersion,
-    readingMinutes:Math.max(1,Math.ceil(guide.body.trim().split(/\s+/).length/200)),
-    status:"published",
-   });
-  });
-  return [...merged.values()];
- },[items,authoringGuides]);
+ const publishedGuides=useMemo(()=>items?projectPublishedGuides(items,authoringGuides):[],[items,authoringGuides]);
  const isDraftDirty=Boolean(selectedDraft&&(title!==selectedDraft.title||body!==selectedDraft.body||category!==(selectedDraft.category||"General")||topics!==(selectedDraft.topics||[]).join(", ")||hero!==(selectedDraft.hero||"")||role!==(selectedDraft.role||"")||patchVersion!==(selectedDraft.patchVersion||"")));
  const {
   createDraft,
