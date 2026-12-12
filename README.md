@@ -25,13 +25,10 @@ The broader product documentation is also published at https://m4f.drolez-apps.c
 - Reputation penalties require authorized human review; no automated penalties.
 - Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
 
-## UI prototype
-A high-fidelity, interactive UI workspace is available at `/prototype`. It currently demonstrates the authenticated application shell and first-pass screens for Community, Official Guides, Benefits, Coaching, Store, Team, and Profile. It is a visual prototype: demo figures and simulated actions are explicitly illustrative and are not production integrations.
+## UI implementation
+The initial modular workspace is available at `/workspace/community`. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume UI-facing provider contracts from `platform/data` through the workspace composition root. Demo providers currently supply read models and can be replaced by API/application-service adapters.
 
-## UI architecture
-The initial application workspace is available at `/workspace/community` and is structured by product modules. Routes compose module screens; module UI consumes provider contracts through the shared provider context; demo providers are injected at the workspace composition root and can later be replaced by API/application-service adapters.
-
-See [UI architecture](./docs/architecture/ui-architecture.md) for the structure and adapter replacement rules.
+See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
 
 ## Development
 ```bash
