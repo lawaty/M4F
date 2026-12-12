@@ -36,6 +36,7 @@ import type {
   TeamMembership,
 } from "@/modules/team/domain/membership";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
+import type { DiscoveryPreferencesRepository } from "@/modules/discovery/application/discovery-preferences-repository";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
@@ -114,6 +115,7 @@ interface WorkflowContextValue {
   contentVisibility: ContentVisibilityRepository;
   communityInteractions: CommunityInteractionRepository;
   teamGovernance: TeamGovernanceRepository;
+  discoveryPreferences: DiscoveryPreferencesRepository;
 }
 
 type TeamWorkflowContextValue = Pick<WorkflowContextValue,
@@ -141,7 +143,7 @@ type StoreWorkflowContextValue = Pick<WorkflowContextValue,
 >;
 
 type DiscoveryWorkflowContextValue = Pick<WorkflowContextValue,
-  | "principal" | "topics"
+  | "principal" | "topics" | "discoveryPreferences"
 >;
 
 type CommunityWorkflowContextValue = Pick<WorkflowContextValue,
@@ -248,6 +250,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     contentVisibility,
     communityInteractions,
     teamGovernance,
+    discoveryPreferences,
   } = repositories;
 
   useEffect(() => {
@@ -403,6 +406,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     contentVisibility,
     communityInteractions,
     teamGovernance,
+    discoveryPreferences,
     ...teamActions,
     ...guideActions,
     ...moderationActions,
@@ -429,6 +433,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     contentVisibility,
     communityInteractions,
     teamGovernance,
+    discoveryPreferences,
     teamActions,
     guideActions,
     moderationActions,
@@ -504,7 +509,8 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const discoveryValue = useMemo<DiscoveryWorkflowContextValue>(() => ({
     principal: value.principal,
     topics: value.topics,
-  }), [value.principal, value.topics]);
+    discoveryPreferences: value.discoveryPreferences,
+  }), [value.principal, value.topics, value.discoveryPreferences]);
 
   const communityValue = useMemo<CommunityWorkflowContextValue>(() => ({
     principal: value.principal,
