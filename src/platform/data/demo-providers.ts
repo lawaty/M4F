@@ -7,7 +7,7 @@ import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
 const member={id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
 const browserStorage = demoBrowserStorage;
-export const demoProviders:M4FDataProviders={
+const seededDemoProviders:M4FDataProviders={
  storage:browserStorage,
  profileSettings:new BrowserProfileSettingsRepository(browserStorage),
  notificationPreferences:new BrowserNotificationPreferencesRepository(browserStorage),
@@ -46,3 +46,80 @@ export const demoProviders:M4FDataProviders={
  {id:"coach",title:"مساعدة اللاعبين والتدريب",description:"مشاركة المعرفة ومساندة اللاعبين في تطوير مستواهم."}
  ]}}
 };
+
+
+export type DemoProviderName =
+  | "identity"
+  | "community"
+  | "guides"
+  | "benefits"
+  | "coaching"
+  | "store"
+  | "team";
+
+export type DemoProviderOutcome =
+  | "success"
+  | "empty"
+  | "partial"
+  | "delayed"
+  | "error"
+  | "denied";
+
+export type DemoProviderOutcomes = Partial<Record<DemoProviderName, DemoProviderOutcome>>;
+
+async function runDemoRead<T>(
+  provider: DemoProviderName,
+  load: () => Promise<T>,
+  outcomes: DemoProviderOutcomes,
+): Promise<T> {
+  const outcome = outcomes[provider] ?? "success";
+  if (outcome === "error") throw new Error("demo_adapter_unavailable");
+  if (outcome === "denied") throw new Error("demo_adapter_access_denied");
+  if (outcome === "delayed") {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+  }
+
+  const value = await load();
+  if (Array.isArray(value)) {
+    if (outcome === "empty") return [] as T;
+    if (outcome === "partial") return value.slice(0, Math.max(1, Math.ceil(value.length / 2))) as T;
+  }
+  return value;
+}
+
+/**
+ * Builds deterministic fake read adapters for journey and state testing.
+ * The default composition uses successful seeded fixtures; tests and preview
+ * harnesses can inject empty, partial, delayed, failed, or denied outcomes.
+ */
+export function createDemoProviders(
+  outcomes: DemoProviderOutcomes = {},
+): M4FDataProviders {
+  return {
+    ...seededDemoProviders,
+    identity: {
+      currentMember: () => runDemoRead("identity", () => seededDemoProviders.identity.currentMember(), outcomes),
+      directory: () => runDemoRead("identity", () => seededDemoProviders.identity.directory(), outcomes),
+    },
+    community: {
+      feed: () => runDemoRead("community", () => seededDemoProviders.community.feed(), outcomes),
+    },
+    guides: {
+      publishedGuides: () => runDemoRead("guides", () => seededDemoProviders.guides.publishedGuides(), outcomes),
+    },
+    benefits: {
+      summary: () => runDemoRead("benefits", () => seededDemoProviders.benefits.summary(), outcomes),
+    },
+    coaching: {
+      offerings: () => runDemoRead("coaching", () => seededDemoProviders.coaching.offerings(), outcomes),
+    },
+    store: {
+      catalogue: () => runDemoRead("store", () => seededDemoProviders.store.catalogue(), outcomes),
+    },
+    team: {
+      contributionPaths: () => runDemoRead("team", () => seededDemoProviders.team.contributionPaths(), outcomes),
+    },
+  };
+}
+
+export const demoProviders: M4FDataProviders = createDemoProviders();
