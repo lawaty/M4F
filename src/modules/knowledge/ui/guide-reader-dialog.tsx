@@ -70,9 +70,12 @@ export function GuideReaderDialog({
         <span className="workspace-tag">{guide.category}</span>
         <h2 id="guide-detail-title">{guide.title}</h2>
         <p>{guide.summary}</p>
+        {guide.isOutdated && <div className="workspace-notice" role="status">قد يحتاج هذا الدليل إلى مراجعة بسبب تغيّر تحديثات اللعبة. راجع تاريخ المراجعة قبل تطبيق التفاصيل.</div>}
         <div className="guide-meta-row">
           <span>◷ {guide.readingMinutes} دقائق قراءة</span>
           <span>✦ محتوى راجعه فريق M4F</span>
+          {guide.patchVersion && <span>نسخة اللعبة: {guide.patchVersion}</span>}
+          {guide.reviewedAt && <span>آخر مراجعة: {new Date(guide.reviewedAt).toLocaleDateString("ar-EG")}</span>}
         </div>
         <div className="guide-article-body">
           {guide.body
