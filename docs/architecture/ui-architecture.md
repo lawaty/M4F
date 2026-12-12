@@ -186,3 +186,6 @@ The earlier sections below describe the migration sequence and contain historica
 
 
 The demo composition root has been reduced again. Team application/membership state, Guide governance state, and Moderation state/hydration are delegated to dedicated demo hooks. Feature context contracts, provider instances, and consumer hooks live in `demo-workflow-contexts.ts`; `demo-workflows.tsx` now focuses on composition and action-service wiring. The root remains a cross-feature composition point, but no longer owns all feature state directly or exposes an aggregate context.
+
+- Identity now owns an `IdentityAuthRepository` for demo account, pending registration, verification, password-reset, session, and return-path persistence, plus a `ProfileSettingsRepository` for profile/privacy and local account closure. Notification preferences and appearance are separate repositories. Profile/auth UI hooks now delegate serialization and storage-key behavior to these adapters; the shared shell reads theme/accent through the appearance repository.
+- The latest source scan of all 14 feature UI TSX files found no direct local/session storage APIs, no `BrowserStorage` key operations, and no `useDemoWorkflows` imports. This is limited to those TSX files and is not a compilation or full source audit.
