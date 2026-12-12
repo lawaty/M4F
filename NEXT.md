@@ -75,3 +75,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Team governance mutations now live in `use-team-governance-actions`, covering roster membership/capability changes, adding members, and human-reviewed reputation decisions/reversals. Contribution-path loading/retry is handled by `use-team-contribution-paths`.
 
 - Extracted the published `GuideLibrary` and the Team `TeamRosterPanel` as presentation components. Both receive data and callbacks; workflow rules remain in feature hooks/domain policies.
+
+- Reputation domain transitions now call the shared `requireCapability` policy, so an unverified or non-team principal cannot issue or reverse a decision merely by carrying a capability string. The domain test fixture was updated and negative cases were authored; tests were not run.
+- The latest source-only scan covered 17 feature UI TSX files and found no direct browser-storage API/key access, aggregate workflow hook imports, or inline color literals. This is not a build or typecheck.
