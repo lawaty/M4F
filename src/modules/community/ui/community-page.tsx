@@ -34,7 +34,7 @@ function relativePublishedAt(value:string):number{
 
 export function CommunityPage(){
  const {community} = useM4FData();
- const {socialPosts,topics,principal,notifications,communityInteractions,contentVisibility}=useCommunityWorkflows();
+ const {socialPosts,topics,principal,notifications,communityInteractions,contentVisibility,memberFollows}=useCommunityWorkflows();
  const [selectedTopicIds,setSelectedTopicIds]=useState<string[]>([]);
  const [filter,setFilter]=useState<"all"|CommunityContentType>("all");
  const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
@@ -56,6 +56,7 @@ export function CommunityPage(){
   topics,
   principal,
   interactions: communityInteractions,
+  memberFollows,
   visibility: contentVisibility,
   toFeedItem,
   onError: setError,
