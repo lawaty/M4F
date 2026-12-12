@@ -1,11 +1,12 @@
 import type { BrowserStorage } from "@/platform/data/storage";
+import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 import type { ModerationWorkflowRepository, ModerationWorkflowSnapshot } from "../application/moderation-workflow-repository";
 
 const STORAGE_KEY = "m4f:moderation-workflow:v1";
 const LEGACY_STORAGE_KEY = "m4f:team-workflows:v1";
 
 export class BrowserModerationWorkflowRepository implements ModerationWorkflowRepository {
-  constructor(private readonly storage: BrowserStorage) {}
+  constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
 
   load(): ModerationWorkflowSnapshot | null {
     try {
