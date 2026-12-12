@@ -5,7 +5,7 @@ Current branch: `main`. The product owner will run and verify the source locally
 ## Remaining product work
 
 1. **Language parity:** implement a real Arabic/English locale switch, route-preserving direction changes, and complete English copy across the shared shell and feature journeys. A language selector without translated screens is not completion.
-2. **Guide governance polish:** add dedicated author/reviewer/publisher UI journey tests and improve multi-guide draft conflict/recovery behavior. The local authoring workspace now supports multiple drafts, revisions, review, publication, and retirement.
+2. **Guide governance polish:** add dedicated author/reviewer/publisher UI journey tests. The local authoring workspace now supports multiple drafts, revisions, review, publication, retirement, and explicit cross-tab conflict resolution.
 3. **Team applications:** multi-applicant queue, per-applicant decisions/history, applicant personas, and reviewer-only evidence visibility are implemented in the local demo. Remaining: add dedicated UI journey coverage for reviewer queues, applicant revision, and private-note visibility.
 4. **Identity and settings:** complete account settings and preference journeys, preserve intended destinations through sign-in, registration, and onboarding, and make the demo boundaries explicit. Do not imply that browser-local identity is secure authentication.
 5. **Community completeness:** owner-only edit/delete is implemented for local posts; comments are attributed and can be edited/deleted by their authors from post detail. Remaining: stronger member/topic discovery beyond loaded demo content, and clearer media lifecycle/error handling.
