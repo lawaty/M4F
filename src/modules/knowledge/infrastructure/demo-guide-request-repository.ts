@@ -1,6 +1,7 @@
 import type { GuideRequest } from "../domain/guide-request";
+import type { GuideRequestRepository } from "../application/guide-request-repository";
 
-export class DemoGuideRequestRepository {
+export class DemoGuideRequestRepository implements GuideRequestRepository {
   private requests: GuideRequest[] = [];
   list(): GuideRequest[] {
     if (typeof window !== "undefined") {
