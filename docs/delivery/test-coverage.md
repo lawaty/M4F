@@ -13,7 +13,7 @@
 | US-B07 Profile | `src/modules/identity/domain/profile-privacy.test.ts` | Editing, public/private visibility, opt-in self-reported fields, browser-local account closure; no UI test | Partial |
 | US-C01–C04 Feed and publishing | `src/modules/community/domain/social-post.test.ts`, `src/modules/community/domain/media-upload.test.ts` (supported raster formats and 2 MB boundary authored; not run) | Media-first feed, category/intent/multi-topic association, local publish with pending/error states, accessible media descriptions, local file-preparation progress/cancellation and fallback, detail route; no component tests | Partial |
 | US-C05–C07 Reactions/comments/saves/follows | `src/modules/community/domain/comment.test.ts` (verified creation, author-only edit/delete authored; not run) | Local persisted interactions; comments are attributed and owners can edit/delete from detail; `src/modules/community/ui/community-post-card.test.tsx` covers visitor, unverified, and verified interaction gates; member-isolation and detail-page tests remain missing | Partial |
-| US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
+| US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` (author/moderator accept and resolve, ordinary-member denial, reopen lifecycle) | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
 | US-E02 Search content and people | — | Search posts, topics, seeded member directory/feed authors, and published guides; topic detail/follow views are available, but no UI/journey tests or server-backed member index | Partial |
@@ -70,3 +70,8 @@
 - Guide drafts support category, comma-separated topic tags, and optional patch version. Domain submission normalizes topic tags and freezes the metadata into each revision snapshot.
 - Review decisions distinguish approval, request-changes, and final rejection. Rejected guides cannot be published; authors can create a new draft instead of reopening a final rejection.
 - Public guide readers show patch/review metadata when configured and display a caution only when the adapter explicitly marks a guide outdated. No patch number or freshness date is invented.
+
+
+## Question moderation authorization
+- Question acceptance and resolution now accept a Principal and allow either the question author or a principal with the explicit `content:moderate` capability. Reopening remains author-only. The detail UI exposes moderation controls to the same authorized actors.
+- `src/modules/community/domain/question.test.ts` covers moderator success and ordinary-member denial. Tests are authored, not run.
