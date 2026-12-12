@@ -16,8 +16,8 @@
 | US-D01–D03 Questions/answers | `src/modules/community/domain/question.test.ts` | Post detail supports answers, accept/resolve/reopen; no UI/journey tests | Partial |
 | US-D04–D05 Analysis | `src/modules/community/domain/analysis-request.test.ts` | Post detail supports contribution/conclude/reopen; no UI/journey tests | Partial |
 | US-E01 Topics/follows | `src/modules/discovery/domain/topic.test.ts`, `src/modules/discovery/infrastructure/demo-topic-repository.test.ts` | Topic search/follow UI | Partial |
-| US-E02 Search content and people | — | Search posts, topics, and feed authors; no UI/journey tests or standalone member directory | Partial |
-| US-E03 Saved library | — | Browser-local saved posts page | Partial |
+| US-E02 Search content and people | — | Search posts, topics, feed authors, and published guides; no UI/journey tests or standalone member directory | Partial |
+| US-E03 Saved library | — | Browser-local saved posts and official guides, isolated by demo member; no UI tests | Partial |
 | US-F01 Official guides | — | Read-only published guide fixtures and empty state | Partial |
 | US-F02–F04 Guide governance | `src/modules/knowledge/domain/guide.test.ts` | Capability-scoped draft/review/publish, immutable submitted revision snapshots | Partial |
 | US-F05 Guide requests | `src/modules/knowledge/domain/guide-request.test.ts` | Member request, reviewer queue, accept/decline/complete, local persistence | Partial |
