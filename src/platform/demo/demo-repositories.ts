@@ -15,6 +15,7 @@ import { BrowserModerationWorkflowRepository } from "@/modules/community/infrast
 import { BrowserContentVisibilityRepository } from "@/modules/community/infrastructure/browser-content-visibility-repository";
 import { BrowserTeamGovernanceRepository } from "@/modules/team/infrastructure/browser-team-governance-repository";
 import { BrowserCommunityInteractionRepository } from "@/modules/community/infrastructure/browser-community-interaction-repository";
+import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastructure/browser-guide-workspace-repository";
 import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
 
 export function createDemoRepositories() {
@@ -33,6 +34,7 @@ export function createDemoRepositories() {
     teamWorkflows: new BrowserTeamWorkflowRepository(),
     teamGovernance: new BrowserTeamGovernanceRepository(new LocalBrowserStorage()),
     guideWorkflows: new BrowserGuideWorkflowRepository(),
+    guideWorkspace: new BrowserGuideWorkspaceRepository(new LocalBrowserStorage()),
     moderationWorkflows: new BrowserModerationWorkflowRepository(),
     moderation: new DemoModerationRepository([
       createReport({
