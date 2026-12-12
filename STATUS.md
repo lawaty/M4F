@@ -32,7 +32,7 @@
 - Community supports browser-local raster image uploads up to 2MB and remote image/video URLs. Server upload/storage, video file upload/transcoding, moderation pipeline, and production CDN are not implemented.
 - Feed interactions are demo/local-browser behavior, not isolated by real authenticated server identities. UI and journey tests are still missing.
 - Question, analysis, comment, and report flows are exposed on post detail and persist in the browser only. Their UI/authorization journey tests and server adapters are missing.
-- Search covers only the loaded demo feed, its authors, and seeded topics; it is not a full index/member directory. Guide requests and event-triggered notifications now work in the local demo, but are not cross-device or server-delivered.
+- Search covers the loaded demo feed, its authors, seeded topics, and published guide fixtures; it is not a full index/member directory. Saved library supports posts and published guides. Guide requests and event-triggered notifications now work in the local demo, but are not cross-device or server-delivered.
 - Team application, guide, moderation, membership, and reputation state now persist in browser storage for demo continuity. This is not a durable shared backend, and component/E2E tests are still missing.
 - Community reporting is reachable from post detail for verified members. Moderators can review multiple reports; report/decision state persists in the current browser only, not across users/devices.
 - Reputation UI records evidence and reason but no numerical penalty/threshold policy has been invented or configured.
