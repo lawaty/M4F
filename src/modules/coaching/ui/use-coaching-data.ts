@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 import type { BenefitSummary, CoachingOffering } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows } from "@/platform/demo/demo-workflows";
+import { useCoachingWorkflows } from "@/platform/demo/demo-workflows";
 import type { CoachingRequest } from "../domain/coaching-request";
 
 export function useCoachingData() {
   const { coaching, benefits } = useM4FData();
-  const { coachingRequests } = useDemoWorkflows();
+  const { coachingRequests } = useCoachingWorkflows();
 
   const [offerings, setOfferings] = useState<CoachingOffering[] | null>(null);
   const [benefitItems, setBenefitItems] = useState<BenefitSummary[] | null>(null);
