@@ -18,10 +18,10 @@ import { BrowserTeamGovernanceRepository } from "@/modules/team/infrastructure/b
 import { BrowserCommunityInteractionRepository } from "@/modules/community/infrastructure/browser-community-interaction-repository";
 import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastructure/browser-guide-workspace-repository";
 import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
-import { LocalBrowserStorage } from "@/platform/data/local-browser-storage";
+import { demoBrowserStorage } from "@/platform/data/demo-storage";
 
 export function createDemoRepositories() {
-  const storage = new LocalBrowserStorage();
+  const storage = demoBrowserStorage;
   return {
     onboarding: new BrowserOnboardingRepository(storage),
     session: new BrowserDemoSessionRepository(storage),
