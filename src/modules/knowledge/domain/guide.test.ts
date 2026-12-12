@@ -35,11 +35,13 @@ describe("official guide governance [US-F02, US-F03, US-F04]", () => {
     const prepared = saveGuideDraft(draft, author, "Jungle rotation", "Detailed body", {
       category: " Jungle ",
       topics: ["Macro", "Jungle", "Macro", " "],
+      hero: " Ling ",
+      role: " Jungle ",
       patchVersion: " 2.1.0 ",
     });
     const submitted = submitGuide(prepared, "2026-12-13T10:00:00Z");
-    expect(submitted).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], patchVersion: "2.1.0" });
-    expect(submitted.revisions?.[0]).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], patchVersion: "2.1.0" });
+    expect(submitted).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], hero: "Ling", role: "Jungle", patchVersion: "2.1.0" });
+    expect(submitted.revisions?.[0]).toMatchObject({ category: "Jungle", topics: ["Macro", "Jungle"], hero: "Ling", role: "Jungle", patchVersion: "2.1.0" });
   });
   it("requires approval before publication and preserves retirement state", () => {
     const approved = reviewGuide(submitGuide(draft), reviewer, "approve", "Quality checked");
