@@ -78,3 +78,16 @@
 .auth-error{color:#ff9a8c!important;font-size:12px!important}
 
 .community-media video{width:100%;max-height:460px;display:block;background:#050706}
+
+/* Slightly larger reading scale across the application. */
+.workspace{font-size:16px}
+.workspace-page-header h1{font-size:30px}
+.workspace-page-header p,.workspace-card p,.community-post-copy{font-size:14px}
+.workspace-nav{font-size:14px}
+.workspace-list-item b{font-size:14px}
+.workspace-list-item small,.workspace-muted,.workspace-tag{font-size:12px}
+.community-post-head .community-author b{font-size:14px}
+.community-post-head .community-author small,.community-post-meta{font-size:12px}
+.community-post-actions button{font-size:13px}
+.onboarding-panel h1{font-size:27px}
+.onboarding-panel>p,.onboarding-field label{font-size:14px}
