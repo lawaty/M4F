@@ -68,7 +68,7 @@ export function NotificationsPopover(){
  function markAll(){void persist(markAllNotificationsRead(items,new Date().toISOString()));}
  return <div className="notifications-popover" ref={root}>
   <button ref={trigger} type="button" className="notifications-trigger" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
-   ♧{unread>0&&<span className="notifications-count">{unread>99?"99+":unread}</span>}
+   ♧{unread>0&&<span className="notifications-count" role="status" aria-live="polite" aria-label={unread+" إشعارات غير مقروءة"}>{unread>99?"99+":unread}</span>}
   </button>
   {open&&<section ref={panel} className="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
    <div className="notifications-panel-head"><b id="notifications-title">الإشعارات</b><button type="button" aria-label="إغلاق الإشعارات" onClick={()=>setOpen(false)}>×</button>{unread>0&&<button type="button" onClick={markAll}>قراءة الكل</button>}</div><div className="notifications-filters"><button type="button" className={filter==="all"?"active":""} onClick={()=>setFilter("all")}>الكل ({items.length})</button><button type="button" className={filter==="unread"?"active":""} onClick={()=>setFilter("unread")}>غير مقروءة ({unread})</button></div>
