@@ -25,7 +25,6 @@ export interface CommunityPostWorkflow {
 export interface MemberCommunityInteractions {
   liked: string[];
   saved: string[];
-  following: string[];
 }
 
 export interface CommunityInteractionRepository {
