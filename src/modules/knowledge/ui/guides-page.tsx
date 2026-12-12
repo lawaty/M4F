@@ -10,6 +10,7 @@ import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { useGuideWorkspaceState } from "./use-guide-workspace-state";
 import { GuideLibrary } from "./guide-library";
+import { GuideReaderDialog } from "./guide-reader-dialog";
 const scenarioNames: Record<DemoScenario,string> = {
   visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق",
   "guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة",
@@ -50,7 +51,7 @@ export function GuidesPage(){
  const guideReturnFocus=useRef<HTMLElement|null>(null);
  const guideWasOpen=useRef(false);
  const [selectedDraftId,setSelectedDraftId]=useState<string|null>(null);
- useEffect(()=>{if(!selectedGuide){if(guideWasOpen.current)guideReturnFocus.current?.focus();guideWasOpen.current=false;return;}guideWasOpen.current=true;guideDialog.current?.querySelector<HTMLElement>("button:not([disabled]),a[href]")?.focus();const keyboard=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();setSelectedGuide(null);return;}if(event.key!=="Tab"||!guideDialog.current)return;const controls=Array.from(guideDialog.current.querySelectorAll<HTMLElement>("button:not([disabled]),a[href],[tabindex='0']")).filter(item=>item.offsetParent!==null);if(!controls.length)return;const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}};document.addEventListener("keydown",keyboard);return()=>document.removeEventListener("keydown",keyboard);},[selectedGuide]);
+ useEffect(()=>{if(!selectedGuide&&guideWasOpen.current){guideReturnFocus.current?.focus();guideWasOpen.current=false;}},[selectedGuide]);
  useEffect(()=>{let live=true;setLoadError(false);setItems(null);guides.publishedGuides().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[guides,retry]);
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
@@ -97,6 +98,6 @@ export function GuidesPage(){
    onOpen={(item,trigger)=>{guideReturnFocus.current=trigger;setSelectedGuide(item);}}
    onToggleSaved={toggleSavedGuide}
   />}
-  {selectedGuide&&<div className="guide-detail-backdrop" role="presentation" onClick={()=>setSelectedGuide(null)}><section ref={guideDialog} tabIndex={-1} className="guide-detail-panel" role="dialog" aria-modal="true" aria-labelledby="guide-detail-title" onClick={event=>event.stopPropagation()}><button className="guide-detail-close" onClick={()=>setSelectedGuide(null)} aria-label="إغلاق التفاصيل">×</button><span className="workspace-eyebrow">OFFICIAL M4F GUIDE</span><span className="workspace-tag">{selectedGuide.category}</span><h2 id="guide-detail-title">{selectedGuide.title}</h2><p>{selectedGuide.summary}</p><div className="guide-meta-row"><span>◷ {selectedGuide.readingMinutes} دقائق قراءة</span><span>✦ محتوى راجعه فريق M4F</span></div><div className="guide-article-body">{selectedGuide.body?selectedGuide.body.split(/\n{2,}/).map((section,index)=>section.startsWith("## ")?<h3 key={index}>{section.slice(3)}</h3>:<p key={index}>{section.split("\n").map((line,lineIndex)=><span key={lineIndex}>{line}{lineIndex<section.split("\n").length-1&&<br/>}</span>)}</p>):<p>المحتوى الكامل لهذا الدليل غير متاح حالياً.</p>}</div><div className="guide-meta-row"><span>المؤلف: {selectedGuide.author||"فريق M4F"}</span><span>مراجعة: {selectedGuide.reviewedBy||"فريق مراجعة الأدلة"}</span><span>الإصدار {selectedGuide.revision||1}</span></div><div className="workspace-review-actions"><button className="workspace-button secondary" disabled={!principal.authenticated||principal.verified===false} onClick={()=>toggleSavedGuide(selectedGuide.id)}>{savedGuideIds.includes(selectedGuide.id)?"إزالة من المحفوظات":"حفظ الدليل"}</button><button className="workspace-button" onClick={()=>setSelectedGuide(null)}>العودة للمكتبة</button></div></section></div>}
+  {selectedGuide&&<GuideReaderDialog guide={selectedGuide} isSaved={savedGuideIds.includes(selectedGuide.id)} canSave={principal.authenticated&&principal.verified!==false} onToggleSaved={()=>toggleSavedGuide(selectedGuide.id)} onClose={()=>setSelectedGuide(null)}/> }
  </>;
 }
