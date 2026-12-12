@@ -6,14 +6,15 @@ import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo
 import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
 import type { OnboardingRepository } from "@/modules/identity/application/onboarding-repository";
 import type { SocialPostRepository } from "@/modules/community/application/social-post-repository";
-export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "administrator";
+import { publishGuide, reviewGuide, submitGuide, type Guide } from "@/modules/knowledge/domain/guide";
+export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
   unverified: { memberId: "unverified-member", authenticated: true, teamMember: false, capabilities: [] },
   member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
   "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },
   "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
-  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },
+  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },\n  "guide-reviewer": { memberId: "demo-guide-reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] },
   "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },
   "reputation-reviewer": { memberId: "demo-reputation-reviewer", authenticated: true, teamMember: true, capabilities: ["reputation:review"] },
   moderator: { memberId: "demo-moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] },
@@ -21,20 +22,23 @@ const scenarios: Record<DemoScenario, Principal> = {
 };
 type WorkflowContextValue = {
   scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
-  application: TeamApplication; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; submit(evidence: string[]): void;
+  application: TeamApplication; guide: Guide; onboarding: OnboardingRepository; socialPosts: SocialPostRepository; submit(evidence: string[]): void; submitGuideDraft(title: string, body: string): void; reviewGuideDraft(decision: "approve" | "request_changes", reason: string): void; publishApprovedGuide(): void;
   decide(decision: "approve" | "reject" | "request_information", reason: string): void;
 };
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("member");
-  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
+  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });\n  const [guide, setGuide] = useState<Guide>({ id: "demo-guide", authorId: "demo-author", title: "", body: "", status: "draft", revision: 0 });
   const [onboarding] = useState(() => new DemoOnboardingRepository());
   const [socialPosts] = useState(() => new DemoSocialPostRepository());
   const value = useMemo<WorkflowContextValue>(() => ({
-    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, onboarding, socialPosts,
+    scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, onboarding, socialPosts,
+    submitGuideDraft(title, body) { setGuide(current => submitGuide({ ...current, title, body, authorId: scenarios[scenario].memberId })); },
+    reviewGuideDraft(decision, reason) { setGuide(current => reviewGuide(current, scenarios[scenario], decision, reason)); },
+    publishApprovedGuide() { setGuide(current => publishGuide(current, scenarios[scenario])); },
     submit(evidence) { setApplication(current => submitApplication({ ...current, evidence })); },
     decide(decision, reason) { setApplication(current => decideApplication(current, scenarios[scenario], decision, reason)); },
-  }), [scenario, application, onboarding, socialPosts]);
+  }), [scenario, application, guide, onboarding, socialPosts]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
 }
 export function useDemoWorkflows() {
