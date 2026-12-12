@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { decideApplication, submitApplication, type TeamApplication } from "@/modules/team/domain/application";
+import { requireCapability } from "@/modules/team/domain/capabilities";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import { DemoOnboardingRepository } from "@/modules/identity/infrastructure/demo-onboarding-repository";
 import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
@@ -11,7 +12,7 @@ import { createReport, decideReport, type ContentReport, type ModerationDecision
 export type DemoScenario = "visitor" | "unverified" | "member" | "team-member" | "guide-author" | "application-reviewer" | "guide-reviewer" | "guide-publisher" | "reputation-reviewer" | "moderator" | "administrator";
 const scenarios: Record<DemoScenario, Principal> = {
   visitor: { memberId: "visitor", authenticated: false, teamMember: false, capabilities: [] },
-  unverified: { memberId: "unverified-member", authenticated: true, teamMember: false, capabilities: [] },
+  unverified: { memberId: "unverified-member", authenticated: true, verified: false, teamMember: false, capabilities: [] },
   member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
   "team-member": { memberId: "demo-team-member", authenticated: true, teamMember: true, capabilities: [] },
   "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
@@ -39,10 +40,10 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const value = useMemo<WorkflowContextValue>(() => ({
     scenario, principal: scenarios[scenario], selectScenario: setScenario, application, guide, report, moderationDecision, onboarding, socialPosts,
     moderate(action, reason) { const result = decideReport(report, scenarios[scenario], action, reason, new Date().toISOString()); setReport(result.report); setModerationDecision(result.decision); },
-    submitGuideDraft(title, body) { setGuide(current => submitGuide({ ...current, title, body, authorId: scenarios[scenario].memberId })); },
+    submitGuideDraft(title, body) { requireCapability(scenarios[scenario], "guide:author"); setGuide(current => submitGuide({ ...current, title, body, authorId: scenarios[scenario].memberId })); },
     reviewGuideDraft(decision, reason) { setGuide(current => reviewGuide(current, scenarios[scenario], decision, reason)); },
     publishApprovedGuide() { setGuide(current => publishGuide(current, scenarios[scenario])); },
-    submit(evidence) { setApplication(current => submitApplication({ ...current, evidence })); },
+    submit(evidence) { if (!scenarios[scenario].authenticated || scenarios[scenario].verified === false) throw new Error("verified_member_required"); setApplication(current => submitApplication({ ...current, evidence })); },
     decide(decision, reason) { setApplication(current => decideApplication(current, scenarios[scenario], decision, reason)); },
   }), [scenario, application, guide, report, moderationDecision, onboarding, socialPosts]);
   return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
