@@ -1,5 +1,5 @@
 import type { BrowserStorage } from "@/platform/data/storage";
-import type { TeamGovernanceRepository, TeamRosterSnapshot } from "../application/team-governance-repository";
+import type { TeamGovernanceRepository } from "../application/team-governance-repository";
 import type { ReputationDecision } from "../domain/reputation";
 import type { MembershipAudit, TeamMembership } from "../domain/membership";
 
