@@ -66,6 +66,10 @@ export function CommunityPostCard({
   const isLiked = liked.includes(item.id);
   const isSaved = saved.includes(item.id);
   const isFollowing = following.includes(item.author.id);
+  const canInteract = principal.authenticated && principal.verified !== false;
+  const interactionGate = principal.authenticated
+    ? "/verify"
+    : "/login?next=" + encodeURIComponent("/posts/" + item.id);
 
   return (
     <article className="community-post">
@@ -76,16 +80,15 @@ export function CommunityPostCard({
           <small>{item.author.membershipLabel} · {item.publishedAt}</small>
         </div>
         <span className="workspace-tag">{typeLabels[item.contentType]}</span>
-        {!isOwner && (
-          <button
-            className="community-follow"
-            aria-pressed={isFollowing}
-            disabled={!principal.authenticated || principal.verified === false}
-            onClick={() => onFollow(item.author.id)}
-          >
+        {!isOwner && (canInteract ? (
+          <button className="community-follow" aria-pressed={isFollowing} onClick={() => onFollow(item.author.id)}>
             {isFollowing ? "متابَع" : "＋ متابعة"}
           </button>
-        )}
+        ) : (
+          <Link className="community-follow" href={interactionGate}>
+            {principal.authenticated ? "تأكيد الحساب" : "سجّل الدخول للمتابعة"}
+          </Link>
+        ))}
       </div>
 
       {editing ? (
@@ -152,23 +155,13 @@ export function CommunityPostCard({
             <button onClick={onDelete}>حذف</button>
           </>
         )}
-        <button
-          disabled={!principal.authenticated || principal.verified === false}
-          aria-pressed={isLiked}
-          onClick={onLike}
-        >
+        {canInteract ? <button aria-pressed={isLiked} onClick={onLike}>
           {isLiked ? "♥" : "♡"} إعجاب · {item.likesCount + (isLiked ? 1 : 0)}
-        </button>
-        <button onClick={onCommentToggle}>
-          ◯ تعليق · {item.responseCount + comments.length}
-        </button>
-        <button
-          disabled={!principal.authenticated || principal.verified === false}
-          aria-pressed={isSaved}
-          onClick={onSaveToggle}
-        >
+        </button> : <Link href={interactionGate}>{principal.authenticated ? "تأكيد الحساب للإعجاب" : "سجّل الدخول للإعجاب"}</Link>}
+        {canInteract ? <button onClick={onCommentToggle}>◯ تعليق · {item.responseCount + comments.length}</button> : <Link href={interactionGate}>{principal.authenticated ? "تأكيد الحساب للتعليق" : "سجّل الدخول للتعليق"}</Link>}
+        {canInteract ? <button aria-pressed={isSaved} onClick={onSaveToggle}>
           {isSaved ? "★ محفوظ" : "☆ حفظ"}
-        </button>
+        </button> : <Link href={interactionGate}>{principal.authenticated ? "تأكيد الحساب للحفظ" : "سجّل الدخول للحفظ"}</Link>}
         <button onClick={onShare}>↗ مشاركة</button>
         <Link href={"/posts/" + item.id}>فتح المنشور ←</Link>
         <span>{intentLabels[item.intent]}</span>
@@ -188,7 +181,7 @@ export function CommunityPostCard({
           <button
             className="workspace-button"
             onClick={onAddComment}
-            disabled={!commentDraft.trim() || !principal.authenticated || principal.verified === false}
+            disabled={!commentDraft.trim() || !canInteract}
           >
             إرسال
           </button>
