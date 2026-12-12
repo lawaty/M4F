@@ -1,0 +1,33 @@
+"use client";
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { decideApplication, submitApplication, type TeamApplication } from "@/modules/team/domain/application";
+import type { Principal } from "@/modules/team/domain/capabilities";
+export type DemoScenario = "member" | "guide-author" | "application-reviewer" | "guide-publisher" | "administrator";
+const scenarios: Record<DemoScenario, Principal> = {
+  member: { memberId: "demo-member", authenticated: true, teamMember: false, capabilities: [] },
+  "guide-author": { memberId: "demo-author", authenticated: true, teamMember: true, capabilities: ["guide:author"] },
+  "application-reviewer": { memberId: "demo-reviewer", authenticated: true, teamMember: true, capabilities: ["application:review"] },
+  "guide-publisher": { memberId: "demo-publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] },
+  administrator: { memberId: "demo-admin", authenticated: true, teamMember: true, capabilities: ["application:review", "guide:author", "guide:review", "guide:publish", "reputation:review", "content:moderate", "team:manage"] },
+};
+type WorkflowContextValue = {
+  scenario: DemoScenario; principal: Principal; selectScenario(value: DemoScenario): void;
+  application: TeamApplication; submit(evidence: string[]): void;
+  decide(decision: "approve" | "reject" | "request_information", reason: string): void;
+};
+const WorkflowContext = createContext<WorkflowContextValue | null>(null);
+export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
+  const [scenario, setScenario] = useState<DemoScenario>("member");
+  const [application, setApplication] = useState<TeamApplication>({ id: "demo-application", applicantId: "demo-member", evidence: [], status: "draft" });
+  const value = useMemo<WorkflowContextValue>(() => ({
+    scenario, principal: scenarios[scenario], selectScenario: setScenario, application,
+    submit(evidence) { setApplication(current => submitApplication({ ...current, evidence })); },
+    decide(decision, reason) { setApplication(current => decideApplication(current, scenarios[scenario], decision, reason)); },
+  }), [scenario, application]);
+  return <WorkflowContext.Provider value={value}>{children}</WorkflowContext.Provider>;
+}
+export function useDemoWorkflows() {
+  const value = useContext(WorkflowContext);
+  if (!value) throw new Error("DemoWorkflowProvider is missing");
+  return value;
+}
