@@ -29,7 +29,7 @@
 - Draft PR #1 is for review only and must not be merged until local checks pass and remaining stories are implemented.
 - Demo principal selector is a development simulation, not authentication or production authorization. Server-side authorization is not implemented.
 - Registration, verification, session, password recovery, and profile persistence are browser-local demo behavior. Email delivery, real reset tokens, secure sessions, account recovery, route guards, and production security are not implemented.
-- Media is URL-based; upload/storage, media processing, moderation pipeline, and production CDN are not implemented.
+- Community supports browser-local raster image uploads up to 2MB and remote image/video URLs. Server upload/storage, video file upload/transcoding, moderation pipeline, and production CDN are not implemented.
 - Feed interactions are demo/local-browser behavior, not isolated by real authenticated server identities. UI and journey tests are still missing.
 - Question and analysis workflows are now exposed on the post detail UI, but their UI/authorization journey tests and durable adapters are missing.
 - Topics, robust search, saved library, guide requests, and notification workflows remain incomplete.
