@@ -19,7 +19,7 @@ export default function OnboardingPage(){
  const [step,setStep]=useState(0);
  const [data,setData]=useState<SetupData>(empty);
  const [ready,setReady]=useState(false);
- useEffect(()=>{try{const saved=localStorage.getItem("m4f:onboarding");const restored=restoreOnboardingProgress(saved);setData({...empty,...restored.profile});setStep(restored.step);if(!saved){const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
+ useEffect(()=>{if(localStorage.getItem("m4f:session")!=="demo"){router.replace("/register");return;}try{const saved=localStorage.getItem("m4f:onboarding");const restored=restoreOnboardingProgress(saved);setData({...empty,...restored.profile});setStep(restored.step);if(!saved){const account=localStorage.getItem("m4f:account");if(account){const parsedAccount=JSON.parse(account) as {displayName?:string};setData(current=>({...current,displayName:parsedAccount.displayName||""}));}}}catch{}setReady(true);},[]);
  useEffect(()=>{if(ready){localStorage.setItem("m4f:onboarding",JSON.stringify({step,data}));void onboarding.save(principal.memberId,{step,profile:data,completedAt:null});}},[step,data,ready,onboarding,principal.memberId]);
  function update<K extends keyof SetupData>(key:K,value:SetupData[K]){setData(current=>updateOnboardingProfile({step,profile:current,completedAt:null},{[key]:value} as Partial<OnboardingProfile>).profile);}
  function toggle(key:"roles"|"heroes"|"goals"|"topics",value:string){setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));}
