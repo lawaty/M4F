@@ -79,8 +79,16 @@ export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
     this.storage.remove("m4f:return-to");
   }
 
+  hasSession(): boolean {
+    return this.storage.get("m4f:session") === "demo";
+  }
+
   onboardingComplete(): boolean {
     return Boolean(this.storage.get("m4f:onboarding-complete"));
+  }
+
+  saveOnboardingComplete(profile: Record<string, unknown>): void {
+    this.storage.set("m4f:onboarding-complete", JSON.stringify(profile));
   }
 
   savePasswordReset(challenge: PasswordResetChallenge): void {
