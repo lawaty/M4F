@@ -19,6 +19,7 @@ import type { SocialPostRepository } from "@/modules/community/application/socia
 import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
 import type { CoachingRequestRepository } from "@/modules/coaching/application/coaching-request-repository";
 import type { GuideRequestRepository } from "@/modules/knowledge/application/guide-request-repository";
+import type { GuideWorkspaceRepository } from "@/modules/knowledge/application/guide-workspace-repository";
 import type { Guide } from "@/modules/knowledge/domain/guide";
 import type { StoreRepository } from "@/modules/store/application/store-repository";
 import {
@@ -106,6 +107,7 @@ interface WorkflowContextValue {
   topics: TopicRepository;
   notifications: NotificationRepository;
   guideRequests: GuideRequestRepository;
+  guideWorkspace: GuideWorkspaceRepository;
   coachingRequests: CoachingRequestRepository;
   storeRepository: StoreRepository;
   memberProfiles: MemberProfileRepository;
@@ -126,7 +128,7 @@ type TeamWorkflowContextValue = Pick<WorkflowContextValue,
 type GuideWorkflowContextValue = Pick<WorkflowContextValue,
   | "scenario" | "principal" | "selectScenario" | "guide" | "saveGuideDraft" | "submitGuideDraft"
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
-  | "guideRequests" | "notifications"
+  | "guideRequests" | "guideWorkspace" | "notifications"
 >;
 
 type CoachingWorkflowContextValue = Pick<WorkflowContextValue,
@@ -239,6 +241,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     topics,
     notifications,
     guideRequests,
+    guideWorkspace,
     coachingRequests,
     storeRepository,
     memberProfiles,
@@ -393,6 +396,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     topics,
     notifications,
     guideRequests,
+    guideWorkspace,
     coachingRequests,
     storeRepository,
     memberProfiles,
@@ -467,12 +471,13 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     publishApprovedGuide: value.publishApprovedGuide,
     retirePublishedGuide: value.retirePublishedGuide,
     guideRequests: value.guideRequests,
+    guideWorkspace: value.guideWorkspace,
     notifications: value.notifications,
     selectScenario: value.selectScenario,
   }), [
     value.scenario, value.principal, value.guide, value.saveGuideDraft, value.submitGuideDraft,
     value.reviewGuideDraft, value.publishApprovedGuide, value.retirePublishedGuide,
-    value.guideRequests, value.notifications, value.selectScenario,
+    value.guideRequests, value.guideWorkspace, value.notifications, value.selectScenario,
   ]);
   const coachingValue = useMemo<CoachingWorkflowContextValue>(() => ({
     scenario: value.scenario,
