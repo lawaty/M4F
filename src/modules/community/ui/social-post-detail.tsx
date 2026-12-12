@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import Link from "next/link";
@@ -7,37 +7,34 @@ import {useRouter} from "next/navigation";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useModerationWorkflows, useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
-import type { CommunityFeedItem } from "@/platform/data/contracts";
-import type { CommunityAnswer, CommunityAnalysisEntry, CommunityPostWorkflow } from "../application/community-interaction-repository";
-import { acceptAnswer, reopenQuestion, resolveQuestion, type Question } from "../domain/question";
-import { addAnalysisContribution, concludeAnalysis, reopenAnalysis, type AnalysisRequest } from "../domain/analysis-request";
-import { createCommunityComment, editCommunityComment, deleteCommunityComment, type CommunityComment } from "../domain/comment";
+import { useSocialPostDetailData } from "./use-social-post-detail-data";
+import { acceptAnswer, reopenQuestion, resolveQuestion } from "../domain/question";
+import { addAnalysisContribution, concludeAnalysis, reopenAnalysis } from "../domain/analysis-request";
+import { createCommunityComment, editCommunityComment, deleteCommunityComment } from "../domain/comment";
 export function SocialPostDetail({postId}:{postId:string}){
  const {community} = useM4FData();
  const router=useRouter();
  const {principal,submitReport,notifications}=useModerationWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
- const [post,setPost]=useState<CommunityFeedItem|null>(null);
- const [loading,setLoading]=useState(true);
- const [loadError,setLoadError]=useState(false);
  const [retry,setRetry]=useState(0);
  const [comment,setComment]=useState("");
  const [editing,setEditing]=useState(false);
  const [editBody,setEditBody]=useState("");
- const [comments,setComments]=useState<CommunityComment[]>([]);
  const [editingCommentId,setEditingCommentId]=useState<string|null>(null);
  const [commentEditDraft,setCommentEditDraft]=useState("");
  const [error,setError]=useState("");
+ const {post,setPost,loading,loadError,comments,setComments,question,setQuestion,answers,setAnswers,analysis,setAnalysis,analysisEntries,setAnalysisEntries,persistWorkflow,persistComments}=useSocialPostDetailData({
+  community,
+  interactions: communityInteractions,
+  visibility: contentVisibility,
+  postId,
+  retry,
+  onError: setError,
+ });
  const [reportReason,setReportReason]=useState("");
  const [reported,setReported]=useState(false);
- const [question,setQuestion]=useState<Question|null>(null);
- const [answers,setAnswers]=useState<CommunityAnswer[]>([]);
  const [answerDraft,setAnswerDraft]=useState("");
- const [analysis,setAnalysis]=useState<AnalysisRequest|null>(null);
  const [analysisDraft,setAnalysisDraft]=useState("");
- const [analysisEntries,setAnalysisEntries]=useState<CommunityAnalysisEntry[]>([]);
- useEffect(()=>{let live=true;setLoading(true);setLoadError(false);setError("");Promise.all([community.feed(),Promise.resolve(communityInteractions.ownPosts())]).then(([feed,own])=>{if(!live)return;const removed=new Set(contentVisibility.hiddenContentIds());const found=removed.has(postId)?null:[...own,...feed].find(item=>item.id===postId)||null;setPost(found);const saved=communityInteractions.workflow(postId);setComments(communityInteractions.commentsForPost(postId));if(found?.intent==="question"){setQuestion(saved?.question||{id:postId,authorId:found.author.id,status:"open",acceptedAnswerId:null});setAnswers(saved?.answers||[]);}if(found?.intent==="analysis_request"){setAnalysis(saved?.analysis||{id:postId,authorId:found.author.id,status:"open",contributionIds:[]});setAnalysisEntries(saved?.analysisEntries||[]);}setLoading(false);}).catch(()=>{if(live){setLoadError(true);setError("تعذر تحميل المنشور.");setLoading(false);}});return()=>{live=false}},[community,communityInteractions,contentVisibility,postId,retry]);
- function persistWorkflow(next:CommunityPostWorkflow){try{communityInteractions.saveWorkflow(postId,next);}catch{setError("تعذر حفظ التغيير محلياً.");}}
  function addAnswer(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للإجابة.");return;}const body=answerDraft.trim();if(!body||!question)return;const answer={id:crypto.randomUUID(),body,authorId:principal.memberId};const nextAnswers=[...answers,answer];setAnswers(nextAnswers);setAnswerDraft("");persistWorkflow({question,answers:nextAnswers});if(post&&post.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:post.author.id,kind:"reply",title:"إجابة جديدة على سؤالك",body:body.slice(0,180),createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}
  function accept(answerId:string){if(!question)return;try{const next=acceptAnswer(question,principal.memberId,answerId);setQuestion(next);persistWorkflow({question:next,answers});const answer=answers.find(item=>item.id===answerId);if(answer?.authorId)void notifications.add({id:crypto.randomUUID(),memberId:answer.authorId,kind:"accepted_answer",title:"تم اعتماد إجابتك",body:post?.title||"تم اعتماد إجابتك في المجتمع.",createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}catch(e){setError(e instanceof Error?e.message:"تعذر قبول الإجابة.");}}
  function resolve(){if(!question)return;try{const next=resolveQuestion(question,principal.memberId);setQuestion(next);persistWorkflow({question:next,answers});}catch(e){setError(e instanceof Error?e.message:"تعذر حل السؤال.");}}
@@ -45,7 +42,6 @@ export function SocialPostDetail({postId}:{postId:string}){
  function addAnalysis(){if(!principal.authenticated||principal.verified===false){setError("يلزم تسجيل الدخول وتأكيد الحساب للمساهمة.");return;}const body=analysisDraft.trim();if(!body||!analysis)return;const id=crypto.randomUUID();const next=addAnalysisContribution(analysis,id);const entries=[...analysisEntries,{id,body,authorId:principal.memberId}];setAnalysis(next);setAnalysisEntries(entries);setAnalysisDraft("");persistWorkflow({analysis:next,analysisEntries:entries});if(post&&post.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:post.author.id,kind:"reply",title:"مساهمة تحليلية جديدة",body:body.slice(0,180),createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}
  function conclude(){if(!analysis)return;try{const next=concludeAnalysis(analysis,principal.memberId);setAnalysis(next);persistWorkflow({analysis:next,analysisEntries});}catch(e){setError(e instanceof Error?e.message:"تعذر إنهاء طلب التحليل.");}}
  function reopenAnalysisRequest(){if(!analysis)return;const next=reopenAnalysis(analysis,principal.memberId);setAnalysis(next);persistWorkflow({analysis:next,analysisEntries});}
- function persistComments(next:CommunityComment[]){try{communityInteractions.saveCommentsForPost(postId,next);}catch{setError("تعذر حفظ التعليق محلياً.");}}
  function addComment(){try{const created=createCommunityComment({id:crypto.randomUUID(),body:comment,createdAt:new Date().toISOString()},principal);const next=[...comments,created];setComments(next);setComment("");persistComments(next);if(post&&post.author.id!==principal.memberId)void notifications.add({id:crypto.randomUUID(),memberId:post.author.id,kind:"reply",title:"تعليق جديد على منشورك",body:created.body.slice(0,180),createdAt:new Date().toISOString(),readAt:null,targetPath:"/posts/"+encodeURIComponent(postId)});}catch(error){setError(error instanceof Error?error.message:"تعذر إضافة التعليق.");}}
  function saveComment(commentId:string){const current=comments.find(item=>item.id===commentId);if(!current)return;try{const updated=editCommunityComment(current,principal,commentEditDraft);const next=comments.map(item=>item.id===commentId?updated:item);setComments(next);persistComments(next);setEditingCommentId(null);setCommentEditDraft("");}catch(error){setError(error instanceof Error?error.message:"تعذر تعديل التعليق.");}}
  function removeComment(commentId:string){const current=comments.find(item=>item.id===commentId);if(!current)return;if(!window.confirm("هل تريد حذف تعليقك؟"))return;try{deleteCommunityComment(current,principal);const next=comments.filter(item=>item.id!==commentId);setComments(next);persistComments(next);}catch(error){setError(error instanceof Error?error.message:"تعذر حذف التعليق.");}}
