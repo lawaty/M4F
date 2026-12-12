@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { publishGuide, retireGuide, reviewGuide, submitGuide, type Guide } from "./guide";
+import { publishGuide, retireGuide, reviewGuide, saveGuideDraft, submitGuide, type Guide } from "./guide";
 import type { Principal } from "../../team/domain/capabilities";
 const draft: Guide = { id: "g", authorId: "author", status: "draft", revision: 0, title: "Jungle", body: "Guide body" };
 const reviewer: Principal = { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] };
 const publisher: Principal = { memberId: "publisher", authenticated: true, teamMember: true, capabilities: ["guide:publish"] };
+const author: Principal = { memberId: "author", authenticated: true, teamMember: true, capabilities: ["guide:author"] };
 describe("official guide governance [US-F02, US-F03, US-F04]", () => {
-  it("requires complete draft content", () => expect(() => submitGuide({ ...draft, body: " " })).toThrow("guide_content_required"));
+  it("saves an incomplete draft without submitting it and enforces author ownership", () => {
+    const saved = saveGuideDraft(draft, author, "  Draft title  ", "");
+    expect(saved).toMatchObject({ status: "draft", revision: 0, title: "Draft title", body: "" });
+    expect(() => saveGuideDraft(draft, { ...author, memberId: "other" }, "Title", "Body")).toThrow("guide_owner_required");
+    expect(() => saveGuideDraft(draft, { ...author, capabilities: [] }, "Title", "Body")).toThrow("permission_denied");
+  });
+  it("requires complete content before submission", () => expect(() => submitGuide({ ...draft, body: " " })).toThrow("guide_content_required"));
   it("blocks author self-review and requires reviewer capability", () => {
     const submitted = submitGuide(draft);
     expect(() => reviewGuide(submitted, { ...reviewer, memberId: "author" }, "approve", "ok")).toThrow("self_review_not_allowed");
