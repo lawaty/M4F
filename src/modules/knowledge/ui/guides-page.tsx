@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDemoWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
+import { useGuideWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "@/modules/team/domain/capabilities";
 import { saveGuideDraft as saveGuideDraftDomain, submitGuide as submitGuideDomain, reviewGuide as reviewGuideDomain, publishGuide as publishGuideDomain, retireGuide as retireGuideDomain, type Guide } from "../domain/guide";
 import type { OfficialGuide } from "@/platform/data/contracts";
@@ -15,7 +15,7 @@ const scenarioNames: Record<DemoScenario,string> = {
 };
 export function GuidesPage(){
  const {guides, storage } = useM4FData();
- const {scenario,principal,selectScenario,notifications,guideRequests:requestRepository}=useDemoWorkflows();
+ const {scenario,principal,selectScenario,notifications,guideRequests:requestRepository}=useGuideWorkflows();
  const [items,setItems]=useState<OfficialGuide[]|null>(null);
  const [loadError,setLoadError]=useState(false);
  const [retry,setRetry]=useState(0);
