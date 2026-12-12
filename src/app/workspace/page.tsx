@@ -1,1 +1,2 @@
-import {redirect} from "next/navigation"; export default function WorkspaceIndex(){redirect("/workspace/community")}
+import {redirect} from "next/navigation";
+export default function LegacyWorkspaceIndex(){redirect("/community")}
