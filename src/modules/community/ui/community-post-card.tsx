@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
+import { useM4FData } from "@/platform/data/provider-context";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { CommunityComment } from "../domain/comment";
 import { intentLabels, typeLabels } from "./community-options";
@@ -60,6 +61,7 @@ export function CommunityPostCard({
   onCommentDraftChange,
   onAddComment,
 }: CommunityPostCardProps) {
+  const { storage } = useM4FData();
   const isOwner = item.author.id === principal.memberId;
   const isLiked = liked.includes(item.id);
   const isSaved = saved.includes(item.id);
@@ -200,7 +202,7 @@ export function CommunityPostCard({
               ? "أنت"
               : comment.authorId === "legacy"
                 ? "عضو سابق"
-                : readDemoDisplayName(comment.authorId, comment.authorId)}
+                : readDemoDisplayName(comment.authorId, comment.authorId, storage)}
             :
           </b>{" "}
           {comment.body}
