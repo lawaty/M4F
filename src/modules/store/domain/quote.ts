@@ -6,6 +6,7 @@ export type StoreQuote = {
   id: string;
   memberId: string;
   productId: string;
+  recipient: StoreRecipient;
   quantity: number;
   status: StoreQuoteStatus;
   createdAt: string;
