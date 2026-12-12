@@ -59,7 +59,6 @@ export function TeamPage() {
   issuePenalty,
  } = useTeamGovernanceActions({
   principal,
-  reputationDecisions,
   setReputationDecisions,
   roster,
   setRoster,
