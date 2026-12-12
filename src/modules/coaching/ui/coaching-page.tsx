@@ -4,6 +4,7 @@ import {useM4FData} from "@/platform/data/provider-context";
 import {useDemoWorkflows,type DemoScenario} from "@/platform/demo/demo-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import {createCoachingRequest,transitionCoachingRequest,type CoachingRequest} from "../domain/coaching-request";
+import {DemoCoachingRequestRepository} from "../infrastructure/demo-coaching-request-repository";
 import type {CoachingOffering} from "@/platform/data/contracts";
 
 const scenarioLabels:Record<DemoScenario,string>={
@@ -25,13 +26,14 @@ export function CoachingPage(){
  const [heroes,setHeroes]=useState("");
  const [availability,setAvailability]=useState("");
  const [requests,setRequests]=useState<CoachingRequest[]>([]);
+ const [requestRepository]=useState(()=>new DemoCoachingRequestRepository());
  const [requestsLoaded,setRequestsLoaded]=useState(false);
  const [message,setMessage]=useState("");
  const manager=can(principal,"coaching:manage");
 
  useEffect(()=>{let live=true;coaching.offerings().then(x=>{if(live)setItems(x)}).catch(()=>{if(live){setLoadError(true);setItems([])}});return()=>{live=false}},[coaching]);
- useEffect(()=>{try{const raw=localStorage.getItem("m4f:coaching-requests:v1");setRequests(raw?JSON.parse(raw) as CoachingRequest[]:[]);}catch{setRequests([])}setRequestsLoaded(true);},[]);
- useEffect(()=>{if(!requestsLoaded)return;try{localStorage.setItem("m4f:coaching-requests:v1",JSON.stringify(requests));}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsLoaded]);
+ useEffect(()=>{try{setRequests(requestRepository.list());}catch{setRequests([])}setRequestsLoaded(true);},[requestRepository]);
+ useEffect(()=>{if(!requestsLoaded)return;try{requestRepository.save(requests);}catch{setMessage("تعذر حفظ طلبات التدريب محلياً.");}},[requests,requestsLoaded,requestRepository]);
 
  function submit(){
   if(!principal.authenticated||principal.verified===false){setMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب التدريب.");return;}
