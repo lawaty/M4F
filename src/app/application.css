@@ -35,7 +35,7 @@
 .community-post h3{font-size:16px;line-height:1.6;margin:14px 0 5px}.community-post-copy{font-size:13px;color:var(--w-muted-strong);line-height:1.9;margin:8px 0 13px}
 .community-media{position:relative;margin:12px -17px 0;overflow:hidden;background:var(--w-media-bg);max-height:460px;display:flex;justify-content:center}
 .community-media img{width:100%;max-height:460px;object-fit:cover;display:block}
-.media-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--w-overlay);color:white;display:grid;place-items:center;font-size:20px}
+.media-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--w-overlay);color:var(--w-overlay-text);display:grid;place-items:center;font-size:20px}
 .community-post-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--w-muted);font-size:11px;padding:12px 0 8px}
 .community-post-actions{display:flex;align-items:center;gap:18px;border-top:1px solid var(--w-line);padding-top:12px;flex-wrap:wrap}
 .community-post-actions button{border:0;background:none;color:var(--w-muted-strong);font:12px 'Cairo';cursor:pointer;padding:3px}
