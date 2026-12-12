@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useGuideWorkflows, type DemoScenario } from "@/platform/demo/demo-workflows";
 import { can } from "@/modules/team/domain/capabilities";
-import { saveGuideDraft as saveGuideDraftDomain, submitGuide as submitGuideDomain, reviewGuide as reviewGuideDomain, publishGuide as publishGuideDomain, retireGuide as retireGuideDomain, type Guide } from "../domain/guide";
+import { useGuideAuthoringActions } from "./use-guide-authoring-actions";
 import type { OfficialGuide } from "@/platform/data/contracts";
 import { useGuideRequestWorkflow } from "./use-guide-request-workflow";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
@@ -54,14 +54,32 @@ export function GuidesPage(){
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
  const isDraftDirty=Boolean(selectedDraft&&(title!==selectedDraft.title||body!==selectedDraft.body));
+ const {
+  createDraft,
+  saveDraft,
+  submitDraft,
+  reviewDraft,
+  publishDraft,
+  retireDraft,
+ } = useGuideAuthoringActions({
+  principal,
+  selectedDraft,
+  title,
+  body,
+  reason,
+  setReason,
+  setDrafts: setAuthoringGuides,
+  setSelectedDraftId,
+  setTitle,
+  setBody,
+  hasConflict: Boolean(authoringConflict),
+  isDraftDirty,
+  onMessage: setMessage,
+  notifications,
+ });
  useEffect(()=>{if(!isDraftDirty)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue="";};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);},[isDraftDirty]);
  useEffect(()=>{if(selectedDraft){setSelectedDraftId(selectedDraft.id);setTitle(selectedDraft.title);setBody(selectedDraft.body);}else{setTitle("");setBody("");}},[selectedDraft?.id]);
- function createDraft(){if(authoringConflict||!can(principal,"guide:author"))return;if(isDraftDirty&&!window.confirm("لديك تعديلات غير محفوظة. هل تريد تجاهلها وإنشاء مسودة جديدة؟"))return;const draft:Guide={id:crypto.randomUUID(),authorId:principal.memberId,title:"",body:"",status:"draft",revision:0,revisions:[]};setAuthoringGuides(current=>[draft,...current]);setSelectedDraftId(draft.id);setTitle("");setBody("");setMessage("تم إنشاء مسودة جديدة.");}
- function saveDraft(){if(authoringConflict||!selectedDraft)return;try{const updated=saveGuideDraftDomain(selectedDraft,principal,title,body);setAuthoringGuides(current=>current.map(item=>item.id===updated.id?updated:item));setMessage("تم حفظ المسودة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر حفظ المسودة.");}}
- function submitDraft(){if(authoringConflict||!selectedDraft)return;try{const prepared=saveGuideDraftDomain(selectedDraft,principal,title,body);const updated=submitGuideDomain(prepared,new Date().toISOString());setAuthoringGuides(current=>current.map(item=>item.id===updated.id?updated:item));setMessage("تم إرسال الإصدار للمراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الدليل.");}}
- function reviewDraft(decision:"approve"|"request_changes"){if(authoringConflict||!selectedDraft)return;try{const updated=reviewGuideDomain(selectedDraft,principal,decision,reason);setAuthoringGuides(current=>current.map(item=>item.id===updated.id?updated:item));void notifications.add({id:crypto.randomUUID(),memberId:updated.authorId,kind:"guide_update",title:decision==="approve"?"تم اعتماد دليلك":"تحتاج مسودتك إلى تعديلات",body:updated.reviewReason||"",createdAt:new Date().toISOString(),readAt:null});setReason("");setMessage("تم تسجيل قرار المراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذرت مراجعة الدليل.");}}
- function publishDraft(){if(authoringConflict||!selectedDraft)return;try{const updated=publishGuideDomain(selectedDraft,principal);setAuthoringGuides(current=>current.map(item=>item.id===updated.id?updated:item));void notifications.add({id:crypto.randomUUID(),memberId:updated.authorId,kind:"guide_update",title:"تم نشر دليلك الرسمي",body:updated.title,createdAt:new Date().toISOString(),readAt:null});setMessage("تم نشر النسخة المعتمدة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر نشر الدليل.");}}
- function retireDraft(){if(authoringConflict||!selectedDraft)return;try{const updated=retireGuideDomain(selectedDraft,principal);setAuthoringGuides(current=>current.map(item=>item.id===updated.id?updated:item));setMessage("تمت إحالة الدليل للتقاعد.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إحالة الدليل للتقاعد.");}}
+
 
 
  function run(action:()=>void){try{action();setMessage("تم تنفيذ الإجراء في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ الإجراء.");}}
