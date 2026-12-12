@@ -1,6 +1,6 @@
 # Next task
 
-Current branch: `main`. The broad demo journey pass is implemented, but it is not verified.
+Current branch: `main`. UX and workflow refinements have been committed directly to `main`; the prototype is still not verified.
 
 ## Release gate
 
@@ -8,7 +8,7 @@ Current branch: `main`. The broad demo journey pass is implemented, but it is no
 2. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
 3. Fix every failure before accepting the prototype as runnable.
 4. Add UI/component and browser journey tests for the critical paths: register → verify → onboarding → feed; publish → comment/answer → notification; guide request → review → publish; team application → request information → resubmit → decision; coaching request → provider schedule → completion; store quote → accepted order → simulated payment → fulfillment; report → moderation decision.
-5. Review Arabic RTL, responsive layouts, keyboard access, privacy boundaries, and every loading/empty/error/permission state.
+5. Review Arabic RTL, responsive layouts, keyboard access, privacy boundaries, and every loading/empty/error/permission state.\n6. Complete the remaining product-spec gaps: English/LTR parity and language switching; notification preferences; full team application detail and multi-member membership administration; guide library detail and multi-guide authoring; coaching offering detail and member request history; Store recipient/checkout/order history/detail flows; search and public profile completeness.\n7. Add deterministic fake-adapter outcomes for delayed, empty, recoverable-error, permission-denied, conflict, and partial-data cases, then cover those states in UI/journey tests.
 
 ## Remaining product decisions / non-production boundaries
 
