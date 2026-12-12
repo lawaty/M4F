@@ -10,7 +10,7 @@ import type {StoreProduct} from "@/platform/data/contracts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 
-const scenarioLabels:Record<DemoScenario,string>={visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق","guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","guide-reviewer":"مراجع أدلة","guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"};
+const scenarioLabels:Record<DemoScenario,string>={visitor:"زائر",unverified:"حساب غير مؤكد",member:"عضو عادي","team-member":"عضو فريق","guide-author":"كاتب أدلة","application-reviewer":"مراجع طلبات","applicant-02":"متقدم لفريق M4F — 02","applicant-03":"متقدم لفريق M4F — 03","guide-reviewer":"مراجع أدلة","guide-publisher":"مسؤول نشر","reputation-reviewer":"مراجع سمعة",moderator:"مشرف محتوى",coach:"مسؤول التدريب","store-manager":"مسؤول المتجر",administrator:"مدير المنصة"};
 const quoteLabels={requested:"بانتظار عرض سعر",quoted:"عرض السعر جاهز",accepted:"تم قبول العرض",declined:"تم رفض العرض",expired:"منتهي"};
 const paymentLabels={not_started:"لم يبدأ",pending:"قيد المحاكاة",paid:"تم الدفع التجريبي",failed:"فشل الدفع التجريبي",refunded:"مسترد"};
 const fulfillmentLabels={not_started:"لم يبدأ",pending:"قيد التنفيذ",fulfilled:"تم التنفيذ",failed:"تعذر التنفيذ"};
