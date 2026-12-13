@@ -1,6 +1,6 @@
 # M4F User Stories & Journey Catalogue
 
-**Status:** Accepted product baseline — implementation evidence and review status are maintained in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md)  
+**Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Current Prototype Baseline](../delivery/current-prototype-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
 **Source of truth:** This catalogue + `product-interaction-specification.md` + accepted domain decisions  
 **Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted fake adapter. A screen is not complete because it renders.
 
@@ -86,7 +86,7 @@ As a visitor/member, I want one coherent application shell so I can move between
 - Navigation points to canonical routes; active state matches the current route.
 - Mobile navigation exposes primary destinations and does not hide essential actions.
 - Arabic RTL direction and theme are applied consistently. English/LTR parity is deferred and no locale selector is exposed.
-- Tests: route map, shell navigation, mobile layout/accessibility, locale/theme persistence.
+- Tests: route map, shell navigation, mobile layout/accessibility, theme/accent persistence. Locale switching is deferred.
 
 **US-A03 — Understand empty, loading, and failure states**  
 As any user, I want clear feedback when a section has no data or cannot load.

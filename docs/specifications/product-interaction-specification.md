@@ -540,8 +540,8 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 ## 11. Settings and account management
 
 ### 11.1 Settings layout (conceptual; current surface is `/profile`)
-- Desktop settings navigation: Profile, Account & security, Preferences, Privacy, Connected accounts, Notifications.
-- Mobile: settings index list; each section opens a dedicated page with back navigation.
+- The current prototype groups profile, privacy, theme/accent, and notification-preference controls within the Profile screen.
+- There is no separate settings index, desktop settings navigation, or dedicated `/settings/*` route family.
 
 ### 11.2 Account & security — Profile surface
 - Email with verification status and change-email flow.
@@ -551,10 +551,11 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Sensitive changes require re-authentication only if implemented.
 
 ### 11.3 Preferences — Profile surface
-- Language selector Arabic/English.
-- Theme selector Light/Dark/System.
-- Content preferences and followed topics shortcut.
-- Save immediately or explicit Save button consistently; indicate saved state.
+- Theme selector: Light/Dark/System.
+- Accent selector: Lime, Ocean, Violet, Rose.
+- Per-kind notification preferences (replies, accepted answers, guide updates, team applications, Store updates, and system messages).
+- English/Arabic locale switching is deferred; do not expose a language selector.
+- Preferences persist in the current browser profile and must show save/restore failures honestly.
 
 ### 11.4 Privacy — Profile surface
 - Profile visibility and available content visibility controls only if supported.
