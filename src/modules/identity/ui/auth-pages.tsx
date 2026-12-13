@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import { useM4FData } from "@/platform/data/provider-context";
 import { activateAccount, passwordResetResponse, validatePasswordResetChallenge, validateRegistration } from "../domain/account";
 import { safeReturnPath } from "../domain/return-path";
+import { checkLoginThrottle, recordLoginFailure } from "../domain/login-throttle";
 
 async function digest(value:string){const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");}
 const DEMO_VERIFICATION_TTL_MS=10*60*1000;
