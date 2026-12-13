@@ -170,3 +170,8 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 4. UI/E2E coverage remains incomplete for most journeys. The new SSR tests do not prove mounted interaction, persistence, cross-route behavior, or accessibility.
 5. Benefits/reputation thresholds, coaching availability, Store inventory/pricing/payment, production identity/email, media hosting, shared persistence, and server authorization remain policy/provider/backend dependencies. Keep explicit demo boundaries and no invented values.
 6. Complete focused Guide/Team/Community presentation decomposition only where it improves maintainability; do not replace user-journey work with cosmetic refactoring.
+
+
+- Profile settings now expose a retry screen when preference/profile restore fails and block settings writes until restore succeeds; local account data is not silently replaced by defaults.
+- Saved published guides now deep-link directly into the Guide Reader via `/guides?guide=<id>`, including locally published workspace revisions.
+- The manual verification checklist now references the single shared header actor switcher rather than removed page-local selectors.
