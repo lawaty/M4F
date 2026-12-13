@@ -47,7 +47,7 @@ export function TeamPage() {
   roster,
   setRoster,
   setRosterAudits,
-  setReversalReason,
+  setReversalReasons,
   setNewMemberId,
   setSelectedRosterMemberId,
   onMessage: setMessage,
