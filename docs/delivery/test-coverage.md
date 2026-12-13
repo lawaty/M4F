@@ -1,6 +1,8 @@
 # Story-to-Test Coverage
 
-**Status:** Broad demo implementation on `main`. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
+**Status:** Broad demo implementation on `main`; verification remains outstanding. See [Current Prototype Baseline](current-prototype-baseline.md) for the reconciled implementation and route snapshot. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
+
+`Partial` means the story has not met its complete Definition of Done and verification evidence; it does not necessarily mean its main local-demo journey is absent. Most journeys now have meaningful local workflow coverage, but mounted interaction and end-to-end evidence is still incomplete.
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
