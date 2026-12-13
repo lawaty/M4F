@@ -18,7 +18,8 @@ export function useTeamGovernanceData(
   const [rosterReady, setRosterReady] = useState(false);
   const [rosterStored, setRosterStored] = useState(false);
   const [rosterLoadError, setRosterLoadError] = useState(false);
-  const [saveError, setSaveError] = useState(false);
+  const [reputationSaveError, setReputationSaveError] = useState(false);
+  const [rosterSaveError, setRosterSaveError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
@@ -36,9 +37,9 @@ export function useTeamGovernanceData(
     if (!reputationReady || reputationLoadError) return;
     try {
       repository.saveReputationDecisions(reputationDecisions);
-      setSaveError(false);
+      setReputationSaveError(false);
     } catch {
-      setSaveError(true);
+      setReputationSaveError(true);
       onError("تعذر حفظ سجل قرارات السمعة محلياً.");
     }
   }, [reputationDecisions, reputationReady, reputationLoadError, repository, onError]);
@@ -67,9 +68,9 @@ export function useTeamGovernanceData(
     try {
       repository.saveRoster(roster, rosterAudits);
       setRosterStored(true);
-      setSaveError(false);
+      setRosterSaveError(false);
     } catch {
-      setSaveError(true);
+      setRosterSaveError(true);
       onError("تعذر حفظ سجل الفريق محلياً.");
     }
   }, [roster, rosterAudits, rosterReady, rosterLoadError, repository, onError]);
@@ -83,13 +84,14 @@ export function useTeamGovernanceData(
     setRosterAudits,
     rosterReady,
     loadError: reputationLoadError || rosterLoadError,
-    saveError,
+    saveError: reputationSaveError || rosterSaveError,
     retry: () => {
       setReputationReady(false);
       setRosterReady(false);
       setReputationLoadError(false);
       setRosterLoadError(false);
-      setSaveError(false);
+      setReputationSaveError(false);
+      setRosterSaveError(false);
       setRetryCount((value) => value + 1);
     },
   };
