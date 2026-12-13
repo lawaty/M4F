@@ -245,3 +245,10 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 
 - Latest pass also adds profile restore failure/retry protection and direct Saved → Guide Reader navigation for published guide revisions. The manual walkthrough now matches the shared header actor switcher. These source changes remain unverified.
+
+
+## 2026-12-13 — Guide Library and Team roster UI coverage
+- Added SSR component coverage for the published Guide Library: card metadata, outdated marker, reader entry, visitor save gate, and member save affordance.
+- Added SSR component coverage for Team roster governance: explicit per-member capabilities, required reason controls, and suspended membership action availability.
+- English/LTR translation and direction parity are deferred by product-owner direction; no locale selector is exposed. Do not count this as an implementation regression or active task in this pass.
+- Tests are authored only. No test/build/typecheck/lint/CI/browser command was run. Backend remains excluded.
