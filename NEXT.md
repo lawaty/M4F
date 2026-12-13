@@ -148,3 +148,25 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Corrected the accepted guide-request completion note to read/write the response draft keyed by that request ID, matching the request workflow API and preventing cross-request/shared-state errors.
 - Stabilized the Guide Reader close callback so its keyboard listener/focus initialization effect is not needlessly torn down and re-run on every parent render.
 - These are source-review fixes only. No build, lint, typecheck, tests, CI, or browser verification was run; the product owner still needs to validate locally.
+
+
+## 2026-12-13 — extended journey pass
+
+- Added a focused Team moderation queue presentation component and SSR coverage for open/closed/empty report states.
+- Added official Guide Reader SSR coverage for public article/provenance/freshness and save authorization gates.
+- Hardened identity email correction by reusing registration's shared email validator; corrected the login throttle import in the login page. Domain coverage now includes whitespace/malformed email cases.
+- Hardened local notification read updates: a failed save restores the previous unread state rather than leaving an unpersisted optimistic success.
+- Hardened profile settings restore and writes: privacy, theme, accent, notification preferences, sign-out, and local account closure now surface storage failures and do not update displayed preferences before successful persistence.
+- Saved Library now includes locally authored published guide revisions through the shared publication projection; local restore errors are explicit, and removing a post only updates the view after persistence succeeds.
+- Explore All now shows loaded browseable results before a query is entered.
+- Community caption edits no longer overwrite the independent post title; detail edits update the view only after repository persistence succeeds.
+- No backend work. No builds, lint, typecheck, tests, CI, or browser checks were run.
+
+### Remaining product decisions and implementation boundaries
+
+1. Complete English copy and RTL/LTR parity before exposing a locale selector. This still requires a comprehensive route/component copy pass and manual direction/accessibility review.
+2. Topic suggestions need an approved governance decision: which capability can approve/merge/archive suggestions, how duplicates are handled, and whether suggestions can be submitted by unverified users. The current capability model has no topic-governance capability; do not silently reuse moderation or team-management rights.
+3. Moderation appeals need an approved policy: who may appeal, time window, reviewer independence, evidence, and finality. Do not invent an appeal workflow or treat reputation reversal as a moderation appeal.
+4. UI/E2E coverage remains incomplete for most journeys. The new SSR tests do not prove mounted interaction, persistence, cross-route behavior, or accessibility.
+5. Benefits/reputation thresholds, coaching availability, Store inventory/pricing/payment, production identity/email, media hosting, shared persistence, and server authorization remain policy/provider/backend dependencies. Keep explicit demo boundaries and no invented values.
+6. Complete focused Guide/Team/Community presentation decomposition only where it improves maintainability; do not replace user-journey work with cosmetic refactoring.
