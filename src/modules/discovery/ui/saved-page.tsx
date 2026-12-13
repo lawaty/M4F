@@ -73,9 +73,9 @@ export function SavedPage() {
   const visiblePosts = items.filter(item => savedPosts.includes(item.id));
 
   function removePost(id: string) {
-    const current = communityInteractions.memberInteractions(principal.memberId);
-    const next = current.saved.filter(item => item !== id);
     try {
+      const current = communityInteractions.memberInteractions(principal.memberId);
+      const next = current.saved.filter(item => item !== id);
       communityInteractions.saveMemberInteractions(principal.memberId, { ...current, saved: next });
       setSavedPosts(next);
       setMessage("");
