@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 import type { TeamApplication } from "@/modules/team/domain/application";
 import type { TeamMembership, MembershipAudit } from "@/modules/team/domain/membership";
@@ -25,7 +25,7 @@ interface TeamWorkflowState {
 export function useTeamWorkflowPersistence(
   repository: TeamWorkflowRepository,
   state: TeamWorkflowState,
-): void {
+) {
   const {
     hydrated,
     application,
@@ -39,37 +39,48 @@ export function useTeamWorkflowPersistence(
     teamOnboardedMemberIds,
     setTeamOnboardedMemberIds,
   } = state;
+  const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    const saved = repository.load();
-
-    if (saved?.application?.id === "demo-application") {
-      setApplication(saved.application);
+    setReady(false);
+    setLoadError(false);
+    try {
+      const saved = repository.load();
+      if (saved?.application?.id === "demo-application") {
+        setApplication(saved.application);
+      }
+      if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
+        setApplications(saved.applications);
+      } else if (saved?.application?.id === "demo-application") {
+        setApplications((current) =>
+          current.map((item) =>
+            item.id === "demo-application" ? saved.application! : item,
+          ),
+        );
+      }
+      if (saved?.membership?.memberId === "demo-expert") {
+        setMembership(saved.membership);
+      }
+      if (Array.isArray(saved?.membershipAudits)) {
+        setMembershipAudits(saved.membershipAudits);
+      }
+      if (Array.isArray(saved?.teamOnboardedMemberIds)) {
+        setTeamOnboardedMemberIds(
+          saved.teamOnboardedMemberIds.filter(
+            (id): id is string => typeof id === "string",
+          ),
+        );
+      }
+    } catch {
+      setLoadError(true);
     }
-    if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
-      setApplications(saved.applications);
-    } else if (saved?.application?.id === "demo-application") {
-      setApplications((current) =>
-        current.map((item) =>
-          item.id === "demo-application" ? saved.application! : item,
-        ),
-      );
-    }
-    if (saved?.membership?.memberId === "demo-expert") {
-      setMembership(saved.membership);
-    }
-    if (Array.isArray(saved?.membershipAudits)) {
-      setMembershipAudits(saved.membershipAudits);
-    }
-    if (Array.isArray(saved?.teamOnboardedMemberIds)) {
-      setTeamOnboardedMemberIds(
-        saved.teamOnboardedMemberIds.filter(
-          (id): id is string => typeof id === "string",
-        ),
-      );
-    }
+    setReady(true);
   }, [
     repository,
+    retryCount,
     setApplication,
     setApplications,
     setMembership,
@@ -78,16 +89,23 @@ export function useTeamWorkflowPersistence(
   ]);
 
   useEffect(() => {
-    if (!hydrated) return;
-    repository.save({
-      application,
-      applications,
-      membership,
-      membershipAudits,
-      teamOnboardedMemberIds,
-    });
+    if (!hydrated || !ready || loadError) return;
+    try {
+      repository.save({
+        application,
+        applications,
+        membership,
+        membershipAudits,
+        teamOnboardedMemberIds,
+      });
+      setSaveError(false);
+    } catch {
+      setSaveError(true);
+    }
   }, [
     hydrated,
+    ready,
+    loadError,
     application,
     applications,
     membership,
@@ -95,4 +113,15 @@ export function useTeamWorkflowPersistence(
     teamOnboardedMemberIds,
     repository,
   ]);
+
+  return {
+    loadError,
+    saveError,
+    retry: () => {
+      setReady(false);
+      setLoadError(false);
+      setSaveError(false);
+      setRetryCount((value) => value + 1);
+    },
+  };
 }
