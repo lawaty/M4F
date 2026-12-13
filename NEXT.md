@@ -4,8 +4,8 @@ Current branch: `main`. The product owner will validate locally. Do not run buil
 
 ## Remaining product work
 
-1. **Arabic/English parity:** implement a real locale switch, route-preserving direction changes, and complete English copy. Do not expose a language selector until the full journey is translated.
-2. **Journey coverage:** add UI/E2E coverage for identity and onboarding, community comments/Q&A/analysis, team applicant/reviewer privacy, guide governance, coaching, Store quote/order, and notifications. Authored domain tests are not passing evidence.
+1. **English/LTR parity — deferred by product owner:** do not spend this pass on translation or direction parity. Keep the locale selector unavailable; resume only when explicitly prioritized.
+2. **Journey coverage:** continue adding focused UI coverage for identity and onboarding, community comments/Q&A/analysis, team applicant/reviewer privacy, guide governance, coaching, Store quote/order, and notifications. Add mounted interaction/E2E coverage when the local runtime is available. Authored domain tests are not passing evidence.
 3. **Accessibility and responsive review:** manually review keyboard/screen-reader flows, focus management, RTL/LTR, reduced motion, forced colors, and small screens. Do not claim accessibility compliance without evidence.
 4. **Community product depth:** improve topic metadata/moderation and member search beyond seeded demo data. Backend-backed content, comments, Q&A, analysis, and media storage remain future work.
 5. **Identity/settings:** account/profile settings are still browser-local. Real authentication, email verification/reset delivery, secure sessions, server-side authorization, and account deletion require backend decisions.
@@ -175,3 +175,9 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Profile settings now expose a retry screen when preference/profile restore fails and block settings writes until restore succeeds; local account data is not silently replaced by defaults.
 - Saved published guides now deep-link directly into the Guide Reader via `/guides?guide=<id>`, including locally published workspace revisions.
 - The manual verification checklist now references the single shared header actor switcher rather than removed page-local selectors.
+
+
+## 2026-12-13 — focused UI coverage pass
+- Added server-rendered tests for the published Guide Library and Team roster governance panel, covering public guide metadata/save gates and explicit member capability/reason-required governance states.
+- English/LTR translation and direction parity are explicitly deferred by the product owner. The locale selector remains unavailable; do not treat this as active work in the current prototype pass.
+- The remaining test gap is not closed by SSR coverage: mounted interactions, persistence, cross-route journeys, accessibility, and local verification remain outstanding.
