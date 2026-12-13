@@ -252,3 +252,5 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Added SSR component coverage for Team roster governance: explicit per-member capabilities, required reason controls, and suspended membership action availability.
 - English/LTR translation and direction parity are deferred by product-owner direction; no locale selector is exposed. Do not count this as an implementation regression or active task in this pass.
 - Tests are authored only. No test/build/typecheck/lint/CI/browser command was run. Backend remains excluded.
+
+- Expanded the Guide Library SSR cases to distinguish visitor gating from an eligible member's saved/unsaved labels. Expanded Team roster SSR cases to cover reason-supplied active-member controls in addition to empty-reason and suspended states. No runtime verification was performed.
