@@ -23,6 +23,21 @@ This file is a GitHub-friendly entry point. The MkDocs site uses [index.md](inde
 - [Legacy archive index](reference/legacy/README.md) — a complete copy of the legacy repository's `docs/` tree, with original relative structure and diagram assets.
 - [Original legacy repository](https://github.com/lawaty/moba-4fun-legacy) — retained unchanged.
 
-## Build and preview
+## Build and preview locally
 
-Install [requirements-docs.txt](https://github.com/lawaty/M4F/blob/main/requirements-docs.txt), then run `mkdocs serve` from the repository root. CI builds the static site with `mkdocs build --strict` on documentation changes.
+From the repository root, create and activate an isolated Python environment, install [requirements-docs.txt](../requirements-docs.txt), then run:
+
+```bash
+python -m venv .venv-docs
+source .venv-docs/bin/activate
+python -m pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+For a static production-style build:
+
+```bash
+mkdocs build --strict
+```
+
+The generated `site/` directory is local output and is not committed. Documentation compilation and validation are performed locally by the project owner.
