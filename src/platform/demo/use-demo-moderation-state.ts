@@ -12,7 +12,7 @@ export function useDemoModerationState(repositories: DemoRepositories, hydrated:
     () => moderationRepository.listDecisions(),
   );
 
-  useModerationWorkflowPersistence(
+  const persistence = useModerationWorkflowPersistence(
     repositories.moderationWorkflows,
     moderationRepository,
     reports,
@@ -28,5 +28,6 @@ export function useDemoModerationState(repositories: DemoRepositories, hydrated:
     setReports,
     moderationDecisions,
     setModerationDecisions,
+    ...persistence,
   };
 }
