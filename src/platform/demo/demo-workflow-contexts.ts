@@ -51,6 +51,9 @@ export interface DemoWorkflowShape {
   retirePublishedGuide(): void;
   reports: ContentReport[];
   moderationDecisions: ModerationDecision[];
+  moderationWorkflowLoadError: boolean;
+  moderationWorkflowSaveError: boolean;
+  retryModerationWorkflow(): void;
   moderate(reportId: string, action: "dismiss" | "remove" | "warn", reason: string): void;
   submitReport(targetId: string, authorId: string, reason: string): void;
   onboarding: OnboardingRepository;
@@ -88,7 +91,7 @@ export type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" 
 export type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
 export type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
 export type CommunityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
-export type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
+export type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderationWorkflowLoadError" | "moderationWorkflowSaveError" | "retryModerationWorkflow" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
 
 export const TeamWorkflowContext = createContext<TeamDemoWorkflowShape | null>(null);
 export const GuideWorkflowContext = createContext<GuideDemoWorkflowShape | null>(null);
