@@ -28,22 +28,27 @@ export function useGuideRequestWorkflow({
 }: UseGuideRequestWorkflowInput) {
   const [requests, setRequests] = useState<GuideRequest[]>([]);
   const [requestsReady, setRequestsReady] = useState(false);
+  const [requestsLoadError, setRequestsLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [requestTitle, setRequestTitle] = useState("");
   const [requestDescription, setRequestDescription] = useState("");
   const [requestCategory, setRequestCategory] = useState("Gameplay");
   const [requestResponses, setRequestResponses] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    setRequestsReady(false);
+    setRequestsLoadError(false);
     try {
       setRequests(repository.list());
     } catch {
-      setRequests([]);
-      onMessage("تعذر تحميل طلبات الأدلة المحلية.");
+      setRequestsLoadError(true);
+      onMessage("تعذر تحميل طلبات الأدلة المحلية. لم يتم استبدالها بقائمة فارغة.");
     }
     setRequestsReady(true);
-  }, [repository, onMessage]);
+  }, [repository, onMessage, retryCount]);
 
   function persistRequests(next: GuideRequest[]): boolean {
+    if (requestsLoadError) return false;
     try {
       repository.save(next);
       setRequests(next);
@@ -123,6 +128,8 @@ export function useGuideRequestWorkflow({
   return {
     requests,
     requestsReady,
+    requestsLoadError,
+    retryRequests: () => { onMessage(""); setRetryCount((value) => value + 1); },
     requestTitle,
     setRequestTitle,
     requestDescription,
