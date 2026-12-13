@@ -44,7 +44,7 @@ describe("published guide library", () => {
     expect(html).toContain("حفظ الدليل");
   });
 
-  it("[US-E03] gates saving for visitors and reflects an already-saved guide", () => {
+  it("[US-E03] gates saving for visitors", () => {
     const html = renderToStaticMarkup(createElement(GuideLibrary, {
       items: [guide],
       savedGuideIds: [guide.id],
@@ -57,5 +57,19 @@ describe("published guide library", () => {
     expect(html).toContain("/login?next=%2Fguides");
     expect(html).toContain("تسجيل الدخول أو تأكيد الحساب للحفظ");
     expect(html).not.toContain("إزالة من المحفوظات");
+  });
+
+  it("[US-E03] shows the remove action for an eligible member who already saved the guide", () => {
+    const html = renderToStaticMarkup(createElement(GuideLibrary, {
+      items: [guide],
+      savedGuideIds: [guide.id],
+      canSave: true,
+      saveHref: "/login",
+      onOpen: vi.fn(),
+      onToggleSaved: vi.fn(),
+    }));
+
+    expect(html).toContain("إزالة من المحفوظات");
+    expect(html).not.toContain("تسجيل الدخول أو تأكيد الحساب للحفظ");
   });
 });
