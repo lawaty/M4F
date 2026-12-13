@@ -229,22 +229,17 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Empty answer/comment states explain how to contribute.
 - Deleted, hidden, locked, or inaccessible content has explicit state.
 
-### 4.4 Topic directory — Topics tab within `/explore`
-- Page header “Explore topics”; search field.
-- Category cards/sections: Heroes, Roles, Game concepts, Strategies.
-- Each topic item shows localized name, brief description, content count only if available, Follow/Following button.
-- Suggested topics section based on onboarding interests.
-- Topic-suggestion submission is not available in the current prototype. Topic-suggestion governance remains unresolved; do not add a submission or approval control until the policy is decided.
-- Empty search state with clear search.
+### 4.4 Topics discovery — Topics tab within `/explore`
+- The current Explore page exposes a Topics tab with a category filter and loaded canonical topic cards.
+- Each topic shows its category/name and opens `/topics/:slug`; verified members can follow/unfollow it.
+- There is no dedicated `/topics` directory route, onboarding-ranked suggestions panel, or topic-suggestion CTA in the current prototype.
+- Topic-suggestion submission and governance remain unresolved; do not add a submission or approval control until the policy is decided.
 
 ### 4.5 Topic detail — `/topics/:slug`
-- Topic header: localized name, category, description, Follow/Following.
-- Related topics row.
-- Tabs: Posts, Questions, Official guides.
-- Filters: Latest; Unanswered available only in Questions; Analysis requested available where relevant.
-- Feed cards reuse PostCard and GuideCard.
-- No topic-suggestion or correction action is exposed. Topic governance remains unresolved.
-- If topic is archived/merged, show destination topic notice.
+- The current page shows the topic name/category, follow/unfollow action, count of matching available posts, and matching post previews with links to post detail.
+- It does not currently expose related-topic rows, Posts/Questions/Guides tabs, or per-tab filters.
+- Unknown or unavailable topic slugs show an unavailable state with a return-to-Explore link. Topic merge/archive destination handling is not implemented in the current prototype.
+- No topic-suggestion or correction action is exposed; topic governance remains unresolved.
 
 ### 4.6 Search — tabs within `/explore`
 - Global search field with query preserved.
