@@ -64,6 +64,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     setMembershipAudits,
     teamOnboardedMemberIds,
     setTeamOnboardedMemberIds,
+    loadError: teamWorkflowLoadError,
+    saveError: teamWorkflowSaveError,
+    retry: retryTeamWorkflow,
   } = useDemoTeamState(repositories, hydrated);
   const { guide, setGuide } = useDemoGuideState(repositories, hydrated);
   const {
@@ -184,6 +187,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     membershipAudits,
     teamOnboardedMemberIds,
     teamGovernance,
+    teamWorkflowLoadError,
+    teamWorkflowSaveError,
+    retryTeamWorkflow,
     ...teamActions,
   }), [
     scenario,
@@ -194,6 +200,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     membershipAudits,
     teamOnboardedMemberIds,
     teamGovernance,
+    teamWorkflowLoadError,
+    teamWorkflowSaveError,
+    retryTeamWorkflow,
     teamActions,
   ]);
 
