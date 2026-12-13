@@ -226,3 +226,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Team applications, membership governance, reputation decisions, and moderation queues now surface corrupt/unavailable browser storage and block destructive default-state writes; Team workspace offers retry and visible save-error states.
 - Member-profile privacy lookup now fails closed on corrupt or unavailable storage, preventing member search from assuming a private profile is public.
 - Reviewer input state is isolated per record across team applications, guide requests, moderation reports, and reputation reversals.
+
+- Final pass also hardened moderation report/decision persistence and guide-request persistence against corrupt or blocked browser storage. Team governance and moderation restore errors now route through the Team workspace retry screen; save errors remain visible.
+- Guide-request responses and team moderation/reputation review reasons are isolated per individual record.
