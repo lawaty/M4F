@@ -75,6 +75,12 @@ export function PublicMemberPage({ memberId }: { memberId: string }) {
       ) : null}
 
       <section className="workspace-card">
+        <h2>تقدم السمعة داخل M4F</h2>
+        <p className="workspace-muted">سيظهر التقدم بعد اعتماد ونشر سياسة السمعة من فريق M4F. لا تُعرض نقاط أو مستويات تقديرية قبل اعتماد السياسة.</p>
+        <span className="workspace-tag">السياسة غير مهيأة بعد</span>
+      </section>
+
+      <section className="workspace-card">
         <h2>المنشورات العامة</h2>
         <p>{posts.length} منشور متاح</p>
       </section>
