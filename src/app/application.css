@@ -337,6 +337,30 @@
   padding:10px 16px;
   font-weight:700;
 }
+.workspace .workspace-button:not(.secondary):not(.danger){
+  background:#26372d;
+  border:1px solid #405447;
+  color:#fff;
+}
+.workspace a.workspace-button:not(.secondary):not(.danger){
+  color:#fff;
+}
+.workspace .workspace-button:not(.secondary):not(.danger):hover{
+  background:#354b3d;
+  border-color:#587361;
+  filter:none;
+}
+.workspace .workspace-button.secondary{
+  background:var(--w-secondary-bg);
+  color:var(--w-secondary-text);
+  border:1px solid var(--w-line-strong);
+}
+.workspace a.workspace-button.secondary{color:var(--w-secondary-text)}
+.workspace .workspace-button.danger{
+  color:var(--w-danger-text);
+  border:1px solid color-mix(in srgb,var(--w-danger) 45%,var(--w-line));
+}
+.workspace a.workspace-button.danger{color:var(--w-danger-text)}
 .workspace-button:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:none}
 .workspace-button.secondary{
   background:transparent;
