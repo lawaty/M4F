@@ -46,6 +46,17 @@ describe("team roster governance panel", () => {
     expect(html.match(/disabled=""/g)?.length).toBeGreaterThanOrEqual(4);
   });
 
+  it("[US-G03, US-G04] enables active-member governance after a reason is supplied", () => {
+    const html = renderToStaticMarkup(createElement(TeamRosterPanel, {
+      ...baseProps,
+      membershipReason: "Approved governance change",
+    }));
+
+    expect(html.match(/disabled=""/g)?.length).toBe(1);
+    expect(html).toContain("منح الصلاحية");
+    expect(html).toContain("سحب الصلاحية");
+  });
+
   it("[US-G03, US-G04] keeps suspended membership actions explicit", () => {
     const suspended: TeamMembership = { ...activeMember, status: "suspended" };
     const html = renderToStaticMarkup(createElement(TeamRosterPanel, {
