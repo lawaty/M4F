@@ -229,3 +229,16 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Final pass also hardened moderation report/decision persistence and guide-request persistence against corrupt or blocked browser storage. Team governance and moderation restore errors now route through the Team workspace retry screen; save errors remain visible.
 - Guide-request responses and team moderation/reputation review reasons are isolated per individual record.
+
+
+## Extended journey pass — 2026-12-13
+
+- Fixed identity email-validation consistency and restored the missing login-throttle imports in the login page.
+- Added focused SSR coverage for the Team moderation queue and official Guide Reader.
+- Corrected notification optimistic-read rollback on persistence failure.
+- Hardened Profile settings persistence/restore so failed local writes do not present unpersisted preference state as saved.
+- Reworked Saved Library to include locally published guide revisions, surface saved-workspace restore errors, and handle removal failures without falsely changing the displayed list.
+- Made Explore All useful before a query is entered.
+- Fixed post caption edits so titles remain independent in feed and detail.
+- All source and tests remain unverified. No local test/build/typecheck/lint/browser command has been run. Backend remains excluded.
+- Remaining policy blockers: topic-suggestion governance and moderation appeals need explicit product decisions; English/LTR parity is incomplete and the locale selector remains intentionally unavailable. The remaining UI/E2E journey suite is not complete.
