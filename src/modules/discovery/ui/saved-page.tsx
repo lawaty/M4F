@@ -143,7 +143,7 @@ export function SavedPage() {
                     <span className="workspace-muted">{item.readingMinutes} دقائق قراءة · دليل رسمي</span>
                     {item.isOutdated && <p className="workspace-notice">قد يحتاج هذا الدليل إلى مراجعة بسبب تغيّر إصدار اللعبة.</p>}
                     <div className="community-post-actions">
-                      <Link href="/guides">فتح مكتبة الأدلة</Link>
+                      <Link href={"/guides?guide=" + encodeURIComponent(item.id)}>قراءة الدليل</Link>
                       <button type="button" onClick={() => toggleSavedGuide(item.id)}>إزالة من المحفوظات</button>
                     </div>
                   </article>
