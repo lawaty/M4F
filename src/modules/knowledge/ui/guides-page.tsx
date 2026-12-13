@@ -60,6 +60,12 @@ export function GuidesPage(){
  const visibleDrafts=authoringGuides.filter(item=>can(principal,"guide:review")||can(principal,"guide:publish")||item.authorId===principal.memberId);
  const selectedDraft=visibleDrafts.find(item=>item.id===selectedDraftId)||visibleDrafts[0]||null;
  const publishedGuides=useMemo(()=>items?projectPublishedGuides(items,authoringGuides):[],[items,authoringGuides]);
+ useEffect(()=>{
+  const guideId=new URLSearchParams(window.location.search).get("guide");
+  if(!guideId||!publishedGuides.length)return;
+  const target=publishedGuides.find(item=>item.id===guideId);
+  if(target){guideReturnFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setSelectedGuide(target);}
+ },[publishedGuides]);
  const isDraftDirty=Boolean(selectedDraft&&(title!==selectedDraft.title||body!==selectedDraft.body||category!==(selectedDraft.category||"General")||topics!==(selectedDraft.topics||[]).join(", ")||hero!==(selectedDraft.hero||"")||role!==(selectedDraft.role||"")||patchVersion!==(selectedDraft.patchVersion||"")));
  const {
   createDraft,
