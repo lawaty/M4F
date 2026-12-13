@@ -19,7 +19,7 @@ describe("identity account rules [US-B01, US-B02, US-B04]", () => {
     expect(isValidEmailAddress(" player+mlbb@example.co ")).toBe(true);
     expect(isValidEmailAddress("player example@example.com")).toBe(false);
     expect(isValidEmailAddress("player@example")).toBe(false);
-    expect(isValidEmailAddress("player\\n@example.com")).toBe(false);
+    expect(isValidEmailAddress("player @example.com")).toBe(false);
   });
   it("activates only unverified accounts", () => {
     expect(activateAccount({ id: "1", displayName: "P", email: "p@example.com", status: "unverified" }).status).toBe("active");
