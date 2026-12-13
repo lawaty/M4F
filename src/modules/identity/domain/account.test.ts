@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activateAccount, passwordResetResponse, validatePasswordResetChallenge, validateRegistration } from "./account";
+import { activateAccount, isValidEmailAddress, passwordResetResponse, validatePasswordResetChallenge, validateRegistration } from "./account";
 describe("identity account rules [US-B01, US-B02, US-B04]", () => {
   const valid = { displayName: "Player", email: "p@example.com", password: "password1", confirmation: "password1", acceptedTerms: true };
   it("validates required registration fields", () => {
@@ -13,6 +13,13 @@ describe("identity account rules [US-B01, US-B02, US-B04]", () => {
     expect(validateRegistration(valid, ["other@example.com"])).toBeNull();
     expect(validateRegistration({ ...valid, displayName: "PLAYER" }, [], ["Player"])).toBe("display_name_already_used");
     expect(validateRegistration(valid, [], ["Another Player"])).toBeNull();
+  });
+  it("[US-B01, US-B02] applies the same email rule to registration and email changes", () => {
+    expect(isValidEmailAddress("player@example.com")).toBe(true);
+    expect(isValidEmailAddress(" player+mlbb@example.co ")).toBe(true);
+    expect(isValidEmailAddress("player example@example.com")).toBe(false);
+    expect(isValidEmailAddress("player@example")).toBe(false);
+    expect(isValidEmailAddress("player\\\\s@example.com")).toBe(false);
   });
   it("activates only unverified accounts", () => {
     expect(activateAccount({ id: "1", displayName: "P", email: "p@example.com", status: "unverified" }).status).toBe("active");
