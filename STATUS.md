@@ -222,3 +222,7 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 
 - Published authoring guides now appear in both the Guides library and Explore search through a shared projection helper with stable revision lineage.
 - Guide workspace and saved-guide persistence now distinguish missing records from malformed/unavailable storage. The workspace hook blocks destructive empty saves and exposes retry; added repository tests.
+
+- Team applications, membership governance, reputation decisions, and moderation queues now surface corrupt/unavailable browser storage and block destructive default-state writes; Team workspace offers retry and visible save-error states.
+- Member-profile privacy lookup now fails closed on corrupt or unavailable storage, preventing member search from assuming a private profile is public.
+- Reviewer input state is isolated per record across team applications, guide requests, moderation reports, and reputation reversals.
