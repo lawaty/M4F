@@ -116,3 +116,10 @@
 - `BrowserGuideWorkspaceRepository` now rejects malformed/unavailable draft and saved-guide storage instead of normalizing it to empty arrays. `useGuideWorkspaceState` offers retry and does not persist an empty replacement after restore failure.
 - `projectPublishedGuides` is shared by Guides and Explore; it projects published workspace revisions into public results, keeps the prior version until replacement publication, and handles retirement by lineage.
 - Added repository and projection tests. Tests are authored, not run.
+
+
+## Team governance and per-record workflow safety
+- Added browser repository tests for team workflow, roster/reputation governance, and moderation persistence; restore failures now block default-state writes and surface retry in the Team workspace.
+- Added per-application review queue SSR test. Reviewer reasons and internal notes are keyed by application; guide request responses, moderation reasons, and reputation reversal reasons are keyed per record.
+- Member profile privacy repository tests verify private settings restore and fail closed on corrupt/unavailable storage.
+- Tests are authored, not run.
