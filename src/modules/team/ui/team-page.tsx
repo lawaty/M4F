@@ -16,7 +16,7 @@ import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowLoadError, teamWorkflowSaveError, retryTeamWorkflow } = useTeamWorkflows();
- const { reports, moderationDecisions, moderate } = useModerationWorkflows();
+ const { reports, moderationDecisions, moderate, moderationWorkflowLoadError, moderationWorkflowSaveError, retryModerationWorkflow } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const { items, loadError, setRetry } = useTeamContributionPaths(team);
@@ -24,7 +24,7 @@ export function TeamPage() {
  const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
- const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
+ const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, loadError: governanceLoadError, saveError: governanceSaveError, retry: retryTeamGovernance } = useTeamGovernanceData(teamGovernance,membership,setMessage);
  const [moderationReasons,setModerationReasons]=useState<Record<string,string>>({});
  const [reputationReason,setReputationReason]=useState("");
  const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
