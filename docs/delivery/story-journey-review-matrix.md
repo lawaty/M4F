@@ -1,27 +1,32 @@
 # M4F Story & Journey Review Matrix
 
 **Decision status:** Accepted product baseline  
-**Implementation status:** Prototype implementation is partial; local verification remains outstanding.  
-**Purpose:** Use this index to inspect every agreed journey and user story against the implementation. The detailed requirements remain in [User Stories & Journey Catalogue](../specifications/user-stories-and-journeys.md) and [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md).
+**Implementation status:** Broad local-demo journey coverage; incomplete acceptance/verification evidence.  
+**Purpose:** Use this index to inspect every agreed journey and user story against the current implementation. The [Current Prototype Baseline](current-prototype-baseline.md) records what the code currently does and where the boundaries remain.
 
 ## How to review a story
 
-For each story, follow this chain rather than judging a screen by appearance:
-
-1. Read the story and acceptance criteria in the [story catalogue](../specifications/user-stories-and-journeys.md#4-story-catalogue-and-acceptance-criteria).
-2. Read the matching screen and interaction contract in the [interaction specification](../specifications/product-interaction-specification.md).
-3. Inspect the domain rule and its tests in the feature module.
-4. Inspect the workflow hook/repository/provider adapter that connects the rule to the screen.
-5. Exercise the journey using the [manual verification checklist](manual-verification-checklist.md).
+For each story:
+1. Read the acceptance criteria in the [User Stories & Journey Catalogue](../specifications/user-stories-and-journeys.md).
+2. Read the matching screen/interaction contract in the [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md).
+3. Inspect the domain invariant and application workflow.
+4. Inspect the feature repository and browser adapter.
+5. Exercise the journey using the [Manual Verification Checklist](manual-verification-checklist.md).
 6. Record actual test/browser results. A test file existing is not evidence that it passed.
 
-**Status meanings**
+## Interpret implementation and verification separately
 
-- **Partial** — a prototype path or supporting domain/adapter/UI coverage exists, but at least one applicable layer, journey, or verification step is incomplete.
-- **Domain only** — a domain model/test exists or a not-configured state is displayed, but the user-facing capability is not implemented as a complete flow.
-- **Not locally verified** — no claim is made that the implementation works in a running browser. The tests and browser checks have not been run as part of this documentation pass.
+The previous matrix used **Partial** for every story because the full Definition of Done has not been demonstrated. That label could incorrectly suggest that most user-facing journeys are absent. The more accurate current summary is:
 
-No story is marked complete here. See [Story-to-Test Coverage](test-coverage.md) for the current evidence and exact test paths.
+- Most story groups have a meaningful connected local-demo path, with domain/application workflows and browser-local persistence.
+- Some paths are substantially implemented but still lack mounted UI/E2E coverage or manual review.
+- Benefits remains domain/configuration-only.
+- Topic-suggestion governance and moderation appeals are policy-blocked.
+- English/LTR parity is deferred.
+- Production identity, shared persistence, media hosting, notifications, coaching booking, payment, inventory and fulfillment remain backend/provider work.
+- No story is **verified complete** until its applicable checks and journey are actually run.
+
+**Status meanings in the table:** `Partial` means one or more applicable acceptance criteria, UI/journey tests, runtime checks, or production boundaries remain incomplete. It does not necessarily mean the primary local-demo path is missing. `Domain only` means the user-facing capability is not a complete flow. Verification remains outstanding for all stories.
 
 ## Journey index
 
@@ -32,7 +37,7 @@ No story is marked complete here. See [Story-to-Test Coverage](test-coverage.md)
 | J03 — Verify contact | Activate the account using the demo verification flow. | US-B02 | `/verify` | Checklist §1 |
 | J04 — Sign in / recover | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
 | J05 — Complete onboarding | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
-| J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/community`, `/posts/:postId` | Checklist §3 |
+| J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
 | J07 — Answer and discuss | Ask questions, answer, accept/resolve/reopen, and contribute analysis. | US-D01–D05 | `/posts/:postId` | Checklist §4 |
 | J08 — Discover topics and members | Search across content and follow canonical topics or members. | US-E01–E02 | `/explore`, `/topics/:slug`, `/members/:memberId` | Checklist §5 |
 | J09 — Use official guides | Browse, read, save, request, and suggest corrections to published guides. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
@@ -42,9 +47,13 @@ No story is marked complete here. See [Story-to-Test Coverage](test-coverage.md)
 | J13 — Earn and use benefits | Understand progression and centrally resolved entitlements. | US-H01, US-H04, US-I01 | `/benefits`, Team governance | Checklist §7; configuration-dependent |
 | J14 — Request coaching | Discover coaching and progress a coaching request/session. | US-I02–I03 | `/coaching` | Checklist §9 |
 | J15 — Purchase in Store | Request a quote, accept it, simulate payment, and inspect order/fulfilment state. | US-I04–I05 | `/store` | Checklist §9 |
-| J16 — Notifications and preferences | Read notifications and manage theme and notification preferences. | US-A02, US-J01–J02 | Shared header, `/notifications`, Profile settings | Checklist §§2, 10 |
+| J16 — Notifications and preferences | Read notifications and manage theme and notification preferences. | US-A02, US-J01–J02 | Header notification popover, `/profile` preferences (`/notifications` redirects to `/`) | Checklist §§2, 10 |
 | J17 — Report and moderate | Report content and inspect reasoned, human-reviewed moderation decisions. | US-H02–H03 | Community post actions, `/team` | Checklist §8 |
-| J18 — Manage account and profile | Maintain profile, privacy, preferences, and local account data. | US-B07, US-J03 | `/profile`, Profile settings | Checklist §2 |
+| J18 — Manage account and profile | Maintain profile, privacy, preferences, and local account data. | US-B07, US-J03 | `/profile` | Checklist §2 |
+
+## Current implementation reading guide
+
+The prototype now contains substantial local workflow paths across the 18 journey groups. See [Current Prototype Baseline](current-prototype-baseline.md) for concrete behavior in Identity, Community, Discovery, Guides, Team, Moderation, Coaching, Store, and Notifications. Do not equate broad coverage with completed production delivery or verified acceptance.
 
 ## Story-to-code review matrix
 

@@ -21,7 +21,7 @@ This document is the traceable inventory of actors, journeys, acceptance criteri
 7. Community feedback is a signal, not a verdict. Disagreement, criticism, debate, controversial opinions, and downvotes alone do not justify reputation penalties. Only authorized human reviewers may issue penalties after manual review.
 8. Benefits are computed by a central Benefits Engine. Store, Coaching, and other features consume entitlements; they do not independently calculate reputation discounts.
 9. Do not invent numeric reputation thresholds, benefit amounts, eligibility rules, stock, prices, or commercial terms.
-10. Arabic-first RTL and English LTR parity; responsive desktop/mobile; Light/Dark/System theme.
+10. Arabic-first RTL is implemented; English/LTR parity is a deferred product goal; responsive desktop/mobile; Light/Dark/System theme.
 11. The initial app is one application with a shared shell. Fake adapters simulate external systems; they must not replace domain rules with UI-only state.
 
 ## 2. Actors and authorization model
@@ -64,7 +64,7 @@ A person may hold multiple capabilities. Team status and capabilities are separa
 | J13 Earn and use benefits | Benefits / Store / Coaching | View entitlements and consume eligible benefits | Locked, unavailable, expired, team cap, no configured benefit |
 | J14 Request coaching | Coaching | Coaching request/booking lifecycle | No offerings, eligibility, cancellation, provider unavailable |
 | J15 Purchase in Store | Store / Checkout | Order reaches truthful status | Price/stock unavailable, payment failure, fulfillment failure |
-| J16 Notifications and preferences | Notifications / Settings | Manage updates and preferences | Empty/unread/read, locale/theme, privacy |
+| J16 Notifications and preferences | Header notification popover / Profile | Manage updates and preferences | Empty/unread/read, theme/accent, per-kind notification preferences |
 | J17 Report and moderate | Content menu / Review queue | Human-reviewed moderation outcome | Dismiss, action, appeal/reversal, no automatic penalty |
 | J18 Manage account/profile | Profile / Settings | Maintain identity and privacy | Public/private fields, unsaved changes, deletion request |
 
@@ -85,7 +85,7 @@ As a visitor, I want to browse public community content and official guides so I
 As a visitor/member, I want one coherent application shell so I can move between features without losing context.
 - Navigation points to canonical routes; active state matches the current route.
 - Mobile navigation exposes primary destinations and does not hide essential actions.
-- RTL/LTR direction, locale, and theme are applied consistently.
+- Arabic RTL direction and theme are applied consistently. English/LTR parity is deferred and no locale selector is exposed.
 - Tests: route map, shell navigation, mobile layout/accessibility, locale/theme persistence.
 
 **US-A03 — Understand empty, loading, and failure states**  
@@ -403,7 +403,7 @@ As a member, I want relevant updates for replies, accepted answers, follows, gui
 
 **US-J02 — Manage preferences**  
 As a member, I want to control language, theme, and notification preferences.
-- Arabic/RTL, English/LTR, Light/Dark/System persist and restore.
+- Arabic/RTL and Light/Dark/System persist and restore. English/LTR locale switching is deferred and unavailable in this prototype.
 - Unsupported preference is not shown as working.
 - Tests: preference persistence, route preservation, layout direction, contrast/accessibility.
 
@@ -468,7 +468,7 @@ A story is Done only when all applicable layers pass, the fake adapter is mounte
 - UI implements the story and all relevant states.
 - Deterministic fake adapter is mounted through composition root.
 - Role/capability positive and negative cases are tested.
-- Responsive RTL and LTR behavior and accessible interaction are checked.
+- Responsive Arabic RTL behavior and accessible interaction are checked. English/LTR parity is deferred, not a current Done gate.
 - Story-to-test traceability is updated.
 - Local typecheck, lint, test, and build are run; results are recorded honestly.
 
@@ -479,7 +479,7 @@ These are intentional open decisions, not permission to invent a workflow in the
 
 1. **Topic suggestions and governance (US-E01):** define who may approve, merge, rename, archive, or reject a suggestion; whether a dedicated `topic:manage` capability is required; how duplicate suggestions are consolidated; and who may submit. Until approved, do not grant topic governance to all moderators or administrators by implication.
 2. **Moderation appeals (US-H02–H03):** define eligible appellants, appeal window, required evidence, independent reviewer requirements, appeal outcomes, and whether a decision is final. A reputation-decision reversal is not a substitute for a moderation appeal.
-3. **English/LTR parity (US-A02, US-J02):** translate all route and state copy, verify mixed-direction content, navigation, form errors, dialogs, media descriptions, and responsive behavior before exposing a locale selector. The onboarding content-language preference is not an application locale switch.
+3. **English/LTR parity (US-A02, US-J02) — deferred:** do not expose a locale selector or treat English/LTR as current implementation work. When reactivated, translate all route/state copy and verify mixed-direction content, navigation, form errors, dialogs, media descriptions, and responsive behavior. The onboarding content-language preference is not an application locale switch.
 4. **Benefits and reputation policy (US-H01, US-H04, US-I01):** approve contribution signals, thresholds, review cadence, caps, entitlements, discounts, and expiration before showing scores or amounts.
 5. **External provider and backend contracts (US-B01–B04, US-C03, US-I02–I05, US-J01):** approve authentication/email, media storage, coaching scheduling, inventory, payment, fulfillment, and notification provider contracts. This prototype deliberately simulates local behavior only.
 

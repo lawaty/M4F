@@ -1,5 +1,15 @@
 # Project status
 
+## Current reconciled snapshot — 2026-12-13
+
+The current implementation has broad, connected browser-local demo coverage across Identity, Community, Discovery, Guides, Team governance, Moderation, Coaching, Store, Notifications, and profile/preferences. Most of the 18 journey groups have a user-facing local workflow; this is not a claim that all acceptance criteria or production capabilities are complete. The canonical route/behavior/limitation snapshot is [Current Prototype Baseline](docs/delivery/current-prototype-baseline.md).
+
+- The application is Arabic/RTL only in the current pass. English/LTR parity is deferred and the locale selector remains unavailable.
+- Benefits/reputation values remain unconfigured. Topic-suggestion governance and moderation appeals remain unresolved.
+- Demo workflows persist in browser-local repositories; no backend, shared database, secure auth, server authorization, real email, media hosting, booking, payment, inventory, or fulfillment exists.
+- Test files are authored but have not been run. No local typecheck, lint, test, build, CI, or browser verification is recorded as passing.
+- Treat the chronological notes below as implementation history. Where an older note conflicts with the current baseline or current source, the current baseline/source supersedes it.
+
 **Status:** Unified M4F application on `main`; the former feature branch was fast-forwarded into main and its draft PR is superseded. A further UX and journey-completion pass has been committed: larger global type and stronger contrast, shared motion/skeleton states, an in-app notifications popover, and additional guide/team/coaching/store transitions. The application is still an unverified browser-local prototype, not a production service; no local checks have been run.
 
 ## Repository boundaries

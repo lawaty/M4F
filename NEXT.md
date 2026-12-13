@@ -2,15 +2,18 @@
 
 Current branch: `main`. The product owner will validate locally. Do not run builds, lint, typecheck, tests, CI, or browser checks unless explicitly requested. Source changes are committed as unverified until the owner runs those checks.
 
-## Remaining product work
+## Remaining product and delivery work
 
-1. **English/LTR parity — deferred by product owner:** do not spend this pass on translation or direction parity. Keep the locale selector unavailable; resume only when explicitly prioritized.
-2. **Journey coverage:** continue adding focused UI coverage for identity and onboarding, community comments/Q&A/analysis, team applicant/reviewer privacy, guide governance, coaching, Store quote/order, and notifications. Add mounted interaction/E2E coverage when the local runtime is available. Authored domain tests are not passing evidence.
-3. **Accessibility and responsive review:** manually review keyboard/screen-reader flows, focus management, RTL/LTR, reduced motion, forced colors, and small screens. Do not claim accessibility compliance without evidence.
-4. **Community product depth:** improve topic metadata/moderation and member search beyond seeded demo data. Backend-backed content, comments, Q&A, analysis, and media storage remain future work.
-5. **Identity/settings:** account/profile settings are still browser-local. Real authentication, email verification/reset delivery, secure sessions, server-side authorization, and account deletion require backend decisions.
-6. **Coaching and Store:** current workflows are simulations. Real provider availability, booking, payment, fulfillment, inventory, shipping, and commercial policy require approved provider/backend integrations.
-7. **Benefits:** keep eligibility and benefit amounts unconfigured until policy is approved. Do not invent numerical thresholds or discounts.
+The prototype now has broad connected local-demo coverage across the 18 journey groups. Do not restart broad feature implementation merely because test evidence is incomplete. Prioritize review, targeted gaps, and verification:
+
+1. **Product-owner review of the 18 journeys:** use `docs/delivery/current-prototype-baseline.md`, the story matrix, and the manual checklist. Record any product mismatch as a requirement/decision change before changing code.
+2. **Mounted UI and E2E coverage:** add interaction tests for Community comments/Q&A/analysis, identity/onboarding, applicant/reviewer privacy, guide governance, coaching, Store quote/order, notification destinations/preferences, and cross-route persistence. Existing SSR tests do not invoke callbacks.
+3. **Accessibility and responsive review:** manually review keyboard/screen-reader flows, focus management, reduced motion, forced colors, contrast, and small screens. Current presentation is Arabic/RTL only; English/LTR remains deferred.
+4. **Resolve explicit product decisions:** topic-suggestion governance and moderation appeals. Keep Benefits/reputation values unconfigured.
+5. **Targeted UX/maintainability:** split remaining dense Team, Guide, and Community presentation regions where it improves reviewability without changing accepted journeys.
+6. **Backend/provider work remains out of scope for this prototype:** real authentication/email, shared persistence, server authorization, media hosting, notification delivery, coaching availability/booking, Store inventory/payment/fulfillment/shipping.
+
+Do not claim any journey verified until the product owner has run the applicable local checks and browser walkthrough. Authored tests are not passing evidence.
 
 ## Architecture work completed in the latest pass
 

@@ -29,9 +29,13 @@
 **Reason:** Official knowledge needs authorship, review, patch relevance, and revision history that ordinary posts do not provide.
 
 ## D-008 — Canonical topics
-**Decision:** Posts and guides reference curated canonical topics; members can suggest additions and follow topics.
+**Decision:** Posts and guides reference curated canonical topics; members can follow topics. Topic-suggestion submission and governance remain unresolved and must not be implemented with guessed permissions.
 **Reason:** Structured topic relationships enable reliable discovery and future recommendation without uncontrolled duplicate hashtags.
 
 ## D-009 — Conditional response tracking
 **Decision:** Questions use Open/Answered/Resolved with accepted-answer semantics. Analysis requests use Open for analysis/Analysis received/Concluded without accepted answers. Other posts have no response status.
 **Reason:** The lifecycle must reflect the kind of response the author is seeking.
+
+## D-010 — Defer English/LTR parity
+**Decision:** The current prototype remains Arabic/RTL. Do not expose a locale selector or spend the current prototype pass on English/LTR parity unless the product owner explicitly reactivates it.
+**Reason:** Keep the current review scope focused on the agreed Arabic-first prototype journeys and avoid presenting a partial translation as a supported locale.

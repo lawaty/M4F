@@ -9,31 +9,26 @@ This document supersedes the earlier route-and-feature checklist. It describes l
 ## 1. Global design and application frame
 
 ### 1.1 Direction, language, and visual system
-- Arabic is the default locale and uses RTL throughout: navigation order, breadcrumbs, forms, cards, dialogs, tables, icons with directional meaning, and pagination.
-- English uses LTR. Switching locale preserves the current route and query state where possible.
-- Theme control offers Light, Dark, and System. Persist the preference for the signed-in user; use local preference until account settings are available.
-- Use a restrained competitive-gaming/community visual language. Content readability takes priority over decorative effects.
-- Establish reusable tokens for spacing, typography, surfaces, borders, focus, status, and semantic colors. Do not assign meaning through color alone; pair status colors with text/icons.
-- Provide visible keyboard focus, accessible labels, validation messages, and adequate touch targets.
+- Arabic is the implemented default locale and uses RTL throughout the current application.
+- English/LTR remains a product goal but is explicitly deferred by the product owner. There is no locale selector; do not add one or count English parity as current implementation.
+- Theme control offers Light, Dark, and System. Accent presets are Lime, Ocean, Violet, and Rose. Preferences persist in the current browser profile.
+- The shared visual system uses semantic theme roles, larger reading typography, stronger muted-text contrast, visible focus, reduced-motion support, forced-colors support, and shared loading/skeleton states.
+- Use semantic status labels/icons in addition to color. Do not assign meaning through color alone.
+- Provide accessible labels, validation messages, keyboard focus, and adequate touch targets. Runtime accessibility has not yet been fully audited.
+
 
 ### 1.2 Desktop shell
-**Authenticated desktop layout**
-1. Top application bar: M4F mark; primary destinations Feed, Guides, Coaching, Store, Benefits; global search; locale; theme; notifications with unread indicator; profile/avatar menu.
-2. Optional contextual left navigation only inside workspace areas (for example Team workspace).
-3. Main content column with page title, subtitle/breadcrumb where relevant, primary action aligned consistently, then page content.
-4. Optional right rail for context-specific content: followed topics, related guides, benefit summary, or helpful links. The rail must not contain essential actions unavailable elsewhere.
+The current shell is a unified workspace for visitor and demo-member personas:
+1. Header: M4F mark, Explore search entry, shared demo actor switcher, notification popover, and profile/sign-in entry.
+2. Main navigation: Community, Explore, Saved, Guides, Benefits, Coaching, Store, and Team.
+3. Main content region with route-level loading/error states and a navigation progress/skeleton overlay.
+4. Contextual right-side information rail on wide layouts.
+5. Skip-to-content link and keyboard-accessible shared navigation.
 
-**Public desktop layout**
-- Header: M4F mark, Explore community, Guides, Sign in, Create account, locale/theme.
-- No signed-in-only destinations or private data.
-- Footer: About, Help, Terms, Privacy, contact/support destination.
+There is no separate public/authenticated shell. Protected actions are gated within feature journeys. The actor switcher is a development simulation, not authentication.
 
-**Authenticated mobile layout**
-- Compact top bar: M4F mark, search, notifications, avatar/menu.
-- Bottom navigation: Feed, Guides, Coaching, Store, Profile.
-- Benefits is reachable from Profile and contextual benefit summaries in Store/Coaching.
-- Team workspace is reachable from the profile menu for authorized team members.
-- Bottom navigation highlights the active destination. Do not rely on hover.
+**Responsive behavior:** the workspace uses a responsive horizontal destination rail on smaller screens. The earlier proposed mobile bottom-navigation layout is not the current implementation.
+
 
 ### 1.3 Shared page patterns
 - **Page header:** title, one-line purpose, optional breadcrumbs, primary CTA.
@@ -93,7 +88,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Confirmation is neutral and does not reveal whether an account exists.
 - Prototype explicitly labels email sending as simulated.
 
-### 2.5 Reset password — `/reset-password`
+### 2.5 Reset password — part of `/forgot-password` (no separate route)
 - New password and confirmation fields; password rules; Reset password.
 - Invalid/expired token state with CTA to request another link.
 - Success confirmation and Go to sign in.
@@ -157,7 +152,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Tabs show public posts/contributions and public activity only.
 - Message/contact action only if a real messaging feature is implemented; otherwise omit.
 
-### 3.5 Edit profile — `/settings/profile`
+### 3.5 Edit profile — `/profile` surface
 - Form grouped into Profile (name/avatar/bio), MLBB profile (ID/server/link status), Roles & heroes, Interests & followed topics.
 - Save and Cancel actions; unsaved-change confirmation on navigation.
 - Show verification state read-only if provider-controlled.
@@ -165,7 +160,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ## 4. Community and topic discovery
 
-### 4.1 Community feed — `/community`
+### 4.1 Community feed — `/` (legacy `/community` redirects)
 **Desktop**
 - Page header “Community” and Create post primary CTA.
 - Main column: tabs For You / Following / Latest.
@@ -197,7 +192,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 **States:** first-use empty feed; no followed content; no filter results; loading; retryable error; signed-out visitor preview with interaction gates.
 
-### 4.2 Create post — `/community/new`
+### 4.2 Create post — composer within `/`
 - Page header “Create a post”; Back to feed.
 - Form panel:
   1. Intent selector cards: General post, Question, Discussion, Request analysis, Share analysis. Each includes one-line explanation.
@@ -212,7 +207,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Validation: body or valid media required; title required for Question; at least one topic required for Question and Request analysis. Preserve entered data after errors.
 - Success routes to post detail and displays confirmation.
 
-### 4.3 Post detail — `/community/posts/:postId`
+### 4.3 Post detail — `/posts/:postId`
 - Breadcrumb Community / Post.
 - Main column begins with full PostCard content (no truncation), author, topics, media, timestamp, edit marker, overflow actions.
 - Context panel shows related topics and related published guides.
@@ -242,7 +237,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Empty answer/comment states explain how to contribute.
 - Deleted, hidden, locked, or inaccessible content has explicit state.
 
-### 4.4 Topic directory — `/topics`
+### 4.4 Topic directory — Topics tab within `/explore`
 - Page header “Explore topics”; search field.
 - Category cards/sections: Heroes, Roles, Game concepts, Strategies.
 - Each topic item shows localized name, brief description, content count only if available, Follow/Following button.
@@ -259,7 +254,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Topic suggestion/correction action if allowed.
 - If topic is archived/merged, show destination topic notice.
 
-### 4.6 Search — `/search`
+### 4.6 Search — tabs within `/explore`
 - Global search field with query preserved.
 - Tabs All, Posts, Topics, Guides, Members.
 - Filter panel changes by tab: intent/topic for posts; hero/role/patch for guides; category for topics.
@@ -286,7 +281,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Public visitor can read published guides; Save prompts sign-in.
 - Empty state offers topic browse and Request a guide.
 
-### 5.2 Guide detail — `/guides/:slug`
+### 5.2 Guide detail — reader dialog within `/guides`
 - Breadcrumb Guides / Category.
 - Header: title, summary, topic/hero/role chips, author and reviewer attribution, patch/version, published/last-reviewed date.
 - If outdated/review-needed: visible caution banner explaining that game balance may have changed; do not imply guide is false.
@@ -297,26 +292,26 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Visitors may read; gated actions route to authentication.
 - Archived/unpublished guide route shows unavailable message, not draft content.
 
-### 5.3 Request a guide — `/guides/request`
+### 5.3 Request a guide — request surface within `/guides`
 - Form: topic/hero/role, what the player wants explained, optional context and evidence/reference link.
 - Submit request; confirmation includes request reference/status if supported.
 - User can view own requests from profile activity.
 - Request does not grant authoring permissions.
 
-### 5.4 Suggest guide correction
+### 5.4 Suggest guide correction — governed flow not yet established
 - Accessible from Guide detail.
 - Dialog/form: section affected, correction/suggestion, optional evidence link.
 - Submit and confirmation.
 - User cannot directly edit published guide.
 
-### 5.5 Team guide workspace — `/team/guides`
+### 5.5 Team guide workspace — authorized surface within `/guides`
 - Permission-gated Team shell with side navigation: Overview, Guide drafts, Review queue (review permission), Community review (moderation permission), Applications (application-review permission), Members/settings (admin permission).
 - Main page tabs: My drafts, In review, Published, Review needed, Archived.
 - Table/list rows: title, author, status, patch, updated date, assigned reviewer, row actions.
 - Primary action “New guide” only for guide-author permission.
 - Unauthorized user sees Permission denied.
 
-### 5.6 Guide editor — `/team/guides/new` and `/team/guides/:id/edit`
+### 5.6 Guide editor — authorized workspace surface within `/guides`
 - Header: New guide/Edit guide, status, Save draft.
 - Form sections:
   1. Title and summary.
@@ -330,7 +325,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Validation highlights missing title/category/topics/required sections.
 - Editor autosave status only if autosave actually exists.
 
-### 5.7 Guide review screen — `/team/guides/review/:id`
+### 5.7 Guide review screen — authorized workspace surface within `/guides`
 - Two-column desktop: guide preview/content on left; review panel on right.
 - Review panel: metadata, revision summary, author, patch, checklist, reviewer comments.
 - Actions: Request changes (requires comment), Approve & publish (confirmation), Reject (requires reason).
@@ -349,7 +344,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Unconfigured categories are omitted or shown as “Not available yet”; no invented discounts, allowances, or quotas.
 - CTA links to relevant service (Store/Coaching) only when available.
 
-### 6.2 Progression detail — `/benefits/progression`
+### 6.2 Progression detail — Benefits page surface
 - Progress summary and next configured milestone.
 - Explanation of contribution-based progression; list eligible contribution history only if policy supports it.
 - Separate labels for Expertise, Reputation, Engagement level, and Team membership.
@@ -371,14 +366,14 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - CTA View details.
 - Empty state: no current offerings; link to request interest/notify only if that feature exists.
 
-### 7.2 Coaching offering detail — `/coaching/:slug`
+### 7.2 Coaching offering detail — Coaching page surface
 - Header: offering title, coach/provider identity, focus tags.
 - Main column: learning objective, who it suits, session format, duration, language, what learner should prepare.
 - Side card: availability/booking options, price/benefit resolution, Request session CTA.
 - Do not show booking CTA if provider is unavailable or offering inactive.
 - Benefits are displayed as resolved by Benefits service, not calculated in UI.
 
-### 7.3 Request coaching — `/coaching/:slug/request`
+### 7.3 Request coaching — request flow within `/coaching`
 - Step form:
   1. Goal and current challenge.
   2. Role/hero/topic focus.
@@ -388,7 +383,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Submit request; confirmation shows Pending/Requested, not Booked unless a booking is actually confirmed.
 - Payment is separate and clearly simulated if shown.
 
-### 7.4 My coaching — `/coaching/my`
+### 7.4 My coaching — request/session views within `/coaching`
 - Tabs: Requests, Upcoming, Completed, Cancelled.
 - Rows/cards show provider, focus, scheduled time if confirmed, status, next action.
 - Detail page shows request/session history.
@@ -404,7 +399,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Side/top notice explains eligible benefits are applied at review/checkout; do not calculate in frontend.
 - Empty/error states with retry or clear filters.
 
-### 8.2 Product detail — `/store/products/:id`
+### 8.2 Product detail — Store page surface
 - Product title, description, denomination/options, availability, service-provided price.
 - Required recipient fields explained before adding to order (for example player ID/server when required).
 - Benefit summary from Benefits/Store quote.
@@ -412,7 +407,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - CTA Continue/Buy now.
 - Unavailable product has disabled purchase action and explanation.
 
-### 8.3 Checkout — `/store/checkout`
+### 8.3 Quote acceptance/payment simulation — Store page surface
 **Step 1: Recipient**
 - Enter required game recipient/account fields.
 - Inline format validation and clear reminder to verify recipient details.
@@ -435,13 +430,13 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - “Go to order” and “Back to Store”.
 - Do not show Completed until fulfilment state confirms it.
 
-### 8.4 Order history — `/store/orders`
+### 8.4 Order history — Store page surface
 - Tabs/filters: All, Pending, Processing, Completed, Failed/Cancelled, Refunded where supported.
 - Order rows: reference, date, product, amount, status.
 - Search by order reference if supported.
 - Empty state links to Store.
 
-### 8.5 Order detail — `/store/orders/:id`
+### 8.5 Order detail — detail panel within `/store`
 - Status timeline: Created → Payment → Fulfilment → Completed or terminal failure/refund path as applicable.
 - Order summary and recipient details (masked where appropriate).
 - Payment/fulfilment events visible to customer in safe language.
@@ -458,7 +453,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - CTA Apply to join when applications are open and member is eligible; otherwise show application closed or eligibility guidance.
 - Existing applicant sees View application status instead of Apply.
 
-### 9.2 Team application — `/team/apply`
+### 9.2 Team application — surface within `/team`
 - Stepper form with Save draft, Back, Continue:
   1. Motivation and why the applicant wants to contribute.
   2. Expertise areas: roles, heroes, game concepts.
@@ -471,7 +466,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Submit confirmation routes to application status.
 - Duplicate active application prevented.
 
-### 9.3 Application status — `/team/application`
+### 9.3 Application status — applicant surface within `/team`
 - Header “Your team application”.
 - Status timeline: Draft, Submitted, Under review, Needs information, Approved, Rejected.
 - Main card: current status, submitted/updated date, applicant-facing explanation, next action.
@@ -480,14 +475,14 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Approved state links to Team onboarding.
 - No reviewer decision controls on applicant view.
 
-### 9.4 Reviewer application queue — `/team/applications`
+### 9.4 Reviewer application queue — reviewer surface within `/team`
 - Permission-gated.
 - Filters: Submitted, Under review, Needs information, Approved, Rejected.
 - Table rows: applicant, expertise areas, submission date, status, assigned reviewer.
 - Search/sort; opening a row enters review detail.
 - No public access.
 
-### 9.5 Application review detail — `/team/applications/:id`
+### 9.5 Application review detail — per-record surface within `/team`
 - Applicant profile and submitted evidence in main column.
 - Review panel: checklist against configured criteria, internal notes, request-more-information, approve, reject.
 - Approve/reject requires confirmation and rationale; request information requires applicant-facing question.
@@ -495,7 +490,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Keep internal notes distinct from applicant-visible feedback.
 - Only assigned/authorized reviewers see controls.
 
-### 9.6 Approved member onboarding — `/team/welcome`
+### 9.6 Approved member onboarding — conduct acceptance within `/team`
 - Welcome panel confirming approved active membership only after activation.
 - Display assigned team role/permissions and responsibilities.
 - Code of conduct and team expectations acceptance.
@@ -504,7 +499,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Team benefits shown after membership activation according to Benefits result.
 - If approval exists but activation steps remain, show Pending activation, not active team badge.
 
-### 9.7 Team workspace — `/team/workspace`
+### 9.7 Team workspace — capability-scoped surfaces within `/team`
 - Team shell with left sidebar on desktop; mobile uses menu.
 - Overview dashboard: assigned tasks, guide drafts/reviews, community cases, applications only when permitted.
 - Work queues show count only when available.
@@ -517,7 +512,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Each queue has filters, empty/loading/error states, and detail navigation.
 - Team membership alone does not automatically grant every queue permission.
 
-### 9.8 Community review case — `/team/reviews/:id`
+### 9.8 Community review case — moderation queue within `/team`
 - Content and surrounding context on left; report/feedback signals and review history on right.
 - Signals are evidence for review, not a verdict.
 - Reviewer actions: dismiss/no action, request clarification, apply configured moderation action, reputation penalty only if explicitly authorized and policy allows.
@@ -537,41 +532,41 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Only in-app delivery is implemented. Do not show email/push controls or imply external delivery.
 - The legacy `/notifications` URL redirects to the Community feed.
 
-### 10.2 Notification preferences — `/settings/notifications`
+### 10.2 Notification preferences — Profile settings surface (`/profile`)
 - Group toggles by event category and delivery channel.
 - Show only channels actually supported; if only in-app exists, do not show email/push controls as active.
 - Save state and explain when changes take effect.
 
 ## 11. Settings and account management
 
-### 11.1 Settings layout
+### 11.1 Settings layout (conceptual; current surface is `/profile`)
 - Desktop settings navigation: Profile, Account & security, Preferences, Privacy, Connected accounts, Notifications.
 - Mobile: settings index list; each section opens a dedicated page with back navigation.
 
-### 11.2 Account & security — `/settings/account`
+### 11.2 Account & security — Profile surface
 - Email with verification status and change-email flow.
 - Change password form.
 - Active sessions/devices only if supported.
 - Sign out action.
 - Sensitive changes require re-authentication only if implemented.
 
-### 11.3 Preferences — `/settings/preferences`
+### 11.3 Preferences — Profile surface
 - Language selector Arabic/English.
 - Theme selector Light/Dark/System.
 - Content preferences and followed topics shortcut.
 - Save immediately or explicit Save button consistently; indicate saved state.
 
-### 11.4 Privacy — `/settings/privacy`
+### 11.4 Privacy — Profile surface
 - Profile visibility and available content visibility controls only if supported.
 - Data export/delete actions only if implemented; otherwise do not render dead controls.
 - Explain public profile fields.
 
-### 11.5 Connected accounts — `/settings/connected-accounts`
+### 11.5 Connected accounts — Deferred surface
 - MLBB account card with linked/unlinked/verification state.
 - Link/unlink controls only if integration exists.
 - If the initial implementation uses self-reported player ID, label as unverified and do not show a fake verification badge.
 
-### 11.6 Account deletion
+### 11.6 Account deletion — Local demo data closure
 - Entry point from Account settings only when supported.
 - Explain consequences, require explicit confirmation, and provide Cancel.
 - Do not simulate deletion as success unless account state is actually changed.
@@ -592,29 +587,36 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 | Moderation | Separate content moderation state from response lifecycle |
 | Benefits | Show resolved source/value; omit unconfigured values |
 | External simulation | Persistent “Demo” label near the simulated action and result |
-| RTL/LTR | Mirror directional layout and navigation; preserve media/content order where semantic |
+| Direction | Arabic RTL is implemented; English/LTR is deferred and no locale switch is exposed |
 | Mobile | No hover-only actions; dialogs become sheets/pages; controls remain reachable |
 
-## 13. Navigation and route inventory
+## 13. Actual route inventory and access model
 
-| Destination | Visitor | Member | Team member | Reviewer/Admin |
-|---|---:|---:|---:|---:|
-| Landing, public feed, guide library/detail | Read | Yes | Yes | Yes |
-| Register/login/verification | Yes | — | — | — |
-| Onboarding/profile/settings | — | Own account | Own account | Own account |
-| Create/interact with community | Sign-in gate | Yes | Yes | Yes |
-| Topic directory/detail/search | Read | Yes | Yes | Yes |
-| Request guide/correction | Sign-in gate | Yes | Yes | Yes |
-| Team guide workspace | No | No | With permission | With permission |
-| Benefits/progression | No | Own | Own/team grant | Own |
-| Coaching | Browse configured | Request/use | Request/use | Request/use |
-| Store/orders | Browse configured | Purchase/history | Purchase/history | Purchase/history |
-| Team information/application | Read | Apply if eligible/open | Membership view | Review if permission |
-| Team workspace | No | No | With permission | With permission |
-| Governance review | No | No | Only if assigned | Only if authorized |
-| Notifications | No | Own | Own | Own |
+The table below reflects route files currently present under `src/app`. Some headings earlier in this document describe conceptual screens or steps inside a feature page/dialog; they are not separate routes unless listed here.
 
-**Route access is not the security boundary.** Every protected action and data query must enforce authorization in application/domain logic.
+| Route | Current screen / behavior | Visitor | Demo member / scoped persona |
+|---|---|---|---|
+| `/` | Community feed and application landing | Public read | Feed and gated interactions |
+| `/community` | Redirect to `/` | Redirect | Redirect |
+| `/explore` | All, Posts, Topics, Guides, Members discovery tabs | Public results | Follow and member actions subject to gates |
+| `/saved` | Saved posts and published guides | Sign-in/verification gate | Own saved library |
+| `/topics/:slug` | Topic detail and related content | Public read | Follow/unfollow |
+| `/posts/:postId` | Post detail, comments, Q&A/analysis, report actions | Public read where available | Author/member/moderator actions by lifecycle/capability |
+| `/members/:memberId` | Public member profile | Public fields only | Public fields and authorized own-profile controls |
+| `/register`, `/verify`, `/login`, `/forgot-password` | Local demo account lifecycle | Available | Account recovery/sign-in as applicable |
+| `/onboarding` | Resumable profile setup | Sign-in/verification flow | Own onboarding |
+| `/profile` | Own profile, privacy and preferences | Sign-in gate | Own profile/settings |
+| `/guides` | Published library, reader dialog, requests and authorized guide workspace | Published reading | Save/request and capability-scoped author/reviewer/publisher actions |
+| `/benefits` | Benefits/progression state | Visitor state as rendered | Own state; values currently unconfigured |
+| `/coaching` | Offerings and request/session workflow | Browse | Member/provider actions by scenario |
+| `/store` | Catalogue, quote/order/payment simulation and fulfillment | Browse | Member/manager actions by scenario |
+| `/team` | Team information, applications, applicant/reviewer, roster, reputation and moderation surfaces | Public information / gated actions | Capability-scoped operations |
+| `/notifications` | Redirect to `/`; actual notifications live in header popover | No separate page | Own in-app notifications |
+
+Route-level names such as `/search`, `/topics` directory, `/settings/*`, `/reset-password`, `/team/apply`, `/team/workspace`, `/coaching/:slug`, and `/store/orders/:id` are not current route files. The corresponding flows, where implemented, are composed inside the feature routes above. Do not create links to those paths without an explicit route implementation.
+
+**Authorization rule:** persona switching is a local development simulation. Hiding a control is not sufficient authorization; domain/application operations must enforce the relevant Principal/capability. No server-side authorization exists in this prototype.
+
 
 ## 14. Explicitly deferred or configuration-dependent
 Do not design fake controls for:
@@ -644,8 +646,8 @@ When a deferred capability is essential to a flow, show a clearly labelled demo 
 - Layout follows the regions and order defined here.
 - Primary and secondary actions have defined destinations and state transitions.
 - Loading, empty, error, validation, and permission states are designed.
-- Responsive desktop and mobile behavior is covered.
-- Arabic RTL and English LTR are both checked.
+- Responsive desktop and mobile behavior is checked.
+- Arabic RTL is the current direction. English/LTR parity remains deferred until explicitly reactivated.
 - Domain rules are enforced outside presentation components.
 - Demo-only integrations are visibly labelled.
 - Tests cover important state transitions and authorization rules.
@@ -656,25 +658,29 @@ The following require later product configuration/decisions and are intentionall
 
 ## 16. Current implementation mapping
 
-The unified application is mounted at `/`. Community is the root screen. There is no separate low-fidelity landing-page or prototype mode. Feature route files compose module screens and should remain thin.
+The actual route-to-module mapping is:
 
-| Product area | Canonical application route | Module UI |
-|---|---|---|
-| Community feed | `/` | `modules/community/ui` |
-| Post detail | `/posts/:postId` | `modules/community/ui` |
-| Explore and search | `/explore` | `modules/discovery/ui` |
-| Topic detail | `/topics/:slug` | `modules/discovery/ui` |
-| Saved library | `/saved` | `modules/discovery/ui` |
-| Public member profile | `/members/:memberId` | `modules/identity/ui` |
-| Registration / verification / sign-in / recovery | `/register`, `/verify`, `/login`, `/forgot-password` | `modules/identity/ui` |
-| First-run onboarding | `/onboarding` | `app/onboarding` |
-| Official Guides | `/guides` | `modules/knowledge/ui` |
-| Benefits | `/benefits` | `modules/benefits/ui` |
-| Coaching | `/coaching` | `modules/coaching/ui` |
-| Store | `/store` | `modules/store/ui` |
-| M4F Expert Team | `/team` | `modules/team/ui` |
-| Profile | `/profile` | `modules/identity/ui` |
+| Route | Module / screen |
+|---|---|
+| `/` | `modules/community/ui/community-page.tsx` |
+| `/community` | Redirect alias to `/` |
+| `/explore` | `modules/discovery/ui/explore-page.tsx` |
+| `/saved` | `modules/discovery/ui/saved-page.tsx` |
+| `/topics/:slug` | `modules/discovery/ui/topic-detail-page.tsx` |
+| `/posts/:postId` | `modules/community/ui/social-post-detail.tsx` |
+| `/members/:memberId` | `modules/identity/ui/public-member-page.tsx` |
+| `/register`, `/verify`, `/login`, `/forgot-password` | `modules/identity/ui/auth-pages.tsx` |
+| `/onboarding` | `app/onboarding/page.tsx` composed with Identity workflow context |
+| `/profile` | `modules/identity/ui/profile-page.tsx` |
+| `/guides` | `modules/knowledge/ui/guides-page.tsx` |
+| `/benefits` | `modules/benefits/ui/benefits-page.tsx` |
+| `/coaching` | `modules/coaching/ui/coaching-page.tsx` |
+| `/store` | `modules/store/ui/store-page.tsx` |
+| `/team` | `modules/team/ui/team-page.tsx`, composed with Moderation surfaces |
+| `/notifications` | Redirect alias to `/`; `modules/notifications/ui/notifications-popover.tsx` is mounted in the shared header |
 
-The shared application shell lives in `platform/ui`; the single root composition and provider injection live in `app/layout.tsx` and `platform/data`. Current demo providers supply read models only. These routes are initial entry points, not evidence that every screen and interaction specified above is implemented.
+The shared application shell is `platform/ui/workspace-shell.tsx`. Root composition is `app/layout.tsx`, which mounts `DataProvider`, `DemoWorkflowProvider`, and `WorkspaceShell`. Read-model fixtures/contracts live under `platform/data`; demo repository and workflow composition live under `platform/demo`.
 
-Authentication routes and detailed sub-flows in this document remain requirements. Do not treat a placeholder as a completed journey. See `docs/architecture/ui-architecture.md` for the intended dependency direction and adapter boundary.
+The current implementation uses feature-scoped workflow contexts and browser-backed repositories behind injected BrowserStorage. See [UI Architecture](../architecture/ui-architecture.md) for ownership and dependency direction, and [Current Prototype Baseline](../delivery/current-prototype-baseline.md) for concrete behavior by journey.
+
+The route mapping establishes where the current flows live; it does not imply every acceptance criterion is complete or runtime-verified. The local demo is not production identity, shared persistence, email, media hosting, payment, coaching booking, or fulfillment.

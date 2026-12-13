@@ -12,6 +12,10 @@ This is the documentation entry point for the active `lawaty/M4F` prototype. The
 6. [UI architecture](architecture/ui-architecture.md) — module boundaries, data providers, workflow composition, and adapter seams.
 7. [Delivery scope](delivery/prototype-scope.md) — what the prototype does and does not claim to implement.
 
+## Current implementation
+
+- [Current Prototype Baseline](delivery/current-prototype-baseline.md) — reconciled routes, implemented local journeys, workflow behavior, architecture/persistence reality, open decisions, and verification status.
+
 ## Review and verification
 
 - [Story-to-test coverage](delivery/test-coverage.md) — test files and known coverage gaps; tests are not marked passing unless run.
