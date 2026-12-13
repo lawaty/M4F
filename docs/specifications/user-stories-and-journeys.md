@@ -471,3 +471,16 @@ A story is Done only when all applicable layers pass, the fake adapter is mounte
 - Responsive RTL and LTR behavior and accessible interaction are checked.
 - Story-to-test traceability is updated.
 - Local typecheck, lint, test, and build are run; results are recorded honestly.
+
+
+## 9. Explicitly blocked product decisions
+
+These are intentional open decisions, not permission to invent a workflow in the prototype:
+
+1. **Topic suggestions and governance (US-E01):** define who may approve, merge, rename, archive, or reject a suggestion; whether a dedicated `topic:manage` capability is required; how duplicate suggestions are consolidated; and who may submit. Until approved, do not grant topic governance to all moderators or administrators by implication.
+2. **Moderation appeals (US-H02–H03):** define eligible appellants, appeal window, required evidence, independent reviewer requirements, appeal outcomes, and whether a decision is final. A reputation-decision reversal is not a substitute for a moderation appeal.
+3. **English/LTR parity (US-A02, US-J02):** translate all route and state copy, verify mixed-direction content, navigation, form errors, dialogs, media descriptions, and responsive behavior before exposing a locale selector. The onboarding content-language preference is not an application locale switch.
+4. **Benefits and reputation policy (US-H01, US-H04, US-I01):** approve contribution signals, thresholds, review cadence, caps, entitlements, discounts, and expiration before showing scores or amounts.
+5. **External provider and backend contracts (US-B01–B04, US-C03, US-I02–I05, US-J01):** approve authentication/email, media storage, coaching scheduling, inventory, payment, fulfillment, and notification provider contracts. This prototype deliberately simulates local behavior only.
+
+A journey may be implemented as a clearly labelled local simulation while these decisions remain open, but it must not imply production delivery, shared state, policy approval, or real-world completion.
