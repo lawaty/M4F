@@ -5,26 +5,39 @@ import type { ModerationWorkflowRepository, ModerationWorkflowSnapshot } from ".
 const STORAGE_KEY = "m4f:moderation-workflow:v1";
 const LEGACY_STORAGE_KEY = "m4f:team-workflows:v1";
 
+function parseSnapshot(raw: string): ModerationWorkflowSnapshot {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("moderation_storage_corrupt");
+    const snapshot = parsed as Partial<ModerationWorkflowSnapshot>;
+    if (!Array.isArray(snapshot.reports) || !Array.isArray(snapshot.decisions)) throw new Error("moderation_storage_corrupt");
+    return { reports: snapshot.reports, decisions: snapshot.decisions };
+  } catch {
+    throw new Error("moderation_storage_corrupt");
+  }
+}
+
 export class BrowserModerationWorkflowRepository implements ModerationWorkflowRepository {
   constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
 
   load(): ModerationWorkflowSnapshot | null {
+    this.storage.assertAvailable?.();
+    const current = this.storage.get(STORAGE_KEY);
+    if (current !== null) return parseSnapshot(current);
+    const legacy = this.storage.get(LEGACY_STORAGE_KEY);
+    if (legacy === null) return null;
     try {
-      const current = this.storage.get(STORAGE_KEY);
-      if (current) return JSON.parse(current) as ModerationWorkflowSnapshot;
-      const legacy = this.storage.get(LEGACY_STORAGE_KEY);
-      if (!legacy) return null;
-      const snapshot = JSON.parse(legacy) as {
-        reports?: ModerationWorkflowSnapshot["reports"];
-        moderationDecisions?: ModerationWorkflowSnapshot["decisions"];
-      };
-      if (!Array.isArray(snapshot.reports) || !Array.isArray(snapshot.moderationDecisions)) return null;
+      const parsed: unknown = JSON.parse(legacy);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("moderation_storage_corrupt");
+      const snapshot = parsed as { reports?: ModerationWorkflowSnapshot["reports"]; moderationDecisions?: ModerationWorkflowSnapshot["decisions"] };
+      if (!Array.isArray(snapshot.reports) || !Array.isArray(snapshot.moderationDecisions)) throw new Error("moderation_storage_corrupt");
       return { reports: snapshot.reports, decisions: snapshot.moderationDecisions };
-    } catch { return null; }
+    } catch {
+      throw new Error("moderation_storage_corrupt");
+    }
   }
 
   save(snapshot: ModerationWorkflowSnapshot): void {
-    try { this.storage.set(STORAGE_KEY, JSON.stringify(snapshot)); }
-    catch { /* Browser-local demo persistence is best-effort. */ }
+    this.storage.set(STORAGE_KEY, JSON.stringify(snapshot));
   }
 }
