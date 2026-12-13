@@ -104,7 +104,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Re-entry resumes at the last incomplete step. Completed steps can be revisited.
 
 **Step 1 — Player identity**
-- Display name (pre-filled from registration), avatar picker (optional), short bio (optional), preferred language.
+- Display name (pre-filled from registration), avatar picker (optional), short bio (optional), and preferred content language if collected. This does not change the application locale; the current UI remains Arabic/RTL.
 - Visibility helper explains what appears on public profile.
 - Continue validates display name.
 
@@ -131,20 +131,12 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Finish setup → Feed.
 - If optional details were skipped, show them as “Not added”, not as errors.
 
-### 3.2 Welcome panel — first visit to Feed
-- Non-blocking welcome card at top of feed with greeting and three suggested next actions: Follow topics, Explore official guides, Create a post.
-- Dismiss action; dismissal persists.
-- Never force a post, purchase, coaching request, or team application.
+### 3.2 Welcome panel — not present in the current prototype
+- A first-visit welcome card was an earlier screen concept. The current Community page does not render this panel; do not count it as implemented.
 
 ### 3.3 Own profile — `/profile`
-- Profile header: avatar, display name, optional bio, team badge if active, edit profile action.
-- Player identity row: game ID/server and linkage/verification state only if available; roles/heroes.
-- Progress summary: engagement level and progress to next level only if configured; contribution/reputation summary only if policy defines display.
-- Benefits summary card with View benefits.
-- Tabs: Posts; Answers & contributions; Saved guides; Activity.
-- Empty states per tab with relevant CTA.
-- Team application status card appears only when an application exists.
-- Mobile: header and summary stacked; tabs horizontally scroll.
+- Current screen: display name and bio, self-reported MLBB Player ID/rank, profile edit/save, notification-kind preferences, public/private visibility, independent Player ID/rank visibility, Light/Dark/System theme, accent preset, Arabic-only language availability notice, sign-out, and local demo-data closure.
+- No profile activity tabs, saved-content tab, Benefits summary, or team-application card are currently rendered here. Saved content is on `/saved`; Benefits is on `/benefits`; Team application is on `/team`.
 
 ### 3.4 Public member profile — `/members/:memberId`
 - Same public header and public identity details.
@@ -198,7 +190,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
   1. Intent selector cards: General post, Question, Discussion, Request analysis, Share analysis. Each includes one-line explanation.
   2. Title field appears and is required for Question; optional title for other intents.
   3. Body rich-text/plain-text editor with character guidance.
-  4. Add media control for images and videos. Initial implementation may accept media URLs only and must label that limitation; do not imply managed uploads or video processing exist.
+  4. Add media control: local raster image selection up to 2 MB and remote image/video URLs. Local video upload/transcoding is not implemented. The UI labels the video URL limitation; do not imply managed video hosting or processing.
   5. Topic picker with searchable categories (Heroes, Roles, Game concepts, Strategies); selected topics as removable chips.
   6. Visibility control only if more than public visibility is implemented; otherwise display Public label.
   7. Conditional response explanation: Question supports answers and accepted answer; Request analysis invites analysis contributions but has no accepted-answer mechanic. Other intents show no response-status control.
@@ -218,8 +210,8 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Answer composer for signed-in members.
 - Answers listed separately from comments; each answer has author, body, timestamp, reactions, and comments if supported.
 - Question author sees “Accept answer” on each answer; accepted answer is visually highlighted.
-- Author/moderator status controls: Resolve and Reopen. Resolve requires an accepted answer. Reopen clears accepted answer in prototype and returns to Open.
-- Other members cannot accept or resolve.
+- The question author or a principal with the explicit `content:moderate` capability may accept an answer and resolve the question. Reopening is author-only and clears the accepted answer in the prototype.
+- Other members cannot accept, resolve, or reopen.
 
 **Analysis request detail**
 - Status banner: Open for analysis / Analysis received / Concluded.
@@ -242,7 +234,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Category cards/sections: Heroes, Roles, Game concepts, Strategies.
 - Each topic item shows localized name, brief description, content count only if available, Follow/Following button.
 - Suggested topics section based on onboarding interests.
-- Suggest a topic CTA opens request dialog/form.
+- Topic-suggestion submission is not available in the current prototype. Topic-suggestion governance remains unresolved; do not add a submission or approval control until the policy is decided.
 - Empty search state with clear search.
 
 ### 4.5 Topic detail — `/topics/:slug`
@@ -251,7 +243,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Tabs: Posts, Questions, Official guides.
 - Filters: Latest; Unanswered available only in Questions; Analysis requested available where relevant.
 - Feed cards reuse PostCard and GuideCard.
-- Topic suggestion/correction action if allowed.
+- No topic-suggestion or correction action is exposed. Topic governance remains unresolved.
 - If topic is archived/merged, show destination topic notice.
 
 ### 4.6 Search — tabs within `/explore`
@@ -263,20 +255,16 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Empty state suggests alternate terms and topic browsing.
 - No results should not fabricate recommendations.
 
-### 4.7 Saved content
-- Accessible from profile menu/profile tab at `/profile/saved`.
-- Tabs Posts and Guides.
-- Remove saved item action; empty states link to Feed or Guides.
+### 4.7 Saved content — `/saved`
+- The current Saved Library is a dedicated route, not a Profile sub-route.
+- It contains saved posts and published guides with remove/unsave actions and appropriate empty/loading/error states.
 - Saving is private; do not expose a member’s saved list publicly.
 
 ## 5. Official M4F Guides
 
 ### 5.1 Guide library — `/guides`
 - Page header “Official M4F Guides” with short description that guides are maintained by the M4F Expert Team.
-- Search field.
-- Featured/recommended guides row only when configured.
-- Filter row: Category, Hero, Role, Patch/version, Review status (public users see current/outdated only).
-- Category navigation: Heroes, Roles, Drafting, Strategies, Fundamentals.
+- Current prototype: published guide cards are listed in the Guides page with available metadata. Search, featured/recommended rows, category navigation, and the proposed filter panel are not currently implemented; do not present them as existing controls.
 - Guide cards show title, summary, hero/topic chips, patch compatibility, author attribution, reviewer attribution where appropriate, last-reviewed date, and outdated/review-needed notice.
 - Public visitor can read published guides; Save prompts sign-in.
 - Empty state offers topic browse and Request a guide.
@@ -287,49 +275,37 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - If outdated/review-needed: visible caution banner explaining that game balance may have changed; do not imply guide is false.
 - Main article body: table of contents on desktop; structured sections with headings, text, images/media, build/draft examples, and references.
 - Side rail: related guides, related topics, relevant community questions/discussions.
-- Actions: Save guide, Share, Report issue, Suggest correction.
-- Revision history expandable section; show current published revision by default.
+- Current reader dialog exposes Save/Remove saved and Return to library. It does not currently expose Share, Report issue, or Suggest correction actions.
+- The prototype shows available author/reviewer/revision/patch/freshness metadata; the full public revision-history browser described in earlier designs is not exposed in the reader.
 - Visitors may read; gated actions route to authentication.
 - Archived/unpublished guide route shows unavailable message, not draft content.
 
-### 5.3 Request a guide — request surface within `/guides`
-- Form: topic/hero/role, what the player wants explained, optional context and evidence/reference link.
-- Submit request; confirmation includes request reference/status if supported.
-- User can view own requests from profile activity.
-- Request does not grant authoring permissions.
+### 5.3 Request a guide — form and request list within `/guides`
+- Current form fields: title, category, and description of what the guide should cover.
+- Members can submit and view their own requests; requesters can cancel a request while it is still requested.
+- Review-capable principals can accept or decline with a required response, then mark accepted requests complete with a completion note.
+- Requesting a guide does not grant authoring permissions.
 
-### 5.4 Suggest guide correction — governed flow not yet established
-- Accessible from Guide detail.
-- Dialog/form: section affected, correction/suggestion, optional evidence link.
-- Submit and confirmation.
-- User cannot directly edit published guide.
+### 5.4 Guide correction suggestions — deferred
+- No correction-suggestion action, submission form, or review lifecycle is available in the current prototype.
+- Do not imply that members can submit corrections or that the team can process them until governance and workflow policy are agreed.
 
-### 5.5 Team guide workspace — authorized surface within `/guides`
-- Permission-gated Team shell with side navigation: Overview, Guide drafts, Review queue (review permission), Community review (moderation permission), Applications (application-review permission), Members/settings (admin permission).
-- Main page tabs: My drafts, In review, Published, Review needed, Archived.
-- Table/list rows: title, author, status, patch, updated date, assigned reviewer, row actions.
-- Primary action “New guide” only for guide-author permission.
-- Unauthorized user sees Permission denied.
+### 5.5 Guide authoring workspace — capability-scoped surface within `/guides`
+- The current `/guides` page composes the guide workspace, guide requests, and published library. It is not a separate Team shell and has no separate guide-workspace route or team sidebar.
+- Guide-author, guide-review, and guide-publish capabilities control which draft/editor/review/publication actions are available.
+- Authors see their drafts; reviewers see eligible in-review drafts; publishers can publish approved revisions. Unauthorized principals do not receive privileged controls.
 
 ### 5.6 Guide editor — authorized workspace surface within `/guides`
 - Header: New guide/Edit guide, status, Save draft.
-- Form sections:
-  1. Title and summary.
-  2. Category.
-  3. Hero/role/topic associations using canonical pickers.
-  4. Patch/version compatibility and review date.
-  5. Structured content builder: reorderable sections, heading, body, media/reference fields.
-  6. References and supporting links.
-  7. Preview.
-- Sticky footer: Save draft; Submit for review. Published guide edits create a new revision, not silent overwrite.
-- Validation highlights missing title/category/topics/required sections.
-- Editor autosave status only if autosave actually exists.
+- Current editor fields: title, plain-text body, category, comma-separated topic associations, optional hero, optional role, and optional patch/version.
+- Actions are explicit Save draft and Submit for review. Published-guide changes create a new revision draft rather than silently overwriting the published version.
+- Unsaved changes are protected when switching drafts and by a before-unload warning. There is no structured drag-and-drop article builder or automatic autosave in the current editor.
 
 ### 5.7 Guide review screen — authorized workspace surface within `/guides`
 - Two-column desktop: guide preview/content on left; review panel on right.
 - Review panel: metadata, revision summary, author, patch, checklist, reviewer comments.
-- Actions: Request changes (requires comment), Approve & publish (confirmation), Reject (requires reason).
-- Review decision and actor/time are recorded.
+- Review-capable principals who are not the author can Approve, Request changes, or Reject with a required reason. Approval does not publish the guide.
+- Publishing is a separate action available only to principals with `guide:publish` after approval. Review decision and actor/time are recorded.
 - Author sees requested changes and can submit a revised draft.
 - Only users with guide-review permission see decision controls.
 
@@ -359,53 +335,31 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 ## 7. Coaching
 
 ### 7.1 Coaching discovery — `/coaching`
-- Page header: “Personal coaching” and concise explanation that this is personalized tutoring, not a generic course catalogue.
-- Intro banner describing available coaching formats only when configured.
-- Filter row: role, hero, topic, language, coach/provider, availability.
-- Offering cards show coach/team identity, focus areas, format, duration, availability summary, price only when configured, and applicable benefit label if returned by Benefits.
-- CTA View details.
-- Empty state: no current offerings; link to request interest/notify only if that feature exists.
+- The current page shows configured offering cards with title, description, and format, plus a member request action. It does not currently expose the proposed search/filter panel, pricing, benefit redemption, or a separate offering-detail route.
+- Empty state explains when no offerings are available.
 
-### 7.2 Coaching offering detail — Coaching page surface
-- Header: offering title, coach/provider identity, focus tags.
-- Main column: learning objective, who it suits, session format, duration, language, what learner should prepare.
-- Side card: availability/booking options, price/benefit resolution, Request session CTA.
-- Do not show booking CTA if provider is unavailable or offering inactive.
-- Benefits are displayed as resolved by Benefits service, not calculated in UI.
+### 7.2 Offering selection — inline on `/coaching`
+- There is no separate offering-detail route or detail page. Selecting an offering prefills the coaching-request goal and opens the request form on the same page.
+- Do not imply that price, calendar availability, messaging, or a session link is provided.
 
 ### 7.3 Request coaching — request flow within `/coaching`
-- Step form:
-  1. Goal and current challenge.
-  2. Role/hero/topic focus.
-  3. Preferred slot only if scheduling data exists.
-  4. Additional notes.
-  5. Review request: provider, format, duration, price, benefit applied.
-- Submit request; confirmation shows Pending/Requested, not Booked unless a booking is actually confirmed.
-- Payment is separate and clearly simulated if shown.
+Current request form captures the goal, primary role, heroes, and preferred availability text. It submits a local request; it is not a booking.
+- A provider persona can accept/decline, set or change a future appointment, and mark a scheduled session complete. The member can cancel an eligible request/session.
+- There is no calendar integration, chat, meeting link, payment, or real provider availability.
 
 ### 7.4 My coaching — request/session views within `/coaching`
-- Tabs: Requests, Upcoming, Completed, Cancelled.
-- Rows/cards show provider, focus, scheduled time if confirmed, status, next action.
-- Detail page shows request/session history.
-- Cancel/reschedule controls appear only when supported by policy and state.
-- Empty states link to discovery.
+Current page shows the member’s requests or provider queue in a single list, with an inline request-detail panel. Provider actions and member cancellation are lifecycle/capability-scoped.
+- There are no separate Requests/Upcoming/Completed/Cancelled tabs or separate detail route.
 
 ## 8. Store and orders
 
-### 8.1 Store home — `/store`
-- Page header “M4F Store”; search; category navigation; supported game/service categories only.
-- Product grid cards: product name, denomination/description, availability, price from Store service, benefit-applied indicator where confirmed.
-- Filters: category, availability, denomination range only if useful/configured.
-- Side/top notice explains eligible benefits are applied at review/checkout; do not calculate in frontend.
-- Empty/error states with retry or clear filters.
+### 8.1 Store catalogue — `/store`
+- The current page shows a product grid with product name, description, category, and configured display-price label.
+- Search, category navigation, and catalogue filters from the earlier design are not currently exposed. The prototype does not calculate Benefits discounts in the UI.
 
-### 8.2 Product detail — Store page surface
-- Product title, description, denomination/options, availability, service-provided price.
-- Required recipient fields explained before adding to order (for example player ID/server when required).
-- Benefit summary from Benefits/Store quote.
-- Quantity control only if product rules permit.
-- CTA Continue/Buy now.
-- Unavailable product has disabled purchase action and explanation.
+### 8.2 Product selection — inline on `/store`
+- Selecting a product opens an inline detail panel with description, category, display-price label, quantity, numeric Player ID, and Server ID.
+- The member requests a quote; this is not an immediate purchase or checkout. Product details are not a separate route.
 
 ### 8.3 Quote acceptance/payment simulation — Store page surface
 **Step 1: Recipient**
@@ -430,11 +384,9 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - “Go to order” and “Back to Store”.
 - Do not show Completed until fulfilment state confirms it.
 
-### 8.4 Order history — Store page surface
-- Tabs/filters: All, Pending, Processing, Completed, Failed/Cancelled, Refunded where supported.
-- Order rows: reference, date, product, amount, status.
-- Search by order reference if supported.
-- Empty state links to Store.
+### 8.4 Quotes and orders — lists within `/store`
+- The current page shows quote requests and orders in separate lists on the same route; it does not expose the proposed order-history tabs or search filter.
+- Members can inspect their own quote/order state; manager persona actions are scoped to quote and fulfillment operations.
 
 ### 8.5 Order detail — detail panel within `/store`
 - Status timeline: Created → Payment → Fulfilment → Completed or terminal failure/refund path as applicable.
@@ -453,18 +405,10 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - CTA Apply to join when applications are open and member is eligible; otherwise show application closed or eligibility guidance.
 - Existing applicant sees View application status instead of Apply.
 
-### 9.2 Team application — surface within `/team`
-- Stepper form with Save draft, Back, Continue:
-  1. Motivation and why the applicant wants to contribute.
-  2. Expertise areas: roles, heroes, game concepts.
-  3. Experience and evidence: links/examples, relevant history, optional attachments only if upload exists.
-  4. M4F contributions: existing posts/guides/helpful activity where available.
-  5. Intended team contribution: guides, coaching, review, community support; availability.
-  6. Declaration: accuracy, code of conduct, consent.
-- Side panel: application expectations and privacy note; evidence is visible only to authorized reviewers.
-- Submit review screen shows all answers and Edit links.
-- Submit confirmation routes to application status.
-- Duplicate active application prevented.
+### 9.2 Team application — evidence form within `/team`
+- Current prototype presents a compact evidence textarea: applicants add work links or contribution examples, then submit or resubmit when more information is requested.
+- It is not the earlier multi-step application wizard and does not currently collect every proposed motivation, expertise, contribution-area, availability, or attachment field.
+- Applicants can inspect their status/history, respond by updating evidence when requested, and withdraw an eligible pending request. Duplicate active applications are prevented.
 
 ### 9.3 Application status — applicant surface within `/team`
 - Header “Your team application”.
@@ -499,18 +443,10 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Team benefits shown after membership activation according to Benefits result.
 - If approval exists but activation steps remain, show Pending activation, not active team badge.
 
-### 9.7 Team workspace — capability-scoped surfaces within `/team`
-- Team shell with left sidebar on desktop; mobile uses menu.
-- Overview dashboard: assigned tasks, guide drafts/reviews, community cases, applications only when permitted.
-- Work queues show count only when available.
-- Navigation items are permission-scoped:
-  - Guides: author/review/publish permissions.
-  - Community review: authorized moderation reviewers.
-  - Applications: application reviewers.
-  - Members & permissions: administrators only.
-  - Team settings: designated administrators.
-- Each queue has filters, empty/loading/error states, and detail navigation.
-- Team membership alone does not automatically grant every queue permission.
+### 9.7 Team governance surfaces — capability-scoped panels within `/team`
+- The current Team page composes applicant status, application review queue, approved-member conduct acceptance, roster/capability management, moderation queue, and reputation decisions on one route.
+- Panels/actions appear only for the current demo principal’s capabilities. There is no separate Team workspace route, sidebar, or multi-page queue navigation.
+- Team membership alone does not grant every permission.
 
 ### 9.8 Community review case — moderation queue within `/team`
 - Content and surrounding context on left; report/feedback signals and review history on right.
@@ -533,9 +469,8 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - The legacy `/notifications` URL redirects to the Community feed.
 
 ### 10.2 Notification preferences — Profile settings surface (`/profile`)
-- Group toggles by event category and delivery channel.
-- Show only channels actually supported; if only in-app exists, do not show email/push controls as active.
-- Save state and explain when changes take effect.
+- The current Profile page exposes per-kind notification toggles (replies/comments, accepted answers, guide updates, team applications, Store/order updates, and system messages).
+- Delivery is in-app only; there are no email/push channel controls.
 
 ## 11. Settings and account management
 
@@ -560,10 +495,8 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Independent visibility controls for self-reported Player ID and rank.
 - Explain that game identity fields are self-reported and not externally verified.
 
-### 11.5 Connected accounts — Deferred surface
-- MLBB account card with linked/unlinked/verification state.
-- Link/unlink controls only if integration exists.
-- If the initial implementation uses self-reported player ID, label as unverified and do not show a fake verification badge.
+### 11.5 Connected accounts — not implemented
+- There is no MLBB account-linking integration or link/unlink control. Player ID and rank are self-reported profile fields and must be labelled unverified.
 
 ### 11.6 Account deletion — Local demo data closure
 - The Profile screen provides an explicit confirmation phrase before clearing M4F-prefixed browser-local account data.
