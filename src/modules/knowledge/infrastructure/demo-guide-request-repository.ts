@@ -8,9 +8,17 @@ export class DemoGuideRequestRepository implements GuideRequestRepository {
   private requests: GuideRequest[] = [];
   constructor(private readonly storage: BrowserStorage = new LocalBrowserStorage()) {}
   list(): GuideRequest[] {
-    try { const raw = this.storage.get(STORAGE_KEY); if (raw) this.requests = JSON.parse(raw) as GuideRequest[]; }
-    catch { /* retain in-memory demo state */ }
-    return this.requests.map(item => ({ ...item }));
+    this.storage.assertAvailable?.();
+    const raw = this.storage.get(STORAGE_KEY);
+    if (raw === null) return this.requests.map(item => ({ ...item }));
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error("guide_request_storage_corrupt");
+      this.requests = parsed as GuideRequest[];
+      return this.requests.map(item => ({ ...item }));
+    } catch {
+      throw new Error("guide_request_storage_corrupt");
+    }
   }
   save(requests: GuideRequest[]): void {
     this.requests = requests.map(item => ({ ...item }));
