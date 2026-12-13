@@ -1,6 +1,9 @@
 export type AccountStatus = "unverified" | "active" | "disabled";
 export type DemoAccount = { id: string; displayName: string; email: string; status: AccountStatus };
 export type RegistrationInput = { displayName: string; email: string; password: string; confirmation: string; acceptedTerms: boolean };
+export function isValidEmailAddress(value: string): boolean {
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value.trim());
+}
 export type RegistrationError = "display_name_required" | "display_name_already_used" | "email_invalid" | "email_already_registered" | "password_too_short" | "password_mismatch" | "terms_required";
 export function validateRegistration(input: RegistrationInput, existingEmails: string[] = [], existingDisplayNames: string[] = []): RegistrationError | null {
   if (!input.displayName.trim()) return "display_name_required";
