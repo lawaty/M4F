@@ -25,4 +25,4 @@ This file is a GitHub-friendly entry point. The MkDocs site uses [index.md](inde
 
 ## Build and preview
 
-Install [requirements-docs.txt](../requirements-docs.txt), then run `mkdocs serve` from the repository root. CI builds the static site with `mkdocs build --strict` on documentation changes.
+Install [requirements-docs.txt](https://github.com/lawaty/M4F/blob/main/requirements-docs.txt), then run `mkdocs serve` from the repository root. CI builds the static site with `mkdocs build --strict` on documentation changes.

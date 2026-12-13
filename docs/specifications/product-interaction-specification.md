@@ -629,7 +629,7 @@ When a deferred capability is essential to a flow, show a clearly labelled demo 
 ## 15. Builder implementation guidance
 
 ### 15.1 Original build sequence (historical, not a remaining-work plan)
-The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Current Prototype Baseline](../delivery/current-prototype-baseline.md) and [Next Work](../../NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
+The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Current Prototype Baseline](../delivery/current-prototype-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
 
 ### 15.2 Definition of done for each screen
 - Layout follows the regions and order defined here.

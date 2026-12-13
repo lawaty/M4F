@@ -2,7 +2,7 @@
 
 > **Reference only — not the active product specification.**
 > 
-> These files are copied from the `docs/` directory of [`lawaty/moba-4fun-legacy`](https://github.com/lawaty/moba-4fun-legacy). The source repository has not been modified. The original `docs/` directory structure and file contents are preserved under this folder (29 source files, including the diagram CSS/JS assets). The snapshot was taken from legacy `main` at commit [`6397e94dbc94f0cd0ebca6e062e1594d147cde53`](https://github.com/lawaty/moba-4fun-legacy/commit/6397e94dbc94f0cd0ebca6e062e1594d147cde53). The original MkDocs configuration is also preserved as [mkdocs.yml](mkdocs.yml).
+> These files are copied from the `docs/` directory of [`lawaty/moba-4fun-legacy`](https://github.com/lawaty/moba-4fun-legacy). The source repository has not been modified. The original `docs/` directory structure and file contents are preserved under this folder (30 source files, including the diagram CSS/JS assets). The snapshot was taken from legacy `main` at commit [`6397e94dbc94f0cd0ebca6e062e1594d147cde53`](https://github.com/lawaty/moba-4fun-legacy/commit/6397e94dbc94f0cd0ebca6e062e1594d147cde53). The original MkDocs configuration is also preserved as [mkdocs.yml](mkdocs.yml).
 
 ## How to use this archive
 
