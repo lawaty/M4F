@@ -140,3 +140,11 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Isolated reviewer response/reason state per guide request, team application, moderation report, and reputation decision so editing one record cannot leak text into another.
 
 - Final persistence pass: moderation report/decision storage and team governance roster/reputation storage now fail visibly and retry without writing fallback empties. Guide request storage also fails visibly; reviewer responses are per request. Added repository tests for these paths. Moderation/application/reputation reviewer reasons are isolated per record.
+
+
+## 2026-12-13 — Guide journey source-review fixes
+
+- Corrected the Guides page React hook import for its published-guide memoized projection.
+- Corrected the accepted guide-request completion note to read/write the response draft keyed by that request ID, matching the request workflow API and preventing cross-request/shared-state errors.
+- Stabilized the Guide Reader close callback so its keyboard listener/focus initialization effect is not needlessly torn down and re-run on every parent render.
+- These are source-review fixes only. No build, lint, typecheck, tests, CI, or browser verification was run; the product owner still needs to validate locally.
