@@ -242,3 +242,6 @@ The product owner will run typecheck, lint, tests, build, and browser verificati
 - Fixed post caption edits so titles remain independent in feed and detail.
 - All source and tests remain unverified. No local test/build/typecheck/lint/browser command has been run. Backend remains excluded.
 - Remaining policy blockers: topic-suggestion governance and moderation appeals need explicit product decisions; English/LTR parity is incomplete and the locale selector remains intentionally unavailable. The remaining UI/E2E journey suite is not complete.
+
+
+- Latest pass also adds profile restore failure/retry protection and direct Saved → Guide Reader navigation for published guide revisions. The manual walkthrough now matches the shared header actor switcher. These source changes remain unverified.
