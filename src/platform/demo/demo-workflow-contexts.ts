@@ -37,6 +37,9 @@ export interface DemoWorkflowShape {
   membership: TeamMembership;
   membershipAudits: MembershipAudit[];
   teamOnboardedMemberIds: string[];
+  teamWorkflowLoadError: boolean;
+  teamWorkflowSaveError: boolean;
+  retryTeamWorkflow(): void;
   completeTeamOnboarding(acceptedCodeOfConduct: boolean): void;
   changeMembership(action: "suspend" | "reinstate" | "revoke", reason: string): void;
   changeTeamCapability(capability: TeamCapability, action: "grant_capability" | "revoke_capability", reason: string): void;
@@ -70,7 +73,7 @@ export type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "scenario" | "principal" | "selectScenario"
   | "application" | "applications" | "submit" | "decide" | "reviewApplication"
   | "addReviewerNote" | "resubmit" | "withdraw"
-  | "membership" | "membershipAudits" | "teamOnboardedMemberIds"
+  | "membership" | "membershipAudits" | "teamOnboardedMemberIds" | "teamWorkflowLoadError" | "teamWorkflowSaveError" | "retryTeamWorkflow"
   | "completeTeamOnboarding" | "changeMembership" | "changeTeamCapability"
   | "teamGovernance"
 >;
