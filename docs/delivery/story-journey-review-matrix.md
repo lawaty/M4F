@@ -32,24 +32,24 @@ The previous matrix used **Partial** for every story because the full Definition
 
 | Journey | User outcome | Stories | Prototype entry points | Manual review |
 |---|---|---|---|---|
-| [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#3-journey-map) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
-| J02 — Create account | Register with validated account details. | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | `/register` | Checklist §1 |
-| J03 — Verify contact | Activate the account using the demo verification flow. | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | `/verify` | Checklist §1 |
-| J04 — Sign in / recover | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
-| J05 — Complete onboarding | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
-| J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
-| J07 — Answer and discuss | Ask questions, answer, accept/resolve/reopen, and contribute analysis. | US-D01–D05 | `/posts/:postId` | Checklist §4 |
-| J08 — Discover topics and members | Search across content and follow canonical topics or members. | US-E01–E02 | `/explore`, `/topics/:slug`, `/members/:memberId` | Checklist §5 |
-| J09 — Use official guides | Browse, read, save, and request published guides; a governed correction-suggestion flow is not established. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
-| J10 — Author, review, and publish a guide | Create revisions and run capability-scoped guide governance. | US-F02–F04 | `/guides`, `/team` | Checklist §6 |
-| J11 — Apply to the M4F Expert Team | Understand eligibility, submit an application, and receive a decision. | US-G01–G03 | `/team` | Checklist §7 |
-| J12 — Operate team membership | Activate membership and perform only explicitly granted team capabilities. | US-G04–G06 | `/team` | Checklist §7 |
-| J13 — Earn and use benefits | Understand progression and centrally resolved entitlements. | US-H01, US-H04, US-I01 | `/benefits`, Team governance | Checklist §7; configuration-dependent |
-| J14 — Request coaching | Discover coaching and progress a coaching request/session. | US-I02–I03 | `/coaching` | Checklist §9 |
-| J15 — Purchase in Store | Request a quote, accept it, simulate payment, and inspect order/fulfilment state. | US-I04–I05 | `/store` | Checklist §9 |
-| J16 — Notifications and preferences | Read notifications and manage theme and notification preferences. | US-A02, US-J01–J02 | Header notification popover, `/profile` preferences (`/notifications` redirects to `/`) | Checklist §§2, 10 |
-| J17 — Report and moderate | Report content and inspect reasoned, human-reviewed moderation decisions. | US-H02–H03 | Community post actions, `/team` | Checklist §8 |
-| J18 — Manage account and profile | Maintain profile, privacy, preferences, and local account data. | US-B07, US-J03 | `/profile` | Checklist §2 |
+| [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#j01) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
+| [J02 — Create account](../specifications/user-stories-and-journeys.md#j02) | Register with validated account details. | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | `/register` | Checklist §1 |
+| [J03 — Verify contact](../specifications/user-stories-and-journeys.md#j03) | Activate the account using the demo verification flow. | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | `/verify` | Checklist §1 |
+| [J04 — Sign in / recover](../specifications/user-stories-and-journeys.md#j04) | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
+| [J05 — Complete onboarding](../specifications/user-stories-and-journeys.md#j05) | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
+| [J06 — Participate in community](../specifications/user-stories-and-journeys.md#j06) | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
+| [J07 — Answer and discuss](../specifications/user-stories-and-journeys.md#j07) | Ask questions, answer, accept/resolve/reopen, and contribute analysis. | US-D01–D05 | `/posts/:postId` | Checklist §4 |
+| [J08 — Discover topics and members](../specifications/user-stories-and-journeys.md#j08) | Search across content and follow canonical topics or members. | US-E01–E02 | `/explore`, `/topics/:slug`, `/members/:memberId` | Checklist §5 |
+| [J09 — Use official guides](../specifications/user-stories-and-journeys.md#j09) | Browse, read, save, and request published guides; a governed correction-suggestion flow is not established. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
+| [J10 — Author, review, and publish a guide](../specifications/user-stories-and-journeys.md#j10) | Create revisions and run capability-scoped guide governance. | US-F02–F04 | `/guides`, `/team` | Checklist §6 |
+| [J11 — Apply to the M4F Expert Team](../specifications/user-stories-and-journeys.md#j11) | Understand eligibility, submit an application, and receive a decision. | US-G01–G03 | `/team` | Checklist §7 |
+| [J12 — Operate team membership](../specifications/user-stories-and-journeys.md#j12) | Activate membership and perform only explicitly granted team capabilities. | US-G04–G06 | `/team` | Checklist §7 |
+| [J13 — Earn and use benefits](../specifications/user-stories-and-journeys.md#j13) | Understand progression and centrally resolved entitlements. | US-H01, US-H04, US-I01 | `/benefits`, Team governance | Checklist §7; configuration-dependent |
+| [J14 — Request coaching](../specifications/user-stories-and-journeys.md#j14) | Discover coaching and progress a coaching request/session. | US-I02–I03 | `/coaching` | Checklist §9 |
+| [J15 — Purchase in Store](../specifications/user-stories-and-journeys.md#j15) | Request a quote, accept it, simulate payment, and inspect order/fulfilment state. | US-I04–I05 | `/store` | Checklist §9 |
+| [J16 — Notifications and preferences](../specifications/user-stories-and-journeys.md#j16) | Read notifications and manage theme and notification preferences. | US-A02, US-J01–J02 | Header notification popover, `/profile` preferences (`/notifications` redirects to `/`) | Checklist §§2, 10 |
+| [J17 — Report and moderate](../specifications/user-stories-and-journeys.md#j17) | Report content and inspect reasoned, human-reviewed moderation decisions. | US-H02–H03 | Community post actions, `/team` | Checklist §8 |
+| [J18 — Manage account and profile](../specifications/user-stories-and-journeys.md#j18) | Maintain profile, privacy, preferences, and local account data. | US-B07, US-J03 | `/profile` | Checklist §2 |
 
 ## Current implementation reading guide
 

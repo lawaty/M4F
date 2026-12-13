@@ -1,6 +1,5 @@
 site_name: M4F Product & Prototype Documentation
 site_description: Current M4F product requirements, user journeys, implementation review, and preserved legacy documentation.
-site_url: https://lawaty.github.io/M4F/
 repo_url: https://github.com/lawaty/M4F
 edit_uri: edit/main/docs/
 docs_dir: docs
