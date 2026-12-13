@@ -123,3 +123,8 @@
 - Added per-application review queue SSR test. Reviewer reasons and internal notes are keyed by application; guide request responses, moderation reasons, and reputation reversal reasons are keyed per record.
 - Member profile privacy repository tests verify private settings restore and fail closed on corrupt/unavailable storage.
 - Tests are authored, not run.
+
+
+## Final persistence pass
+- Added tests for browser moderation workflow persistence and guide request persistence/error recovery. Team governance and team workflow repositories have corruption/unavailable-storage tests; Team workspace blocks actions when restore fails.
+- Per-record reviewer text state is now isolated for guide requests, applications, moderation reports, and reputation decisions. Tests are authored, not run.
