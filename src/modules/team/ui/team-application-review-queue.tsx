@@ -4,8 +4,8 @@ import type { TeamApplication, ApplicationDecision } from "../domain/application
 
 type TeamApplicationReviewQueueProps = {
   applications: TeamApplication[];
-  reason: string;
-  onReasonChange: (value: string) => void;
+  reviewReasons: Record<string, string>;
+  onReviewReasonChange: (id: string, value: string) => void;
   reviewerNoteDrafts: Record<string, string>;
   onReviewerNoteDraftChange: (id: string, value: string) => void;
   onAddReviewerNote: (id: string, body: string) => void;
@@ -30,8 +30,8 @@ const historyLabels: Record<string, string> = {
 
 export function TeamApplicationReviewQueue({
   applications,
-  reason,
-  onReasonChange,
+  reviewReasons,
+  onReviewReasonChange,
   reviewerNoteDrafts,
   onReviewerNoteDraftChange,
   onAddReviewerNote,
@@ -48,7 +48,9 @@ export function TeamApplicationReviewQueue({
       {reviewableApplications.length === 0 ? (
         <div className="workspace-empty">لا توجد طلبات مرسلة للمراجعة.</div>
       ) : (
-        reviewableApplications.map((item) => (
+        reviewableApplications.map((item) => {
+          const reviewReason = reviewReasons[item.id] || "";
+          return (
           <article className="workspace-list-item" key={item.id}>
             <div>
               <b>{item.applicantId}</b>
@@ -89,19 +91,20 @@ export function TeamApplicationReviewQueue({
                   <label htmlFor={"application-review-reason-" + item.id}>سبب القرار</label>
                   <textarea
                     id={"application-review-reason-" + item.id}
-                    value={reason}
-                    onChange={(event) => onReasonChange(event.target.value)}
+                    value={reviewReason}
+                    onChange={(event) => onReviewReasonChange(item.id, event.target.value)}
                   />
                 </div>
                 <div className="workspace-review-actions">
-                  <button className="workspace-button" disabled={!reason.trim()} onClick={() => onReview(item.id, "approve", reason)}>موافقة</button>
-                  <button className="workspace-button secondary" disabled={!reason.trim()} onClick={() => onReview(item.id, "request_information", reason)}>طلب معلومات</button>
-                  <button className="workspace-button danger" disabled={!reason.trim()} onClick={() => onReview(item.id, "reject", reason)}>رفض</button>
+                  <button className="workspace-button" disabled={!reviewReason.trim()} onClick={() => onReview(item.id, "approve", reviewReason)}>موافقة</button>
+                  <button className="workspace-button secondary" disabled={!reviewReason.trim()} onClick={() => onReview(item.id, "request_information", reviewReason)}>طلب معلومات</button>
+                  <button className="workspace-button danger" disabled={!reviewReason.trim()} onClick={() => onReview(item.id, "reject", reviewReason)}>رفض</button>
                 </div>
               </div>
             )}
           </article>
-        ))
+          );
+        })
       )}
     </section>
   );
