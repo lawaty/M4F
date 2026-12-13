@@ -8,11 +8,13 @@ const REPUTATION_KEY = "m4f:team-reputation:v1";
 const LEGACY_GOVERNANCE_KEY = "m4f:team-governance:v1";
 
 function readJson<T>(storage: BrowserStorage, key: string, fallback: T): T {
+  storage.assertAvailable?.();
+  const raw = storage.get(key);
+  if (raw === null) return fallback;
   try {
-    const raw = storage.get(key);
-    return raw ? JSON.parse(raw) as T : fallback;
+    return JSON.parse(raw) as T;
   } catch {
-    return fallback;
+    throw new Error("team_governance_storage_corrupt");
   }
 }
 
@@ -25,10 +27,14 @@ export class BrowserTeamGovernanceRepository implements TeamGovernanceRepository
       ROSTER_KEY,
       null,
     );
+    if (!saved) return { members: [fallback], audits: [], persisted: false };
+    if (!Array.isArray(saved.members) || !Array.isArray(saved.audits ?? [])) {
+      throw new Error("team_governance_storage_corrupt");
+    }
     return {
-      members: saved?.members?.length ? saved.members : [fallback],
-      audits: saved?.audits ?? [],
-      persisted: Boolean(saved?.members?.length),
+      members: saved.members,
+      audits: saved.audits ?? [],
+      persisted: saved.members.length > 0,
     };
   }
 
@@ -46,10 +52,17 @@ export class BrowserTeamGovernanceRepository implements TeamGovernanceRepository
       : null;
     const value = current ?? legacy?.reputationDecisions ??
       (legacy?.reputationDecision ? [legacy.reputationDecision] : []);
-    return Array.isArray(value) ? value as ReputationDecision[] : [];
+    if (!Array.isArray(value)) throw new Error("team_governance_storage_corrupt");
+    return value as ReputationDecision[];
   }
 
   saveReputationDecisions(decisions: ReputationDecision[]): void {
     this.storage.set(REPUTATION_KEY, JSON.stringify(decisions));
   }
 }
+
+export type TeamRosterSnapshot = {
+  members: TeamMembership[];
+  audits: MembershipAudit[];
+  persisted: boolean;
+};
