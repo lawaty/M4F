@@ -40,7 +40,7 @@ The previous matrix used **Partial** for every story because the full Definition
 | J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
 | J07 — Answer and discuss | Ask questions, answer, accept/resolve/reopen, and contribute analysis. | US-D01–D05 | `/posts/:postId` | Checklist §4 |
 | J08 — Discover topics and members | Search across content and follow canonical topics or members. | US-E01–E02 | `/explore`, `/topics/:slug`, `/members/:memberId` | Checklist §5 |
-| J09 — Use official guides | Browse, read, save, request, and suggest corrections to published guides. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
+| J09 — Use official guides | Browse, read, save, and request published guides; a governed correction-suggestion flow is not established. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
 | J10 — Author, review, and publish a guide | Create revisions and run capability-scoped guide governance. | US-F02–F04 | `/guides`, `/team` | Checklist §6 |
 | J11 — Apply to the M4F Expert Team | Understand eligibility, submit an application, and receive a decision. | US-G01–G03 | `/team` | Checklist §7 |
 | J12 — Operate team membership | Activate membership and perform only explicitly granted team capabilities. | US-G04–G06 | `/team` | Checklist §7 |

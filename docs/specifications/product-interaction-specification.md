@@ -146,7 +146,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Team application status card appears only when an application exists.
 - Mobile: header and summary stacked; tabs horizontally scroll.
 
-### 3.4 Public member profile — `/members/:username`
+### 3.4 Public member profile — `/members/:memberId`
 - Same public header and public identity details.
 - No Edit button; no private account details, email, application evidence, or reviewer notes.
 - Tabs show public posts/contributions and public activity only.
@@ -544,11 +544,9 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - There is no separate settings index, desktop settings navigation, or dedicated `/settings/*` route family.
 
 ### 11.2 Account & security — Profile surface
-- Email with verification status and change-email flow.
-- Change password form.
-- Active sessions/devices only if supported.
-- Sign out action.
-- Sensitive changes require re-authentication only if implemented.
+- Sign out action is available from the Profile screen.
+- Registration, verification, sign-in, and password recovery are separate local demo flows under `/register`, `/verify`, `/login`, and `/forgot-password`.
+- The Profile screen does not expose email/password management or active-session/device management. No secure server session exists.
 
 ### 11.3 Preferences — Profile surface
 - Theme selector: Light/Dark/System.
@@ -558,9 +556,9 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Preferences persist in the current browser profile and must show save/restore failures honestly.
 
 ### 11.4 Privacy — Profile surface
-- Profile visibility and available content visibility controls only if supported.
-- Data export/delete actions only if implemented; otherwise do not render dead controls.
-- Explain public profile fields.
+- Public/private profile visibility.
+- Independent visibility controls for self-reported Player ID and rank.
+- Explain that game identity fields are self-reported and not externally verified.
 
 ### 11.5 Connected accounts — Deferred surface
 - MLBB account card with linked/unlinked/verification state.
@@ -568,9 +566,8 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - If the initial implementation uses self-reported player ID, label as unverified and do not show a fake verification badge.
 
 ### 11.6 Account deletion — Local demo data closure
-- Entry point from Account settings only when supported.
-- Explain consequences, require explicit confirmation, and provide Cancel.
-- Do not simulate deletion as success unless account state is actually changed.
+- The Profile screen provides an explicit confirmation phrase before clearing M4F-prefixed browser-local account data.
+- Explain that this does not delete a server-side account or data on other devices; no server account exists in this prototype.
 
 ## 12. Cross-screen states and behavior matrix
 
@@ -631,17 +628,8 @@ When a deferred capability is essential to a flow, show a clearly labelled demo 
 
 ## 15. Builder implementation guidance
 
-### 15.1 Build order
-1. Global shell, RTL/LTR, theme, public/authenticated navigation, reusable page states.
-2. Registration, sign-in, contact-verification simulation, resumable onboarding, profile.
-3. Community feed, post composer/detail, topics, follows, search.
-4. Question answers/accept/resolve/reopen and analysis-request lifecycle.
-5. Official guide library/detail and team author/review/publish.
-6. Benefits overview and progression with configured demo entitlements.
-7. Team application, reviewer queue, approval simulation, team onboarding, scoped workspace.
-8. Coaching discovery/request/my coaching.
-9. Store catalogue/product/checkout/order history/detail.
-10. Notifications, settings, cross-screen polish and responsive verification.
+### 15.1 Original build sequence (historical, not a remaining-work plan)
+The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Current Prototype Baseline](../delivery/current-prototype-baseline.md) and [Next Work](../../NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
 
 ### 15.2 Definition of done for each screen
 - Layout follows the regions and order defined here.
