@@ -60,6 +60,7 @@ export function useGuideRequestWorkflow({
   }
 
   function submitRequest(): void {
+    if (requestsLoadError) { onMessage("أعد تحميل طلبات الأدلة قبل إرسال طلب جديد."); return; }
     if (!principal.authenticated || principal.verified === false) {
       onMessage("يلزم تسجيل الدخول وتأكيد الحساب لطلب دليل.");
       return;
@@ -97,6 +98,7 @@ export function useGuideRequestWorkflow({
     action: "accept" | "decline" | "complete" | "cancel",
     response = "",
   ): void {
+    if (requestsLoadError) { onMessage("أعد تحميل طلبات الأدلة قبل تعديل أي طلب."); return; }
     try {
       const next = action === "cancel"
         ? cancelGuideRequest(request, principal)
