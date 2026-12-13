@@ -33,8 +33,8 @@ The previous matrix used **Partial** for every story because the full Definition
 | Journey | User outcome | Stories | Prototype entry points | Manual review |
 |---|---|---|---|---|
 | [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#3-journey-map) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
-| J02 — Create account | Register with validated account details. | US-B01 | `/register` | Checklist §1 |
-| J03 — Verify contact | Activate the account using the demo verification flow. | US-B02 | `/verify` | Checklist §1 |
+| J02 — Create account | Register with validated account details. | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | `/register` | Checklist §1 |
+| J03 — Verify contact | Activate the account using the demo verification flow. | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | `/verify` | Checklist §1 |
 | J04 — Sign in / recover | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
 | J05 — Complete onboarding | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
 | J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
@@ -61,54 +61,54 @@ The code references below are starting points, not an assertion that the story i
 
 | Story | Story | Journey | Primary code to inspect | Current evidence |
 |---|---|---|---|---|
-| US-A01 | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/demo-providers.ts` | Partial |
-| US-A02 | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
-| US-A03 | Understand empty, loading, and failure states | All | `src/platform/data/demo-providers.ts`, feature page state hooks | Partial |
-| US-B01 | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| US-B02 | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| US-B03 | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| US-B04 | Recover account access | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| US-B05 | Complete onboarding progressively | J05 | `src/modules/identity/domain/onboarding.ts`, `src/app/onboarding/page.tsx` | Partial |
-| US-B06 | Resume onboarding | J05 | `src/modules/identity/infrastructure/browser-onboarding-repository.ts`, onboarding workflow | Partial |
-| US-B07 | Manage profile | J18 | `src/modules/identity/domain/profile-privacy.ts`, `src/modules/identity/ui/profile-page.tsx`, `use-profile-settings.ts` | Partial |
-| US-C01 | Browse a visual social feed | J06 | `src/modules/community/ui/community-page.tsx`, `community-post-card.tsx` | Partial |
-| US-C02 | Filter by content category | J06 | `src/modules/community/ui/community-page.tsx`, `community-options.ts` | Partial |
-| US-C03 | Create text, image, video, or mixed post | J06 | `src/modules/community/domain/social-post.ts`, `media-upload.ts`, `use-community-composer.ts` | Partial |
-| US-C04 | Choose content category and interaction intent independently | J06 | `social-post.ts`, `use-community-composer.ts`, `community-options.ts` | Partial |
-| US-C05 | React and comment | J06 | `src/modules/community/domain/comment.ts`, feed/detail action hooks | Partial |
-| US-C06 | Save and share content | J06, J09 | Community actions, `src/modules/discovery/ui/saved-page.tsx` | Partial |
-| US-C07 | Follow members and topics | J06, J08 | Community actions, `src/modules/discovery/domain/topic.ts` | Partial |
-| US-D01 | Publish a question | J07 | `src/modules/community/domain/question.ts`, composer | Partial |
-| US-D02 | Answer a question | J07 | `question.ts`, `social-post-detail.tsx` | Partial |
-| US-D03 | Accept an answer and resolve a question | J07 | `question.ts`, post-detail action hook | Partial |
-| US-D04 | Request and contribute analysis | J07 | `src/modules/community/domain/analysis-request.ts`, post detail | Partial |
-| US-D05 | Discuss and share analysis | J07 | `social-post-detail.tsx`, comment/action hooks | Partial |
-| US-E01 | Discover and follow canonical topics | J08 | `src/modules/discovery/domain/topic.ts`, `explore-page.tsx`, `topic-detail-page.tsx` | Partial |
-| US-E02 | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, public-member projection | Partial |
-| US-E03 | Manage saved content | J09 | `src/modules/discovery/ui/saved-page.tsx`, saved repositories | Partial |
-| US-F01 | Browse and read official guides | J01, J09 | `src/modules/knowledge/domain/guide.ts`, `guide-library.tsx`, `guide-reader-dialog.tsx` | Partial |
-| US-F02 | Create and edit guide drafts | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, `use-guide-workspace-state.ts` | Partial |
-| US-F03 | Review a guide | J10 | `guide.ts`, guide authoring actions/workspace | Partial |
-| US-F04 | Publish and retire a guide | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, guide library | Partial |
-| US-F05 | Request a guide | J09 | `src/modules/knowledge/domain/guide-request.ts`, `use-guide-request-workflow.ts` | Partial |
-| US-G01 | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
-| US-G02 | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
-| US-G03 | Review team applications | J11 | `application.ts`, `team-application-review-queue.tsx` | Partial |
-| US-G04 | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx` | Partial |
-| US-G05 | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
-| US-G06 | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
-| US-H01 | Understand contribution progress | J13 | `src/modules/team/domain/reputation.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
-| US-H02 | Report content | J17 | `src/modules/community/domain/moderation.ts`, community report actions | Partial |
-| US-H03 | Review reports and moderate content | J17 | `moderation.ts`, `team-moderation-queue.tsx`, moderation workflow | Partial |
-| US-H04 | Review reputation decisions | J13, J17 | `src/modules/team/domain/reputation.ts`, governance actions | Partial |
-| US-I01 | View benefits and progress | J13 | `src/modules/benefits/domain/entitlement.ts`, `benefits-page.tsx` | Domain only / unconfigured |
-| US-I02 | Discover coaching | J14 | `src/modules/coaching/ui/coaching-page.tsx` | Partial |
-| US-I03 | Request or book coaching | J14 | `src/modules/coaching/domain/coaching-request.ts`, coaching workflow hooks | Partial |
-| US-I04 | Browse Store products | J15 | `src/modules/store/domain/quote.ts`, `store-page.tsx` | Partial |
-| US-I05 | Place and track an order | J15 | `src/modules/store/domain/order.ts`, `use-store-workflow.ts` | Partial |
-| US-J01 | Receive and manage notifications | J16 | `src/modules/notifications/domain/notification.ts`, `notifications-popover.tsx` | Partial |
-| US-J02 | Manage preferences | J16 | `src/modules/notifications/domain/preferences.ts`, Identity profile settings | Partial |
-| US-J03 | Manage privacy and account | J18 | `src/modules/identity/domain/profile-privacy.ts`, profile settings | Partial |
+| [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/demo-providers.ts` | Partial |
+| [US-A02](../specifications/user-stories-and-journeys.md#us-a02) | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
+| [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/demo-providers.ts`, feature page state hooks | Partial |
+| [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| [US-B03](../specifications/user-stories-and-journeys.md#us-b03) | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| [US-B04](../specifications/user-stories-and-journeys.md#us-b04) | Recover account access | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| [US-B05](../specifications/user-stories-and-journeys.md#us-b05) | Complete onboarding progressively | J05 | `src/modules/identity/domain/onboarding.ts`, `src/app/onboarding/page.tsx` | Partial |
+| [US-B06](../specifications/user-stories-and-journeys.md#us-b06) | Resume onboarding | J05 | `src/modules/identity/infrastructure/browser-onboarding-repository.ts`, onboarding workflow | Partial |
+| [US-B07](../specifications/user-stories-and-journeys.md#us-b07) | Manage profile | J18 | `src/modules/identity/domain/profile-privacy.ts`, `src/modules/identity/ui/profile-page.tsx`, `use-profile-settings.ts` | Partial |
+| [US-C01](../specifications/user-stories-and-journeys.md#us-c01) | Browse a visual social feed | J06 | `src/modules/community/ui/community-page.tsx`, `community-post-card.tsx` | Partial |
+| [US-C02](../specifications/user-stories-and-journeys.md#us-c02) | Filter by content category | J06 | `src/modules/community/ui/community-page.tsx`, `community-options.ts` | Partial |
+| [US-C03](../specifications/user-stories-and-journeys.md#us-c03) | Create text, image, video, or mixed post | J06 | `src/modules/community/domain/social-post.ts`, `media-upload.ts`, `use-community-composer.ts` | Partial |
+| [US-C04](../specifications/user-stories-and-journeys.md#us-c04) | Choose content category and interaction intent independently | J06 | `social-post.ts`, `use-community-composer.ts`, `community-options.ts` | Partial |
+| [US-C05](../specifications/user-stories-and-journeys.md#us-c05) | React and comment | J06 | `src/modules/community/domain/comment.ts`, feed/detail action hooks | Partial |
+| [US-C06](../specifications/user-stories-and-journeys.md#us-c06) | Save and share content | J06, J09 | Community actions, `src/modules/discovery/ui/saved-page.tsx` | Partial |
+| [US-C07](../specifications/user-stories-and-journeys.md#us-c07) | Follow members and topics | J06, J08 | Community actions, `src/modules/discovery/domain/topic.ts` | Partial |
+| [US-D01](../specifications/user-stories-and-journeys.md#us-d01) | Publish a question | J07 | `src/modules/community/domain/question.ts`, composer | Partial |
+| [US-D02](../specifications/user-stories-and-journeys.md#us-d02) | Answer a question | J07 | `question.ts`, `social-post-detail.tsx` | Partial |
+| [US-D03](../specifications/user-stories-and-journeys.md#us-d03) | Accept an answer and resolve a question | J07 | `question.ts`, post-detail action hook | Partial |
+| [US-D04](../specifications/user-stories-and-journeys.md#us-d04) | Request and contribute analysis | J07 | `src/modules/community/domain/analysis-request.ts`, post detail | Partial |
+| [US-D05](../specifications/user-stories-and-journeys.md#us-d05) | Discuss and share analysis | J07 | `social-post-detail.tsx`, comment/action hooks | Partial |
+| [US-E01](../specifications/user-stories-and-journeys.md#us-e01) | Discover and follow canonical topics | J08 | `src/modules/discovery/domain/topic.ts`, `explore-page.tsx`, `topic-detail-page.tsx` | Partial |
+| [US-E02](../specifications/user-stories-and-journeys.md#us-e02) | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, public-member projection | Partial |
+| [US-E03](../specifications/user-stories-and-journeys.md#us-e03) | Manage saved content | J09 | `src/modules/discovery/ui/saved-page.tsx`, saved repositories | Partial |
+| [US-F01](../specifications/user-stories-and-journeys.md#us-f01) | Browse and read official guides | J01, J09 | `src/modules/knowledge/domain/guide.ts`, `guide-library.tsx`, `guide-reader-dialog.tsx` | Partial |
+| [US-F02](../specifications/user-stories-and-journeys.md#us-f02) | Create and edit guide drafts | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, `use-guide-workspace-state.ts` | Partial |
+| [US-F03](../specifications/user-stories-and-journeys.md#us-f03) | Review a guide | J10 | `guide.ts`, guide authoring actions/workspace | Partial |
+| [US-F04](../specifications/user-stories-and-journeys.md#us-f04) | Publish and retire a guide | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, guide library | Partial |
+| [US-F05](../specifications/user-stories-and-journeys.md#us-f05) | Request a guide | J09 | `src/modules/knowledge/domain/guide-request.ts`, `use-guide-request-workflow.ts` | Partial |
+| [US-G01](../specifications/user-stories-and-journeys.md#us-g01) | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
+| [US-G02](../specifications/user-stories-and-journeys.md#us-g02) | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
+| [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-review-queue.tsx` | Partial |
+| [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx` | Partial |
+| [US-G05](../specifications/user-stories-and-journeys.md#us-g05) | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
+| [US-G06](../specifications/user-stories-and-journeys.md#us-g06) | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
+| [US-H01](../specifications/user-stories-and-journeys.md#us-h01) | Understand contribution progress | J13 | `src/modules/team/domain/reputation.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
+| [US-H02](../specifications/user-stories-and-journeys.md#us-h02) | Report content | J17 | `src/modules/community/domain/moderation.ts`, community report actions | Partial |
+| [US-H03](../specifications/user-stories-and-journeys.md#us-h03) | Review reports and moderate content | J17 | `moderation.ts`, `team-moderation-queue.tsx`, moderation workflow | Partial |
+| [US-H04](../specifications/user-stories-and-journeys.md#us-h04) | Review reputation decisions | J13, J17 | `src/modules/team/domain/reputation.ts`, governance actions | Partial |
+| [US-I01](../specifications/user-stories-and-journeys.md#us-i01) | View benefits and progress | J13 | `src/modules/benefits/domain/entitlement.ts`, `benefits-page.tsx` | Domain only / unconfigured |
+| [US-I02](../specifications/user-stories-and-journeys.md#us-i02) | Discover coaching | J14 | `src/modules/coaching/ui/coaching-page.tsx` | Partial |
+| [US-I03](../specifications/user-stories-and-journeys.md#us-i03) | Request or book coaching | J14 | `src/modules/coaching/domain/coaching-request.ts`, coaching workflow hooks | Partial |
+| [US-I04](../specifications/user-stories-and-journeys.md#us-i04) | Browse Store products | J15 | `src/modules/store/domain/quote.ts`, `store-page.tsx` | Partial |
+| [US-I05](../specifications/user-stories-and-journeys.md#us-i05) | Place and track an order | J15 | `src/modules/store/domain/order.ts`, `use-store-workflow.ts` | Partial |
+| [US-J01](../specifications/user-stories-and-journeys.md#us-j01) | Receive and manage notifications | J16 | `src/modules/notifications/domain/notification.ts`, `notifications-popover.tsx` | Partial |
+| [US-J02](../specifications/user-stories-and-journeys.md#us-j02) | Manage preferences | J16 | `src/modules/notifications/domain/preferences.ts`, Identity profile settings | Partial |
+| [US-J03](../specifications/user-stories-and-journeys.md#us-j03) | Manage privacy and account | J18 | `src/modules/identity/domain/profile-privacy.ts`, profile settings | Partial |
 
 ## Important implementation boundaries
 
@@ -125,4 +125,4 @@ The code references below are starting points, not an assertion that the story i
 - [Story-to-Test Coverage](test-coverage.md) — exact tests and implementation evidence.
 - [Manual Verification Checklist](manual-verification-checklist.md) — browser walkthrough.
 - [Prototype Scope](prototype-scope.md) — demo/backend boundaries.
-- [Current Status](../../STATUS.md) and [Next Work](../../NEXT.md) — delivery state and remaining tasks.
+- [Current Status](https://github.com/lawaty/M4F/blob/main/STATUS.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md) — delivery state and remaining tasks.

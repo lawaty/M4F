@@ -1,0 +1,124 @@
+site_name: M4F Product & Prototype Documentation
+site_description: Current M4F product requirements, user journeys, implementation review, and preserved legacy documentation.
+site_url: https://lawaty.github.io/M4F/
+repo_url: https://github.com/lawaty/M4F
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: lime
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: lime
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - reference/legacy/stylesheets/diagram-zoom.css
+  - reference/legacy/stylesheets/headings.css
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
+  - reference/legacy/javascripts/mermaid-config.js
+  - javascripts/mermaid-init.js
+  - reference/legacy/javascripts/diagram-zoom.js
+
+nav:
+  - Home: index.md
+  - Product:
+      - Overview: product/product-overview.md
+      - User stories & journeys: specifications/user-stories-and-journeys.md
+      - Screen & interaction specification: specifications/product-interaction-specification.md
+  - Domain:
+      - Domain model: domain/domain-model.md
+  - Architecture:
+      - UI architecture: architecture/ui-architecture.md
+      - Coding standards: architecture/coding-standards.md
+  - Prototype review:
+      - Current prototype baseline: delivery/current-prototype-baseline.md
+      - Story & journey review matrix: delivery/story-journey-review-matrix.md
+      - Manual verification checklist: delivery/manual-verification-checklist.md
+      - Story-to-test coverage: delivery/test-coverage.md
+      - Prototype scope: delivery/prototype-scope.md
+      - TDD delivery plan: delivery/tdd-delivery-plan.md
+  - Legacy archive:
+      - Archive guide: reference/legacy/README.md
+      - Original documentation home: reference/legacy/index.md
+      - Product:
+          - Overview: reference/legacy/product/overview.md
+      - Domain:
+          - Overview: reference/legacy/domain/overview.md
+          - Glossary: reference/legacy/domain/glossary.md
+          - Contexts:
+              - Identity: reference/legacy/domain/contexts/identity.md
+              - Community: reference/legacy/domain/contexts/community.md
+              - Moderation: reference/legacy/domain/contexts/moderation.md
+              - Reputation & benefits: reference/legacy/domain/contexts/reputation-and-benefits.md
+              - Coaching: reference/legacy/domain/contexts/coaching.md
+              - Store: reference/legacy/domain/contexts/store.md
+              - AI tools: reference/legacy/domain/contexts/ai-tools.md
+      - Specifications:
+          - Journeys: reference/legacy/specifications/journeys.md
+          - Features:
+              - Community: reference/legacy/specifications/features/community.md
+              - Store: reference/legacy/specifications/features/store.md
+              - Surfaces: reference/legacy/specifications/features/surfaces.md
+          - Quality requirements: reference/legacy/specifications/quality-requirements.md
+      - Architecture:
+          - Overview: reference/legacy/architecture/overview.md
+          - Diagrams: reference/legacy/architecture/diagrams.md
+          - Decisions: reference/legacy/architecture/decisions.md
+          - Data & persistence: reference/legacy/architecture/data-and-persistence.md
+          - Security: reference/legacy/architecture/security.md
+          - Integrations: reference/legacy/architecture/integrations.md
+      - Operations:
+          - Development: reference/legacy/operations/development.md
+          - Deployment: reference/legacy/operations/deployment.md
+          - Runbook: reference/legacy/operations/runbook.md
+          - Legal & consent: reference/legacy/operations/legal-and-consent.md

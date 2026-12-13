@@ -74,21 +74,21 @@ Stories are grouped by capability. IDs are stable; tests should reference these 
 
 ### EPIC A — Public discovery and application shell
 
-**US-A01 — Explore public community**  
+#### US-A01 — Explore public community {#us-a01}
 As a visitor, I want to browse public community content and official guides so I can understand M4F before registering.
 - Given public content exists, when I open the feed, then I can browse visible posts and media without signing in.
 - Given an interaction requires an account, when I attempt it, then I am prompted to sign in and the original destination is preserved.
 - Private member data, drafts, saved items, and reviewer-only content are never exposed.
 - Tests: A01 domain/query visibility; A01 visitor feed UI; A01 interaction gate.
 
-**US-A02 — Navigate a consistent responsive application**  
+#### US-A02 — Navigate a consistent responsive application {#us-a02}
 As a visitor/member, I want one coherent application shell so I can move between features without losing context.
 - Navigation points to canonical routes; active state matches the current route.
 - Mobile navigation exposes primary destinations and does not hide essential actions.
 - Arabic RTL direction and theme are applied consistently. English/LTR parity is deferred and no locale selector is exposed.
 - Tests: route map, shell navigation, mobile layout/accessibility, theme/accent persistence. Locale switching is deferred.
 
-**US-A03 — Understand empty, loading, and failure states**  
+#### US-A03 — Understand empty, loading, and failure states {#us-a03}
 As any user, I want clear feedback when a section has no data or cannot load.
 - Every list/query supports loading, populated, empty, and retryable error states.
 - Empty states explain why the section is empty and offer a relevant next action.
@@ -97,35 +97,35 @@ As any user, I want clear feedback when a section has no data or cannot load.
 
 ### EPIC B — Identity, authentication, and onboarding
 
-**US-B01 — Register**  
+#### US-B01 — Register {#us-b01}
 As a visitor, I want to create an account using display name, email, and password.
 - Required fields and terms acceptance are validated; email/password errors are field-specific.
 - Duplicate email/name and service failure preserve input and show actionable errors.
 - Successful registration creates an unverified account and routes to contact verification.
 - Tests: registration use case/domain validation; duplicate adapter response; submit, error, and success UI.
 
-**US-B02 — Verify contact**  
+#### US-B02 — Verify contact {#us-b02}
 As a registered user, I want to verify my contact address to activate my account.
 - Correct, incorrect, expired, and already-used codes have distinct safe outcomes.
 - Resend obeys cooldown; changing email invalidates prior verification code.
 - Delivery and codes are explicitly marked simulated in demo mode.
 - Tests: verification state transitions, expiry/cooldown, resend, UI retry paths.
 
-**US-B03 — Sign in and sign out**  
+#### US-B03 — Sign in and sign out {#us-b03}
 As a verified member, I want to establish and end a session safely.
 - Invalid credentials do not reveal account existence.
 - Rate-limit/lock state is visible without exposing security-sensitive details.
 - Successful sign-in restores intended destination; sign-out clears private session state.
 - Tests: authentication use case, session lifecycle, route guards, unauthorized adapter responses.
 
-**US-B04 — Recover account access**  
+#### US-B04 — Recover account access {#us-b04}
 As a member, I want to request a password reset and set a new password.
 - Request response does not reveal whether an email is registered.
 - Valid, expired, and invalid reset tokens are handled.
 - Successful reset invalidates prior sessions where policy requires.
 - Tests: neutral response, token lifecycle, password validation, UI success/error.
 
-**US-B05 — Complete onboarding progressively**  
+#### US-B05 — Complete onboarding progressively {#us-b05}
 As a verified new member, I want to build my player profile step by step.
 - Steps cover identity, MLBB profile, goals/interests, optional experience, and review.
 - Required identity validation blocks progression; optional MLBB/experience data may be skipped.
@@ -133,14 +133,14 @@ As a verified new member, I want to build my player profile step by step.
 - Interests personalize discovery only; they do not grant reputation, benefits, or team status.
 - Tests: step validation, optional skips, review/edit links, false-verification prevention.
 
-**US-B06 — Resume onboarding**  
+#### US-B06 — Resume onboarding {#us-b06}
 As a member, I want my progress saved so I can leave and continue later.
 - Progress saves after valid changes/step transitions and restores at the last incomplete step.
 - Exit/resume preserves data; completed steps remain editable.
 - Corrupt/unavailable saved progress recovers safely without crashing.
 - Tests: adapter persistence, reload/resume, partial/corrupt data, UI restoration.
 
-**US-B07 — Manage profile**  
+#### US-B07 — Manage profile {#us-b07}
 As a member, I want to view and edit my public profile and player details.
 - Own profile exposes edit actions; public profile never exposes email, private settings, application evidence, or reviewer notes.
 - Provider-controlled verification state is read-only.
@@ -149,47 +149,47 @@ As a member, I want to view and edit my public profile and player details.
 
 ### EPIC C — Social, media-first community
 
-**US-C01 — Browse a visual social feed**  
+#### US-C01 — Browse a visual social feed {#us-c01}
 As a member, I want to see a visual feed of MLBB posts so the community is enjoyable as well as useful.
 - Image/video previews are prominent and have stable aspect ratios; text-only posts remain readable.
 - Cards show author identity, category, caption, media, topics, and relevant engagement actions.
 - Feed supports For You, Following, Latest; ranking behavior is explainable and not falsely described as AI.
 - Tests: mixed media feed, text-only fallback, tabs, ordering, broken-media fallback, responsive rendering.
 
-**US-C02 — Filter by content category**  
+#### US-C02 — Filter by content category {#us-c02}
 As a member, I want to browse Funny/Memes, Gameplay, Highlights, Guides/Tips, and General separately.
 - Category filter changes the feed without changing a post's interaction intent.
 - Empty category result has a category-aware CTA.
 - Tests: filter combinations and zero-result UI.
 
-**US-C03 — Create text, image, video, or mixed post**  
+#### US-C03 — Create text, image, video, or mixed post {#us-c03}
 As a member, I want to share moments from my games in the format that fits.
 - Body-only, media-only (if product policy permits), and mixed posts follow validation rules.
 - Media kind and content category are explicit; media URLs are validated in demo mode.
 - Upload limits, supported formats, processing, and moderation states are explicit; no fake upload success.
 - Tests: post factory validation, image/video/mixed posts, invalid URL/type/size, upload adapter pending/failure/success.
 
-**US-C04 — Choose content category and interaction intent independently**  
+#### US-C04 — Choose content category and interaction intent independently {#us-c04}
 As a member, I want to label what I share and what kind of response I want.
 - Funny, Gameplay, Highlight, Guide/Tip, General are content categories.
 - General, Question, Discussion, Analysis Request, Analysis Share are intents.
 - Any valid combination is supported unless a documented rule says otherwise.
 - Tests: category/intent matrix and persistence/serialization round-trip.
 
-**US-C05 — React and comment**  
+#### US-C05 — React and comment {#us-c05}
 As a member, I want to react to and comment on posts.
 - A member has at most one active reaction of a given supported kind per target.
 - Repeated click toggles only where toggle semantics are defined.
 - Comment validation, edit/delete ownership, and deleted/hidden comment states are handled.
 - Tests: duplicate reaction, toggle, comment creation, ownership, empty/error states.
 
-**US-C06 — Save and share content**  
+#### US-C06 — Save and share content {#us-c06}
 As a member, I want to save posts privately and share public links.
 - Saved items are private to the member and persist across sessions.
 - Share copies/opens canonical public URL; failure provides fallback.
 - Tests: member isolation, persistence, copy failure, visitor gate.
 
-**US-C07 — Follow members and topics**  
+#### US-C07 — Follow members and topics {#us-c07}
 As a member, I want to follow creators/topics to personalize my feed.
 - Follow/unfollow is idempotent and affects Following feed.
 - Following feed empty state links to topic discovery.
@@ -197,54 +197,54 @@ As a member, I want to follow creators/topics to personalize my feed.
 
 ### EPIC D — Questions, discussions, and analysis
 
-**US-D01 — Publish a question**  
+#### US-D01 — Publish a question {#us-d01}
 As a member, I want to ask a structured question and receive answers.
 - Question title and required topics are validated according to interaction specification.
 - Answers are a distinct entity from comments.
 - Tests: question creation, validation, question detail empty answers.
 
-**US-D02 — Answer a question**  
+#### US-D02 — Answer a question {#us-d02}
 As a member, I want to submit an answer to help another player.
 - Only eligible members can answer; answer is visible in the question's answer list.
 - Comments on answers, if enabled, remain distinct from answers.
 - Tests: answer creation, access, empty/failed submission.
 
-**US-D03 — Accept an answer and resolve a question**  
+#### US-D03 — Accept an answer and resolve a question {#us-d03}
 As the question author, I want to mark the most helpful answer and resolve the question.
 - Only the question author or explicitly authorized moderator may accept/resolve.
 - Resolve requires an accepted answer.
 - Reopen returns to Open and clears accepted answer according to the accepted domain rule.
 - Tests: unauthorized accept/resolve, resolve without accepted answer, accept/resolve/reopen lifecycle.
 
-**US-D04 — Request and contribute analysis**  
+#### US-D04 — Request and contribute analysis {#us-d04}
 As a player, I want to request analysis of gameplay and receive structured analysis contributions.
 - Analysis request is not treated as a question and has no accepted-answer mechanic.
 - Author can mark Analysis received only when a qualifying contribution exists; then Conclude.
 - Author may reopen; lifecycle is Open for analysis → Analysis received → Concluded.
 - Tests: lifecycle transitions, qualifying contribution, unauthorized transition, no accepted-answer control.
 
-**US-D05 — Discuss and share analysis**  
+#### US-D05 — Discuss and share analysis {#us-d05}
 As a member, I want to discuss ideas and publish my own analysis without forced Q&A controls.
 - Discussion and Analysis Share use comments; no question status or accepted-answer UI is shown.
 - Tests: intent-specific detail composition and action availability.
 
 ### EPIC E — Topics, search, and saved library
 
-**US-E01 — Discover and follow canonical topics**  
+#### US-E01 — Discover and follow canonical topics {#us-e01}
 As a member, I want to find heroes, roles, strategies, and game concepts and follow them.
 - Topics are canonical records with localized names and category.
 - Follow/unfollow updates state and Following feed.
 - Suggesting a topic creates a reviewable suggestion, not a new public topic immediately.
 - Tests: search, follow, duplicate suggestion, merge/archive behavior.
 
-**US-E02 — Search content and people**  
+#### US-E02 — Search content and people {#us-e02}
 As a user, I want to search posts, topics, guides, and members.
 - Query is preserved across tabs; filters are scoped to result type.
 - Empty results are distinct from search failure.
 - Private profiles/data are excluded.
 - Tests: query filtering, tab state, zero results, provider error.
 
-**US-E03 — Manage saved content**  
+#### US-E03 — Manage saved content {#us-e03}
 As a member, I want a private library of saved posts and guides.
 - Saved posts/guides are visible only to their owner.
 - Remove and empty-state actions work.
@@ -252,33 +252,33 @@ As a member, I want a private library of saved posts and guides.
 
 ### EPIC F — Official guides and expert-team governance
 
-**US-F01 — Browse and read official guides**  
+#### US-F01 — Browse and read official guides {#us-f01}
 As a visitor/member, I want authoritative M4F guides for improving at MLBB.
 - Only published guides are public.
 - Author/reviewer attribution, patch/version, and review date are displayed when configured.
 - Outdated guides show a clear caution state; draft/review notes remain private.
 - Tests: public visibility, outdated state, empty library, detail rendering.
 
-**US-F02 — Create and edit guide drafts**  
+#### US-F02 — Create and edit guide drafts {#us-f02}
 As a member with guide-author capability, I want to create/update a guide draft.
 - Capability is checked by application service; ordinary team membership alone is insufficient.
 - Drafts support content, categories, topics, patch metadata, and revision history.
 - Tests: authorized/unauthorized create/edit, validation, revision persistence.
 
-**US-F03 — Review a guide**  
+#### US-F03 — Review a guide {#us-f03}
 As a guide reviewer, I want to request changes, approve, or reject a submitted guide.
 - Reviewer cannot approve own draft unless an explicit separation-of-duties policy permits it.
 - Review decisions require reason/comments and are auditable.
 - Tests: permission, self-review rule, review transitions, audit record.
 
-**US-F04 — Publish and retire a guide**  
+#### US-F04 — Publish and retire a guide {#us-f04}
 As a guide publisher, I want to publish approved guides and mark outdated/retired guides.
 - Only approved revisions can be published.
 - Published version and revision history remain traceable.
 - Unpublish/retire does not silently erase prior publication history.
 - Tests: approval prerequisite, permission, publish/retire, public visibility.
 
-**US-F05 — Request a guide**  
+#### US-F05 — Request a guide {#us-f05}
 As a member, I want to request an official guide for a topic or hero.
 - Requests can be submitted, viewed by authorized team, and moved through explicit statuses.
 - Duplicate/unsupported requests receive useful feedback.
@@ -286,42 +286,42 @@ As a member, I want to request an official guide for a topic or hero.
 
 ### EPIC G — M4F Expert Team membership and operations
 
-**US-G01 — Understand team eligibility and benefits**  
+#### US-G01 — Understand team eligibility and benefits {#us-g01}
 As a member, I want to understand what team membership means and how to apply.
 - Requirements are explicit and configured; no invented thresholds.
 - Expertise is an eligibility/capability factor, not an automatic acceptance.
 - Benefits are described separately from permissions and responsibilities.
 - Tests: content visibility and no implied automatic approval.
 
-**US-G02 — Submit a team application**  
+#### US-G02 — Submit a team application {#us-g02}
 As an eligible member, I want to submit evidence and relevant experience for review.
 - Required fields/evidence are validated; application is private.
 - One active application per member unless policy explicitly permits otherwise.
 - Submit creates Pending review state and audit event.
 - Tests: eligibility, validation, duplicate active application, privacy.
 
-**US-G03 — Review team applications**  
+#### US-G03 — Review team applications {#us-g03}
 As an authorized application reviewer, I want to inspect evidence and record a decision.
 - Only authorized reviewers can access application evidence and notes.
 - Approve/reject/request-more-information requires a reason and is audited.
 - Applicant sees status and applicant-facing feedback only.
 - Tests: access denial, each decision transition, audit and visibility separation.
 
-**US-G04 — Accept team membership and onboard member**  
+#### US-G04 — Accept team membership and onboard member {#us-g04}
 As an approved applicant, I want to understand my new responsibilities and access.
 - Approval grants organizational membership and maximum applicable benefit cap.
 - Capabilities are granted explicitly; no blanket access to all privileged actions.
 - Onboarding checklist shows only actions permitted by assigned capabilities.
 - Tests: approval, benefit cap, capability grants, unauthorized privileged operation.
 
-**US-G05 — Manage team membership**  
+#### US-G05 — Manage team membership {#us-g05}
 As an authorized team administrator, I want to suspend, revoke, or change team membership/capabilities.
 - Every change requires authorization, reason, and audit record.
 - Removing team membership does not erase contribution history/reputation.
 - Benefit recalculation follows central Benefits Engine policy.
 - Tests: permission, state transition, audit, entitlement recalculation.
 
-**US-G06 — Work in a capability-scoped team workspace**  
+#### US-G06 — Work in a capability-scoped team workspace {#us-g06}
 As a team member, I want a workspace that shows only tasks/actions I am authorized to perform.
 - Guide author/reviewer/publisher, application reviewer, reputation reviewer, and moderator capabilities are independently checked.
 - Unauthorized actions are hidden or disabled with explanation and rejected by use case.
@@ -330,27 +330,27 @@ As a team member, I want a workspace that shows only tasks/actions I am authoriz
 
 ### EPIC H — Reputation, moderation, and safety
 
-**US-H01 — Understand contribution progress**  
+#### US-H01 — Understand contribution progress {#us-h01}
 As a member, I want to see contribution progress and engagement level when configured.
 - Progress derives from accepted contribution policy, not self-declared expertise.
 - No numeric threshold/score is displayed until configured.
 - Team membership caps benefits but does not erase history or block contributions.
 - Tests: calculation contract, unknown configuration, cap behavior.
 
-**US-H02 — Report content**  
+#### US-H02 — Report content {#us-h02}
 As a member, I want to report harmful or rule-breaking content with a reason.
 - Report is private from the reported member; duplicate/report spam rules are applied.
 - A report creates a review item, not an automatic penalty.
 - Tests: report validation, deduplication/rate limit, privacy, queue creation.
 
-**US-H03 — Review reports and moderate content**  
+#### US-H03 — Review reports and moderate content {#us-h03}
 As an authorized moderator, I want to inspect reports and apply proportionate actions.
 - Only authorized human reviewers decide; automated feedback/downvotes never issue reputation penalties.
 - Actions require policy reason/evidence and create audit records.
 - Content author receives appropriate notice and appeal path where policy supports it.
 - Tests: role/capability enforcement, decision audit, no automated penalty, notice/appeal.
 
-**US-H04 — Review reputation decisions**  
+#### US-H04 — Review reputation decisions {#us-h04}
 As an authorized reputation reviewer, I want to issue or reverse reputation penalties after manual review.
 - Evidence, reason, reviewer, timestamp, and decision are recorded.
 - Disagreement or negative feedback alone is insufficient grounds.
@@ -359,34 +359,34 @@ As an authorized reputation reviewer, I want to issue or reverse reputation pena
 
 ### EPIC I — Benefits, coaching, and store
 
-**US-I01 — View benefits and progress**  
+#### US-I01 — View benefits and progress {#us-i01}
 As a member, I want a transparent view of current entitlements and how they are earned.
 - Benefits Engine is the source of entitlements; UI does not compute discounts.
 - Unconfigured/locked/available/expired states are explicit.
 - Team membership receives highest applicable benefit cap without granting unrelated capabilities.
 - Tests: entitlement adapter mapping, cap, empty/unconfigured state.
 
-**US-I02 — Discover coaching**  
+#### US-I02 — Discover coaching {#us-i02}
 As a member, I want to explore personalized coaching options.
 - Offerings and availability come from coaching provider.
 - Eligibility/benefit is shown from Benefits Engine.
 - Empty/unavailable state is honest; no fake booking.
 - Tests: offering list, entitlement display, empty/error.
 
-**US-I03 — Request or book coaching**  
+#### US-I03 — Request or book coaching {#us-i03}
 As an eligible member, I want to request a session or plan.
 - Request captures purpose, role/hero, availability, and relevant context.
 - Booking status comes from provider; cancellation/reschedule follows explicit policy.
 - Demo adapter labels simulated booking and does not claim external confirmation.
 - Tests: validation, eligibility, status transitions, provider failures.
 
-**US-I04 — Browse Store products**  
+#### US-I04 — Browse Store products {#us-i04}
 As a member, I want to browse products and see accurate pricing/availability.
 - Product details, price, stock, and discount are provider-sourced.
 - Unknown values are shown as unavailable, never invented.
 - Tests: catalogue, unavailable price/stock, loading/empty/error.
 
-**US-I05 — Place and track an order**  
+#### US-I05 — Place and track an order {#us-i05}
 As a member, I want to place an order and track its actual status.
 - Checkout validates selected product/quantity and shows final price before confirmation.
 - Payment, order, and fulfillment statuses are separate.
@@ -395,19 +395,19 @@ As a member, I want to place an order and track its actual status.
 
 ### EPIC J — Notifications, preferences, and account controls
 
-**US-J01 — Receive and manage notifications**  
+#### US-J01 — Receive and manage notifications {#us-j01}
 As a member, I want relevant updates for replies, accepted answers, follows, guide updates, application decisions, and orders.
 - Header notification popover shows an unread badge, All/Unread filters, persistent mark-read and mark-all-read, and navigates to the relevant destination when an item is opened.
 - Empty state, skeleton loading, retryable errors, and unavailable delivery channels are explicit. In-app is the only configured channel; `/notifications` is a legacy redirect, not a separate page.
 - Tests: event-to-notification mapping, read state, member isolation.
 
-**US-J02 — Manage preferences**  
+#### US-J02 — Manage preferences {#us-j02}
 As a member, I want to control language, theme, and notification preferences.
 - Arabic/RTL and Light/Dark/System persist and restore. English/LTR locale switching is deferred and unavailable in this prototype.
 - Unsupported preference is not shown as working.
 - Tests: preference persistence, route preservation, layout direction, contrast/accessibility.
 
-**US-J03 — Manage privacy and account**  
+#### US-J03 — Manage privacy and account {#us-j03}
 As a member, I want to control public profile visibility and request account closure.
 - Private fields remain private regardless of route manipulation.
 - Destructive actions require confirmation and explain consequences.

@@ -1,37 +1,28 @@
 # M4F Documentation
 
-This is the documentation entry point for the active `lawaty/M4F` prototype. The active product decisions and implementation contracts live here; the legacy archive is retained for reference and is not an alternate source of truth.
+This file is a GitHub-friendly entry point. The MkDocs site uses [index.md](index.md) as its home page and includes both the active prototype documentation and the complete preserved legacy archive.
 
 ## Start here
 
 1. [Product overview](product/product-overview.md) — purpose, principles, actors, capabilities, and unresolved configuration.
-2. [User stories and journeys](specifications/user-stories-and-journeys.md) — the complete catalogue of 18 journeys and 48 user stories with acceptance criteria.
-3. [Screen and interaction specification](specifications/product-interaction-specification.md) — screen-by-screen layout, routes, actions, and states.
-4. [Story & journey review matrix](delivery/story-journey-review-matrix.md) — every story mapped to journeys, prototype entry points, code areas, and current evidence.
-5. [Domain model](domain/domain-model.md) — bounded contexts, invariants, roles, lifecycles, and policy boundaries.
-6. [UI architecture](architecture/ui-architecture.md) — module boundaries, data providers, workflow composition, and adapter seams.
-7. [Delivery scope](delivery/prototype-scope.md) — what the prototype does and does not claim to implement.
-
-## Current implementation
-
-- [Current Prototype Baseline](delivery/current-prototype-baseline.md) — reconciled routes, implemented local journeys, workflow behavior, architecture/persistence reality, open decisions, and verification status.
+2. [User stories and journeys](specifications/user-stories-and-journeys.md) — all **18 journeys and 48 user stories**, with acceptance criteria and stable story anchors.
+3. [Screen and interaction specification](specifications/product-interaction-specification.md) — screen behavior, actual routes, actions, and states.
+4. [Story & journey review matrix](delivery/story-journey-review-matrix.md) — each story mapped to journeys, prototype entry points, code areas, and current evidence.
+5. [Current prototype baseline](delivery/current-prototype-baseline.md) — what is implemented now, how workflows behave, and what remains simulated or blocked.
+6. [Domain model](domain/domain-model.md) and [UI architecture](architecture/ui-architecture.md) — ownership, invariants, workflows, and adapter seams.
 
 ## Review and verification
 
-- [Story-to-test coverage](delivery/test-coverage.md) — test files and known coverage gaps; tests are not marked passing unless run.
-- [Manual verification checklist](delivery/manual-verification-checklist.md) — end-to-end browser walkthrough for the local prototype.
-- [TDD delivery plan](delivery/tdd-delivery-plan.md) — implementation approach.
-- [Current status](../STATUS.md) — completed source work, limits, and outstanding decisions.
-- [Next work](../NEXT.md) — prioritized remaining work.
-- [Decisions](../DECISIONS.md) — accepted product and architecture decisions.
+- [Manual verification checklist](delivery/manual-verification-checklist.md) — end-to-end browser walkthrough.
+- [Story-to-test coverage](delivery/test-coverage.md) — test files and known gaps; authored tests are not marked passing unless run.
+- [Prototype scope](delivery/prototype-scope.md) and [TDD delivery plan](delivery/tdd-delivery-plan.md).
+- [Current status](https://github.com/lawaty/M4F/blob/main/STATUS.md), [Next work](https://github.com/lawaty/M4F/blob/main/NEXT.md), and [Decisions](https://github.com/lawaty/M4F/blob/main/DECISIONS.md).
 
 ## Legacy documentation archive
 
-- [Legacy documentation archive](reference/legacy/README.md) — complete copy of the legacy repository's `docs/` tree, preserved with its original structure.
-- [Original legacy repository](https://github.com/lawaty/moba-4fun-legacy) — remains intact and unchanged by this migration.
+- [Legacy archive index](reference/legacy/README.md) — a complete copy of the legacy repository's `docs/` tree, with original relative structure and diagram assets.
+- [Original legacy repository](https://github.com/lawaty/moba-4fun-legacy) — retained unchanged.
 
-## Documentation rules
+## Build and preview
 
-- Active product decisions are owned by the current product overview, domain model, story catalogue, interaction specification, and decisions log.
-- The legacy archive is historical reference only. If an archived statement conflicts with active M4F docs or decisions, the active docs win.
-- Implementation status belongs in the review matrix, test-coverage report, and delivery status—not inferred from accepted requirements.
+Install [requirements-docs.txt](../requirements-docs.txt), then run `mkdocs serve` from the repository root. CI builds the static site with `mkdocs build --strict` on documentation changes.

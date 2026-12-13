@@ -12,7 +12,7 @@ Key entry points:
 - [Manual verification checklist](./docs/delivery/manual-verification-checklist.md)
 - [Legacy documentation archive](./docs/reference/legacy/README.md)
 
-The broader product documentation is also published at https://m4f.drolez-apps.cloud/docs.
+Build and preview the documentation site locally with MkDocs (see the commands below).
 
 ## Repository boundaries
 - This repository, lawaty/M4F, is the active prototype and implementation foundation.
@@ -26,10 +26,10 @@ The broader product documentation is also published at https://m4f.drolez-apps.c
 - Official guides are distinct from community posts and governed by team permissions.
 - Benefits are centralized and consumed by Store, Coaching, and future features.
 - Reputation penalties require authorized human review; no automated penalties.
-- Arabic/RTL and English/LTR are first-class; Light/Dark/System themes are supported.
+- Arabic/RTL is the implemented locale. English/LTR parity is deferred; no locale selector is exposed. Light/Dark/System themes are supported.
 
 ## UI implementation
-The single M4F application runs at `/`. Community is the root screen; Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Thin Next.js routes compose feature screens under `modules/*/ui`; screens consume provider contracts from `platform/data` through the root application composition. Demo providers currently supply read models and can be replaced by API/application-service adapters.
+The single M4F application runs at `/`. Community is the root screen; Explore, Saved, Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Thin Next.js routes compose feature screens under `modules/*/ui`. Feature-owned domain/application workflows use browser-backed repositories behind injected storage; the root demo composition supplies local personas and adapters. These are browser-local simulations, not production authentication, shared persistence, or server authorization.
 
 See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
 
@@ -37,6 +37,16 @@ See [UI architecture](./docs/architecture/ui-architecture.md) for dependency dir
 ```bash
 npm install
 npm run dev
+```
+
+## Build the documentation site
+```bash
+python -m venv .venv-docs
+source .venv-docs/bin/activate
+pip install -r requirements-docs.txt
+mkdocs serve
+# or produce the static site in ./site
+mkdocs build --strict
 ```
 
 See [STATUS.md](./STATUS.md), [DECISIONS.md](./DECISIONS.md), and [NEXT.md](./NEXT.md).
