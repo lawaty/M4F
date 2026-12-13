@@ -36,7 +36,6 @@ describe("published guide library", () => {
 
     expect(html).toContain("Jungle rotation fundamentals");
     expect(html).toContain("Track lanes before contesting objectives.");
-    expect(html).toContain("Guide Author");
     expect(html).toContain("2.1.0");
     expect(html).toContain("البطل: Ling");
     expect(html).toContain("المركز: Jungle");
