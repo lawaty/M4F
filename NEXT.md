@@ -1,6 +1,6 @@
 # Remaining prototype work
 
-Current branch: `main`. The product owner will validate locally. Do not run builds, lint, typecheck, tests, CI, or browser checks unless explicitly requested. Source changes are committed as unverified until the owner runs those checks.
+Current branch: `main`. The product owner will validate locally. Do not run application builds, lint, typecheck, tests, or browser checks unless explicitly requested. Documentation is built locally with the commands in `docs/README.md`; no GitHub Actions workflow is used. Source changes remain unverified until the owner runs the relevant checks.
 
 ## Remaining product and delivery work
 
@@ -42,7 +42,7 @@ Do not claim any journey verified until the product owner has run the applicable
 - No automated reputation penalties. Human decisions require evidence and a reason.
 - Team, guide, moderation, coaching, Store, and notification data are browser-local demo state, not shared across accounts/devices.
 - Search remains limited to loaded demo content. A real search index/member directory is future backend work.
-- No CI workflow unless explicitly requested.
+- GitHub Actions workflows are not part of this repository's current delivery process. Keep documentation compilation local unless the product owner explicitly changes this decision.
 
 
 ## Latest screen decomposition
