@@ -58,7 +58,7 @@ export function useDemoTeamState(repositories: DemoRepositories, hydrated: boole
   const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);
   const [teamOnboardedMemberIds, setTeamOnboardedMemberIds] = useState<string[]>([]);
 
-  useTeamWorkflowPersistence(repositories.teamWorkflows, {
+  const persistence = useTeamWorkflowPersistence(repositories.teamWorkflows, {
     hydrated,
     application,
     setApplication,
@@ -83,5 +83,6 @@ export function useDemoTeamState(repositories: DemoRepositories, hydrated: boole
     setMembershipAudits,
     teamOnboardedMemberIds,
     setTeamOnboardedMemberIds,
+    ...persistence,
   };
 }
