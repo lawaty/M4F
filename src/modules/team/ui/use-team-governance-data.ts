@@ -12,57 +12,67 @@ export function useTeamGovernanceData(
 ) {
   const [reputationDecisions, setReputationDecisions] = useState<ReputationDecision[]>([]);
   const [reputationReady, setReputationReady] = useState(false);
+  const [reputationLoadError, setReputationLoadError] = useState(false);
   const [roster, setRoster] = useState<TeamMembership[]>([]);
   const [rosterAudits, setRosterAudits] = useState<MembershipAudit[]>([]);
   const [rosterReady, setRosterReady] = useState(false);
   const [rosterStored, setRosterStored] = useState(false);
+  const [rosterLoadError, setRosterLoadError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
+    setReputationReady(false);
+    setReputationLoadError(false);
     try {
       setReputationDecisions(repository.reputationDecisions());
     } catch {
-      setReputationDecisions([]);
+      setReputationLoadError(true);
     }
     setReputationReady(true);
-  }, [repository]);
+  }, [repository, retryCount]);
 
   useEffect(() => {
-    if (!reputationReady) return;
+    if (!reputationReady || reputationLoadError) return;
     try {
       repository.saveReputationDecisions(reputationDecisions);
+      setSaveError(false);
     } catch {
+      setSaveError(true);
       onError("تعذر حفظ سجل قرارات السمعة محلياً.");
     }
-  }, [reputationDecisions, reputationReady, repository, onError]);
+  }, [reputationDecisions, reputationReady, reputationLoadError, repository, onError]);
 
   useEffect(() => {
-    if (rosterReady) {
-      if (!rosterStored) setRoster([membership]);
-      return;
-    }
-
+    setRosterReady(false);
+    setRosterLoadError(false);
     try {
       const saved = repository.roster(membership);
       setRoster(saved.members);
       setRosterStored(saved.persisted);
       setRosterAudits(saved.audits);
     } catch {
-      setRoster([membership]);
-      setRosterAudits([]);
-      setRosterStored(false);
+      setRosterLoadError(true);
     }
     setRosterReady(true);
-  }, [membership, rosterReady, rosterStored, repository]);
+  }, [membership, repository, retryCount]);
 
   useEffect(() => {
-    if (!rosterReady) return;
+    if (!rosterReady || rosterLoadError) return;
+    if (!rosterStored) setRoster([membership]);
+  }, [membership, rosterReady, rosterStored, rosterLoadError]);
+
+  useEffect(() => {
+    if (!rosterReady || rosterLoadError) return;
     try {
       repository.saveRoster(roster, rosterAudits);
       setRosterStored(true);
+      setSaveError(false);
     } catch {
+      setSaveError(true);
       onError("تعذر حفظ سجل الفريق محلياً.");
     }
-  }, [roster, rosterAudits, rosterReady, repository, onError]);
+  }, [roster, rosterAudits, rosterReady, rosterLoadError, repository, onError]);
 
   return {
     reputationDecisions,
@@ -72,5 +82,15 @@ export function useTeamGovernanceData(
     rosterAudits,
     setRosterAudits,
     rosterReady,
+    loadError: reputationLoadError || rosterLoadError,
+    saveError,
+    retry: () => {
+      setReputationReady(false);
+      setRosterReady(false);
+      setReputationLoadError(false);
+      setRosterLoadError(false);
+      setSaveError(false);
+      setRetryCount((value) => value + 1);
+    },
   };
 }
