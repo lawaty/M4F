@@ -20,6 +20,6 @@
 - [Operations](operations/development.md) — legacy development conventions and operational placeholders.
 - [Original documentation home](index.md).
 
-The archived MkDocs configuration is historical. The active site is built from the root [`mkdocs.yml`](../../../mkdocs.yml), which combines the current M4F docs and this archive.
+The archived MkDocs configuration is historical. The active site is built from the root [`mkdocs.yml`](https://github.com/lawaty/M4F/blob/main/mkdocs.yml), which combines the current M4F docs and this archive.
 
 All files below this README are preserved reference copies; they are not maintained as the active specification.
