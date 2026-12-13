@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useGuideWorkflows } from "@/platform/demo/demo-workflows";
 import { can } from "@/modules/team/domain/capabilities";
@@ -51,6 +51,7 @@ export function GuidesPage(){
   onMessage: setMessage,
  });
  const [selectedGuide,setSelectedGuide]=useState<OfficialGuide|null>(null);
+ const closeSelectedGuide=useCallback(()=>setSelectedGuide(null),[]);
  const guideReturnFocus=useRef<HTMLElement|null>(null);
  const guideWasOpen=useRef(false);
  const [selectedDraftId,setSelectedDraftId]=useState<string|null>(null);
@@ -116,6 +117,6 @@ export function GuidesPage(){
    onOpen={(item,trigger)=>{guideReturnFocus.current=trigger;setSelectedGuide(item);}}
    onToggleSaved={toggleSavedGuide}
   />}
-  {selectedGuide&&<GuideReaderDialog guide={selectedGuide} isSaved={savedGuideIds.includes(selectedGuide.id)} canSave={principal.authenticated&&principal.verified!==false} saveHref={principal.authenticated?"/verify?next=%2Fguides":"/login?next=%2Fguides"} onToggleSaved={()=>toggleSavedGuide(selectedGuide.id)} onClose={()=>setSelectedGuide(null)}/> }
+  {selectedGuide&&<GuideReaderDialog guide={selectedGuide} isSaved={savedGuideIds.includes(selectedGuide.id)} canSave={principal.authenticated&&principal.verified!==false} saveHref={principal.authenticated?"/verify?next=%2Fguides":"/login?next=%2Fguides"} onToggleSaved={()=>toggleSavedGuide(selectedGuide.id)} onClose={closeSelectedGuide}/> }
  </>;
 }
