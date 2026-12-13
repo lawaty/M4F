@@ -132,3 +132,12 @@ Use the shared demo actor switcher in the application header:
 - [ ] In Profile, simulate unavailable storage for privacy/theme/notification preference writes. Confirm the displayed selection remains at the last persisted value and an error is shown.
 - [ ] In Team moderation, review two open reports with different reasons; confirm the reason fields are independent and a closed report has no decision controls.
 - [ ] Open a public Guide Reader as a visitor and as a verified member. Confirm public reading works and save/remove controls are gated correctly.
+
+
+## Additional Guide Library and Team roster checks
+- [ ] Open Guides as a visitor. Confirm published guide cards expose configured category, freshness, hero/role/patch metadata and a working reader entry.
+- [ ] Try saving a guide as a visitor and confirm the sign-in/verification gate is shown; switch to an eligible member and confirm save/remove state.
+- [ ] As a team administrator, inspect a member with only `guide:author`. Confirm no moderation, Store, or other capability is implied by membership.
+- [ ] Attempt roster membership/capability changes with an empty reason. Confirm mutation controls remain disabled; supply a reason and verify the expected action and audit entry.
+- [ ] Inspect a suspended member. Confirm reinstatement/revocation controls are explicit and capability changes remain unavailable until active.
+- [ ] English/LTR parity is intentionally deferred. Do not expose or test a locale switch in this prototype pass.
