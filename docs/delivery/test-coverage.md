@@ -128,3 +128,16 @@
 ## Final persistence pass
 - Added tests for browser moderation workflow persistence and guide request persistence/error recovery. Team governance and team workflow repositories have corruption/unavailable-storage tests; Team workspace blocks actions when restore fails.
 - Per-record reviewer text state is now isolated for guide requests, applications, moderation reports, and reputation decisions. Tests are authored, not run.
+
+
+## 2026-12-13 — additional UI journey hardening
+
+- Added `src/modules/team/ui/team-moderation-queue.test.tsx`: verifies separate report reason fields, completed-report read-only behavior, and the empty moderation queue ([US-H02, US-H03]).
+- Added `src/modules/knowledge/ui/guide-reader-dialog.test.tsx`: verifies public article content, author/reviewer/version metadata, outdated caution, visitor save gate, and eligible-member save/remove action ([US-F01, US-E03]).
+- Shared email validation is now used by both registration and email correction; `account.test.ts` adds malformed/whitespace address cases ([US-B01, US-B02]).
+- Saved Library now consumes the shared published-guide projection, including guides authored in the local workspace; it surfaces restore failures and commits remove actions only after local persistence succeeds ([US-E03]).
+- Notifications roll back optimistic read state if local persistence fails ([US-J01]).
+- Profile settings no longer report failed privacy/theme/notification preference writes as successful state changes; failed account-setting restores are surfaced ([US-B07, US-J02, US-J03]).
+- Explore's All tab now presents browseable loaded results before a search query is entered ([US-E02]).
+- Community caption edits preserve the separate post title in both feed and detail flows ([US-C03]).
+- These tests are authored only. No test/build/typecheck/lint/browser command has been run. All story groups remain Partial until applicable checks and journey verification pass.
