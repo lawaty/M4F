@@ -259,11 +259,11 @@ export function useSocialPostDetailActions({
       onError("لا يمكن حفظ منشور فارغ.");
       return;
     }
-    const next = { ...post, title: value.slice(0, 90), excerpt: value };
-    setPost(next);
+    const next = { ...post, excerpt: value };
     try {
       const stored = communityInteractions.ownPosts();
       communityInteractions.saveOwnPosts(stored.map(item => item.id === postId ? next : item));
+      setPost(next);
       setEditing(false);
       onError("تم تحديث المنشور محلياً.");
     } catch {
