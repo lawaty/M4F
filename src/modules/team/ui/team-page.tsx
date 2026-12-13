@@ -16,20 +16,20 @@ import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 import { TeamModerationQueue } from "./team-moderation-queue";
 export function TeamPage() {
  const { team } = useM4FData();
- const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowLoadError, teamWorkflowSaveError, retryTeamWorkflow } = useTeamWorkflows();
- const { reports, moderationDecisions, moderate, moderationWorkflowLoadError, moderationWorkflowSaveError, retryModerationWorkflow } = useModerationWorkflows();
+ const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
+ const { reports, moderationDecisions, moderate, moderationWorkflowSaveError } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const { items, loadError, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
- const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
- const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, loadError: governanceLoadError, saveError: governanceSaveError, retry: retryTeamGovernance } = useTeamGovernanceData(teamGovernance,membership,setMessage);
+ const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, saveError: governanceSaveError } = useTeamGovernanceData(teamGovernance,membership,setMessage);
  const [moderationReasons,setModerationReasons]=useState<Record<string,string>>({});
  const [reputationReason,setReputationReason]=useState("");
- const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
- const [reputationEvidence,setReputationEvidence]=useState("");
+const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
+const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
+const [reputationEvidence,setReputationEvidence]=useState("");
  const [reputationMemberId,setReputationMemberId]=useState("demo-member");
  const [membershipReason,setMembershipReason]=useState("");
  const [newMemberId,setNewMemberId]=useState("");
@@ -49,69 +49,6 @@ export function TeamPage() {
   setRoster,
   setRosterAudits,
   setReversalReasons,
-  setNewMemberId,
-  setSelectedRosterMemberId,
-  onMessage: setMessage,
- });
-
- useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
-
-
- function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
-
- if(teamWorkflowLoadError||governanceLoadError||moderationWorkflowLoadError)return <WorkspaceError message="تعذر استعادة طلبات الفريق أو سجل الحوكمة والبلاغات. لم يتم استبدال البيانات المحفوظة بقيم فارغة." onRetry={()=>{retryTeamWorkflow();retryTeamGovernance();retryModerationWorkflow();}}/>;
- return <>
-  <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
-  <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
-  {!principal.authenticated?<section className="workspace-card"><h2>مهتم بالانضمام؟</h2><p>أنشئ حساباً وأكمل تأكيده وملف اللاعب قبل إرسال طلبك. لا توجد شروط رقمية أو ضمان قبول مفترضة.</p><Link className="workspace-button" href={"/register?next="+encodeURIComponent("/team")}>إنشاء حساب للمتابعة</Link></section>:principal.verified===false?<section className="workspace-card"><h2>أكد حسابك أولاً</h2><p>يلزم حساب مؤكد قبل إرسال طلب الانضمام.</p><Link className="workspace-button" href="/verify?next=%2Fteam">الانتقال لتأكيد الحساب</Link></section>:null}
-"use client";
-import { useEffect, useState } from "react";
-import { useM4FData } from "@/platform/data/provider-context";
-import { useTeamWorkflows, useModerationWorkflows } from "@/platform/demo/demo-workflows";
-import { can } from "../domain/capabilities";
-import { useTeamGovernanceActions } from "./use-team-governance-actions";
-import { canViewTeamApplication } from "../domain/application";
-import type { TeamCapability } from "../domain/capabilities";
-import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
-import {WorkspaceError} from "@/platform/ui/workspace-error";
-import { useTeamGovernanceData } from "./use-team-governance-data";
-import { useTeamContributionPaths } from "./use-team-contribution-paths";
-import { TeamRosterPanel } from "./team-roster-panel";
-import { TeamApplicationReviewQueue } from "./team-application-review-queue";
-export function TeamPage() {
- const { team } = useM4FData();
- const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
- const { reports, moderationDecisions, moderate } = useModerationWorkflows();
- const canViewApplication = canViewTeamApplication(application, principal);
- const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
- const { items, loadError, setRetry } = useTeamContributionPaths(team);
- const [evidence,setEvidence]=useState("");
- const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
- const [message,setMessage]=useState("");
- const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
- const [moderationReason,setModerationReason]=useState("");
- const [reputationReason,setReputationReason]=useState("");
- const [reversalReason,setReversalReason]=useState("");
- const [reputationEvidence,setReputationEvidence]=useState("");
- const [reputationMemberId,setReputationMemberId]=useState("demo-member");
- const [membershipReason,setMembershipReason]=useState("");
- const [newMemberId,setNewMemberId]=useState("");
- const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("demo-expert");
- const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
- const [acceptedConduct,setAcceptedConduct]=useState(false);
- const {
-  reverseDecision,
-  changeMembership,
-  changeCapability,
-  addMember,
-  issuePenalty,
- } = useTeamGovernanceActions({
-  principal,
-  setReputationDecisions,
-  roster,
-  setRoster,
-  setRosterAudits,
-  setReversalReason,
   setNewMemberId,
   setSelectedRosterMemberId,
   onMessage: setMessage,

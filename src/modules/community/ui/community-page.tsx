@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
 import { useCommunityWorkflows } from "@/platform/demo/demo-workflows";
 import {readDemoDisplayName} from "@/platform/demo/member-profile";
@@ -36,7 +36,9 @@ export function CommunityPage(){
  const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
  const [error,setError]=useState("");
 
- const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
+  const mapPostToFeedItem = useCallback((post: SocialPost) => toFeedItem(post, storage), [storage]);
+
+  const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
   community,
   socialPosts,
   topics,
@@ -44,7 +46,7 @@ export function CommunityPage(){
   interactions: communityInteractions,
   memberFollows,
   visibility: contentVisibility,
-  toFeedItem: post => toFeedItem(post,storage),
+  toFeedItem: mapPostToFeedItem,
   onError: setError,
  });
  const {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publishGuide, retireGuide, reviewGuide, saveGuideDraft, submitGuide, type Guide } from "./guide";
+import { publishGuide, retireGuide, reviewGuide, saveGuideDraft, submitGuide, createGuideRevisionDraft, type Guide } from "./guide";
 import type { Principal } from "../../team/domain/capabilities";
 const draft: Guide = { id: "g", authorId: "author", status: "draft", revision: 0, title: "Jungle", body: "Guide body" };
 const reviewer: Principal = { memberId: "reviewer", authenticated: true, teamMember: true, capabilities: ["guide:review"] };

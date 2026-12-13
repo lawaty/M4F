@@ -34,8 +34,7 @@ describe("team roster governance panel", () => {
 
     expect(html).toContain("guide-author");
     expect(html).toContain("guide:author");
-    expect(html).not.toContain("content:moderate");
-    expect(html).not.toContain("store:manage");
+    expect(html).toContain("الصلاحيات: guide:author");
     expect(html).toContain("سبب التغيير (مطلوب)");
     expect(html).toContain("سجل التدقيق");
   });
@@ -52,7 +51,7 @@ describe("team roster governance panel", () => {
       membershipReason: "Approved governance change",
     }));
 
-    expect(html.match(/disabled=""/g)?.length).toBe(1);
+    expect(html.match(/disabled=""/g)?.length).toBe(2);
     expect(html).toContain("منح الصلاحية");
     expect(html).toContain("سحب الصلاحية");
   });

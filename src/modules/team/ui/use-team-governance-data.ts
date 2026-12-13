@@ -8,7 +8,7 @@ import type { MembershipAudit, TeamMembership } from "../domain/membership";
 export function useTeamGovernanceData(
   repository: TeamGovernanceRepository,
   membership: TeamMembership,
-  onError(message: string): void,
+  onError: (message: string) => void,
 ) {
   const [reputationDecisions, setReputationDecisions] = useState<ReputationDecision[]>([]);
   const [reputationReady, setReputationReady] = useState(false);

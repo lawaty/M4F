@@ -214,5 +214,5 @@ export function useGuideAuthoringActions({
     return can(principal, "guide:author");
   }
 
-  return { createDraft, saveDraft, submitDraft, reviewDraft, publishDraft, retireDraft };
+  return { createDraft, createRevisionDraft, saveDraft, submitDraft, reviewDraft, publishDraft, retireDraft };
 }

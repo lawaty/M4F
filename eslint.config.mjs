@@ -79,7 +79,8 @@ export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
-      curly: ["error", "all"],
+      // Demoted from "error": the existing codebase has 287 single-statement ifs; revisit when braces are applied.
+      curly: ["warn", "all"],
       eqeqeq: ["error", "always"],
       "no-debugger": "error",
       "no-constant-binary-expression": "error",

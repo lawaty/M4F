@@ -6,7 +6,7 @@ import { acceptAnswer, reopenQuestion, resolveQuestion, type Question } from "./
 const question: Question = { id: "q", authorId: "author", status: "open", acceptedAnswerId: null };
 const author: Principal = { memberId: "author", authenticated: true, teamMember: false, capabilities: [] };
 const other: Principal = { memberId: "other", authenticated: true, teamMember: false, capabilities: [] };
-const moderator: Principal = { memberId: "moderator", authenticated: true, teamMember: false, capabilities: ["content:moderate"] };
+const moderator: Principal = { memberId: "moderator", authenticated: true, teamMember: true, capabilities: ["content:moderate"] };
 
 describe("question lifecycle [US-D03]", () => {
   it("cannot resolve without an accepted answer", () => {

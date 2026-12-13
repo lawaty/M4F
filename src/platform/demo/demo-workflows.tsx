@@ -30,6 +30,16 @@ import {
   IdentityWorkflowContext,
   NotificationWorkflowContext,
   StoreWorkflowContext,
+  useTeamWorkflows,
+  useGuideWorkflows,
+  useModerationWorkflows,
+  useCommunityWorkflows,
+  useDiscoveryWorkflows,
+  useCoachingWorkflows,
+  useIdentityWorkflows,
+  useNotificationWorkflows,
+  useStoreWorkflows,
+  type DemoWorkflowShape,
 } from "./demo-workflow-contexts";
 export {
   useTeamWorkflows,
@@ -48,10 +58,50 @@ import { useDemoModerationState } from "./use-demo-moderation-state";
 
 export { type DemoScenario } from "./demo-scenarios";
 
+export function useDemoWorkflows(): DemoWorkflowShape {
+  const team = useTeamWorkflows();
+  const guide = useGuideWorkflows();
+  const moderation = useModerationWorkflows();
+  const community = useCommunityWorkflows();
+  const discovery = useDiscoveryWorkflows();
+  const coaching = useCoachingWorkflows();
+  const identity = useIdentityWorkflows();
+  const notification = useNotificationWorkflows();
+  const store = useStoreWorkflows();
+  return {
+    ...team,
+    ...guide,
+    ...moderation,
+    ...community,
+    ...discovery,
+    ...coaching,
+    ...identity,
+    ...notification,
+    ...store,
+  };
+}
+
 export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   const [scenario, setScenario] = useState<DemoScenario>("visitor");
   const [hydrated, setHydrated] = useState(false);
   const [repositories] = useState(() => createDemoRepositories());
+
+  const {
+    onboarding,
+    socialPosts,
+    topics,
+    discoveryPreferences,
+    notifications,
+    guideRequests,
+    coachingRequests,
+    storeRepository,
+    memberProfiles,
+    contentVisibility,
+    communityInteractions,
+    memberFollows,
+    teamGovernance,
+    guideWorkspace,
+  } = repositories;
 
   const {
     application,
@@ -279,14 +329,14 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     principal,
     selectScenario: setScenario,
     notifications,
-    coachingRequests: repositories.coachingRequests,
-  }), [scenario, principal, notifications, repositories.coachingRequests]);
+    coachingRequests,
+  }), [scenario, principal, notifications, coachingRequests]);
 
   const identityValue = useMemo(() => ({
     principal,
     memberProfiles,
-    onboarding: repositories.onboarding,
-  }), [principal, memberProfiles, repositories.onboarding]);
+    onboarding,
+  }), [principal, memberProfiles, onboarding]);
 
   const notificationValue = useMemo(() => ({
     principal,

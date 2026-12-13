@@ -9,7 +9,7 @@ export function useGuideWorkspaceState(
   memberId: string,
   authenticated: boolean,
   verified: boolean | undefined,
-  onError(message: string): void,
+  onError: (message: string) => void,
 ) {
   const [drafts, setDrafts] = useState<Guide[]>([]);
   const [ready, setReady] = useState(false);

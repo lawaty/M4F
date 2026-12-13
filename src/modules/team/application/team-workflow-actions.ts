@@ -5,16 +5,16 @@ import {
   submitApplication,
   withdrawApplication,
   type TeamApplication,
-} from "./application";
+} from "../domain/application";
 import {
   activateApprovedMembership,
   changeCapability,
   changeMembership,
   type MembershipAudit,
   type TeamMembership,
-} from "./membership";
+} from "../domain/membership";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
-import type { Principal, TeamCapability } from "./capabilities";
+import type { Principal, TeamCapability } from "../domain/capabilities";
 
 type StateSetter<T> = (value: T | ((current: T) => T)) => void;
 

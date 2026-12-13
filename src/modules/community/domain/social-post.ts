@@ -16,10 +16,10 @@ export function createSocialPost(input: {
   const title = input.title?.trim() || "";
   const topics = [...new Set((input.topics ?? []).map(x => x.trim()).filter(Boolean))];
   const media = input.media ?? [];
-  if (!caption && media.length === 0) return { ok: false, error: "content_required" };
   if (input.intent === "question" && !title) return { ok: false, error: "title_required" };
   if (title.length > 120) return { ok: false, error: "title_too_long" };
   if ((input.intent === "question" || input.intent === "analysis_request") && topics.length === 0) return { ok: false, error: "topics_required" };
+  if (!caption && media.length === 0) return { ok: false, error: "content_required" };
   if (caption.length > 5000) return { ok: false, error: "caption_too_long" };
   if (media.length > 10) return { ok: false, error: "too_many_media" };
   for (const asset of media) {
