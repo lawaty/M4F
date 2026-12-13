@@ -119,3 +119,16 @@ Use the Coaching and Store persona selectors:
 - Production authentication, secure sessions, email delivery, server authorization, shared database state, cross-device synchronization, durable media upload/storage, video upload/transcoding, push notifications, payment processing, shipping/fulfillment provider calls, and real coaching availability/booking.
 - Benefits amounts, reputation thresholds, discount rules, prices, and eligibility policy remain unconfigured where product decisions have not been made.
 - English/LTR parity and complete automated UI/E2E coverage remain unfinished. Do not mark a journey verified until it has been run and its result recorded.
+
+
+## Additional checks after the 2026-12-13 source pass
+
+- [ ] Open Explore with an empty query. Confirm All shows browseable posts, players, topics, and guides; then search and confirm results narrow across tabs.
+- [ ] Save a guide authored in the local Guide Workspace after it is published. Confirm it appears in Saved alongside seeded official guides.
+- [ ] In Saved, remove a post and a guide; reload and confirm each removal persisted for the current demo member.
+- [ ] Edit only the caption/body of a post from both feed and detail. Confirm its separate title remains unchanged.
+- [ ] Change the pending registration email using a valid address, an address containing whitespace, and an invalid domain. Confirm registration and email correction apply the same validation.
+- [ ] Mark one notification read, then simulate blocked/unavailable browser storage if testing that adapter. Confirm a failed save does not leave the item visually marked as successfully read.
+- [ ] In Profile, simulate unavailable storage for privacy/theme/notification preference writes. Confirm the displayed selection remains at the last persisted value and an error is shown.
+- [ ] In Team moderation, review two open reports with different reasons; confirm the reason fields are independent and a closed report has no decision controls.
+- [ ] Open a public Guide Reader as a visitor and as a verified member. Confirm public reading works and save/remove controls are gated correctly.
