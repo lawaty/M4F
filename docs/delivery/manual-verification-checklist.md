@@ -1,6 +1,6 @@
 # M4F Manual Verification Checklist
 
-**Purpose:** A practical browser walkthrough for the local demo prototype. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and starting the app.
+**Purpose:** A practical browser walkthrough for the local demo prototype. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and starting the app. See [Current Prototype Baseline](current-prototype-baseline.md) for the actual route map and implemented behavior.
 
 ## Before starting
 
