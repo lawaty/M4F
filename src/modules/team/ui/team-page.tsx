@@ -22,6 +22,7 @@ export function TeamPage() {
  const { items, loadError, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
  const [reason,setReason]=useState("");
+ const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
  const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
@@ -135,12 +136,12 @@ export function TeamPage() {
 
   {can(principal,"application:review")&&<TeamApplicationReviewQueue
    applications={applications}
-   reason={reason}
-   onReasonChange={setReason}
+   reviewReasons={applicationReviewReasons}
+   onReviewReasonChange={(id,value)=>setApplicationReviewReasons(current=>({...current,[id]:value}))}
    reviewerNoteDrafts={reviewerNoteDrafts}
    onReviewerNoteDraftChange={(id,value)=>setReviewerNoteDrafts(current=>({...current,[id]:value}))}
    onAddReviewerNote={(id,body)=>{try{addReviewerNote(id,body);setReviewerNoteDrafts(current=>({...current,[id]:""}));setMessage("تم حفظ الملاحظة الداخلية للمراجعين.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر حفظ الملاحظة.");}}}
-   onReview={(id,action,reviewReason)=>{try{reviewApplication(id,action,reviewReason);setReason("");setMessage("تم تسجيل القرار وإشعار صاحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}
+   onReview={(id,action,reviewReason)=>{try{reviewApplication(id,action,reviewReason);setApplicationReviewReasons(current=>({...current,[id]:""}));setMessage("تم تسجيل القرار وإشعار صاحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}
   />}
   {isApplicant&&application.status==="approved"&&!teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>مرحباً بك في فريق M4F</h2><p>تمت الموافقة على طلبك. قبل تفعيل عضويتك، راجع مسؤوليات الفريق وقواعد السلوك. ستبدأ عضويتك بصلاحيات محددة فقط، ويمكن منح صلاحيات إضافية عند الحاجة.</p><ul><li>المساهمة باحترام وشفافية.</li><li>الالتزام بمراجعة المحتوى والأدلة عند تكليفك.</li><li>عدم مشاركة بيانات الأعضاء أو معلومات المراجعة الخاصة.</li></ul><label className="auth-check"><input type="checkbox" checked={acceptedConduct} onChange={event=>setAcceptedConduct(event.target.checked)}/> أوافق على قواعد السلوك ومسؤوليات فريق M4F.</label><button className="workspace-button" disabled={!acceptedConduct} onClick={()=>{try{completeTeamOnboarding(acceptedConduct);setMessage("تم تفعيل عضويتك التجريبية. لا توجد صلاحيات خاصة ممنوحة تلقائياً.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إكمال تهيئة العضوية.");}}}>تفعيل العضوية</button></section>}
   {isApplicant&&teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>أهلاً بك كعضو في فريق M4F</h2><p>عضويتك مفعّلة. لا توجد صلاحيات خاصة ممنوحة تلقائياً؛ تُدار كل صلاحية بصورة مستقلة.</p><span className="workspace-tag">عضو فريق نشط</span></section>}
