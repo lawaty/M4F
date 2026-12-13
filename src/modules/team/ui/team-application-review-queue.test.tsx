@@ -22,8 +22,8 @@ describe("team application review queue [US-G02]", () => {
       onReview: vi.fn(),
     }));
 
-    expect(html).toContain('value="Evidence is incomplete."');
-    expect(html).toContain('value="Please clarify the role."');
+    expect(html).toContain(">Evidence is incomplete.</textarea>");
+    expect(html).toContain(">Please clarify the role.</textarea>");
     expect(html).toContain("Need a second reviewer.");
     expect(html).toContain("Potential conflict to verify.");
   });
