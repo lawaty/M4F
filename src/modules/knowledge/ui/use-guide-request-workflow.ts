@@ -31,7 +31,7 @@ export function useGuideRequestWorkflow({
   const [requestTitle, setRequestTitle] = useState("");
   const [requestDescription, setRequestDescription] = useState("");
   const [requestCategory, setRequestCategory] = useState("Gameplay");
-  const [requestResponse, setRequestResponse] = useState("");
+  const [requestResponses, setRequestResponses] = useState<Record<string, string>>({});
 
   useEffect(() => {
     try {
@@ -90,13 +90,14 @@ export function useGuideRequestWorkflow({
   function updateRequest(
     request: GuideRequest,
     action: "accept" | "decline" | "complete" | "cancel",
+    response = "",
   ): void {
     try {
       const next = action === "cancel"
         ? cancelGuideRequest(request, principal)
         : action === "complete"
-          ? completeGuideRequest(request, principal, requestResponse)
-          : reviewGuideRequest(request, principal, action, requestResponse);
+          ? completeGuideRequest(request, principal, response)
+          : reviewGuideRequest(request, principal, action, response);
 
       if (!persistRequests(requests.map(item => item.id === request.id ? next : item))) return;
 
@@ -112,7 +113,7 @@ export function useGuideRequestWorkflow({
         });
       }
 
-      setRequestResponse("");
+      setRequestResponses(current => ({ ...current, [request.id]: "" }));
       onMessage("تم تحديث طلب الدليل.");
     } catch (error) {
       onMessage(error instanceof Error ? error.message : "تعذر تحديث طلب الدليل.");
@@ -128,8 +129,8 @@ export function useGuideRequestWorkflow({
     setRequestDescription,
     requestCategory,
     setRequestCategory,
-    requestResponse,
-    setRequestResponse,
+    requestResponses,
+    setRequestResponse: (id: string, value: string) => setRequestResponses(current => ({ ...current, [id]: value })),
     submitRequest,
     updateRequest,
   };
