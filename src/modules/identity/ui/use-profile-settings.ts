@@ -44,13 +44,17 @@ export function useProfileSettings(
         if (live) setMember(null);
       });
 
-    setDraft(profileSettings.loadProfile());
-    setTheme(appearance.theme());
-    setAccent(appearance.accent());
-    setNotificationPreferences(notificationPreferencesRepository.load(principal.memberId));
-    setPrivacy(profileSettings.privacy(principal.memberId));
-
-    setReady(true);
+    try {
+      setDraft(profileSettings.loadProfile());
+      setTheme(appearance.theme());
+      setAccent(appearance.accent());
+      setNotificationPreferences(notificationPreferencesRepository.load(principal.memberId));
+      setPrivacy(profileSettings.privacy(principal.memberId));
+    } catch {
+      if (live) setMessage("تعذر استعادة بعض إعدادات الحساب من هذا المتصفح. يمكنك إعادة تحميل الصفحة والمحاولة مجدداً.");
+    } finally {
+      if (live) setReady(true);
+    }
     return () => {
       live = false;
     };
@@ -74,28 +78,40 @@ export function useProfileSettings(
   }
 
   function signOut(): void {
-    profileSettings.signOut();
-    window.dispatchEvent(new Event("m4f:session-changed"));
-    router.push("/login");
+    try {
+      profileSettings.signOut();
+      window.dispatchEvent(new Event("m4f:session-changed"));
+      router.push("/login");
+    } catch {
+      setMessage("تعذر إنهاء الجلسة التجريبية على هذا المتصفح.");
+    }
   }
 
   function changeTheme(value: string): void {
-    setTheme(value);
-    appearance.saveTheme(value);
-    window.dispatchEvent(new Event("m4f:preferences-changed"));
+    try {
+      appearance.saveTheme(value);
+      setTheme(value);
+      window.dispatchEvent(new Event("m4f:preferences-changed"));
+    } catch {
+      setMessage("تعذر حفظ إعداد المظهر على هذا المتصفح.");
+    }
   }
 
   function changeAccent(value: string): void {
     const safe = ["lime", "ocean", "violet", "rose"].includes(value) ? value : "lime";
-    setAccent(safe);
-    appearance.saveAccent(safe);
-    window.dispatchEvent(new Event("m4f:preferences-changed"));
+    try {
+      appearance.saveAccent(safe);
+      setAccent(safe);
+      window.dispatchEvent(new Event("m4f:preferences-changed"));
+    } catch {
+      setMessage("تعذر حفظ لون الواجهة على هذا المتصفح.");
+    }
   }
 
   function savePrivacy(next: ProfilePrivacy): void {
-    setPrivacy(next);
     try {
       profileSettings.savePrivacy(principal.memberId, draft, next);
+      setPrivacy(next);
       setMessage("تم حفظ إعدادات الخصوصية على هذا المتصفح.");
     } catch {
       setMessage("تعذر حفظ إعدادات الخصوصية.");
@@ -104,9 +120,9 @@ export function useProfileSettings(
 
   function changeNotificationPreference(kind: NotificationKind, enabled: boolean): void {
     const next = { ...notificationPreferences, [kind]: enabled };
-    setNotificationPreferences(next);
     try {
       notificationPreferencesRepository.save(principal.memberId, next);
+      setNotificationPreferences(next);
       setMessage("تم حفظ تفضيلات الإشعارات.");
     } catch {
       setMessage("تعذر حفظ تفضيلات الإشعارات.");
@@ -118,8 +134,12 @@ export function useProfileSettings(
       setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");
       return;
     }
-    profileSettings.clearLocalAccount();
-    window.location.assign("/register");
+    try {
+      profileSettings.clearLocalAccount();
+      window.location.assign("/register");
+    } catch {
+      setCloseError("تعذر حذف بيانات العرض التجريبي من هذا المتصفح. تحقق من إعدادات التخزين وحاول مرة أخرى.");
+    }
   }
 
   return {
