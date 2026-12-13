@@ -26,6 +26,8 @@ export function useProfileSettings(
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [theme, setTheme] = useState("dark");
   const [accent, setAccent] = useState("lime");
   const [privacy, setPrivacy] = useState<ProfilePrivacy>(defaultProfilePrivacy);
@@ -51,16 +53,20 @@ export function useProfileSettings(
       setNotificationPreferences(notificationPreferencesRepository.load(principal.memberId));
       setPrivacy(profileSettings.privacy(principal.memberId));
     } catch {
-      if (live) setMessage("تعذر استعادة بعض إعدادات الحساب من هذا المتصفح. يمكنك إعادة تحميل الصفحة والمحاولة مجدداً.");
+      if (live) {
+        setLoadError(true);
+        setMessage("تعذر استعادة إعدادات الحساب من هذا المتصفح. لم نحمّل قيماً افتراضية فوق بياناتك المحفوظة.");
+      }
     } finally {
       if (live) setReady(true);
     }
     return () => {
       live = false;
     };
-  }, [identity, profileSettings, appearance, notificationPreferencesRepository, principal.memberId]);
+  }, [identity, profileSettings, appearance, notificationPreferencesRepository, principal.memberId, retryCount]);
 
   function save(): void {
+    if (loadError) { setMessage("أعد تحميل إعدادات الحساب قبل حفظ التغييرات."); return; }
     if (!draft.displayName.trim()) {
       setMessage("اسم العرض مطلوب.");
       return;
@@ -88,6 +94,7 @@ export function useProfileSettings(
   }
 
   function changeTheme(value: string): void {
+    if (loadError) { setMessage("أعد تحميل إعدادات الحساب قبل تغيير المظهر."); return; }
     try {
       appearance.saveTheme(value);
       setTheme(value);
@@ -98,6 +105,7 @@ export function useProfileSettings(
   }
 
   function changeAccent(value: string): void {
+    if (loadError) { setMessage("أعد تحميل إعدادات الحساب قبل تغيير لون الواجهة."); return; }
     const safe = ["lime", "ocean", "violet", "rose"].includes(value) ? value : "lime";
     try {
       appearance.saveAccent(safe);
@@ -109,6 +117,7 @@ export function useProfileSettings(
   }
 
   function savePrivacy(next: ProfilePrivacy): void {
+    if (loadError) { setMessage("أعد تحميل إعدادات الحساب قبل تغيير الخصوصية."); return; }
     try {
       profileSettings.savePrivacy(principal.memberId, draft, next);
       setPrivacy(next);
@@ -119,6 +128,7 @@ export function useProfileSettings(
   }
 
   function changeNotificationPreference(kind: NotificationKind, enabled: boolean): void {
+    if (loadError) { setMessage("أعد تحميل إعدادات الحساب قبل تغيير تفضيلات الإشعارات."); return; }
     const next = { ...notificationPreferences, [kind]: enabled };
     try {
       notificationPreferencesRepository.save(principal.memberId, next);
@@ -130,6 +140,7 @@ export function useProfileSettings(
   }
 
   function closeAccount(): void {
+    if (loadError) { setCloseError("أعد تحميل إعدادات الحساب قبل حذف البيانات."); return; }
     if (closeConfirmation !== "حذف حسابي") {
       setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");
       return;
@@ -150,6 +161,8 @@ export function useProfileSettings(
     setEditing,
     message,
     ready,
+    loadError,
+    retryLoad: () => { setMessage(""); setRetryCount(value => value + 1); },
     theme,
     accent,
     privacy,
