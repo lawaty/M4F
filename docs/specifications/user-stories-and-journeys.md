@@ -1,6 +1,6 @@
 # M4F User Stories & Journey Catalogue
 
-**Status:** Product baseline — stories require acceptance before implementation  
+**Status:** Accepted product baseline — implementation evidence and review status are maintained in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md)  
 **Source of truth:** This catalogue + `product-interaction-specification.md` + accepted domain decisions  
 **Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted fake adapter. A screen is not complete because it renders.
 

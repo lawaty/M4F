@@ -1,0 +1,119 @@
+# M4F Story & Journey Review Matrix
+
+**Decision status:** Accepted product baseline  
+**Implementation status:** Prototype implementation is partial; local verification remains outstanding.  
+**Purpose:** Use this index to inspect every agreed journey and user story against the implementation. The detailed requirements remain in [User Stories & Journey Catalogue](../specifications/user-stories-and-journeys.md) and [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md).
+
+## How to review a story
+
+For each story, follow this chain rather than judging a screen by appearance:
+
+1. Read the story and acceptance criteria in the [story catalogue](../specifications/user-stories-and-journeys.md#4-story-catalogue-and-acceptance-criteria).
+2. Read the matching screen and interaction contract in the [interaction specification](../specifications/product-interaction-specification.md).
+3. Inspect the domain rule and its tests in the feature module.
+4. Inspect the workflow hook/repository/provider adapter that connects the rule to the screen.
+5. Exercise the journey using the [manual verification checklist](manual-verification-checklist.md).
+6. Record actual test/browser results. A test file existing is not evidence that it passed.
+
+**Status meanings**
+
+- **Partial** — a prototype path or supporting domain/adapter/UI coverage exists, but at least one applicable layer, journey, or verification step is incomplete.
+- **Domain only** — a domain model/test exists or a not-configured state is displayed, but the user-facing capability is not implemented as a complete flow.
+- **Not locally verified** — no claim is made that the implementation works in a running browser. The tests and browser checks have not been run as part of this documentation pass.
+
+No story is marked complete here. See [Story-to-Test Coverage](test-coverage.md) for the current evidence and exact test paths.
+
+## Journey index
+
+| Journey | User outcome | Stories | Prototype entry points | Manual review |
+|---|---|---|---|---|
+| [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#3-journey-map) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
+| J02 — Create account | Register with validated account details. | US-B01 | `/register` | Checklist §1 |
+| J03 — Verify contact | Activate the account using the demo verification flow. | US-B02 | `/verify` | Checklist §1 |
+| J04 — Sign in / recover | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
+| J05 — Complete onboarding | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
+| J06 — Participate in community | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/community`, `/posts/:postId` | Checklist §3 |
+| J07 — Answer and discuss | Ask questions, answer, accept/resolve/reopen, and contribute analysis. | US-D01–D05 | `/posts/:postId` | Checklist §4 |
+| J08 — Discover topics and members | Search across content and follow canonical topics or members. | US-E01–E02 | `/explore`, `/topics/:slug`, `/members/:memberId` | Checklist §5 |
+| J09 — Use official guides | Browse, read, save, request, and suggest corrections to published guides. | US-F01, US-F05, US-E03 | `/guides`, `/saved` | Checklist §§5–6 |
+| J10 — Author, review, and publish a guide | Create revisions and run capability-scoped guide governance. | US-F02–F04 | `/guides`, `/team` | Checklist §6 |
+| J11 — Apply to the M4F Expert Team | Understand eligibility, submit an application, and receive a decision. | US-G01–G03 | `/team` | Checklist §7 |
+| J12 — Operate team membership | Activate membership and perform only explicitly granted team capabilities. | US-G04–G06 | `/team` | Checklist §7 |
+| J13 — Earn and use benefits | Understand progression and centrally resolved entitlements. | US-H01, US-H04, US-I01 | `/benefits`, Team governance | Checklist §7; configuration-dependent |
+| J14 — Request coaching | Discover coaching and progress a coaching request/session. | US-I02–I03 | `/coaching` | Checklist §9 |
+| J15 — Purchase in Store | Request a quote, accept it, simulate payment, and inspect order/fulfilment state. | US-I04–I05 | `/store` | Checklist §9 |
+| J16 — Notifications and preferences | Read notifications and manage theme and notification preferences. | US-A02, US-J01–J02 | Shared header, `/notifications`, Profile settings | Checklist §§2, 10 |
+| J17 — Report and moderate | Report content and inspect reasoned, human-reviewed moderation decisions. | US-H02–H03 | Community post actions, `/team` | Checklist §8 |
+| J18 — Manage account and profile | Maintain profile, privacy, preferences, and local account data. | US-B07, US-J03 | `/profile`, Profile settings | Checklist §2 |
+
+## Story-to-code review matrix
+
+The code references below are starting points, not an assertion that the story is complete. Follow dependencies into domain policies, adapters, and tests. Story acceptance criteria remain authoritative.
+
+| Story | Story | Journey | Primary code to inspect | Current evidence |
+|---|---|---|---|---|
+| US-A01 | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/demo-providers.ts` | Partial |
+| US-A02 | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
+| US-A03 | Understand empty, loading, and failure states | All | `src/platform/data/demo-providers.ts`, feature page state hooks | Partial |
+| US-B01 | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| US-B02 | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| US-B03 | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| US-B04 | Recover account access | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| US-B05 | Complete onboarding progressively | J05 | `src/modules/identity/domain/onboarding.ts`, `src/app/onboarding/page.tsx` | Partial |
+| US-B06 | Resume onboarding | J05 | `src/modules/identity/infrastructure/browser-onboarding-repository.ts`, onboarding workflow | Partial |
+| US-B07 | Manage profile | J18 | `src/modules/identity/domain/profile-privacy.ts`, `src/modules/identity/ui/profile-page.tsx`, `use-profile-settings.ts` | Partial |
+| US-C01 | Browse a visual social feed | J06 | `src/modules/community/ui/community-page.tsx`, `community-post-card.tsx` | Partial |
+| US-C02 | Filter by content category | J06 | `src/modules/community/ui/community-page.tsx`, `community-options.ts` | Partial |
+| US-C03 | Create text, image, video, or mixed post | J06 | `src/modules/community/domain/social-post.ts`, `media-upload.ts`, `use-community-composer.ts` | Partial |
+| US-C04 | Choose content category and interaction intent independently | J06 | `social-post.ts`, `use-community-composer.ts`, `community-options.ts` | Partial |
+| US-C05 | React and comment | J06 | `src/modules/community/domain/comment.ts`, feed/detail action hooks | Partial |
+| US-C06 | Save and share content | J06, J09 | Community actions, `src/modules/discovery/ui/saved-page.tsx` | Partial |
+| US-C07 | Follow members and topics | J06, J08 | Community actions, `src/modules/discovery/domain/topic.ts` | Partial |
+| US-D01 | Publish a question | J07 | `src/modules/community/domain/question.ts`, composer | Partial |
+| US-D02 | Answer a question | J07 | `question.ts`, `social-post-detail.tsx` | Partial |
+| US-D03 | Accept an answer and resolve a question | J07 | `question.ts`, post-detail action hook | Partial |
+| US-D04 | Request and contribute analysis | J07 | `src/modules/community/domain/analysis-request.ts`, post detail | Partial |
+| US-D05 | Discuss and share analysis | J07 | `social-post-detail.tsx`, comment/action hooks | Partial |
+| US-E01 | Discover and follow canonical topics | J08 | `src/modules/discovery/domain/topic.ts`, `explore-page.tsx`, `topic-detail-page.tsx` | Partial |
+| US-E02 | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, public-member projection | Partial |
+| US-E03 | Manage saved content | J09 | `src/modules/discovery/ui/saved-page.tsx`, saved repositories | Partial |
+| US-F01 | Browse and read official guides | J01, J09 | `src/modules/knowledge/domain/guide.ts`, `guide-library.tsx`, `guide-reader-dialog.tsx` | Partial |
+| US-F02 | Create and edit guide drafts | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, `use-guide-workspace-state.ts` | Partial |
+| US-F03 | Review a guide | J10 | `guide.ts`, guide authoring actions/workspace | Partial |
+| US-F04 | Publish and retire a guide | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, guide library | Partial |
+| US-F05 | Request a guide | J09 | `src/modules/knowledge/domain/guide-request.ts`, `use-guide-request-workflow.ts` | Partial |
+| US-G01 | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
+| US-G02 | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
+| US-G03 | Review team applications | J11 | `application.ts`, `team-application-review-queue.tsx` | Partial |
+| US-G04 | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx` | Partial |
+| US-G05 | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
+| US-G06 | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
+| US-H01 | Understand contribution progress | J13 | `src/modules/team/domain/reputation.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
+| US-H02 | Report content | J17 | `src/modules/community/domain/moderation.ts`, community report actions | Partial |
+| US-H03 | Review reports and moderate content | J17 | `moderation.ts`, `team-moderation-queue.tsx`, moderation workflow | Partial |
+| US-H04 | Review reputation decisions | J13, J17 | `src/modules/team/domain/reputation.ts`, governance actions | Partial |
+| US-I01 | View benefits and progress | J13 | `src/modules/benefits/domain/entitlement.ts`, `benefits-page.tsx` | Domain only / unconfigured |
+| US-I02 | Discover coaching | J14 | `src/modules/coaching/ui/coaching-page.tsx` | Partial |
+| US-I03 | Request or book coaching | J14 | `src/modules/coaching/domain/coaching-request.ts`, coaching workflow hooks | Partial |
+| US-I04 | Browse Store products | J15 | `src/modules/store/domain/quote.ts`, `store-page.tsx` | Partial |
+| US-I05 | Place and track an order | J15 | `src/modules/store/domain/order.ts`, `use-store-workflow.ts` | Partial |
+| US-J01 | Receive and manage notifications | J16 | `src/modules/notifications/domain/notification.ts`, `notifications-popover.tsx` | Partial |
+| US-J02 | Manage preferences | J16 | `src/modules/notifications/domain/preferences.ts`, Identity profile settings | Partial |
+| US-J03 | Manage privacy and account | J18 | `src/modules/identity/domain/profile-privacy.ts`, profile settings | Partial |
+
+## Important implementation boundaries
+
+- This is a frontend prototype. Demo repositories and browser-local persistence do not provide shared accounts, cross-device synchronization, production authentication, server authorization, email delivery, media hosting, real payments, real fulfilment, or provider-backed coaching availability.
+- English/LTR parity is deferred by the product owner. The locale selector remains unavailable; do not count this as active implementation work.
+- Topic-suggestion governance and moderation-appeal policy remain unresolved. Do not invent permissions, appeal windows, reviewer independence, or finality.
+- Benefits/reputation thresholds and commercial values remain unconfigured. A not-configured state is correct; invented numbers are not.
+- A screen, route, domain test, or SSR test alone does not complete a story. Mounted interaction, persistence, cross-route journey, accessibility, and local verification still matter.
+
+## Owning documents
+
+- [User Stories & Journey Catalogue](../specifications/user-stories-and-journeys.md) — actors, all 18 journeys, 48 stories, acceptance criteria.
+- [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md) — screen-by-screen behavior and interaction states.
+- [Story-to-Test Coverage](test-coverage.md) — exact tests and implementation evidence.
+- [Manual Verification Checklist](manual-verification-checklist.md) — browser walkthrough.
+- [Prototype Scope](prototype-scope.md) — demo/backend boundaries.
+- [Current Status](../../STATUS.md) and [Next Work](../../NEXT.md) — delivery state and remaining tasks.

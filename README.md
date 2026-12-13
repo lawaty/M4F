@@ -2,12 +2,15 @@
 
 M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player-improvement platform.
 
-## Product documentation
-The current product and prototype baseline is maintained in this repository:
-- [Product overview](./docs/product/product-overview.md)
-- [Domain model and invariants](./docs/domain/domain-model.md)
-- [Product screen and interaction specification](./docs/specifications/product-interaction-specification.md)
-- [Prototype delivery scope](./docs/delivery/prototype-scope.md)
+## Documentation
+Start at the [M4F documentation index](./docs/README.md) for the complete navigable documentation set, including product/domain decisions, all 18 journeys and 48 user stories, screen-level interactions, code-review traceability, test coverage, and the preserved legacy archive.
+
+Key entry points:
+- [User stories and journeys](./docs/specifications/user-stories-and-journeys.md)
+- [Screen and interaction specification](./docs/specifications/product-interaction-specification.md)
+- [Story & journey review matrix](./docs/delivery/story-journey-review-matrix.md)
+- [Manual verification checklist](./docs/delivery/manual-verification-checklist.md)
+- [Legacy documentation archive](./docs/reference/legacy/README.md)
 
 The broader product documentation is also published at https://m4f.drolez-apps.cloud/docs.
 
