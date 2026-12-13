@@ -10,16 +10,19 @@ import type {
 } from "../application/member-profile-repository";
 
 function readJson<T>(storage: BrowserStorage, key: string, fallback: T): T {
+  storage.assertAvailable?.();
+  const value = storage.get(key);
+  if (value === null) return fallback;
   try {
-    const value = storage.get(key);
-    return value ? (JSON.parse(value) as T) : fallback;
+    return JSON.parse(value) as T;
   } catch {
-    return fallback;
+    throw new Error("member_profile_storage_corrupt");
   }
 }
 
 export class BrowserMemberProfileRepository implements MemberProfileRepository {
   constructor(private readonly storage: BrowserStorage) {}
+
   publicProfile(memberId: string): PublicMemberProfile | null {
     return readJson<PublicMemberProfile | null>(this.storage, `m4f:public-profile:${memberId}:v1`, null);
   }
@@ -39,6 +42,4 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
     );
     return normalizeProfilePrivacy(fallback ?? stored ?? defaultProfilePrivacy);
   }
-
-
 }
