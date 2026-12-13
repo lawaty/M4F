@@ -15,7 +15,7 @@ import { TeamRosterPanel } from "./team-roster-panel";
 import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 export function TeamPage() {
  const { team } = useM4FData();
- const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
+ const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowLoadError, teamWorkflowSaveError, retryTeamWorkflow } = useTeamWorkflows();
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
@@ -58,6 +58,7 @@ export function TeamPage() {
 
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
 
+ if(teamWorkflowLoadError)return <WorkspaceError message="تعذر استعادة طلبات الفريق وصلاحياته المحفوظة. لم يتم استبدالها ببيانات فارغة." onRetry={retryTeamWorkflow}/>;
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
   <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
