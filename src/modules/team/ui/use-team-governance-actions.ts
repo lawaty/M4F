@@ -21,7 +21,7 @@ interface UseTeamGovernanceActionsInput {
   roster: TeamMembership[];
   setRoster: Dispatch<SetStateAction<TeamMembership[]>>;
   setRosterAudits: Dispatch<SetStateAction<MembershipAudit[]>>;
-  setReversalReason: Dispatch<SetStateAction<string>>;
+  setReversalReasons: Dispatch<SetStateAction<Record<string, string>>>;
   setNewMemberId: Dispatch<SetStateAction<string>>;
   setSelectedRosterMemberId: Dispatch<SetStateAction<string>>;
   onMessage(message: string): void;
@@ -33,7 +33,7 @@ export function useTeamGovernanceActions({
   roster,
   setRoster,
   setRosterAudits,
-  setReversalReason,
+  setReversalReasons,
   setNewMemberId,
   setSelectedRosterMemberId,
   onMessage,
@@ -49,7 +49,7 @@ export function useTeamGovernanceActions({
       setReputationDecisions(current =>
         current.map(item => item.id === decision.id ? reversed : item),
       );
-      setReversalReason("");
+      setReversalReasons(current => ({ ...current, [decision.id]: "" }));
       onMessage("تم تسجيل عكس قرار السمعة مع السبب والمراجع.");
     } catch (error) {
       onMessage(error instanceof Error ? error.message : "تعذر عكس القرار.");
