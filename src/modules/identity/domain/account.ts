@@ -2,13 +2,13 @@ export type AccountStatus = "unverified" | "active" | "disabled";
 export type DemoAccount = { id: string; displayName: string; email: string; status: AccountStatus };
 export type RegistrationInput = { displayName: string; email: string; password: string; confirmation: string; acceptedTerms: boolean };
 export function isValidEmailAddress(value: string): boolean {
-  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value.trim());
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
 export type RegistrationError = "display_name_required" | "display_name_already_used" | "email_invalid" | "email_already_registered" | "password_too_short" | "password_mismatch" | "terms_required";
 export function validateRegistration(input: RegistrationInput, existingEmails: string[] = [], existingDisplayNames: string[] = []): RegistrationError | null {
   if (!input.displayName.trim()) return "display_name_required";
   if (existingDisplayNames.some(name => name.trim().toLocaleLowerCase() === input.displayName.trim().toLocaleLowerCase())) return "display_name_already_used";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) return "email_invalid";
+  if (!isValidEmailAddress(input.email)) return "email_invalid";
   if (existingEmails.some(email => email.trim().toLowerCase() === input.email.trim().toLowerCase())) return "email_already_registered";
   if (input.password.length < 8) return "password_too_short";
   if (input.password !== input.confirmation) return "password_mismatch";
