@@ -47,12 +47,12 @@ These files remain at the repository root and are linked directly to GitHub:
 
 ## Build the documentation locally
 
-From the repository root:
+Run these commands from the repository root:
 
 ```bash
 python -m venv .venv-docs
 source .venv-docs/bin/activate
-pip install -r requirements-docs.txt
+python -m pip install -r requirements-docs.txt
 mkdocs serve
 ```
 
@@ -62,4 +62,4 @@ To generate the static site into `site/`:
 mkdocs build --strict
 ```
 
-The generated `site/` directory is a build artifact and is not committed. GitHub Actions validates the build and uploads the compiled site as a workflow artifact.
+The generated `site/` directory is a local build artifact and is not committed. No GitHub Actions workflow is used for documentation builds or validation.
