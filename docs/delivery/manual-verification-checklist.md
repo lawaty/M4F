@@ -7,7 +7,7 @@
 - Start with a clean browser profile if you want to verify first-time registration and onboarding.
 - Use one browser profile for the ordinary member journey. Demo data is stored in that browser's local storage.
 - Registration and password recovery are simulated locally. The verification/reset code is displayed in the UI; no email is sent.
-- Feature pages that expose a demo persona selector can be used to inspect role-specific screens. Selecting a persona is a development simulation, not real sign-in or authorization.
+- Use the shared demo actor switcher in the application header to inspect role-specific screens. Selecting a persona is a development simulation, not real sign-in or authorization.
 - Do not expect data to synchronize across browsers, devices, or users.
 
 ## 1. Public discovery and account
@@ -61,7 +61,7 @@
 
 ## 6. Official guide governance
 
-Use the Guides persona selector:
+Use the shared demo actor switcher in the application header:
 - [ ] As Guide Author, create multiple drafts, switch between them, edit, save, and submit one for review.
 - [ ] Change a draft without saving, then switch drafts or create another. Confirm the discard warning.
 - [ ] Open the same authoring workspace in two tabs. Edit in both and confirm a cross-tab conflict requires an explicit choice.
@@ -74,7 +74,7 @@ Use the Guides persona selector:
 
 ## 7. Team application and governance
 
-Use the Team persona selector:
+Use the shared demo actor switcher in the application header:
 - [ ] As an ordinary member, submit an application with evidence.
 - [ ] As an applicant, revise a request for more information and withdraw a pending application.
 - [ ] As Application Reviewer, inspect multiple applicants, add an internal note, and record approve/request-information/reject decisions with reasons.
@@ -94,7 +94,7 @@ Use the Team persona selector:
 
 ## 9. Coaching and Store
 
-Use the Coaching and Store persona selectors:
+Use the shared demo actor switcher in the application header:
 - [ ] As a member, submit a coaching request and cancel it while permitted.
 - [ ] As Coach, accept/decline a request, schedule a future appointment, and complete it. Try a past appointment.
 - [ ] Confirm requests are inquiries, not confirmed provider bookings.
