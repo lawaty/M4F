@@ -62,7 +62,7 @@ export function useCommunityFeedActions({
     }
     setItems(current => current.map(item =>
       item.id === postId && item.author.id === principal.memberId
-        ? { ...item, title: value.slice(0, 90), excerpt: value }
+        ? { ...item, excerpt: value }
         : item,
     ));
     cancelEditing();
