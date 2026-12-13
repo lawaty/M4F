@@ -138,3 +138,5 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 
 - Hardened team governance persistence: applications/membership, roster/reputation, and moderation workflow restore failures now surface a retry screen and do not overwrite saved records with defaults. Save failures are visible. Private-profile storage now fails closed rather than assuming public visibility.
 - Isolated reviewer response/reason state per guide request, team application, moderation report, and reputation decision so editing one record cannot leak text into another.
+
+- Final persistence pass: moderation report/decision storage and team governance roster/reputation storage now fail visibly and retry without writing fallback empties. Guide request storage also fails visibly; reviewer responses are per request. Added repository tests for these paths. Moderation/application/reputation reviewer reasons are isolated per record.
