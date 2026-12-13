@@ -75,6 +75,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     setReports,
     moderationDecisions,
     setModerationDecisions,
+    loadError: moderationWorkflowLoadError,
+    saveError: moderationWorkflowSaveError,
+    retry: retryModerationWorkflow,
   } = useDemoModerationState(repositories, hydrated);
 
   useEffect(() => {
@@ -229,6 +232,9 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     principal,
     reports,
     moderationDecisions,
+    moderationWorkflowLoadError,
+    moderationWorkflowSaveError,
+    retryModerationWorkflow,
     contentVisibility,
     notifications,
     ...moderationActions,
