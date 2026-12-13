@@ -135,3 +135,6 @@ Community composer/media upload, feed actions, post-card rendering, post-detail 
 - Closed the published-guide delivery gap: authoring-published guides now flow into the public library/detail reader through the browser-local workspace adapter. Published edits create a separate revision draft; the old public revision remains live until the new revision is approved and published, then the stable public guide identity is retained. Retirement removes the lineage from the public library.
 
 - Wired published authoring guides into Explore as well as the Guides library using a shared projection. Guide workspace corruption/unavailable storage now has a retry path and cannot silently overwrite drafts or saved-guide IDs with empty arrays; added repository tests.
+
+- Hardened team governance persistence: applications/membership, roster/reputation, and moderation workflow restore failures now surface a retry screen and do not overwrite saved records with defaults. Save failures are visible. Private-profile storage now fails closed rather than assuming public visibility.
+- Isolated reviewer response/reason state per guide request, team application, moderation report, and reputation decision so editing one record cannot leak text into another.
