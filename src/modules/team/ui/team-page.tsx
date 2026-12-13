@@ -15,7 +15,7 @@ import { TeamRosterPanel } from "./team-roster-panel";
 import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 export function TeamPage() {
  const { team } = useM4FData();
- const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, decide, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
+ const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance } = useTeamWorkflows();
  const { reports, moderationDecisions, moderate } = useModerationWorkflows();
  const canViewApplication = canViewTeamApplication(application, principal);
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
@@ -84,7 +84,6 @@ export function TeamPage() {
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const { items, loadError, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
- const [reason,setReason]=useState("");
  const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
  const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady } = useTeamGovernanceData(teamGovernance,membership,setMessage);
@@ -120,7 +119,6 @@ export function TeamPage() {
 
 
  function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
- function review(action:"approve"|"reject"|"request_information"){try{decide(action,reason);setMessage("تم تسجيل القرار التجريبي مع اسم المراجع والسبب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}
 
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
