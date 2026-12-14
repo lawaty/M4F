@@ -1,12 +1,16 @@
 import type { BrowserStorage } from "./storage";
 
+function storageUnavailable(): Error {
+  return new Error("browser_storage_unavailable");
+}
+
 export class LocalBrowserStorage implements BrowserStorage {
   assertAvailable(): void {
     if (typeof window === "undefined") return;
     try {
       void window.localStorage.length;
     } catch {
-      throw new Error("browser_storage_unavailable");
+      throw storageUnavailable();
     }
   }
 
@@ -15,32 +19,40 @@ export class LocalBrowserStorage implements BrowserStorage {
     try {
       return window.localStorage.getItem(key);
     } catch {
-      return null;
+      throw storageUnavailable();
     }
   }
 
   set(key: string, value: string): void {
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(key, value);
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      throw storageUnavailable();
+    }
   }
 
   remove(key: string): void {
     if (typeof window === "undefined") return;
-    window.localStorage.removeItem(key);
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      throw storageUnavailable();
+    }
   }
 
   keys(prefix = ""): string[] {
     if (typeof window === "undefined") return [];
-    const matches: string[] = [];
     try {
+      const matches: string[] = [];
       for (let index = 0; index < window.localStorage.length; index += 1) {
         const key = window.localStorage.key(index);
         if (key?.startsWith(prefix)) matches.push(key);
       }
+      return matches;
     } catch {
-      return [];
+      throw storageUnavailable();
     }
-    return matches;
   }
 
   removeByPrefix(prefix: string): void {
