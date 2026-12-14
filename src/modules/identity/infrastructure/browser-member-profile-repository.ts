@@ -27,6 +27,20 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
     return readJson<PublicMemberProfile | null>(this.storage, `m4f:public-profile:${memberId}:v1`, null);
   }
 
+  displayName(memberId: string, fallback = memberId): string {
+    const profile = this.publicProfile(memberId);
+    if (typeof profile?.displayName === "string" && profile.displayName.trim()) return profile.displayName.trim();
+    if (memberId === "mock-member") {
+      const raw = this.storage.get("m4f:account");
+      if (raw) {
+        const account = JSON.parse(raw) as { displayName?: unknown; profile?: { displayName?: unknown } };
+        const name = account.profile?.displayName ?? account.displayName;
+        if (typeof name === "string" && name.trim()) return name.trim();
+      }
+    }
+    return fallback;
+  }
+
   savePublicProfile(memberId: string, profile: PublicMemberProfile): void {
     this.storage.set(`m4f:public-profile:${memberId}:v1`, JSON.stringify(profile));
   }
