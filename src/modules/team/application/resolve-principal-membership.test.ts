@@ -51,6 +51,7 @@ describe("resolve principal membership [US-G04, US-G06]", () => {
   });
 
   it("leaves ordinary members unchanged", () => {
-    expect(resolvePrincipalMembership(account, activeMembership, [], true)).toEqual(account);
+    const ordinary = { ...account, memberId: "member-3" };
+    expect(resolvePrincipalMembership(ordinary, activeMembership, [], true)).toEqual(ordinary);
   });
 });

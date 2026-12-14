@@ -17,9 +17,9 @@ import {
 import {
   completePayment,
   createOrderFromAcceptedQuote,
-  failPayment,
+  failPayment as transitionFailPayment,
   setOrderFulfillment,
-  startPayment,
+  startPayment as transitionStartPayment,
   type StoreOrder,
 } from "../domain/order";
 
@@ -219,7 +219,7 @@ export function useStoreWorkflow({
 
   function startPayment(order: StoreOrder): void {
     try {
-      saveOrder(startPayment(order, principal));
+      saveOrder(transitionStartPayment(order, principal));
       setMessage("تم بدء محاكاة الدفع. لا توجد بوابة دفع حقيقية.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر بدء الدفع.");
@@ -237,7 +237,7 @@ export function useStoreWorkflow({
 
   function failPayment(order: StoreOrder): void {
     try {
-      saveOrder(failPayment(order, principal));
+      saveOrder(transitionFailPayment(order, principal));
       setMessage("تم تسجيل فشل الدفع في المحاكي فقط.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر تحديث الدفع.");

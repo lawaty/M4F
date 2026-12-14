@@ -33,8 +33,8 @@
 **Reason:** A partially translated interface must not be presented as a supported locale.
 
 ## D-009 — Next.js is the frontend build framework
-**Decision:** Use Next.js and React for routes, page composition, metadata, reusable UI, and build-time HTML generation. Configure static export and deploy the generated `out/` directory to a static host. The production frontend does not require a Next.js server.
-**Reason:** The frontend is independently deployable and can call backend APIs from the browser. Static export provides pre-rendered pages while retaining client-side interactivity.
+**Decision:** Use Next.js and React for routes, page composition, metadata, reusable UI, and build-time HTML generation. Configure static export (`output: "export"`, `trailingSlash: true`) and deploy the generated `out/` directory to OpenLiteSpeed. The production frontend is static: it has no Next.js server, middleware, API routes, or request-time rendering.
+**Reason:** OpenLiteSpeed serves the static `out/` directory directly, while the frontend remains independently deployable and can call backend APIs from the browser. Static export provides pre-rendered pages while retaining client-side interactivity.
 
 ## D-010 — Use replaceable mock adapters
 **Decision:** The application composition injects deterministic mock adapters behind feature-owned ports and data contracts. Production adapters must implement those same contracts. The UI and domain/application layers must not depend on mock implementation details.

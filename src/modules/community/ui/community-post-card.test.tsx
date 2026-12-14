@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import { CommunityPostCard } from "./community-post-card";
+import { MockApplicationProvider } from "@/platform/mock/application-provider";
 
 const item: CommunityFeedItem = {
   id: "p1",
@@ -26,7 +27,7 @@ const item: CommunityFeedItem = {
 };
 
 function render(principal: Principal) {
-  return renderToStaticMarkup(createElement(CommunityPostCard, {
+  return renderToStaticMarkup(createElement(MockApplicationProvider, null, createElement(CommunityPostCard, {
     item,
     principal,
     following: [],
@@ -51,7 +52,7 @@ function render(principal: Principal) {
     onShare: vi.fn(),
     onCommentDraftChange: vi.fn(),
     onAddComment: vi.fn(),
-  }));
+  })));
 }
 
 describe("community feed interaction gates", () => {

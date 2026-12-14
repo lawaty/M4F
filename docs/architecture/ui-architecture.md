@@ -2,11 +2,11 @@
 
 **Architecture style:** Modular frontend application with feature-owned domain/application layers and replaceable infrastructure adapters.  
 **Framework:** Next.js + React.  
-**Deployment:** Static export served by a static web server; backend APIs are independently deployed.
+**Deployment:** Static export served by OpenLiteSpeed; backend APIs are independently deployed.
 
 ## Build and runtime model
 
-Next.js is the frontend development and build framework. With `output: "export"` and `trailingSlash: true`, `next build` emits HTML, CSS, JavaScript, and assets into `out/`. The production host serves those files directly. No Next.js Node server is required.
+Next.js is the frontend development and build framework. With `output: "export"` and `trailingSlash: true`, `next build` emits HTML, CSS, JavaScript, and assets into `out/`. OpenLiteSpeed serves those files directly. No Next.js Node server is required.
 
 Static export does not make the application non-interactive. Client components can manage state, submit forms, call remote APIs, upload files, and use browser-compatible real-time transports. API calls target independently deployed backend services.
 
@@ -82,7 +82,7 @@ Team membership and capabilities are independent. The configured mock account ha
 
 ## Static hosting and API integration
 
-The static frontend can be hosted on OpenLiteSpeed, Nginx, Apache, a CDN, or another static host. Backend APIs can be implemented independently in PHP, ASP.NET, Python, Java, or another suitable technology. Browser API requests require an agreed base URL, CORS policy, authentication mechanism, CSRF strategy where applicable, and secure token/session handling. Secrets must not be embedded in the static bundle.
+The static frontend is hosted on OpenLiteSpeed. Backend APIs can be implemented independently in PHP, ASP.NET, Python, Java, or another suitable technology. Browser API requests require an agreed base URL, CORS policy, authentication mechanism, CSRF strategy where applicable, and secure token/session handling. Secrets must not be embedded in the static bundle.
 
 ## Change rules
 

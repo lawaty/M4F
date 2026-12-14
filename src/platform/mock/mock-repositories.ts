@@ -9,7 +9,7 @@ import { MockStoreRepository } from "@/modules/store/infrastructure/mock-store-r
 import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
 import { createReport } from "@/modules/community/domain/moderation";
 import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/browser-team-workflow-repository";
-import { BrowserMockSessionRepository } from "@/modules/identity/infrastructure/browser-mock-session-repository";
+import { BrowserSessionRepository } from "@/modules/identity/infrastructure/browser-mock-session-repository";
 import { BrowserGuideWorkflowRepository } from "@/modules/knowledge/infrastructure/browser-guide-workflow-repository";
 import { BrowserModerationWorkflowRepository } from "@/modules/community/infrastructure/browser-moderation-workflow-repository";
 import { BrowserContentVisibilityRepository } from "@/modules/community/infrastructure/browser-content-visibility-repository";
@@ -24,7 +24,7 @@ export function createMockRepositories() {
   const storage = mockBrowserStorage;
   return {
     onboarding: new BrowserOnboardingRepository(storage),
-    session: new BrowserMockSessionRepository(storage),
+    session: new BrowserSessionRepository(storage),
     socialPosts: new MockSocialPostRepository(),
     topics: new MockTopicRepository(),
     discoveryPreferences: new BrowserDiscoveryPreferencesRepository(storage),

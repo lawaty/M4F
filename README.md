@@ -25,7 +25,9 @@ npm run dev
 npm run build
 ```
 
-Next.js static export writes deployable HTML, CSS, JavaScript, and assets to `out/`. A static web server serves those files; no Next.js production server is required. The browser can still communicate with independently deployed backend APIs.
+Next.js static export writes deployable HTML, CSS, JavaScript, and assets to `out/`. OpenLiteSpeed serves those files directly; no Next.js production server is required. The browser can still communicate with independently deployed backend APIs.
+
+Run `npm run docs:build` before `npm run build` when the `/docs` site should be included: MkDocs writes to `public/docs/`, and the static export copies `public/` into `out/`.
 
 ## Documentation build
 
