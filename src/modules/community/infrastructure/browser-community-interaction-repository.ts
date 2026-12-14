@@ -26,7 +26,7 @@ function isFeedItem(value: unknown): value is CommunityFeedItem {
   const author = item.author;
   return typeof item.id === "string" && INTENTS.includes(String(item.intent))
     && CONTENT_TYPES.includes(String(item.contentType)) && typeof item.title === "string"
-    && typeof item.excerpt === "string" && Boolean(author) && typeof author === "object"
+    && typeof item.excerpt === "string" && Boolean(author) && typeof author === "object" && !Array.isArray(author)
     && typeof (author as Record<string, unknown>).id === "string"
     && typeof (author as Record<string, unknown>).displayName === "string"
     && typeof (author as Record<string, unknown>).handle === "string"
@@ -34,7 +34,13 @@ function isFeedItem(value: unknown): value is CommunityFeedItem {
     && typeof (author as Record<string, unknown>).membershipLabel === "string"
     && typeof item.topic === "string" && typeof item.publishedAt === "string"
     && typeof item.responseCount === "number" && Number.isFinite(item.responseCount)
-    && typeof item.likesCount === "number" && Number.isFinite(item.likesCount);
+    && typeof item.likesCount === "number" && Number.isFinite(item.likesCount)
+    && (item.topics === undefined || (Array.isArray(item.topics) && item.topics.every(topic => typeof topic === "string")))
+    && (item.mediaUrl === undefined || typeof item.mediaUrl === "string")
+    && (item.mediaAlt === undefined || typeof item.mediaAlt === "string")
+    && (item.isVideo === undefined || typeof item.isVideo === "boolean")
+    && (item.hero === undefined || typeof item.hero === "string")
+    && (item.rank === undefined || typeof item.rank === "string");
 }
 
 function isWorkflow(value: unknown): value is CommunityPostWorkflow {
@@ -46,14 +52,16 @@ function isWorkflow(value: unknown): value is CommunityPostWorkflow {
       || !["open", "answered", "resolved"].includes(String(question.status))
       || (question.acceptedAnswerId !== null && typeof question.acceptedAnswerId !== "string")) return false;
   }
-  if (workflow.answers !== undefined && (!Array.isArray(workflow.answers) || !workflow.answers.every(answer => answer && typeof answer === "object" && typeof (answer as Record<string, unknown>).id === "string" && typeof (answer as Record<string, unknown>).body === "string"))) return false;
+  if (workflow.answers !== undefined && (!Array.isArray(workflow.answers) || !workflow.answers.every(answer => answer && typeof answer === "object" && typeof (answer as Record<string, unknown>).id === "string" && typeof (answer as Record<string, unknown>).body === "string"
+      && ((answer as Record<string, unknown>).authorId === undefined || typeof (answer as Record<string, unknown>).authorId === "string")))) return false;
   if (workflow.analysis !== undefined) {
     const analysis = workflow.analysis as Record<string, unknown>;
     if (!analysis || typeof analysis !== "object" || typeof analysis.id !== "string" || typeof analysis.authorId !== "string"
       || !["open", "received", "concluded"].includes(String(analysis.status))
       || !Array.isArray(analysis.contributionIds) || !analysis.contributionIds.every(id => typeof id === "string")) return false;
   }
-  if (workflow.analysisEntries !== undefined && (!Array.isArray(workflow.analysisEntries) || !workflow.analysisEntries.every(entry => entry && typeof entry === "object" && typeof (entry as Record<string, unknown>).id === "string" && typeof (entry as Record<string, unknown>).body === "string"))) return false;
+  if (workflow.analysisEntries !== undefined && (!Array.isArray(workflow.analysisEntries) || !workflow.analysisEntries.every(entry => entry && typeof entry === "object" && typeof (entry as Record<string, unknown>).id === "string" && typeof (entry as Record<string, unknown>).body === "string"
+      && ((entry as Record<string, unknown>).authorId === undefined || typeof (entry as Record<string, unknown>).authorId === "string")))) return false;
   return true;
 }
 
@@ -74,7 +82,9 @@ function normalizeComments(value: unknown): Record<string, CommunityComment[]> {
       if (typeof entry === "string") return [{ id: `stored:${postId}:${index}`, authorId: "unknown", body: entry, createdAt: "" }];
       if (entry && typeof entry === "object" && !Array.isArray(entry)
         && typeof (entry as CommunityComment).body === "string"
-        && typeof (entry as CommunityComment).id === "string") return [entry as CommunityComment];
+        && typeof (entry as CommunityComment).id === "string"
+        && typeof (entry as CommunityComment).authorId === "string"
+        && typeof (entry as CommunityComment).createdAt === "string") return [entry as CommunityComment];
       throw new Error("community_comments_storage_corrupt");
     });
   }
