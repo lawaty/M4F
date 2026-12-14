@@ -17,6 +17,16 @@ function memoryStorage(): BrowserStorage {
 }
 
 describe("browser member profile repository [US-E02, US-J03]", () => {
+  it("resolves display names from public profiles and the signed-in account", () => {
+    const storage = memoryStorage();
+    const repository = new BrowserMemberProfileRepository(storage);
+    expect(repository.displayName("member-1", "Fallback")).toBe("Fallback");
+    repository.savePublicProfile("member-1", { displayName: "Public Name" });
+    expect(repository.displayName("member-1", "Fallback")).toBe("Public Name");
+    storage.set("m4f:account", JSON.stringify({ displayName: "Account Name" }));
+    expect(repository.displayName("mock-member", "Fallback")).toBe("Account Name");
+  });
+
   it("restores private visibility preferences", () => {
     const storage = memoryStorage();
     storage.set("m4f:profile-privacy:member-1:v1", JSON.stringify({ visibility: "private" }));
