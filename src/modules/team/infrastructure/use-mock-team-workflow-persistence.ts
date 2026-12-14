@@ -61,7 +61,7 @@ export function useMockTeamWorkflowPersistence(
           ),
         );
       }
-      if (saved?.membership?.memberId === "mock-expert") {
+      if (saved?.membership?.memberId === "mock-member") {
         setMembership(saved.membership);
       }
       if (Array.isArray(saved?.membershipAudits)) {
