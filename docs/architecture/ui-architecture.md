@@ -19,12 +19,12 @@ src/app/                         route files and layouts
 src/modules/<feature>/
   domain/                        entities, policies, lifecycle transitions
   application/                   use cases, ports, repository contracts
-  infrastructure/                mock and future production adapters
+  infrastructure/                feature-owned mock and future production adapters
   ui/                             pages, presentation components, UI hooks
 src/platform/
   application/                    cross-feature workflow contracts and UI-facing hooks
   data/                            shared read-model contracts and provider context
-  mock/                            mock application/data composition and repository wiring
+  mock/                            shared mock composition and cross-feature repository wiring
   preferences/                     appearance preferences
   ui/                              shared shell and cross-feature presentation
 ```
@@ -65,7 +65,7 @@ Community and Knowledge contribution are one operational team responsibility for
 Each feature owns its repository/service ports. Current mock implementations provide deterministic read models and workflow behavior. Browser persistence uses the injected `BrowserStorage` contract. The mock provider is selected only at the root composition boundary; application-facing data and workflow contexts do not choose an implementation. Production adapters implement the same ports and contracts.
 
 - Name ports by capability, not implementation.
-- Keep fixture data outside domain entities and UI components.
+- Keep fixture data outside domain entities and UI components. Feature-specific read fixtures and workflow persistence hooks live in the owning feature's infrastructure; `platform/mock` owns cross-feature composition only.
 - Map API payloads into stable application read models.
 - Model loading, empty, partial, denied, conflict, and failure states explicitly.
 - Browser storage is not shared persistence or a security boundary.
