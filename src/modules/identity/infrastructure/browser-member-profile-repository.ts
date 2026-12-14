@@ -28,15 +28,21 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
   }
 
   displayName(memberId: string, fallback = memberId): string {
-    const profile = this.publicProfile(memberId);
-    if (typeof profile?.displayName === "string" && profile.displayName.trim()) return profile.displayName.trim();
-    if (memberId === "mock-member") {
-      const raw = this.storage.get("m4f:account");
-      if (raw) {
-        const account = JSON.parse(raw) as { displayName?: unknown; profile?: { displayName?: unknown } };
-        const name = account.profile?.displayName ?? account.displayName;
-        if (typeof name === "string" && name.trim()) return name.trim();
+    try {
+      const profile = this.publicProfile(memberId);
+      if (typeof profile?.displayName === "string" && profile.displayName.trim()) {
+        return profile.displayName.trim();
       }
+      if (memberId === "mock-member") {
+        const raw = this.storage.get("m4f:account");
+        if (raw) {
+          const account = JSON.parse(raw) as { displayName?: unknown; profile?: { displayName?: unknown } };
+          const name = account.profile?.displayName ?? account.displayName;
+          if (typeof name === "string" && name.trim()) return name.trim();
+        }
+      }
+    } catch {
+      // Header and feed labels must remain renderable if local profile data is unavailable.
     }
     return fallback;
   }
