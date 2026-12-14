@@ -145,3 +145,12 @@
 - These are server-rendered component tests. They do not exercise click handlers, mounted state, repository persistence, authorization enforcement, or full route journeys. Tests are authored and unrun; all story groups remain Partial.
 
 - Follow-up assertions also distinguish saved versus unsaved eligible-member guide controls and confirm that an active roster member's privileged controls become available only after a non-empty reason is supplied. These SSR tests still do not invoke the callbacks.
+
+
+## Persistence contract hardening — 2026-12-14
+- `LocalBrowserStorage` now propagates browser storage read, write, remove, and key-enumeration failures instead of returning a false empty result or swallowing an error.
+- `BrowserGuideWorkflowRepository` validates the persisted guide shape/status and surfaces load/save failures; `browser-guide-workflow-repository.test.ts` covers first-use absence, malformed and structurally invalid records, cross-instance persistence, and write failures.
+- `BrowserTeamWorkflowRepository` validates application and membership records before load/save; its tests cover invalid domain shapes and failed writes.
+- `BrowserModerationWorkflowRepository` validates report/decision records before load/save; its tests cover invalid record fields and failed writes.
+- These tests are authored only and have not been run. Browser localStorage still has no atomic compare-and-swap or cross-tab lock; this is a documented limitation, not a claimed concurrency guarantee.
+- The Guides page now delegates the guide request form and request/review queue to `guide-request-workspace.tsx`, keeping the page focused on composition and authoring orchestration.
