@@ -62,6 +62,7 @@ export function CommunityPage(){
   setFeedMode,
   onError:setError,
  });
+ const {composerOpen,setComposerOpen}=composer;
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:memberProfiles.displayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId,memberProfiles]);
  const feedActions=useCommunityFeedActions({
   principal,
