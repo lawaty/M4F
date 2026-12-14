@@ -32,7 +32,6 @@ export function TeamPage() {
  const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, loadError: governanceLoadError, saveError: governanceSaveError, retry: retryGovernance } = useTeamGovernanceData(teamGovernance,membership,setMessage);
  const [reputationReason,setReputationReason]=useState("");
 const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
-const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
 const [reputationEvidence,setReputationEvidence]=useState("");
  const [reputationMemberId,setReputationMemberId]=useState("");
  const [membershipReason,setMembershipReason]=useState("");
