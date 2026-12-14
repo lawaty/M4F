@@ -2,7 +2,7 @@
 
 ## Direction
 
-Continue building the M4F frontend application with mock adapters. Product journeys remain normal application routes and interactions; test fixtures are not exposed as product controls. Product journeys are normal application routes and interactions.
+Continue building the M4F frontend application with mock adapters. Product journeys are implemented as ordinary application routes and interactions. Alternate identities and capability combinations are exercised through test fixtures.
 
 ## Priorities
 
