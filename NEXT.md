@@ -19,7 +19,7 @@ Continue building the M4F frontend application with mock adapters. Product journ
 - Team governance now exposes a retryable restore error and hides roster/reputation editing panels when their persisted records cannot be restored.
 - Extracted Community composer and feed controls, Team reputation and onboarding presentation, Explore filters/results, and Store product request, catalogue, quote-list, order-list, and order-detail presentation into focused feature UI components.
 - Explore now loads followed-topic preferences within the page's recoverable loading/error path; a corrupt or inaccessible preference record no longer throws outside the error boundary and leaves the screen stuck loading.
-- Completed a repository-wide source UI import audit across 52 production `.ts`/`.tsx` files under `src/modules/**/ui`: no direct imports from `platform/mock` or feature `infrastructure` were found.
+- Completed a repository-wide source UI import audit across 59 production `.ts`/`.tsx` files under `src/modules/**/ui`: no direct imports from `platform/mock` or feature `infrastructure` were found.
 
 ## Priorities
 
