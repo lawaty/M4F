@@ -6,29 +6,48 @@ import {
 } from "../domain/profile-privacy";
 import type { ProfileDetails, ProfileSettingsRepository } from "../application/profile-settings-repository";
 
+function parseAccount(storage: BrowserStorage): Record<string, unknown> {
+  storage.assertAvailable?.();
+  const raw = storage.get("m4f:account");
+  if (raw === null) return {};
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
+    return value as Record<string, unknown>;
+  } catch {
+    throw new Error("profile_account_storage_corrupt");
+  }
+}
+
+function profileDetails(value: unknown, fallback: Record<string, unknown> = {}): ProfileDetails {
+  if (value !== undefined && (!value || typeof value !== "object" || Array.isArray(value))) {
+    throw new Error("profile_storage_corrupt");
+  }
+  const profile = (value || {}) as Record<string, unknown>;
+  const fields = {
+    displayName: profile.displayName ?? fallback.displayName ?? "",
+    bio: profile.bio ?? "",
+    playerId: profile.playerId ?? "",
+    rank: profile.rank ?? "",
+  };
+  if (Object.values(fields).some(field => typeof field !== "string")) throw new Error("profile_storage_corrupt");
+  return fields as ProfileDetails;
+}
+
 export class BrowserProfileSettingsRepository implements ProfileSettingsRepository {
   constructor(private readonly storage: BrowserStorage) {}
 
   loadProfile(): ProfileDetails {
-    try {
-      const raw = this.storage.get("m4f:account");
-      const account = raw ? JSON.parse(raw) : null;
-      const profile = account?.profile || {};
-      return {
-        displayName: profile.displayName || account?.displayName || "",
-        bio: profile.bio || "",
-        playerId: profile.playerId || "",
-        rank: profile.rank || "",
-      };
-    } catch {
-      return { displayName: "", bio: "", playerId: "", rank: "" };
-    }
+    const account = parseAccount(this.storage);
+    return profileDetails(account.profile, account);
   }
 
   saveProfile(memberId: string, profile: ProfileDetails, privacy: ProfilePrivacy): void {
-    const raw = this.storage.get("m4f:account");
-    const account = raw ? JSON.parse(raw) : {};
-    const nextProfile = { ...(account.profile || {}), ...profile };
+    const account = parseAccount(this.storage);
+    if (account.profile !== undefined && (!account.profile || typeof account.profile !== "object" || Array.isArray(account.profile))) {
+      throw new Error("profile_storage_corrupt");
+    }
+    const nextProfile = { ...(account.profile as Record<string, unknown> || {}), ...profile };
     this.storage.set("m4f:account", JSON.stringify({
       ...account,
       displayName: profile.displayName.trim(),
@@ -41,11 +60,19 @@ export class BrowserProfileSettingsRepository implements ProfileSettingsReposito
   }
 
   privacy(memberId: string): ProfilePrivacy {
+    this.storage.assertAvailable?.();
+    const raw = this.storage.get(`m4f:profile-privacy:${memberId}:v1`);
+    if (raw === null) return defaultProfilePrivacy;
     try {
-      const raw = this.storage.get(`m4f:profile-privacy:${memberId}:v1`);
-      return normalizeProfilePrivacy(raw ? JSON.parse(raw) : null);
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+      const value = parsed as Record<string, unknown>;
+      if ((value.visibility !== undefined && value.visibility !== "public" && value.visibility !== "private")
+        || (value.showPlayerId !== undefined && typeof value.showPlayerId !== "boolean")
+        || (value.showRank !== undefined && typeof value.showRank !== "boolean")) throw new Error();
+      return normalizeProfilePrivacy(value as Partial<ProfilePrivacy>);
     } catch {
-      return defaultProfilePrivacy;
+      throw new Error("profile_privacy_storage_corrupt");
     }
   }
 

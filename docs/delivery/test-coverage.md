@@ -154,3 +154,26 @@
 - `BrowserModerationWorkflowRepository` validates report/decision records before load/save; its tests cover invalid record fields and failed writes.
 - These tests are authored only and have not been run. Browser localStorage still has no atomic compare-and-swap or cross-tab lock; this is a documented limitation, not a claimed concurrency guarantee.
 - The Guides page now delegates the guide request form and request/review queue to `guide-request-workspace.tsx`, keeping the page focused on composition and authoring orchestration.
+
+
+## Browser persistence audit — 2026-12-14
+- Identity auth validates account, pending-account, throttle, verification, and password-reset state; Profile settings validates account/profile and privacy fields; Session storage failures are surfaced.
+- Community interaction, content visibility, member follows, and Discovery topic follows distinguish absent keys from malformed records and unavailable storage. Legacy string comments remain readable as non-editable comment records.
+- Notification preferences and Appearance preferences use defaults only for absent keys and reject malformed or unsupported saved values.
+- Guide workspace validates draft records and saved-guide IDs; Team governance validates member, audit, and reputation records.
+- Coaching validates each persisted request; Store validates each quote and order before restoring or accepting writes.
+- Added tests: `browser-identity-settings-repositories.test.ts`, `browser-community-preferences-repositories.test.ts`, `browser-discovery-preferences-repository.test.ts`, `browser-notification-preferences-repository.test.ts`, `browser-appearance-preferences.test.ts`, plus expanded Guide workspace, Team governance, Coaching, and Store repository tests.
+- UI decomposition: `team-application-panel.tsx`, `store-catalogue.tsx`, and the existing `guide-request-workspace.tsx` separate focused presentation from page orchestration.
+- Fixed the Community composer avatar to use the Identity member-profile repository port instead of a removed mock-only helper.
+- All tests listed here are authored only and have not been run. No typecheck, lint, build, or browser verification was performed.
+
+
+## Expanded adapter validation and presentation coverage — 2026-12-14
+- Community persisted feed items and question/analysis workflow snapshots now receive structural validation; legacy string comments remain supported.
+- Profile settings reject malformed nested profile records before saving, and notification preference records reject non-boolean values.
+- Coaching and Store repositories validate individual records as well as collection envelopes; Store returns deep copies of nested recipient values.
+- Added `team-application-panel.test.tsx` and `store-catalogue.test.tsx` for the extracted presentation components.
+- Added `platform/application/versioned-repository.ts` as the production conditional-write port: opaque revisions, expected-revision saves/deletes, and explicit conflict results. No browser-local mock adapter implements it because localStorage cannot provide atomic compare-and-swap.
+- All new tests are authored only and remain unexecuted.
+
+- Identity auth page code was split into `register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx`, and `auth-shared.tsx`; existing route imports remain stable through `auth-pages.tsx`. This is a structural refactor without claimed behavioral verification.

@@ -60,6 +60,11 @@ export class BrowserMemberProfileRepository implements MemberProfileRepository {
       `m4f:profile-privacy:${memberId}:v1`,
       null,
     );
+    if (stored && (
+      (stored.visibility !== undefined && stored.visibility !== "public" && stored.visibility !== "private")
+      || (stored.showPlayerId !== undefined && typeof stored.showPlayerId !== "boolean")
+      || (stored.showRank !== undefined && typeof stored.showRank !== "boolean")
+    )) throw new Error("member_profile_storage_corrupt");
     return normalizeProfilePrivacy(fallback ?? stored ?? defaultProfilePrivacy);
   }
 }

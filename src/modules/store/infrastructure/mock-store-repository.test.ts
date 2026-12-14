@@ -48,6 +48,17 @@ describe("mock store repository [US-I04, US-I05]", () => {
     expect(() => repository.load()).toThrow("store_storage_unavailable");
   });
 
+  it("rejects structurally invalid quote and order records", () => {
+    const storage = {
+      get: () => JSON.stringify({ quotes: [{ id: "q", status: "unknown" }], orders: [] }),
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    expect(() => new MockStoreRepository([], [], storage).load()).toThrow("store_storage_unavailable");
+  });
+
   it("surfaces blocked local storage rather than silently losing order history", () => {
     const storage = {
       get: () => { throw new Error("storage_blocked"); },

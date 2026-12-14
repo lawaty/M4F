@@ -5,10 +5,7 @@ export class BrowserSessionRepository implements SessionRepository {
   constructor(private readonly storage: BrowserStorage) {}
 
   hasActiveSession(): boolean {
-    try {
-      return this.storage.get("m4f:session") === "mock";
-    } catch {
-      return false;
-    }
+    this.storage.assertAvailable?.();
+    return this.storage.get("m4f:session") === "mock";
   }
 }

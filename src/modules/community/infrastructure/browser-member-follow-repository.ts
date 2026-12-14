@@ -5,22 +5,19 @@ export class BrowserMemberFollowRepository implements MemberFollowRepository {
   constructor(private readonly storage: BrowserStorage) {}
 
   following(memberId: string): string[] {
-    const currentKey = `m4f:community:following:${memberId}:v1`;
+    this.storage.assertAvailable?.();
+    const raw = this.storage.get(`m4f:community:following:${memberId}:v1`);
+    if (raw === null) return [];
     try {
-      const raw = this.storage.get(currentKey);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is string => typeof id === "string")
-        : [];
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.every(id => typeof id === "string")) throw new Error();
+      return parsed;
     } catch {
-      return [];
+      throw new Error("member_follow_storage_corrupt");
     }
   }
 
   saveFollowing(memberId: string, followedMemberIds: string[]): void {
-    this.storage.set(
-      `m4f:community:following:${memberId}:v1`,
-      JSON.stringify(followedMemberIds),
-    );
+    this.storage.set(`m4f:community:following:${memberId}:v1`, JSON.stringify(followedMemberIds));
   }
 }
