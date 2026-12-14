@@ -25,7 +25,7 @@
 ## Product boundaries
 
 - Community and Knowledge operational contribution are one responsibility in the current team organization; community posts and official guides remain distinct product models.
-- Team membership is separate from individual capabilities.
+- Team membership is separate from individual capabilities. Active membership is projected into the current principal by a team application service after state hydration; only explicitly granted capabilities are carried forward.
 - Benefits and reputation values remain unconfigured where policy is not approved.
 - Topic-suggestion governance and moderation appeals remain unresolved.
 - Arabic/RTL is implemented; English/LTR parity is deferred.
