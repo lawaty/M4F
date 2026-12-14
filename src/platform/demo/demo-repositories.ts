@@ -21,7 +21,7 @@ import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infra
 import { mockBrowserStorage } from "@/platform/data/mock-storage";
 
 export function createMockRepositories() {
-  const storage = demoBrowserStorage;
+  const storage = mockBrowserStorage;
   return {
     onboarding: new BrowserOnboardingRepository(storage),
     session: new BrowserDemoSessionRepository(storage),

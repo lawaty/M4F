@@ -6,7 +6,7 @@ import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/b
 import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
 const member={id:"demo-member",displayName:"M4F Member",handle:"@member",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
-const browserStorage = demoBrowserStorage;
+const browserStorage = mockBrowserStorage;
 const seededMockProviders:M4FDataProviders={
  storage:browserStorage,
  profileSettings:new BrowserProfileSettingsRepository(browserStorage),
