@@ -38,7 +38,7 @@
 ## Persistence limitations
 
 - Browser-local persistence is scoped to one browser profile and is not a security boundary or shared database.
-- The current synchronous storage contract has no transaction, compare-and-swap, or cross-tab locking guarantee. Concurrent writes may overwrite one another; production concurrent-edit workflows need an explicit server revision/ETag conflict protocol.
+- The current synchronous storage contract has no transaction, compare-and-swap, or cross-tab locking guarantee. Concurrent writes may overwrite one another. `src/platform/application/versioned-repository.ts` now defines a production-facing conditional revision/ETag port with explicit saved/conflict outcomes; no current browser mock adapter claims to implement it.
 - Browser-local data is disposable simulation state, not a durable source of truth.
 
 ## Verification
@@ -47,7 +47,7 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Define explicit concurrency semantics in application repository ports; the current browser-local adapter is last-write-wins and does not provide conflict safety.
+1. Adopt `VersionedRepository<T>` in production API adapters for concurrent editing; browser-local mocks remain last-write-wins.
 2. Continue decomposing high-density page components into reusable presentation components and focused feature workflow hooks.
 3. Reconcile the story/route matrix with implementation whenever a journey's actual behavior changes; do not invent unresolved product policy.
 4. Add mounted interaction and route-journey coverage when test execution is authorized.
