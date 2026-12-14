@@ -19,6 +19,7 @@
 - Email, payments, fulfillment, coaching availability, media hosting, and external services are simulated or explicitly unavailable.
 - No production backend, shared database, cross-device persistence, secure server session, server-side authorization, or real payment/booking/shipping integration is included.
 - Domain rules and application ports remain independent of mock implementations.
+- The root layout explicitly injects mock data and workflow providers. The neutral data context has no implicit mock fallback, and feature workflow consumers use contracts/hooks from `src/platform/application`.
 
 ## Product boundaries
 
@@ -34,8 +35,8 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Keep mock-adapter composition and infrastructure naming consistent.
-2. Keep one configured mock identity in application composition; exercise alternate identities through tests.
-3. Strengthen adapter contracts and contract tests so production API adapters replace mocks without changing domain rules or page composition.
-4. Complete mounted UI and cross-route journey tests.
-5. Continue feature decomposition where page components own too much presentation.
+1. Remove the remaining direct mock-profile display-name utility imports from feature UI and the shared shell; resolve display names through an identity/profile port.
+2. Continue extracting workflow orchestration from the mock composition root into feature-owned application use cases and ports.
+3. Strengthen adapter contracts so production API adapters replace mocks without changing domain rules or page composition.
+4. Expand feature-owned mock adapters where browser persistence and mock read models are still mixed.
+5. Continue decomposing large page components into reusable presentation components and focused workflow hooks.
