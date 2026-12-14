@@ -4,6 +4,7 @@ import { BrowserIdentityAuthRepository } from "@/modules/identity/infrastructure
 import { BrowserNotificationPreferencesRepository } from "@/modules/notifications/infrastructure/browser-notification-preferences-repository";
 import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/browser-appearance-preferences";
 import type { M4FDataProviders } from "./contracts";
+import type { BrowserStorage } from "./storage";
 import { mockIdentityDataProvider } from "@/modules/identity/infrastructure/mock-identity-data-provider";
 import { mockCommunityDataProvider } from "@/modules/community/infrastructure/mock-community-data-provider";
 import { mockGuidesDataProvider } from "@/modules/knowledge/infrastructure/mock-guides-data-provider";
@@ -12,23 +13,22 @@ import { mockCoachingDataProvider } from "@/modules/coaching/infrastructure/mock
 import { mockStoreDataProvider } from "@/modules/store/infrastructure/mock-store-data-provider";
 import { mockTeamDataProvider } from "@/modules/team/infrastructure/mock-team-data-provider";
 
-const browserStorage = mockBrowserStorage;
-
-const seededMockProviders: M4FDataProviders = {
-  storage: browserStorage,
-  profileSettings: new BrowserProfileSettingsRepository(browserStorage),
-  notificationPreferences: new BrowserNotificationPreferencesRepository(browserStorage),
-  appearance: new BrowserAppearancePreferencesRepository(browserStorage),
-  auth: new BrowserIdentityAuthRepository(browserStorage),
-  identity: mockIdentityDataProvider,
-  community: mockCommunityDataProvider,
-  guides: mockGuidesDataProvider,
-  benefits: mockBenefitsDataProvider,
-  coaching: mockCoachingDataProvider,
-  store: mockStoreDataProvider,
-  team: mockTeamDataProvider,
-};
-
+function createSeededMockProviders(storage: BrowserStorage): M4FDataProviders {
+  return {
+    storage,
+    profileSettings: new BrowserProfileSettingsRepository(storage),
+    notificationPreferences: new BrowserNotificationPreferencesRepository(storage),
+    appearance: new BrowserAppearancePreferencesRepository(storage),
+    auth: new BrowserIdentityAuthRepository(storage),
+    identity: mockIdentityDataProvider,
+    community: mockCommunityDataProvider,
+    guides: mockGuidesDataProvider,
+    benefits: mockBenefitsDataProvider,
+    coaching: mockCoachingDataProvider,
+    store: mockStoreDataProvider,
+    team: mockTeamDataProvider,
+  };
+}
 export type MockProviderName =
   | "identity"
   | "community"
@@ -75,7 +75,9 @@ async function runMockRead<T>(
  */
 export function createMockProviders(
   outcomes: MockProviderOutcomes = {},
+  storage: BrowserStorage = mockBrowserStorage,
 ): M4FDataProviders {
+  const seededMockProviders = createSeededMockProviders(storage);
   return {
     ...seededMockProviders,
     identity: {
