@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type Context } from "react";
+import { createContext, useContext, type Context, type ReactNode } from "react";
 import type { Principal, TeamCapability } from "@/modules/team/domain/capabilities";
 import type { TeamApplication } from "@/modules/team/domain/application";
 import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/membership";
@@ -132,4 +132,44 @@ export function useNotificationWorkflows(): NotificationApplicationWorkflowShape
 }
 export function useStoreWorkflows(): StoreApplicationWorkflowShape {
   return useRequiredContext(StoreWorkflowContext, "ApplicationWorkflowProvider");
+}
+
+export interface ApplicationWorkflowValues {
+  team: TeamApplicationWorkflowShape;
+  guide: GuideApplicationWorkflowShape;
+  moderation: ModerationApplicationWorkflowShape;
+  community: CommunityApplicationWorkflowShape;
+  discovery: DiscoveryApplicationWorkflowShape;
+  coaching: CoachingApplicationWorkflowShape;
+  identity: IdentityApplicationWorkflowShape;
+  notifications: NotificationApplicationWorkflowShape;
+  store: StoreApplicationWorkflowShape;
+}
+
+/** Shared workflow mount point; concrete adapters supply the values, not the feature UI. */
+export function ApplicationWorkflowProvider({
+  values,
+  children,
+}: { values: ApplicationWorkflowValues; children: ReactNode }) {
+  return (
+    <TeamWorkflowContext.Provider value={values.team}>
+      <GuideWorkflowContext.Provider value={values.guide}>
+        <ModerationWorkflowContext.Provider value={values.moderation}>
+          <DiscoveryWorkflowContext.Provider value={values.discovery}>
+            <CoachingWorkflowContext.Provider value={values.coaching}>
+              <IdentityWorkflowContext.Provider value={values.identity}>
+                <NotificationWorkflowContext.Provider value={values.notifications}>
+                  <StoreWorkflowContext.Provider value={values.store}>
+                    <CommunityWorkflowContext.Provider value={values.community}>
+                      {children}
+                    </CommunityWorkflowContext.Provider>
+                  </StoreWorkflowContext.Provider>
+                </NotificationWorkflowContext.Provider>
+              </IdentityWorkflowContext.Provider>
+            </CoachingWorkflowContext.Provider>
+          </DiscoveryWorkflowContext.Provider>
+        </ModerationWorkflowContext.Provider>
+      </GuideWorkflowContext.Provider>
+    </TeamWorkflowContext.Provider>
+  );
 }
