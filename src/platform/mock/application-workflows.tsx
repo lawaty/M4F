@@ -39,7 +39,6 @@ import {
   useIdentityWorkflows,
   useNotificationWorkflows,
   useStoreWorkflows,
-  type ApplicationWorkflowShape,
 } from "../application/workflow-contexts";
 export {
   useTeamWorkflows,
@@ -57,28 +56,6 @@ import { useMockGuideState } from "./use-guide-state";
 import { useMockModerationState } from "./use-moderation-state";
 
 
-export function useApplicationWorkflows(): ApplicationWorkflowShape {
-  const team = useTeamWorkflows();
-  const guide = useGuideWorkflows();
-  const moderation = useModerationWorkflows();
-  const community = useCommunityWorkflows();
-  const discovery = useDiscoveryWorkflows();
-  const coaching = useCoachingWorkflows();
-  const identity = useIdentityWorkflows();
-  const notification = useNotificationWorkflows();
-  const store = useStoreWorkflows();
-  return {
-    ...team,
-    ...guide,
-    ...moderation,
-    ...community,
-    ...discovery,
-    ...coaching,
-    ...identity,
-    ...notification,
-    ...store,
-  };
-}
 
 export function MockApplicationProvider({ children }: { children: ReactNode }) {
   const [identityState, setIdentityState] = useState<MockIdentityState>("visitor");
