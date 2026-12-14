@@ -301,5 +301,6 @@ export function MockApplicationProvider({ children, repositories: suppliedReposi
     }}>
       {children}
     </ApplicationWorkflowProvider>
+  );
 }
 
