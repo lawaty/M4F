@@ -7,14 +7,15 @@ export class BrowserContentVisibilityRepository implements ContentVisibilityRepo
   constructor(private readonly storage: BrowserStorage) {}
 
   hiddenContentIds(): string[] {
+    this.storage.assertAvailable?.();
+    const value = this.storage.get(HIDDEN_CONTENT_KEY);
+    if (value === null) return [];
     try {
-      const value = this.storage.get(HIDDEN_CONTENT_KEY);
-      const parsed: unknown = value ? JSON.parse(value) : [];
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is string => typeof id === "string")
-        : [];
+      const parsed: unknown = JSON.parse(value);
+      if (!Array.isArray(parsed) || !parsed.every(id => typeof id === "string")) throw new Error();
+      return parsed;
     } catch {
-      return [];
+      throw new Error("content_visibility_storage_corrupt");
     }
   }
 
@@ -22,10 +23,6 @@ export class BrowserContentVisibilityRepository implements ContentVisibilityRepo
     if (!contentId.trim()) return;
     const hidden = new Set(this.hiddenContentIds());
     hidden.add(contentId);
-    try {
-      this.storage.set(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
-    } catch {
-      // The mock moderation decision remains recorded if visibility storage is unavailable.
-    }
+    this.storage.set(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
   }
 }
