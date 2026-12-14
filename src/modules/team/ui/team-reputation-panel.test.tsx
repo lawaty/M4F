@@ -14,7 +14,7 @@ const decision: ReputationDecision = {
   createdAt: "2026-12-14T10:00:00.000Z",
 };
 
-describe("Team reputation panel [US-H01, US-H04]", () => {
+describe("Team reputation panel [US-H04]", () => {
   it("requires a member, evidence, and reason before issuing a decision", () => {
     const html = renderToStaticMarkup(createElement(TeamReputationPanel, {
       memberId: "",
