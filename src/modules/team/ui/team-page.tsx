@@ -14,6 +14,7 @@ import { TeamRosterPanel } from "./team-roster-panel";
 import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 import { TeamModerationQueue } from "./team-moderation-queue";
 import { TeamApplicationPanel } from "./team-application-panel";
+import { TeamReputationPanel } from "./team-reputation-panel";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
@@ -108,7 +109,19 @@ const [reputationEvidence,setReputationEvidence]=useState("");
    onReasonChange={(id,value)=>setModerationReasons(current=>({...current,[id]:value}))}
    onDecision={(id,action,reason)=>{try{moderate(id,action,reason);setModerationReasons(current=>({...current,[id]:""}));setMessage(action==="dismiss"?"تم حفظ قرار إغلاق البلاغ.":action==="remove"?"تم حفظ قرار الإزالة.":"تم حفظ قرار التنبيه.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ القرار.");}}}
   />}
-  {can(principal,"reputation:review")&&!governanceLoadError&&<section className="workspace-card"><h2>قرار سمعة بمراجعة بشرية</h2><p>لا توجد عقوبة تلقائية بسبب عدم الإعجاب أو الاختلاف. أي قرار يتطلب دليلاً وسبباً ومراجعاً مخولاً.</p><div className="workspace-form-field"><label htmlFor="reputation-member">معرّف العضو محل المراجعة</label><input id="reputation-member" value={reputationMemberId} onChange={e=>setReputationMemberId(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="reputation-evidence">الدليل</label><textarea id="reputation-evidence" value={reputationEvidence} onChange={e=>setReputationEvidence(e.target.value)}/></div><div className="workspace-form-field"><label htmlFor="reputation-reason">السبب</label><textarea id="reputation-reason" value={reputationReason} onChange={e=>setReputationReason(e.target.value)}/></div><button className="workspace-button danger" disabled={!reputationMemberId.trim()||!reputationEvidence.trim()||!reputationReason.trim()} onClick={()=>issuePenalty(reputationMemberId,reputationEvidence,reputationReason)}>تسجيل قرار يدوي</button>{reputationDecisions.length>0&&<div className="workspace-subsection"><h3>سجل قرارات السمعة</h3>{reputationDecisions.map(decision=>{const reversalReason=reversalReasons[decision.id]||"";return <article className="workspace-list-item" key={decision.id}><div><b>العضو: {decision.memberId}</b><small>قرار بواسطة {decision.reviewerId}: {decision.reason}</small>{decision.reversedAt&&<small>تم عكسه بواسطة {decision.reversedBy}: {decision.reversalReason}</small>}</div>{!decision.reversedAt&&<div className="workspace-review-panel"><label htmlFor={"reputation-reversal-"+decision.id}>سبب عكس القرار</label><textarea id={"reputation-reversal-"+decision.id} value={reversalReason} onChange={e=>setReversalReasons(current=>({...current,[decision.id]:e.target.value}))}/><button className="workspace-button secondary" disabled={!reversalReason.trim()} onClick={()=>reverseDecision(decision,reversalReason)}>عكس القرار</button></div>}</article>})}</div>}</section>}
+  {can(principal,"reputation:review")&&!governanceLoadError&&<TeamReputationPanel
+   memberId={reputationMemberId}
+   onMemberIdChange={setReputationMemberId}
+   evidence={reputationEvidence}
+   onEvidenceChange={setReputationEvidence}
+   reason={reputationReason}
+   onReasonChange={setReputationReason}
+   decisions={reputationDecisions}
+   reversalReasons={reversalReasons}
+   onReversalReasonChange={(id,value)=>setReversalReasons(current=>({...current,[id]:value}))}
+   onIssue={()=>issuePenalty(reputationMemberId,reputationEvidence,reputationReason)}
+   onReverse={(decision,reason)=>reverseDecision(decision,reason)}
+  />}
   {message&&<p role="status" className="workspace-notice">{message}</p>}
   <h2 style={{fontSize:16}}>مسارات المساهمة</h2>
   {items===null?<WorkspaceSkeleton label="جاري تحميل المسارات..."/>:loadError?<WorkspaceError message="تعذر تحميل مسارات المساهمة." onRetry={()=>setRetry(value=>value+1)}/>:items.length===0?<div className="workspace-empty">لا توجد مسارات متاحة حالياً.</div>:items.map(item=><article className="workspace-card" key={item.id}><h2>{item.title}</h2><p>{item.description}</p></article>)}
