@@ -94,7 +94,7 @@ The code references below are starting points, not an assertion that the story i
 | [US-G01](../specifications/user-stories-and-journeys.md#us-g01) | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
 | [US-G02](../specifications/user-stories-and-journeys.md#us-g02) | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
 | [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-panel.tsx`, `team-application-review-queue.tsx`, `team-reputation-panel.tsx` | Partial |
-| [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx`, `team-application-panel.tsx` | Partial |
+| [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx`, `team-application-panel.tsx`, `team-onboarding-panel.tsx` | Partial |
 | [US-G05](../specifications/user-stories-and-journeys.md#us-g05) | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
 | [US-G06](../specifications/user-stories-and-journeys.md#us-g06) | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
 | [US-H01](../specifications/user-stories-and-journeys.md#us-h01) | Understand contribution progress | J13 | `src/modules/team/domain/reputation.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
