@@ -2,10 +2,11 @@ import type { BrowserStorage } from "@/platform/data/storage";
 import type { TeamGovernanceRepository, TeamRosterSnapshot } from "../application/team-governance-repository";
 import type { ReputationDecision } from "../domain/reputation";
 import type { MembershipAudit, TeamMembership } from "../domain/membership";
+import { TEAM_CAPABILITIES } from "../domain/capabilities";
 
 const ROSTER_KEY = "m4f:team-roster:v1";
 const REPUTATION_KEY = "m4f:team-reputation:v1";
-const CAPABILITIES = ["application:review", "team:manage", "guide:author", "guide:review", "guide:publish", "content:moderate", "reputation:review", "community:manage", "store:manage", "coaching:manage"];
+
 
 function readJson<T>(storage: BrowserStorage, key: string, fallback: T): T {
   storage.assertAvailable?.();
@@ -20,7 +21,7 @@ function isMembership(value: unknown): value is TeamMembership {
   return typeof member.memberId === "string"
     && ["active", "suspended", "revoked"].includes(String(member.status))
     && Array.isArray(member.capabilities)
-    && member.capabilities.every(capability => typeof capability === "string" && CAPABILITIES.includes(capability))
+    && member.capabilities.every(capability => typeof capability === "string" && (TEAM_CAPABILITIES as readonly string[]).includes(capability))
     && member.contributionHistoryRetained === true;
 }
 
