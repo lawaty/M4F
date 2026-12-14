@@ -13,7 +13,7 @@ import { createTeamWorkflowActions } from "@/modules/team/application/team-workf
 import { resolvePrincipalMembership } from "@/modules/team/application/resolve-principal-membership";
 import { projectTeamApplications } from "@/modules/team/application/project-team-applications";
 
-import { createMockRepositories } from "./mock-repositories";
+import { createMockRepositories, type MockRepositories } from "./mock-repositories";
 import { mockPrincipals, type MockIdentityState } from "./mock-principals";
 import {
   TeamWorkflowContext,
@@ -52,10 +52,10 @@ import { useMockModerationState } from "@/modules/community/infrastructure/use-m
 
 
 
-export function MockApplicationProvider({ children }: { children: ReactNode }) {
+export function MockApplicationProvider({ children, repositories: suppliedRepositories }: { children: ReactNode; repositories?: MockRepositories }) {
   const [identityState, setIdentityState] = useState<MockIdentityState>("visitor");
   const [hydrated, setHydrated] = useState(false);
-  const [repositories] = useState(() => createMockRepositories());
+  const [repositories] = useState(() => suppliedRepositories ?? createMockRepositories());
 
   const {
     onboarding,
