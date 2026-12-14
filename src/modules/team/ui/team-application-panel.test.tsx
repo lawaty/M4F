@@ -29,7 +29,7 @@ describe("team applicant application panel [US-G01, US-G02]", () => {
     }));
     expect(html).toContain("إعادة إرسال الطلب");
     expect(html).toContain("Community analysis");
-    expect(html).toContain("Please add a relevant work sample.");
+    expect(html).toContain("سبب القرار: Please add a relevant work sample.");
     expect(html).not.toContain("Internal note");
     expect(html).toContain("سحب الطلب");
   });

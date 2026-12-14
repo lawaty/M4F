@@ -27,6 +27,7 @@ export function TeamApplicationPanel(props: TeamApplicationPanelProps) {
       <p>أضف روابط أعمال أو أمثلة مساهمة. لا توجد حدود نقاط أو شروط رقمية مخترعة في هذه النسخة.</p>
       {props.isApplicant && (application.status === "draft" || application.status === "more_information") ? (
         <>
+          {application.decisionReason && <p>سبب القرار: {application.decisionReason}</p>}
           <div className="workspace-form-field">
             <label htmlFor="application-evidence">الأدلة والخبرات (رابط أو وصف في كل سطر)</label>
             <textarea id="application-evidence" value={props.evidence} onChange={event => props.onEvidenceChange(event.target.value)} placeholder={"رابط تحليل أو دليل كتبته\nمساهمة مجتمعية ذات صلة"} />

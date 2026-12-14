@@ -144,6 +144,9 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
   saveWorkflow(postId: string, workflow: CommunityPostWorkflow): void {
     const workflows = readJson(this.storage, WORKFLOWS_KEY);
     if (workflows !== null && (!workflows || typeof workflows !== "object" || Array.isArray(workflows))) throw new Error("community_workflow_storage_corrupt");
+    const entries = workflows === null ? [] : Object.values(workflows as Record<string, unknown>);
+    if (!entries.every(isWorkflow)) throw new Error("community_workflow_storage_corrupt");
+    if (!isWorkflow(workflow)) throw new Error("community_workflow_storage_corrupt");
     this.storage.set(WORKFLOWS_KEY, JSON.stringify({ ...(workflows || {}), [postId]: workflow }));
   }
 }
