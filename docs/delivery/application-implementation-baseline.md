@@ -34,9 +34,9 @@ Identity supports registration, verification, sign-in, recovery, onboarding, pro
 
 ## Mock adapter boundary
 
-Deterministic mock read models and workflow repositories supply current data. Browser persistence is injected through `BrowserStorage` and scoped to one browser profile. The frontend currently connects to mock adapters; production backend integration is not part of this frontend workstream. Mock identity/session, verification/recovery, media, email, coaching availability, Store payment/fulfillment, and notifications do not represent real external integrations.
+Deterministic mock read models and workflow repositories supply current data. The root layout explicitly composes `MockDataProvider` and `MockApplicationProvider`; the neutral data provider context requires an injected implementation and does not silently fall back to mocks. Feature workflow consumers import their contracts and hooks from `platform/application`, not from the mock composition root. Browser persistence is injected through `BrowserStorage` and scoped to one browser profile. The frontend currently connects to mock adapters; production backend integration is not part of this frontend workstream. Mock identity/session, verification/recovery, media, email, coaching availability, Store payment/fulfillment, and notifications do not represent real external integrations.
 
-The UI and domain/application layers depend on ports so production adapters can replace mock implementations. Browser storage is neither shared persistence nor a security boundary.
+The UI and domain/application layers depend on ports so production adapters can replace mock implementations. Some UI utilities still read mock profile display-name data directly; that remaining infrastructure coupling should be removed before introducing production identity providers. Browser storage is neither shared persistence nor a security boundary.
 
 ## Product constraints
 
