@@ -64,10 +64,10 @@ The code references below are starting points, not an assertion that the story i
 | [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/mock-providers.ts` | Partial |
 | [US-A02](../specifications/user-stories-and-journeys.md#us-a02) | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
 | [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/mock-providers.ts`, feature page state hooks | Partial |
-| [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| [US-B03](../specifications/user-stories-and-journeys.md#us-b03) | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
-| [US-B04](../specifications/user-stories-and-journeys.md#us-b04) | Recover account access | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
+| [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx` | Partial |
+| [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx` | Partial |
+| [US-B03](../specifications/user-stories-and-journeys.md#us-b03) | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx` | Partial |
+| [US-B04](../specifications/user-stories-and-journeys.md#us-b04) | Recover account access | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx` | Partial |
 | [US-B05](../specifications/user-stories-and-journeys.md#us-b05) | Complete onboarding progressively | J05 | `src/modules/identity/domain/onboarding.ts`, `src/app/onboarding/page.tsx` | Partial |
 | [US-B06](../specifications/user-stories-and-journeys.md#us-b06) | Resume onboarding | J05 | `src/modules/identity/infrastructure/browser-onboarding-repository.ts`, onboarding workflow | Partial |
 | [US-B07](../specifications/user-stories-and-journeys.md#us-b07) | Manage profile | J18 | `src/modules/identity/domain/profile-privacy.ts`, `src/modules/identity/ui/profile-page.tsx`, `use-profile-settings.ts` | Partial |
@@ -93,8 +93,8 @@ The code references below are starting points, not an assertion that the story i
 | [US-F05](../specifications/user-stories-and-journeys.md#us-f05) | Request a guide | J09 | `src/modules/knowledge/domain/guide-request.ts`, `use-guide-request-workflow.ts` | Partial |
 | [US-G01](../specifications/user-stories-and-journeys.md#us-g01) | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
 | [US-G02](../specifications/user-stories-and-journeys.md#us-g02) | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
-| [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-review-queue.tsx` | Partial |
-| [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx` | Partial |
+| [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-panel.tsx`, `team-application-review-queue.tsx` | Partial |
+| [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx`, `team-application-panel.tsx` | Partial |
 | [US-G05](../specifications/user-stories-and-journeys.md#us-g05) | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
 | [US-G06](../specifications/user-stories-and-journeys.md#us-g06) | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
 | [US-H01](../specifications/user-stories-and-journeys.md#us-h01) | Understand contribution progress | J13 | `src/modules/team/domain/reputation.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
@@ -104,8 +104,8 @@ The code references below are starting points, not an assertion that the story i
 | [US-I01](../specifications/user-stories-and-journeys.md#us-i01) | View benefits and progress | J13 | `src/modules/benefits/domain/entitlement.ts`, `benefits-page.tsx` | Domain only / unconfigured |
 | [US-I02](../specifications/user-stories-and-journeys.md#us-i02) | Discover coaching | J14 | `src/modules/coaching/ui/coaching-page.tsx` | Partial |
 | [US-I03](../specifications/user-stories-and-journeys.md#us-i03) | Request or book coaching | J14 | `src/modules/coaching/domain/coaching-request.ts`, coaching workflow hooks | Partial |
-| [US-I04](../specifications/user-stories-and-journeys.md#us-i04) | Browse Store products | J15 | `src/modules/store/domain/quote.ts`, `store-page.tsx` | Partial |
-| [US-I05](../specifications/user-stories-and-journeys.md#us-i05) | Place and track an order | J15 | `src/modules/store/domain/order.ts`, `use-store-workflow.ts` | Partial |
+| [US-I04](../specifications/user-stories-and-journeys.md#us-i04) | Browse Store products | J15 | `src/modules/store/domain/quote.ts`, `store-page.tsx`, `store-catalogue.tsx` | Partial |
+| [US-I05](../specifications/user-stories-and-journeys.md#us-i05) | Place and track an order | J15 | `src/modules/store/domain/order.ts`, `use-store-workflow.ts`, `store-page.tsx` | Partial |
 | [US-J01](../specifications/user-stories-and-journeys.md#us-j01) | Receive and manage notifications | J16 | `src/modules/notifications/domain/notification.ts`, `notifications-popover.tsx` | Partial |
 | [US-J02](../specifications/user-stories-and-journeys.md#us-j02) | Manage preferences | J16 | `src/modules/notifications/domain/preferences.ts`, Identity profile settings | Partial |
 | [US-J03](../specifications/user-stories-and-journeys.md#us-j03) | Manage privacy and account | J18 | `src/modules/identity/domain/profile-privacy.ts`, profile settings | Partial |
