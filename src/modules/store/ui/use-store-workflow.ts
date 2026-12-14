@@ -6,22 +6,9 @@ import type { Principal } from "@/modules/team/domain/capabilities";
 import { can } from "@/modules/team/domain/capabilities";
 import type { NotificationRepository } from "@/modules/notifications/application/notification-repository";
 import type { StoreRepository } from "../application/store-repository";
-import {
-  acceptStoreQuote,
-  createStoreQuoteRequest,
-  declineStoreQuote,
-  issueStoreQuote,
-  updateStoreRecipient,
-  type StoreQuote,
-} from "../domain/quote";
-import {
-  completePayment,
-  createOrderFromAcceptedQuote,
-  failPayment as transitionFailPayment,
-  setOrderFulfillment,
-  startPayment as transitionStartPayment,
-  type StoreOrder,
-} from "../domain/order";
+import type { StoreQuote } from "../domain/quote";
+import type { StoreOrder } from "../domain/order";
+import { createStoreWorkflowService } from "../application/store-workflow-service";
 
 interface UseStoreWorkflowInput {
   store: StoreDataProvider;
@@ -57,6 +44,10 @@ export function useStoreWorkflow({
   const [message, setMessage] = useState("");
 
   const manager = can(principal, "store:manage");
+  const workflow = useMemo(
+    () => createStoreWorkflowService({ repository, notifications, principal }),
+    [repository, notifications, principal],
+  );
 
   useEffect(() => {
     let live = true;
@@ -100,16 +91,6 @@ export function useStoreWorkflow({
     }
   }, [ready, quotes, orders, repository, workflowLoadError]);
 
-  function saveQuote(quote: StoreQuote): void {
-    repository.saveQuote(quote);
-    setQuotes(repository.listQuotes());
-  }
-
-  function saveOrder(order: StoreOrder): void {
-    repository.saveOrder(order);
-    setOrders(repository.listOrders());
-  }
-
   function requestQuote(): void {
     if (workflowLoadError || !ready) {
       setMessage("تعذر استعادة طلباتك المحفوظة. أعد المحاولة قبل إنشاء طلب جديد.");
@@ -121,9 +102,8 @@ export function useStoreWorkflow({
       return;
     }
     try {
-      const quote = createStoreQuoteRequest({
+      workflow.requestQuote({
         id: crypto.randomUUID(),
-        memberId: principal.memberId,
         productId: selected.id,
         recipient: {
           playerId: recipientPlayerId.trim(),
@@ -131,8 +111,8 @@ export function useStoreWorkflow({
         },
         quantity: Number(quantity),
         createdAt: new Date().toISOString(),
-      }, principal);
-      saveQuote(quote);
+      });
+      setQuotes(repository.listQuotes());
       setMessage("تم إرسال طلب عرض السعر. لا يوجد سعر مؤكد حتى يراجعه مسؤول المتجر.");
       setSelected(null);
       setQuantity("1");
@@ -149,8 +129,8 @@ export function useStoreWorkflow({
         playerId: "",
         serverId: "",
       };
-      const updated = updateStoreRecipient(quote, principal, recipient);
-      saveQuote(updated);
+      workflow.updateRecipient(quote, recipient);
+      setQuotes(repository.listQuotes());
       setRecipientDrafts(current => {
         const next = { ...current };
         delete next[quote.id];
@@ -164,23 +144,13 @@ export function useStoreWorkflow({
 
   function issue(quote: StoreQuote): void {
     try {
-      const updated = issueStoreQuote(
+      workflow.issueQuote(
         quote,
-        principal,
         Number(quotePriceDrafts[quote.id]),
         quoteCurrencyDrafts[quote.id] || "USD",
         new Date().toISOString(),
       );
-      saveQuote(updated);
-      void notifications.add({
-        id: crypto.randomUUID(),
-        memberId: quote.memberId,
-        kind: "order_update",
-        title: "عرض سعر جديد من متجر M4F",
-        body: `${updated.unitPrice} ${updated.currency} لكل وحدة`,
-        createdAt: new Date().toISOString(),
-        readAt: null,
-      });
+      setQuotes(repository.listQuotes());
       setMessage("تم إصدار عرض السعر التجريبي.");
       setQuotePriceDrafts(current => {
         const next = { ...current };
@@ -199,9 +169,9 @@ export function useStoreWorkflow({
 
   function accept(quote: StoreQuote): void {
     try {
-      const updated = acceptStoreQuote(quote, principal);
-      saveQuote(updated);
-      saveOrder(createOrderFromAcceptedQuote(updated, crypto.randomUUID()));
+      workflow.acceptQuote(quote, crypto.randomUUID());
+      setQuotes(repository.listQuotes());
+      setOrders(repository.listOrders());
       setMessage("تم قبول عرض السعر وإنشاء طلب تجريبي. لم يتم تحصيل أي مبلغ.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر قبول عرض السعر.");
@@ -210,7 +180,8 @@ export function useStoreWorkflow({
 
   function decline(quote: StoreQuote): void {
     try {
-      saveQuote(declineStoreQuote(quote, principal));
+      workflow.declineQuote(quote);
+      setQuotes(repository.listQuotes());
       setMessage("تم رفض عرض السعر.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر رفض العرض.");
@@ -219,7 +190,8 @@ export function useStoreWorkflow({
 
   function startPayment(order: StoreOrder): void {
     try {
-      saveOrder(transitionStartPayment(order, principal));
+      workflow.startPayment(order);
+      setOrders(repository.listOrders());
       setMessage("تم بدء محاكاة الدفع. لا توجد بوابة دفع حقيقية.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر بدء الدفع.");
@@ -228,7 +200,8 @@ export function useStoreWorkflow({
 
   function finishPayment(order: StoreOrder): void {
     try {
-      saveOrder(completePayment(order, principal));
+      workflow.completePayment(order);
+      setOrders(repository.listOrders());
       setMessage("تم تسجيل نجاح الدفع في المحاكي فقط.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر إكمال الدفع.");
@@ -237,7 +210,8 @@ export function useStoreWorkflow({
 
   function failPayment(order: StoreOrder): void {
     try {
-      saveOrder(transitionFailPayment(order, principal));
+      workflow.failPayment(order);
+      setOrders(repository.listOrders());
       setMessage("تم تسجيل فشل الدفع في المحاكي فقط.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر تحديث الدفع.");
@@ -246,20 +220,8 @@ export function useStoreWorkflow({
 
   function fulfill(order: StoreOrder, status: "pending" | "fulfilled" | "failed"): void {
     try {
-      saveOrder(setOrderFulfillment(order, principal, status));
-      void notifications.add({
-        id: crypto.randomUUID(),
-        memberId: order.memberId,
-        kind: "order_update",
-        title: "تحديث تنفيذ الطلب",
-        body: status === "fulfilled"
-          ? "تم تنفيذ طلبك في المحاكي."
-          : status === "failed"
-            ? "تعذر تنفيذ طلبك في المحاكي."
-            : "طلبك قيد التنفيذ.",
-        createdAt: new Date().toISOString(),
-        readAt: null,
-      });
+      workflow.fulfill(order, status);
+      setOrders(repository.listOrders());
       setMessage("تم تحديث حالة التنفيذ.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر تنفيذ الطلب.");
