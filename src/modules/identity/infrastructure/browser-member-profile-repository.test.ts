@@ -27,6 +27,13 @@ describe("browser member profile repository [US-E02, US-J03]", () => {
     expect(repository.displayName("mock-member", "Fallback")).toBe("Account Name");
   });
 
+  it("falls back when local profile data is corrupt or unavailable", () => {
+    const storage = memoryStorage();
+    storage.set("m4f:public-profile:member-1:v1", "{broken");
+    const repository = new BrowserMemberProfileRepository(storage);
+    expect(repository.displayName("member-1", "Fallback")).toBe("Fallback");
+  });
+
   it("restores private visibility preferences", () => {
     const storage = memoryStorage();
     storage.set("m4f:profile-privacy:member-1:v1", JSON.stringify({ visibility: "private" }));
