@@ -84,7 +84,7 @@ The code references below are starting points, not an assertion that the story i
 | [US-D04](../specifications/user-stories-and-journeys.md#us-d04) | Request and contribute analysis | J07 | `src/modules/community/domain/analysis-request.ts`, post detail | Partial |
 | [US-D05](../specifications/user-stories-and-journeys.md#us-d05) | Discuss and share analysis | J07 | `social-post-detail.tsx`, comment/action hooks | Partial |
 | [US-E01](../specifications/user-stories-and-journeys.md#us-e01) | Discover and follow canonical topics | J08 | `src/modules/discovery/domain/topic.ts`, `explore-page.tsx`, `topic-detail-page.tsx` | Partial |
-| [US-E02](../specifications/user-stories-and-journeys.md#us-e02) | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, `explore-results.tsx`, public-member projection | Partial |
+| [US-E02](../specifications/user-stories-and-journeys.md#us-e02) | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, `explore-filters.tsx`, `explore-results.tsx`, `use-explore-search.ts`, public-member projection | Partial |
 | [US-E03](../specifications/user-stories-and-journeys.md#us-e03) | Manage saved content | J09 | `src/modules/discovery/ui/saved-page.tsx`, saved repositories | Partial |
 | [US-F01](../specifications/user-stories-and-journeys.md#us-f01) | Browse and read official guides | J01, J09 | `src/modules/knowledge/domain/guide.ts`, `guide-library.tsx`, `guide-reader-dialog.tsx` | Partial |
 | [US-F02](../specifications/user-stories-and-journeys.md#us-f02) | Create and edit guide drafts | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, `use-guide-workspace-state.ts` | Partial |
