@@ -92,7 +92,7 @@ export function ExplorePage(){
    visibleTopics={visible}
    matchingGuides={matchingGuides}
    followed={followed}
-   displayName={memberProfiles.displayName}
+   displayName={(memberId,fallback)=>memberProfiles.displayName(memberId,fallback)}
    onToggleTopic={toggle}
   />
   {(!principal.authenticated||principal.verified===false)&&<p className="workspace-notice">سجّل الدخول وأكّد حسابك لمتابعة المواضيع.</p>}
