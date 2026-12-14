@@ -55,7 +55,12 @@ describe("project team applications [US-G02, US-G03]", () => {
     const principal: Principal = { memberId: "member-3", authenticated: true, teamMember: false, capabilities: [] };
     const projection = projectTeamApplications(principal, applications, applications[1]);
 
-    expect(projection.activeApplication).toBe(applications[1]);
+    expect(projection.activeApplication).toEqual({
+      id: "application-2",
+      applicantId: "member-2",
+      evidence: ["work"],
+      status: "pending",
+    });
     expect(projection.visibleApplications).toEqual([]);
   });
 
