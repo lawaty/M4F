@@ -36,8 +36,8 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Continue extracting feature workflow orchestration from the mock composition root into feature-owned application services/use cases and ports, keeping the root responsible for adapter selection, state hydration, and provider composition.
+1. Keep the mock composition root limited to adapter selection, state hydration, and scoped context composition. Feature-owned principal resolution, application privacy projection, read fixtures, and mock workflow persistence now live in their owning modules.
 2. Strengthen adapter contracts for persistence, failures, empty results, conflicts, authorization, and concurrent updates so production API adapters replace mocks without page/domain rewrites.
-3. Expand feature-owned mock adapters where browser persistence and seeded read models are still mixed.
-4. Continue decomposing large page components into reusable presentation components and focused workflow hooks.
-5. Revisit feature UI import boundaries whenever new modules are added; the current feature UI import sweep removed direct mock-composition and mock-profile dependencies.
+3. Continue decomposing high-density page components into reusable presentation components and focused feature workflow hooks.
+4. Reconcile the story/route matrix with implementation whenever a journey's actual behavior changes; do not invent unresolved product policy.
+5. Keep new feature UI dependent on application-facing contracts rather than concrete infrastructure modules.
