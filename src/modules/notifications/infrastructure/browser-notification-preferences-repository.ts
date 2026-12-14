@@ -10,18 +10,19 @@ export class BrowserNotificationPreferencesRepository implements NotificationPre
   constructor(private readonly storage: BrowserStorage) {}
 
   load(memberId: string): NotificationPreferences {
+    this.storage.assertAvailable?.();
+    const raw = this.storage.get(`m4f:notification-preferences:${memberId}:v1`);
+    if (raw === null) return { ...defaultNotificationPreferences };
     try {
-      const raw = this.storage.get(`m4f:notification-preferences:${memberId}:v1`);
-      return normalizeNotificationPreferences(raw ? JSON.parse(raw) : null);
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+      return normalizeNotificationPreferences(parsed);
     } catch {
-      return defaultNotificationPreferences;
+      throw new Error("notification_preferences_storage_corrupt");
     }
   }
 
   save(memberId: string, preferences: NotificationPreferences): void {
-    this.storage.set(
-      `m4f:notification-preferences:${memberId}:v1`,
-      JSON.stringify(preferences),
-    );
+    this.storage.set(`m4f:notification-preferences:${memberId}:v1`, JSON.stringify(preferences));
   }
 }
