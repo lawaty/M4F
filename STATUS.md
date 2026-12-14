@@ -19,13 +19,15 @@
 - Guide workflow/workspace, Team workflow/governance, Moderation, Identity, Profile, Notification preferences, Appearance preferences, Community interactions/visibility/follows, Discovery follows, Coaching requests, and Store quote/order adapters validate persisted structures at their infrastructure boundaries.
 - Member display-name resolution intentionally has a fallback for non-critical labels, while profile privacy restoration fails closed on corrupt or inaccessible state.
 - Focused tests cover persistence absence, malformed records, blocked storage, and failed writes across the adapters above. They are authored only and unrun.
+- Community feed/workflow records and Store/Coaching nested records are structurally validated; nested recipient values are copied when Store state is read.
 - Mock integrations cover identity/session, profiles, onboarding, community, discovery, guides, team governance, moderation, coaching, Store, notifications, and preferences.
 - Email, payments, fulfillment, coaching availability, media hosting, and external services are simulated or explicitly unavailable.
 - No production backend, shared database, cross-device persistence, secure server session, server-side authorization, or real payment/booking/shipping integration is included.
 - Domain rules and application ports remain independent of mock implementations.
 - The root layout explicitly injects mock data and workflow providers. The neutral data context has no implicit mock fallback, and feature workflow consumers use contracts/hooks from `src/platform/application`.
 - Feature UI modules use application-facing workflow contexts and identity profile ports; feature-owned mock read providers and workflow persistence hooks live in their feature infrastructure, while `platform/mock` handles cross-feature composition.
-- Team application presentation and Store catalogue presentation have been extracted into focused feature UI components; Guide request/review presentation is also a focused component.
+- Team application presentation and Store catalogue presentation have been extracted into focused feature UI components; Guide request/review presentation is also a focused component. SSR presentation tests have been added but not run.
+- A conditional revision-based `VersionedRepository<T>` application port now specifies production save/delete conflict semantics. Current browser-local mocks remain explicitly last-write-wins.
 
 ## Product boundaries
 
