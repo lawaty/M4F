@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import type { CommunityFeedItem } from "@/platform/data/contracts";
-import { useM4FData } from "@/platform/data/provider-context";
+import { useIdentityWorkflows } from "@/platform/application/workflow-contexts";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { CommunityComment } from "../domain/comment";
 import { intentLabels, typeLabels } from "./community-options";
-import { readMockDisplayName } from "@/platform/mock/member-profile";
 
 interface CommunityPostCardProps {
   item: CommunityFeedItem;
@@ -61,7 +60,7 @@ export function CommunityPostCard({
   onCommentDraftChange,
   onAddComment,
 }: CommunityPostCardProps) {
-  const { storage } = useM4FData();
+  const { memberProfiles } = useIdentityWorkflows();
   const isOwner = item.author.id === principal.memberId;
   const isLiked = liked.includes(item.id);
   const isSaved = saved.includes(item.id);
@@ -195,7 +194,7 @@ export function CommunityPostCard({
               ? "أنت"
               : comment.authorId === "unknown"
                 ? "عضو سابق"
-                : readMockDisplayName(comment.authorId, storage, comment.authorId)}
+                : memberProfiles.displayName(comment.authorId, comment.authorId)}
             :
           </b>{" "}
           {comment.body}
