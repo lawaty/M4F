@@ -10,12 +10,51 @@ import type {
 const POSTS_KEY = "m4f:community:posts:v2";
 const COMMENTS_KEY = "m4f:community:comments:v1";
 const WORKFLOWS_KEY = "m4f:community:workflows:v1";
+const CONTENT_TYPES = ["funny", "gameplay", "highlight", "guide", "general"];
+const INTENTS = ["general", "question", "discussion", "analysis_request", "analysis_share"];
 
 function readJson(storage: BrowserStorage, key: string): unknown {
   storage.assertAvailable?.();
   const raw = storage.get(key);
   if (raw === null) return null;
   try { return JSON.parse(raw) as unknown; } catch { throw new Error("community_storage_corrupt:" + key); }
+}
+
+function isFeedItem(value: unknown): value is CommunityFeedItem {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  const author = item.author;
+  return typeof item.id === "string" && INTENTS.includes(String(item.intent))
+    && CONTENT_TYPES.includes(String(item.contentType)) && typeof item.title === "string"
+    && typeof item.excerpt === "string" && Boolean(author) && typeof author === "object"
+    && typeof (author as Record<string, unknown>).id === "string"
+    && typeof (author as Record<string, unknown>).displayName === "string"
+    && typeof (author as Record<string, unknown>).handle === "string"
+    && typeof (author as Record<string, unknown>).avatarInitials === "string"
+    && typeof (author as Record<string, unknown>).membershipLabel === "string"
+    && typeof item.topic === "string" && typeof item.publishedAt === "string"
+    && typeof item.responseCount === "number" && Number.isFinite(item.responseCount)
+    && typeof item.likesCount === "number" && Number.isFinite(item.likesCount);
+}
+
+function isWorkflow(value: unknown): value is CommunityPostWorkflow {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const workflow = value as Record<string, unknown>;
+  if (workflow.question !== undefined) {
+    const question = workflow.question as Record<string, unknown>;
+    if (!question || typeof question !== "object" || typeof question.id !== "string" || typeof question.authorId !== "string"
+      || !["open", "answered", "resolved"].includes(String(question.status))
+      || (question.acceptedAnswerId !== null && typeof question.acceptedAnswerId !== "string")) return false;
+  }
+  if (workflow.answers !== undefined && (!Array.isArray(workflow.answers) || !workflow.answers.every(answer => answer && typeof answer === "object" && typeof (answer as Record<string, unknown>).id === "string" && typeof (answer as Record<string, unknown>).body === "string"))) return false;
+  if (workflow.analysis !== undefined) {
+    const analysis = workflow.analysis as Record<string, unknown>;
+    if (!analysis || typeof analysis !== "object" || typeof analysis.id !== "string" || typeof analysis.authorId !== "string"
+      || !["open", "received", "concluded"].includes(String(analysis.status))
+      || !Array.isArray(analysis.contributionIds) || !analysis.contributionIds.every(id => typeof id === "string")) return false;
+  }
+  if (workflow.analysisEntries !== undefined && (!Array.isArray(workflow.analysisEntries) || !workflow.analysisEntries.every(entry => entry && typeof entry === "object" && typeof (entry as Record<string, unknown>).id === "string" && typeof (entry as Record<string, unknown>).body === "string"))) return false;
+  return true;
 }
 
 function requireStringArray(value: unknown, key: string): string[] {
@@ -48,8 +87,8 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
   ownPosts(): CommunityFeedItem[] {
     const posts = readJson(this.storage, POSTS_KEY);
     if (posts === null) return [];
-    if (!Array.isArray(posts)) throw new Error("community_posts_storage_corrupt");
-    return posts as CommunityFeedItem[];
+    if (!Array.isArray(posts) || !posts.every(isFeedItem)) throw new Error("community_posts_storage_corrupt");
+    return posts;
   }
 
   saveOwnPosts(posts: CommunityFeedItem[]): void { this.storage.set(POSTS_KEY, JSON.stringify(posts)); }
@@ -88,8 +127,8 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
     if (!workflows || typeof workflows !== "object" || Array.isArray(workflows)) throw new Error("community_workflow_storage_corrupt");
     const value = (workflows as Record<string, unknown>)[postId];
     if (value === undefined) return null;
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("community_workflow_storage_corrupt");
-    return value as CommunityPostWorkflow;
+    if (!isWorkflow(value)) throw new Error("community_workflow_storage_corrupt");
+    return value;
   }
 
   saveWorkflow(postId: string, workflow: CommunityPostWorkflow): void {
