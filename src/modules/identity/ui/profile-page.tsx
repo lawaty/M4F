@@ -1,6 +1,6 @@
 "use client";
 import { useM4FData } from "@/platform/data/provider-context";
-import {useIdentityWorkflows} from "@/platform/mock/application-workflows";
+import {useIdentityWorkflows} from "@/platform/application/workflow-contexts";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import type { NotificationKind } from "@/modules/notifications/domain/notification";
