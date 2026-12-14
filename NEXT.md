@@ -14,11 +14,12 @@ Continue building the M4F frontend application with mock adapters. Product journ
 - Added focused tests for identity, community, discovery, notifications/session, appearance, coaching, Store, Team governance, and guide workspace persistence. Tests are authored only and have not been run.
 - Fixed the Community composer avatar to resolve the current display name through the Identity profile repository port rather than a removed mock-only helper.
 - Extracted the Team applicant application panel and Store catalogue into focused presentation components. The Guides request/review workspace remains separately extracted.
+- Store order history now renders an explicit retryable restore-error state instead of presenting an empty order list when local persistence cannot be read.
 
 ## Priorities
 
 1. Adopt the new `VersionedRepository<T>` port in production adapters for concurrent-edit workflows. It requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins and do not implement this contract.
-2. Continue decomposing high-density page components (Community composer/feed, Team governance, Store order workflows, Explore) into focused presentation components and workflow hooks without moving business rules into JSX. Identity auth has been split into registration, verification, sign-in, recovery, and shared UI/helper modules.
+2. Continue decomposing high-density page components (Community composer/feed, Team governance, Store quote/order workflows, Explore) into focused presentation components and workflow hooks without moving business rules into JSX. Store catalogue and Team application presentation have started this decomposition; the main orchestration pages remain dense. Identity auth has been split into registration, verification, sign-in, recovery, and shared UI/helper modules.
 3. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
 4. Review the remaining UI-to-application boundaries and remove any residual direct infrastructure/mock dependencies from feature UI.
 5. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
