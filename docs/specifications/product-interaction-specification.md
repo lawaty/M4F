@@ -18,17 +18,16 @@ This document supersedes the earlier route-and-feature checklist. It describes l
 
 
 ### 1.2 Desktop shell
-The current shell is a unified workspace for visitor and mock-member personas:
-1. Header: M4F mark, Explore search entry, shared user-facing identity/persona selector, notification popover, and profile/sign-in entry.
+The application uses one responsive shell for visitors and authenticated members:
+1. Header: M4F mark, Explore search entry, notification popover, and profile/sign-in entry. The current account is resolved through the identity adapter.
 2. Main navigation: Community, Explore, Saved, Guides, Benefits, Coaching, Store, and Team.
 3. Main content region with route-level loading/error states and a navigation progress/skeleton overlay.
 4. Contextual right-side information rail on wide layouts.
 5. Skip-to-content link and keyboard-accessible shared navigation.
 
-There is no separate public/authenticated shell. Protected actions are gated within feature journeys. The identity selector (not part of the application UI) is a development simulation, not authentication.
+There is no separate public/authenticated shell. Protected actions are gated within feature journeys and enforced by the application/domain authorization policy.
 
 **Responsive behavior:** the workspace uses a responsive horizontal destination rail on smaller screens. The earlier proposed mobile bottom-navigation layout is not the current implementation.
-
 
 ### 1.3 Shared page patterns
 - **Page header:** title, one-line purpose, optional breadcrumbs, primary CTA.
@@ -74,7 +73,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Invalid/expired code remains on page with explanation and retry.
 - Resend shows confirmation and restarts cooldown.
 - Successful verification activates account and routes to /onboarding.
-- “Use mock code” may appear only in clearly marked development/mock mode.
+- The mock verification adapter supplies a local code and the UI labels delivery as simulated; there is no separate mock mode.
 
 ### 2.3 Sign in — `/login`
 - Centered form panel: email, password, show/hide password, remember-me only if supported, Sign in.
