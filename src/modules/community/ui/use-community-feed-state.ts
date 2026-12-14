@@ -52,6 +52,7 @@ export function useCommunityFeedState({
   useEffect(() => {
     let live = true;
     setLoading(true);
+    setReady(false);
     setLoadError(false);
 
     Promise.all([community.feed(), socialPosts.list(), topics.list()])
