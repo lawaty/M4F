@@ -19,14 +19,14 @@ Continue building the M4F frontend application with mock adapters. Product journ
 - Team governance now exposes a retryable restore error and hides roster/reputation editing panels when their persisted records cannot be restored.
 - Extracted Community composer and feed controls, Team reputation review presentation, Explore result rendering, and Store order-list presentation into focused feature UI components.
 - Explore now loads followed-topic preferences within the page's recoverable loading/error path; a corrupt or inaccessible preference record no longer throws outside the error boundary and leaves the screen stuck loading.
+- Completed a repository-wide source UI import audit across 52 production `.ts`/`.tsx` files under `src/modules/**/ui`: no direct imports from `platform/mock` or feature `infrastructure` were found.
 
 ## Priorities
 
-1. Adopt the new `VersionedRepository<T>` port in production adapters for concurrent-edit workflows. It requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins and do not implement this contract.
+1. Defer adoption of `VersionedRepository<T>` until production API adapters and concurrent-edit workflows are introduced. The frontend contract is defined; it requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins.
 2. Continue decomposing the remaining high-density orchestration pages, especially Store quote/order workflows, Community feed-card orchestration, Team application/moderation governance, and Explore search/filter orchestration. Community composer/feed controls, Team reputation presentation, Explore result rendering, Store catalogue, Team application presentation, and Guide request/review presentation are now separated components; page orchestration and some dense interactions remain.
 3. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
-4. Complete a repository-wide UI-to-application boundary audit. The inspected feature UI subset had no direct imports from `platform/mock` or feature infrastructure; remaining modules still need a complete sweep.
-5. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
+4. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
 
 ## Constraints
 
