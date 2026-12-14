@@ -15,11 +15,15 @@ export function projectTeamApplications(
   applications: TeamApplication[],
   fallbackApplication: TeamApplication,
 ): TeamApplicationProjection {
-  const activeApplication =
+  const canReview = can(principal, "application:review");
+  const selectedApplication =
     applications.find((item) => item.applicantId === principal.memberId) ??
     fallbackApplication;
 
-  const visibleApplications = can(principal, "application:review")
+  const activeApplication = canReview
+    ? selectedApplication
+    : applicantApplicationView(selectedApplication);
+  const visibleApplications = canReview
     ? applications
     : applications
         .filter((item) => item.applicantId === principal.memberId)
