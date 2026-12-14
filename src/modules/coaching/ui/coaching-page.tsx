@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import Link from "next/link";
-import {useCoachingWorkflows} from "@/platform/demo/demo-workflows";
+import {useCoachingWorkflows} from "@/platform/mock/application-workflows";
 import {can} from "@/modules/team/domain/capabilities";
 import type { CoachingRequest } from "../domain/coaching-request";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";

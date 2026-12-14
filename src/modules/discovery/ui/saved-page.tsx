@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useDiscoveryWorkflows, useCommunityWorkflows, useGuideWorkflows } from "@/platform/demo/demo-workflows";
+import { useDiscoveryWorkflows, useCommunityWorkflows, useGuideWorkflows } from "@/platform/mock/application-workflows";
 import type { CommunityFeedItem, OfficialGuide } from "@/platform/data/contracts";
 import { WorkspaceSkeleton } from "@/platform/ui/workspace-skeleton";
 import { WorkspaceError } from "@/platform/ui/workspace-error";

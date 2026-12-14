@@ -3,9 +3,9 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {NotificationsPopover} from "@/modules/notifications/ui/notifications-popover";
-import {useIdentityWorkflows} from "@/platform/demo/demo-workflows";
+import {useIdentityWorkflows} from "@/platform/mock/application-workflows";
 import { useM4FData } from "@/platform/data/provider-context";
-import {readDemoDisplayName} from "@/platform/demo/member-profile";
+import {readMockDisplayName} from "@/platform/mock/member-profile";
 const navigation=[{href:"/",label:"المجتمع",icon:"◈"},{href:"/explore",label:"اكتشف",icon:"⌕"},{href:"/saved",label:"المحفوظات",icon:"☆"},{href:"/guides",label:"الأدلة الرسمية",icon:"▤"},{href:"/benefits",label:"مزاياك وتقدمك",icon:"✳"},{href:"/coaching",label:"التدريب",icon:"◎"},{href:"/store",label:"المتجر",icon:"▣"},{href:"/team",label:"فريق M4F",icon:"✦"}];
 type Theme="light"|"dark"|"system";
 function resolveTheme(theme:Theme){if(theme!=="system")return theme;return window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}
@@ -23,7 +23,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
  const routeFinishTimer=useRef<number|undefined>(undefined);
  const routeFallbackTimer=useRef<number|undefined>(undefined);
  const [displayName,setDisplayName]=useState("زائر");
- useEffect(()=>{const refresh=()=>setDisplayName(principal.authenticated?readDemoDisplayName(principal.memberId,storage,principal.memberId==="demo-member"?"M4F Member":principal.memberId):"زائر");refresh();window.addEventListener("m4f:profile-changed",refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener("m4f:profile-changed",refresh);window.removeEventListener("storage",refresh);};},[principal.authenticated,principal.memberId,storage]);
+ useEffect(()=>{const refresh=()=>setDisplayName(principal.authenticated?readMockDisplayName(principal.memberId,storage,principal.memberId==="demo-member"?"M4F Member":principal.memberId):"زائر");refresh();window.addEventListener("m4f:profile-changed",refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener("m4f:profile-changed",refresh);window.removeEventListener("storage",refresh);};},[principal.authenticated,principal.memberId,storage]);
  useEffect(()=>{
   const apply=()=>{try{const stored=(appearance.theme()||"dark") as Theme;const safe:Theme=["light","dark","system"].includes(stored)?stored:"dark";const selectedAccent=appearance.accent()||"lime";const safeAccent=["lime","ocean","violet","rose"].includes(selectedAccent)?selectedAccent:"lime";setTheme(resolveTheme(safe));setAccent(safeAccent);document.documentElement.dataset.theme=resolveTheme(safe);document.documentElement.dataset.accent=safeAccent;}catch{document.documentElement.dataset.theme="dark";document.documentElement.dataset.accent="lime";}};
   const media=window.matchMedia("(prefers-color-scheme: light)");apply();window.addEventListener("m4f:preferences-changed",apply);media.addEventListener("change",apply);return()=>{window.removeEventListener("m4f:preferences-changed",apply);media.removeEventListener("change",apply);};

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useTeamWorkflows, useModerationWorkflows } from "@/platform/demo/demo-workflows";
+import { useTeamWorkflows, useModerationWorkflows } from "@/platform/mock/application-workflows";
 import { can } from "../domain/capabilities";
 import { useTeamGovernanceActions } from "./use-team-governance-actions";
 import { canViewTeamApplication } from "../domain/application";
