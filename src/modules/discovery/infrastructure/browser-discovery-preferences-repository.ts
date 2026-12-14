@@ -5,22 +5,19 @@ export class BrowserDiscoveryPreferencesRepository implements DiscoveryPreferenc
   constructor(private readonly storage: BrowserStorage) {}
 
   followedTopicIds(memberId: string): string[] {
-    const key = `m4f:community:following-topics:${memberId}:v1`;
+    this.storage.assertAvailable?.();
+    const value = this.storage.get(`m4f:community:following-topics:${memberId}:v1`);
+    if (value === null) return [];
     try {
-      const value = this.storage.get(key);
-      const parsed: unknown = value ? JSON.parse(value) : [];
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is string => typeof id === "string")
-        : [];
+      const parsed: unknown = JSON.parse(value);
+      if (!Array.isArray(parsed) || !parsed.every(id => typeof id === "string")) throw new Error();
+      return parsed;
     } catch {
-      return [];
+      throw new Error("discovery_preferences_storage_corrupt");
     }
   }
 
   saveFollowedTopicIds(memberId: string, topicIds: string[]): void {
-    this.storage.set(
-      `m4f:community:following-topics:${memberId}:v1`,
-      JSON.stringify(topicIds),
-    );
+    this.storage.set(`m4f:community:following-topics:${memberId}:v1`, JSON.stringify(topicIds));
   }
 }
