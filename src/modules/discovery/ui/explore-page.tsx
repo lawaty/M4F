@@ -6,7 +6,7 @@ import type { Topic } from "../domain/topic";
 import { canViewProfile } from "@/modules/identity/domain/profile-privacy";
 import { useGuideWorkspaceState } from "@/modules/knowledge/ui/use-guide-workspace-state";
 import { projectPublishedGuides } from "@/modules/knowledge/application/published-guide-projection";
-import type {CommunityFeedItem,CommunityIntent,OfficialGuide} from "@/platform/data/contracts";
+import type {CommunityFeedItem,OfficialGuide} from "@/platform/data/contracts";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { ExploreResults } from "./explore-results";
 import { ExploreFilters } from "./explore-filters";
