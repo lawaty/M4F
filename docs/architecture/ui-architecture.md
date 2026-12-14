@@ -68,7 +68,9 @@ Each feature owns its repository/service ports. Current mock implementations pro
 - Keep fixture data outside domain entities and UI components. Feature-specific read fixtures and workflow persistence hooks live in the owning feature's infrastructure; `platform/mock` owns cross-feature composition only.
 - Map API payloads into stable application read models.
 - Model loading, empty, partial, denied, conflict, and failure states explicitly.
-- Browser storage is not shared persistence or a security boundary.
+- A missing browser-storage key means first use; inaccessible storage and malformed persisted records are errors. Adapters must surface those failures rather than silently substituting empty state or swallowing failed writes.
+- Browser storage is not shared persistence or a security boundary. The current synchronous `BrowserStorage` seam has no transaction, compare-and-swap, or cross-tab locking guarantee; concurrent writes can overwrite one another. Do not claim conflict-safe multi-tab behavior from localStorage alone.
+- A production adapter that requires concurrent editing must add server-issued revisions/ETags or another explicit concurrency protocol and map stale writes to a conflict result.
 - Do not represent mock email, payment, booking, fulfillment, verification, or media hosting as real.
 - Replacing an adapter should not require changing domain rules or page composition.
 
