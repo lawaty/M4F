@@ -7,12 +7,6 @@ import {
   type ReactNode,
 } from "react";
 
-import {
-  applicantApplicationView,
-} from "@/modules/team/domain/application";
-import {
-  can,
-} from "@/modules/team/domain/capabilities";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
@@ -190,9 +184,7 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
 
   const teamValue = useMemo(() => ({
     principal,
-    application: can(principal, "application:review")
-      ? activeApplication
-      : applicantApplicationView(activeApplication),
+    application: activeApplication,
     applications: visibleApplications,
     membership,
     membershipAudits,
