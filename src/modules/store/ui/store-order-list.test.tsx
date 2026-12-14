@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -32,7 +32,7 @@ const actions = {
   onFulfill: vi.fn(),
 };
 
-function render(overrides: Partial<React.ComponentProps<typeof StoreOrderList>> = {}) {
+function render(overrides: Partial<ComponentProps<typeof StoreOrderList>> = {}) {
   return renderToStaticMarkup(createElement(StoreOrderList, {
     manager: false,
     memberId: "member-1",
