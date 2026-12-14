@@ -7,7 +7,7 @@ import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@
 import type { SocialPost } from "../domain/social-post";
 import { contentTypes, intentLabels, typeLabels, type FeedMode } from "./community-options";
 import { useCommunityComposer } from "./use-community-composer";
-import { CommunityPostCard } from "./community-post-card";
+import { CommunityFeed } from "./community-feed";
 import { CommunityComposer } from "./community-composer";
 import { CommunityFeedControls } from "./community-feed-controls";
 import { WorkspaceError } from "@/platform/ui/workspace-error";
@@ -63,11 +63,7 @@ export function CommunityPage(){
   onError:setError,
  });
  useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:memberProfiles.displayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId,memberProfiles]);
- const {
-  editingPostId,editDraft,setEditDraft,commentingOn,commentDraft,setCommentDraft,
-  failedMedia,toggleFollow,startEditing,cancelEditing,savePostEdit,deletePost,
-  addComment,share,toggleComment,toggleLike,toggleSave,markMediaFailed,
- }=useCommunityFeedActions({
+ const feedActions=useCommunityFeedActions({
   principal,
   notifications,
   items,
@@ -89,32 +85,6 @@ export function CommunityPage(){
    <button className="community-story story-funny" aria-pressed={filter==="funny"} onClick={()=>setFilter("funny")}><span>😂</span><b>ميمز وضحك</b></button><button className="community-story story-gameplay" aria-pressed={filter==="gameplay"} onClick={()=>setFilter("gameplay")}><span>🎮</span><b>Gameplay</b></button><button className="community-story story-highlight" aria-pressed={filter==="highlight"} onClick={()=>setFilter("highlight")}><span>🔥</span><b>Highlights</b></button><button className="community-story story-guides" aria-pressed={filter==="guide"} onClick={()=>setFilter("guide")}><span>🧠</span><b>Tips & Guides</b></button>
   </section>
   <CommunityComposer composer={composer} memberDisplayName={memberProfiles.displayName(principal.memberId,"م")} availableTopics={availableTopics} error={error}/>  <CommunityFeedControls filter={filter} onFilterChange={setFilter} intentFilter={intentFilter} onIntentFilterChange={setIntentFilter} feedMode={feedMode} onFeedModeChange={setFeedMode} visibleCount={visible.length}/>
-  {loading?<div aria-busy="true"><p className="workspace-loading-label">جاري تحميل المنشورات</p>{[1,2,3].map(index=><div className="workspace-skeleton-card" key={index}><span className="workspace-skeleton workspace-skeleton-line medium"/><span className="workspace-skeleton workspace-skeleton-line long"/><span className="workspace-skeleton workspace-skeleton-block"/></div>)}</div>:loadError?<div className="workspace-empty">تعذر تحميل المنشورات. <button onClick={()=>{setFeedRetry(value=>value+1);}}>إعادة المحاولة</button></div>:visible.length===0?<div className="workspace-empty">{feedMode==="following"?"لسه مش بتتابع أي لاعب ظاهر هنا. تابع صناع المحتوى من المنشورات.":"مفيش منشورات في التصنيف ده لسه. كن أول واحد يشارك."}<button className="workspace-button" onClick={()=>{setFilter("all");setFeedMode("for-you");}}>عرض كل المنشورات</button></div>:<div className="community-feed">{visible.map(item=><CommunityPostCard
-   key={item.id}
-   item={item}
-   principal={principal}
-   following={following}
-   liked={liked}
-   saved={saved}
-   comments={comments[item.id]||[]}
-   editing={editingPostId===item.id}
-   editDraft={editDraft}
-   commenting={commentingOn===item.id}
-   commentDraft={commentDraft}
-   failedMedia={failedMedia.includes(item.id)}
-   onFollow={toggleFollow}
-   onEdit={()=>startEditing(item)}
-   onDelete={()=>deletePost(item.id)}
-   onEditDraftChange={setEditDraft}
-   onSaveEdit={()=>savePostEdit(item.id)}
-   onCancelEdit={cancelEditing}
-   onMediaError={()=>markMediaFailed(item.id)}
-   onLike={()=>toggleLike(item.id)}
-   onCommentToggle={()=>toggleComment(item.id)}
-   onSaveToggle={()=>toggleSave(item.id)}
-   onShare={()=>share(item)}
-   onCommentDraftChange={setCommentDraft}
-   onAddComment={()=>addComment(item.id)}
- />)}</div>}
+  {loading?<div aria-busy="true"><p className="workspace-loading-label">جاري تحميل المنشورات</p>{[1,2,3].map(index=><div className="workspace-skeleton-card" key={index}><span className="workspace-skeleton workspace-skeleton-line medium"/><span className="workspace-skeleton workspace-skeleton-line long"/><span className="workspace-skeleton workspace-skeleton-block"/></div>)}</div>:loadError?<div className="workspace-empty">تعذر تحميل المنشورات. <button onClick={()=>{setFeedRetry(value=>value+1);}}>إعادة المحاولة</button></div>:visible.length===0?<div className="workspace-empty">{feedMode==="following"?"لسه مش بتتابع أي لاعب ظاهر هنا. تابع صناع المحتوى من المنشورات.":"مفيش منشورات في التصنيف ده لسه. كن أول واحد يشارك."}<button className="workspace-button" onClick={()=>{setFilter("all");setFeedMode("for-you");}}>عرض كل المنشورات</button></div>:<CommunityFeed items={visible} principal={principal} following={following} liked={liked} saved={saved} comments={comments} actions={feedActions}/>}
  </>;
 }
