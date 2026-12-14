@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useGuideWorkflows } from "@/platform/mock/application-workflows";
+import { useGuideWorkflows } from "@/platform/application/workflow-contexts";
 import { can } from "@/modules/team/domain/capabilities";
 import { useGuideAuthoringActions } from "./use-guide-authoring-actions";
 import type { OfficialGuide } from "@/platform/data/contracts";
