@@ -39,3 +39,9 @@
 ## D-010 — Defer English/LTR parity
 **Decision:** The current prototype remains Arabic/RTL. Do not expose a locale selector or spend the current prototype pass on English/LTR parity unless the product owner explicitly reactivates it.
 **Reason:** Keep the current review scope focused on the agreed Arabic-first prototype journeys and avoid presenting a partial translation as a supported locale.
+
+## D-011 — Next.js is UI-only and the app ships as a static export
+
+**Decision:** Use Next.js only as the front-end UI framework. `next build` runs with `output: "export"` and `trailingSlash: true` and writes the deployable site to `out/`; the deployment static host (OpenLiteSpeed) serves those files directly. The delivered application has no Next.js Node server, no `next start`, no middleware, no API routes, and no request-time rendering. The three dynamic routes are enumerated at build time with `generateStaticParams` from the demo data.
+
+**Reason:** The prototype is browser-local (demo repositories over `localStorage`) and needs no shared persistence, server authorization, or server-side rendering. Static hosting behind the deployment static host (OpenLiteSpeed) is simpler, matches the intended deployment model, and keeps the front end independent of a Next.js server process. Server-backed features remain out of scope until explicitly introduced.

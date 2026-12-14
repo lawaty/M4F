@@ -76,6 +76,7 @@ const uiBoundary = {
 };
 
 export default [
+  { ignores: ["public/docs/**", ".venv-docs/**", ".next/**", "out/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {

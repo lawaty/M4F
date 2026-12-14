@@ -3,6 +3,10 @@
 **Status:** Current implementation baseline, reconciled against `src/` on 2026-12-13.
 **Architecture style:** Modular monolith / Next.js application with feature-owned workflows and browser-local demo adapters. This is not a microservice design.
 
+## Static export and hosting
+
+Next.js is used only as the front-end UI framework. `next build` runs with `output: "export"` and `trailingSlash: true`, emitting a static site to `out/`; no Next.js server, middleware, API route, or request-time rendering is part of the delivered application. The three dynamic routes (`/members/[memberId]`, `/posts/[postId]`, `/topics/[slug]`) are enumerated at build time with `generateStaticParams` from the demo data. The deployment static host (OpenLiteSpeed) serves `out/` directly, with `404.html` as the not-found page; the legacy `/community` and `/notifications` routes export as static redirect stubs. Because all demo data is browser-local (`localStorage`), static hosting preserves the current behavior. See `DECISIONS.md` §D-011.
+
 ## Runtime composition
 
 ```text

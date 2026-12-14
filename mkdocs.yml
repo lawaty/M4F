@@ -3,7 +3,7 @@ site_description: Current M4F product requirements, user journeys, implementatio
 repo_url: https://github.com/lawaty/M4F
 edit_uri: edit/main/docs/
 docs_dir: docs
-site_dir: site
+site_dir: public/docs
 
 theme:
   name: material

@@ -34,10 +34,18 @@ The single M4F application runs at `/`. Community is the root screen; Explore, S
 See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
 
 ## Development
+Local UI development uses the Next.js dev server only:
 ```bash
 npm install
 npm run dev
 ```
+
+## Build and serve the static application
+The product is a static export. Next.js is used only as the front-end UI framework; there is no Node/Next.js production server and `npm start` is not part of the workflow.
+```bash
+npm run build
+```
+This writes the deployable site to `out/`. Serve that directory with the deployment static host (OpenLiteSpeed); no Node process is required. See [D-011](./DECISIONS.md) for the decision.
 
 ## Build the documentation site
 ```bash
@@ -45,7 +53,7 @@ python -m venv .venv-docs
 source .venv-docs/bin/activate
 pip install -r requirements-docs.txt
 mkdocs serve
-# or produce the static site in ./site
+# or produce the static site in public/docs
 mkdocs build --strict
 ```
 

@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:install": "python3 -m venv .venv-docs && .venv-docs/bin/pip install -r requirements-docs.txt",
+    "docs:build": ".venv-docs/bin/mkdocs build",
+    "docs:serve": ".venv-docs/bin/mkdocs serve"
   },
   "dependencies": {
     "next": "^15.5.7",

@@ -1,6 +1,6 @@
 import type { TopicRepository } from "../application/topic-repository";
 import type { Topic } from "../domain/topic";
-const topics: Topic[] = [
+export const DEMO_TOPICS: Topic[] = [
   { id: "jungle", slug: "jungle", name: "Jungle", category: "role" },
   { id: "mid-lane", slug: "mid-lane", name: "Mid Lane", category: "role" },
   { id: "gold-lane", slug: "gold-lane", name: "Gold Lane", category: "role" },
@@ -13,5 +13,5 @@ const topics: Topic[] = [
   { id: "ranked", slug: "ranked", name: "Ranked", category: "rank" },
 ];
 export class DemoTopicRepository implements TopicRepository {
-  async list() { return structuredClone(topics); }
+  async list() { return structuredClone(DEMO_TOPICS); }
 }
