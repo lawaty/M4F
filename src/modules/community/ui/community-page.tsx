@@ -1,8 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useCommunityWorkflows } from "@/platform/application/workflow-contexts";
-import {readMockDisplayName} from "@/platform/mock/member-profile";
+import { useCommunityWorkflows, useIdentityWorkflows } from "@/platform/application/workflow-contexts";
 import Link from "next/link";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import type { SocialPost } from "../domain/social-post";
@@ -12,10 +11,10 @@ import { CommunityPostCard } from "./community-post-card";
 import { useCommunityFeedActions } from "./use-community-feed-actions";
 import { useCommunityFeedState } from "./use-community-feed-state";
 
-function toFeedItem(post:SocialPost,storage:ReturnType<typeof useM4FData>["storage"]):CommunityFeedItem{
+function toFeedItem(post:SocialPost,memberProfiles:ReturnType<typeof useIdentityWorkflows>["memberProfiles"]):CommunityFeedItem{
  const contentType:CommunityContentType=post.category==="guide_tip"?"guide":post.category;
  const media=post.media[0];
- return {id:post.id,intent:post.intent,contentType,title:post.title||post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:readMockDisplayName(post.authorId,storage,post.authorId==="demo-member"?"Lawaty":post.authorId),handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",topics:post.topics,publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
+ return {id:post.id,intent:post.intent,contentType,title:post.title||post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:memberProfiles.displayName(post.authorId,post.authorId==="demo-member"?"Lawaty":post.authorId),handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",topics:post.topics,publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
 }
 function relativePublishedAt(value:string):number{
  const direct=Date.parse(value);if(Number.isFinite(direct))return direct;
@@ -29,14 +28,15 @@ function relativePublishedAt(value:string):number{
 }
 
 export function CommunityPage(){
- const {community,storage} = useM4FData();
+ const {community} = useM4FData();
+ const {memberProfiles} = useIdentityWorkflows();
  const {socialPosts,topics,principal,notifications,communityInteractions,contentVisibility,memberFollows}=useCommunityWorkflows();
  const [filter,setFilter]=useState<"all"|CommunityContentType>("all");
  const [intentFilter,setIntentFilter]=useState<"all"|CommunityIntent>("all");
  const [feedMode,setFeedMode]=useState<FeedMode>("for-you");
  const [error,setError]=useState("");
 
-  const mapPostToFeedItem = useCallback((post: SocialPost) => toFeedItem(post, storage), [storage]);
+  const mapPostToFeedItem = useCallback((post: SocialPost) => toFeedItem(post, memberProfiles), [memberProfiles]);
 
   const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
   community,
@@ -64,7 +64,7 @@ export function CommunityPage(){
   setFeedMode,
   onError:setError,
  });
- useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:readMockDisplayName(principal.memberId,storage,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId,storage]);
+ useEffect(()=>{const refresh=()=>setItems(current=>current.map(item=>item.author.id===principal.memberId?{...item,author:{...item.author,displayName:memberProfiles.displayName(principal.memberId,item.author.displayName)}}:item));window.addEventListener("m4f:profile-changed",refresh);return()=>window.removeEventListener("m4f:profile-changed",refresh);},[principal.memberId,memberProfiles]);
  const {
   editingPostId,editDraft,setEditDraft,commentingOn,commentDraft,setCommentDraft,
   failedMedia,toggleFollow,startEditing,cancelEditing,savePostEdit,deletePost,
