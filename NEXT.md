@@ -2,7 +2,7 @@
 
 ## Direction
 
-Continue building the M4F frontend application with mock adapters. Do not introduce a separate separate demonstration mode, journey/story selector, or user-facing persona switcher. Product journeys are normal application routes and interactions.
+Continue building the M4F frontend application with mock adapters. Do not add a separate application mode or any journey/story/persona selector. Product journeys are normal application routes and interactions.
 
 ## Priorities
 
