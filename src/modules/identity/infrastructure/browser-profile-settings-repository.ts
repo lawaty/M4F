@@ -70,7 +70,7 @@ export class BrowserProfileSettingsRepository implements ProfileSettingsReposito
       if ((value.visibility !== undefined && value.visibility !== "public" && value.visibility !== "private")
         || (value.showPlayerId !== undefined && typeof value.showPlayerId !== "boolean")
         || (value.showRank !== undefined && typeof value.showRank !== "boolean")) throw new Error();
-      return normalizeProfilePrivacy(value);
+      return normalizeProfilePrivacy(value as Partial<ProfilePrivacy>);
     } catch {
       throw new Error("profile_privacy_storage_corrupt");
     }
