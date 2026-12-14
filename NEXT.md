@@ -6,12 +6,12 @@ Continue building the M4F frontend application with mock adapters. Product journ
 
 ## Priorities
 
-1. Keep mock adapter names and composition boundaries consistent across features.
-2. Keep one configured mock current identity in application composition. Use tests to exercise alternate identity and permission states.
-3. Ensure each feature depends on application ports/contracts rather than concrete mock implementations.
-4. Add adapter contract tests for persistence, failures, empty results, conflicts, and authorization.
-5. Add mounted interaction and cross-route tests for the highest-risk journeys.
-6. Continue splitting large page components into reusable presentation components and feature workflow hooks without moving business rules into JSX.
+1. Remove direct `readMockDisplayName` imports from UI and the shared shell; expose member display-name resolution through an identity/profile port.
+2. Extract workflow orchestration currently assembled in `src/platform/mock/application-workflows.tsx` into feature-owned application services/use cases, leaving the mock layer responsible for adapter implementations and composition only.
+3. Keep one configured mock current identity in application composition. Use test fixtures for alternate identity and permission states.
+4. Complete adapter contracts for persistence, failures, empty results, conflicts, and authorization so production API adapters can replace mocks without page/domain rewrites.
+5. Continue splitting large page components into reusable presentation components and feature workflow hooks without moving business rules into JSX.
+6. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
 
 ## Constraints
 
