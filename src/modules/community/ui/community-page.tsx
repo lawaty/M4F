@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useCommunityWorkflows } from "@/platform/mock/application-workflows";
+import { useCommunityWorkflows } from "@/platform/application/workflow-contexts";
 import {readMockDisplayName} from "@/platform/mock/member-profile";
 import Link from "next/link";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
