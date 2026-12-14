@@ -50,7 +50,7 @@ Authored tests are not evidence that they pass. No current claim is made that th
 ## Next engineering priorities
 
 1. Defer `VersionedRepository<T>` adoption until production API adapters and concurrent-edit workflows are introduced; browser-local mocks remain last-write-wins.
-2. Continue decomposing high-density page components into reusable presentation components and focused feature workflow hooks.
+2. Maintain the extracted feature components, workflow hooks, and application service boundaries as new changes are introduced.
 3. Reconcile the story/route matrix with implementation whenever a journey's actual behavior changes; do not invent unresolved product policy.
 4. Add mounted interaction and route-journey coverage when test execution is authorized.
 5. Keep new feature UI dependent on application-facing contracts rather than concrete infrastructure modules; the current 59-file source UI audit found no direct infrastructure/mock imports.
