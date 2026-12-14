@@ -26,7 +26,7 @@
 - Domain rules and application ports remain independent of mock implementations.
 - The root layout explicitly injects mock data and workflow providers. The neutral data context has no implicit mock fallback, and feature workflow consumers use contracts/hooks from `src/platform/application`.
 - Feature UI modules use application-facing workflow contexts and identity profile ports; feature-owned mock read providers and workflow persistence hooks live in their feature infrastructure, while `platform/mock` handles cross-feature composition.
-- Team application presentation and Store catalogue presentation have been extracted into focused feature UI components; Guide request/review presentation is also a focused component. SSR presentation tests have been added but not run.
+- Team application presentation and Store catalogue presentation have been extracted into focused feature UI components; Guide request/review presentation is also a focused component. Identity auth is split into four route-level modules plus shared UI/helpers, with the existing route export facade preserved. SSR presentation tests have been added but not run.
 - A conditional revision-based `VersionedRepository<T>` application port now specifies production save/delete conflict semantics. Current browser-local mocks remain explicitly last-write-wins.
 
 ## Product boundaries
