@@ -1,6 +1,6 @@
 # M4F Manual Verification Checklist
 
-**Purpose:** A practical browser walkthrough for the local mock application. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Application Implementation Baseline](application-implementation-baseline.md) for the actual route map and implemented behavior.
+**Purpose:** A practical browser walkthrough for the frontend application with mock adapters. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Application Implementation Baseline](application-implementation-baseline.md) for the actual route map and implemented behavior.
 
 ## Before starting
 
