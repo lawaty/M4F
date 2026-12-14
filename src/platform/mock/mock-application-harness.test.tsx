@@ -35,7 +35,7 @@ function CompositionProbe() {
 }
 
 describe("mock application composition root", () => {
-  it("mounts routes with independently injectable data and workflow adapters", () => {
+  it("composes routes with independently injectable data and workflow adapters", () => {
     const storage = createMemoryStorage();
     const html = renderToStaticMarkup(createElement(
       MockApplicationHarness,
