@@ -12,11 +12,11 @@ import {
 } from "@/modules/team/domain/application";
 import {
   can,
-  type Principal,
 } from "@/modules/team/domain/capabilities";
 import { createGuideWorkflowActions } from "@/modules/knowledge/application/guide-workflow-actions";
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
+import { resolvePrincipalMembership } from "@/modules/team/application/resolve-principal-membership";
 
 import { createMockRepositories } from "./mock-repositories";
 import { mockPrincipals, type MockIdentityState } from "./mock-principals";
@@ -122,29 +122,15 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     setHydrated(true);
   }, []);
 
-  const principal = useMemo<Principal>(() => {
-    const base = mockPrincipals[identityState];
-
-    if (base.memberId === membership.memberId) {
-      if (!hydrated) {
-        return { ...base, teamMember: false, capabilities: [] };
-      }
-
-      return membership.status === "active"
-        ? {
-            ...base,
-            teamMember: true,
-            capabilities: membership.capabilities,
-          }
-        : { ...base, teamMember: false, capabilities: [] };
-    }
-
-    if (teamOnboardedMemberIds.includes(base.memberId)) {
-      return { ...base, teamMember: true, capabilities: [] };
-    }
-
-    return base;
-  }, [identityState, membership, hydrated, teamOnboardedMemberIds]);
+  const principal = useMemo(
+    () => resolvePrincipalMembership(
+      mockPrincipals[identityState],
+      membership,
+      teamOnboardedMemberIds,
+      hydrated,
+    ),
+    [identityState, membership, hydrated, teamOnboardedMemberIds],
+  );
 
   const activeApplication =
     applications.find((item) => item.applicantId === principal.memberId) ||
