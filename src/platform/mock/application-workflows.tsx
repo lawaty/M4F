@@ -17,6 +17,7 @@ import { createGuideWorkflowActions } from "@/modules/knowledge/application/guid
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
 import { resolvePrincipalMembership } from "@/modules/team/application/resolve-principal-membership";
+import { projectTeamApplications } from "@/modules/team/application/project-team-applications";
 
 import { createMockRepositories } from "./mock-repositories";
 import { mockPrincipals, type MockIdentityState } from "./mock-principals";
@@ -132,14 +133,11 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     [identityState, membership, hydrated, teamOnboardedMemberIds],
   );
 
-  const activeApplication =
-    applications.find((item) => item.applicantId === principal.memberId) ||
-    application;
-  const visibleApplications = can(principal, "application:review")
-    ? applications
-    : applications
-        .filter((item) => item.applicantId === principal.memberId)
-        .map(applicantApplicationView);
+  const { activeApplication, visibleApplications } = projectTeamApplications(
+    principal,
+    applications,
+    application,
+  );
 
   const teamActions = useMemo(
     () => createTeamWorkflowActions({
