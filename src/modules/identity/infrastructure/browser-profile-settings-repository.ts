@@ -44,6 +44,9 @@ export class BrowserProfileSettingsRepository implements ProfileSettingsReposito
 
   saveProfile(memberId: string, profile: ProfileDetails, privacy: ProfilePrivacy): void {
     const account = parseAccount(this.storage);
+    if (account.profile !== undefined && (!account.profile || typeof account.profile !== "object" || Array.isArray(account.profile))) {
+      throw new Error("profile_storage_corrupt");
+    }
     const nextProfile = { ...(account.profile as Record<string, unknown> || {}), ...profile };
     this.storage.set("m4f:account", JSON.stringify({
       ...account,
