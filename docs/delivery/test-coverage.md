@@ -2,7 +2,7 @@
 
 **Status:** Application implementation on `main`; verification remains outstanding. See [Application Implementation Baseline](application-implementation-baseline.md) for the reconciled implementation and route snapshot. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
 
-`Partial` means the story has not met its complete Definition of Done and verification evidence; it does not necessarily mean its main application journey is absent. Most journeys now have meaningful local workflow coverage, but mounted interaction and end-to-end evidence is still incomplete.
+`Partial` means the story has not met its complete Definition of Done and verification evidence; it does not necessarily mean its main application journey is absent. Most journeys now have meaningful local workflow coverage. Adapter composition is injectable and has a server-rendered smoke test, but browser-mounted interaction and end-to-end evidence is still incomplete.
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
@@ -177,3 +177,10 @@
 - All new tests are authored only and remain unexecuted.
 
 - Identity auth page code was split into `register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx`, and `auth-shared.tsx`; existing route imports remain stable through `auth-pages.tsx`. This is a structural refactor without claimed behavioral verification.
+
+
+## Injectable application composition
+- `src/platform/mock/mock-application-harness.test.tsx` verifies that `MockApplicationHarness` composes injected `M4FDataProviders` and workflow repositories and exposes them through the feature data/workflow hooks.
+- `createMockProviders(outcomes, storage)` supplies deterministic success/empty/partial/delayed/error/denied read behavior over injected storage. `createMockRepositories(storage)` supplies isolated mock workflow repositories over the same storage contract.
+- `DataProvider` and `ApplicationWorkflowProvider` are adapter-neutral mount points. The app root mounts the mock composition through `MockApplicationHarness`, which can be replaced when production adapters exist.
+- The current test is a server-rendered composition smoke test, not a DOM mount. Vitest is configured with `environment: node`; browser-mounted interactions and full route journeys remain outstanding. No test has been executed as part of this change.
