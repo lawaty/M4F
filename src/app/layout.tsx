@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { WorkspaceShell } from "@/platform/ui/workspace-shell";
-import { MockApplicationProvider } from "@/platform/mock/application-provider";
-import { MockDataProvider } from "@/platform/mock/data-provider";
+import { MockApplicationHarness } from "@/platform/mock/mock-application-harness";
 import "./globals.css";
 import "./application.css";
 
@@ -19,11 +18,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Script id="m4f-theme-init" strategy="beforeInteractive">{`(function(){try{var theme=localStorage.getItem("m4f:theme")||"dark";if(theme==="system")theme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(theme!=="light"&&theme!=="dark")theme="dark";var accent=localStorage.getItem("m4f:accent")||"lime";if(["lime","ocean","violet","rose"].indexOf(accent)===-1)accent="lime";document.documentElement.dataset.theme=theme;document.documentElement.dataset.accent=accent;}catch(_){document.documentElement.dataset.theme="dark";document.documentElement.dataset.accent="lime";}})();`}</Script>
       </head>
       <body>
-        <MockDataProvider>
-          <MockApplicationProvider>
-            <WorkspaceShell>{children}</WorkspaceShell>
-          </MockApplicationProvider>
-        </MockDataProvider>
+        <MockApplicationHarness>
+          <WorkspaceShell>{children}</WorkspaceShell>
+        </MockApplicationHarness>
       </body>
     </html>
   );
