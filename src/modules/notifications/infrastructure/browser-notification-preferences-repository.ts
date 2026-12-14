@@ -16,7 +16,9 @@ export class BrowserNotificationPreferencesRepository implements NotificationPre
     try {
       const parsed: unknown = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
-      return normalizeNotificationPreferences(parsed);
+      const candidate = parsed as Record<string, unknown>;
+      if (Object.values(candidate).some(value => typeof value !== "boolean")) throw new Error();
+      return normalizeNotificationPreferences(candidate);
     } catch {
       throw new Error("notification_preferences_storage_corrupt");
     }
