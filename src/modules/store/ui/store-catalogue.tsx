@@ -12,8 +12,8 @@ interface StoreCatalogueProps {
 }
 
 export function StoreCatalogue(props: StoreCatalogueProps) {
-  if (props.items === null) return <WorkspaceSkeleton label="جاري تحميل المنتجات..." />;
   if (props.error) return <WorkspaceError message="تعذر تحميل الكتالوج." onRetry={props.onRetry} />;
+  if (props.items === null) return <WorkspaceSkeleton label="جاري تحميل المنتجات..." />;
   if (props.items.length === 0) return <div className="workspace-empty">لا توجد منتجات متاحة حالياً.</div>;
   return (
     <div className="workspace-product-grid">
