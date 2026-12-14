@@ -175,3 +175,5 @@
 - Added `team-application-panel.test.tsx` and `store-catalogue.test.tsx` for the extracted presentation components.
 - Added `platform/application/versioned-repository.ts` as the production conditional-write port: opaque revisions, expected-revision saves/deletes, and explicit conflict results. No browser-local mock adapter implements it because localStorage cannot provide atomic compare-and-swap.
 - All new tests are authored only and remain unexecuted.
+
+- Identity auth page code was split into `register-page.tsx`, `verify-page.tsx`, `login-page.tsx`, `forgot-password-page.tsx`, and `auth-shared.tsx`; existing route imports remain stable through `auth-pages.tsx`. This is a structural refactor without claimed behavioral verification.
