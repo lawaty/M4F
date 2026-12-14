@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build the actual M4F frontend application: routes, pages, reusable components, application workflows, domain policies, data contracts, and integration boundaries. Current data and service integrations are supplied by mock adapters. This is the product application, not a disposable screen set or separate demonstration mode.
+Build the M4F frontend application: production-oriented routes, pages, reusable components, application workflows, domain policies, data contracts, and integration boundaries. Current data and service integrations are supplied by mock adapters.
 
 ## Included
 
@@ -30,7 +30,7 @@ These exclusions do not justify weakening frontend contracts. Production integra
 - UI depends on application contracts, not concrete infrastructure.
 - Mock and production adapters implement the same contracts.
 - Mock identities are configuration/test fixtures, not product roles.
-- No user-facing journey/story/persona selector; alternate identity and permission states are tested.
+- Use one ordinary application identity flow. Alternate identity and permission states are instantiated through tests.
 - Team membership is distinct from explicitly assigned capabilities.
 - Community and Knowledge are one operational contribution responsibility for current team organization, while their content models remain distinct.
 - No GitHub Actions workflow unless explicitly requested.
