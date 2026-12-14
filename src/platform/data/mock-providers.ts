@@ -7,7 +7,7 @@ import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
 const member={id:"demo-member",displayName:"M4F Member",handle:"@member",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
 const browserStorage = demoBrowserStorage;
-const seededDemoProviders:M4FDataProviders={
+const seededMockProviders:M4FDataProviders={
  storage:browserStorage,
  profileSettings:new BrowserProfileSettingsRepository(browserStorage),
  notificationPreferences:new BrowserNotificationPreferencesRepository(browserStorage),
@@ -48,7 +48,7 @@ const seededDemoProviders:M4FDataProviders={
 };
 
 
-export type DemoProviderName =
+export type MockProviderName =
   | "identity"
   | "community"
   | "guides"
@@ -57,7 +57,7 @@ export type DemoProviderName =
   | "store"
   | "team";
 
-export type DemoProviderOutcome =
+export type MockProviderOutcome =
   | "success"
   | "empty"
   | "partial"
@@ -65,16 +65,16 @@ export type DemoProviderOutcome =
   | "error"
   | "denied";
 
-export type DemoProviderOutcomes = Partial<Record<DemoProviderName, DemoProviderOutcome>>;
+export type MockProviderOutcomes = Partial<Record<MockProviderName, MockProviderOutcome>>;
 
-async function runDemoRead<T>(
-  provider: DemoProviderName,
+async function runMockRead<T>(
+  provider: MockProviderName,
   load: () => Promise<T>,
-  outcomes: DemoProviderOutcomes,
+  outcomes: MockProviderOutcomes,
 ): Promise<T> {
   const outcome = outcomes[provider] ?? "success";
-  if (outcome === "error") throw new Error("demo_adapter_unavailable");
-  if (outcome === "denied") throw new Error("demo_adapter_access_denied");
+  if (outcome === "error") throw new Error("mock_adapter_unavailable");
+  if (outcome === "denied") throw new Error("mock_adapter_access_denied");
   if (outcome === "delayed") {
     await new Promise((resolve) => setTimeout(resolve, 350));
   }
@@ -88,38 +88,38 @@ async function runDemoRead<T>(
 }
 
 /**
- * Builds deterministic fake read adapters for journey and state testing.
+ * Builds deterministic mock read adapters for application data and state testing.
  * The default composition uses successful seeded fixtures; tests and preview
  * harnesses can inject empty, partial, delayed, failed, or denied outcomes.
  */
-export function createDemoProviders(
-  outcomes: DemoProviderOutcomes = {},
+export function createMockProviders(
+  outcomes: MockProviderOutcomes = {},
 ): M4FDataProviders {
   return {
-    ...seededDemoProviders,
+    ...seededMockProviders,
     identity: {
-      currentMember: () => runDemoRead("identity", () => seededDemoProviders.identity.currentMember(), outcomes),
-      directory: () => runDemoRead("identity", () => seededDemoProviders.identity.directory(), outcomes),
+      currentMember: () => runMockRead("identity", () => seededMockProviders.identity.currentMember(), outcomes),
+      directory: () => runMockRead("identity", () => seededMockProviders.identity.directory(), outcomes),
     },
     community: {
-      feed: () => runDemoRead("community", () => seededDemoProviders.community.feed(), outcomes),
+      feed: () => runMockRead("community", () => seededMockProviders.community.feed(), outcomes),
     },
     guides: {
-      publishedGuides: () => runDemoRead("guides", () => seededDemoProviders.guides.publishedGuides(), outcomes),
+      publishedGuides: () => runMockRead("guides", () => seededMockProviders.guides.publishedGuides(), outcomes),
     },
     benefits: {
-      summary: () => runDemoRead("benefits", () => seededDemoProviders.benefits.summary(), outcomes),
+      summary: () => runMockRead("benefits", () => seededMockProviders.benefits.summary(), outcomes),
     },
     coaching: {
-      offerings: () => runDemoRead("coaching", () => seededDemoProviders.coaching.offerings(), outcomes),
+      offerings: () => runMockRead("coaching", () => seededMockProviders.coaching.offerings(), outcomes),
     },
     store: {
-      catalogue: () => runDemoRead("store", () => seededDemoProviders.store.catalogue(), outcomes),
+      catalogue: () => runMockRead("store", () => seededMockProviders.store.catalogue(), outcomes),
     },
     team: {
-      contributionPaths: () => runDemoRead("team", () => seededDemoProviders.team.contributionPaths(), outcomes),
+      contributionPaths: () => runMockRead("team", () => seededMockProviders.team.contributionPaths(), outcomes),
     },
   };
 }
 
-export const mockProviders: M4FDataProviders = createDemoProviders();
+export const mockProviders: M4FDataProviders = createMockProviders();
