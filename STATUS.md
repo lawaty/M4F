@@ -40,4 +40,4 @@ Authored tests are not evidence that they pass. No current claim is made that th
 2. Strengthen adapter contracts for persistence, failures, empty results, conflicts, authorization, and concurrent updates so production API adapters replace mocks without page/domain rewrites.
 3. Expand feature-owned mock adapters where browser persistence and seeded read models are still mixed.
 4. Continue decomposing large page components into reusable presentation components and focused workflow hooks.
-5. Complete a full import-boundary audit across every feature UI module; the identified Coaching, Community, Discovery, Identity, and shell dependencies have been moved off the mock composition root.
+5. Revisit feature UI import boundaries whenever new modules are added; the current feature UI import sweep removed direct mock-composition and mock-profile dependencies.
