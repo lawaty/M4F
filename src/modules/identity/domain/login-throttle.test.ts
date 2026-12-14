@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { checkLoginThrottle, recordLoginFailure } from "./login-throttle";
 
-describe("demo login throttle [US-B03]", () => {
+describe("login throttle [US-B03]", () => {
   it("allows attempts before the threshold and locks after repeated failures", () => {
     let state = { failedAttempts: 0, lockedUntil: 0 };
     for (let attempt = 0; attempt < 4; attempt += 1) {

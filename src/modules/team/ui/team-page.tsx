@@ -30,10 +30,10 @@ export function TeamPage() {
 const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
 const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
 const [reputationEvidence,setReputationEvidence]=useState("");
- const [reputationMemberId,setReputationMemberId]=useState("demo-member");
+ const [reputationMemberId,setReputationMemberId]=useState("mock-member");
  const [membershipReason,setMembershipReason]=useState("");
  const [newMemberId,setNewMemberId]=useState("");
- const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("demo-expert");
+ const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("mock-member");
  const [selectedCapability,setSelectedCapability]=useState<TeamCapability>("guide:author");
  const [acceptedConduct,setAcceptedConduct]=useState(false);
  const {

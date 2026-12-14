@@ -50,10 +50,10 @@ Expertise describes capability. Reputation reflects valuable contribution. Engag
 A central Benefits Engine resolves platform entitlements consumed by Store, Coaching, and future tools. Possible categories include Store discounts, coaching allowances, AI/tool allowances, premium features, and community privileges. Exact thresholds, values, quotas, and discounts are not agreed; the current UI intentionally shows unconfigured states rather than invented benefits.
 
 ### Coaching
-Personalized tutoring and team-led guidance, not a generic course marketplace. The application supports a local inquiry/request lifecycle; it does not confirm real provider availability or bookings.
+Personalized tutoring and team-led guidance, not a generic course marketplace. The frontend exercises the inquiry/request lifecycle through a mock adapter. It does not confirm real provider availability or bookings.
 
 ### Store
-The product domain owns catalogue, orders, payment orchestration, fulfilment, wallet/ledger, treasury/cost accounting, workers, and financial audit history. The application currently demonstrates a browser-local quote/order/payment-simulation/fulfillment lifecycle. It does not integrate real payment, inventory, shipping, or distributor services.
+The product domain owns catalogue, orders, payment orchestration, fulfilment, wallet/ledger, treasury/cost accounting, workers, and financial audit history. The frontend exercises quote, order, payment-state, and fulfillment workflows through mock adapters. It does not integrate real payment, inventory, shipping, or distributor services.
 
 ## Current navigation
 The shared shell exposes Community, Explore, Saved Library, Official Guides, Benefits, Coaching, Store, and Team. Profile/sign-in is in the header; notifications use the header popover; search opens Explore. Exact implemented routes are listed in the [Application Implementation Baseline](../delivery/application-implementation-baseline.md).

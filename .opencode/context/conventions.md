@@ -1,21 +1,19 @@
-# Conventions
+# Engineering conventions
 
-- [binding] Before writing code, read the owning spec section: product rules in `docs/product/product-overview.md`, domain invariants in `docs/domain/domain-model.md`, screen behavior in `docs/specifications/product-interaction-specification.md`, and journeys in `docs/specifications/user-stories-and-journeys.md`. — See `README.md` §Product documentation (verified 2026-12-12)
-- [binding] Keep route files thin: a route under `src/app/<route>/page.tsx` only selects the module screen, except the onboarding wizard noted in `contexts.md`. — See `docs/architecture/ui-architecture.md` §Dependency direction (verified 2026-12-12)
-- [binding] Module UI consumes data only through `useM4FData()` (`platform/data`) and workflow state through `useDemoWorkflows()` (`platform/demo`); do not import demo fixtures directly into screens. — See `docs/architecture/ui-architecture.md` §Dependency direction (verified 2026-12-12)
-- [binding] Put domain transitions in pure functions under `src/modules/<module>/domain/` that throw on invalid state, and colocate a `*.test.ts` beside each one. — See `docs/delivery/prototype-scope.md` §Definition of done for a vertical slice (verified 2026-12-12)
-- [binding] Implement new persistence behind the module's `application/` repository interface where one exists, with the browser-local implementation in `infrastructure/demo-*-repository.ts`; do not leak storage keys into domain code. — See `docs/architecture/ui-architecture.md` §Replacing the demo adapters (verified 2026-12-12)
-- [binding] When adding a mutation, expose it as an explicit provider method and keep loading, empty, error, and permission states in the module UI. — See `docs/architecture/ui-architecture.md` §Replacing the demo adapters (verified 2026-12-12)
-- [binding] Enforce authorization with `requireCapability(principal, ...)` / `can(...)` from `src/modules/team/domain/capabilities.ts`; never infer permission from team membership, a badge, or reputation alone. — See `src/modules/team/domain/capabilities.ts:7` (verified 2026-12-12)
-- [binding] Require a reason (and evidence, where the domain demands it) for human decisions: application decisions, guide reviews, moderation, reputation penalties/reversals, and membership/capability changes. — See `src/modules/team/domain/application.ts` (verified 2026-12-12)
-- [binding] Never apply automated reputation penalties: feedback, reports, and reactions are inputs to human review only. — See `docs/domain/domain-model.md` §Contribution, reputation, progression (verified 2026-12-12)
-- [binding] Do not invent progression thresholds, reputation formulas, benefit amounts, coaching prices, or commercial terms; leave them visibly unconfigured behind one source of truth. — See `docs/product/product-overview.md` §Unresolved configuration (verified 2026-12-12)
-- [binding] Keep Arabic/RTL as the presentation default and every component compatible with English/LTR; use semantic HTML and accessible labels. — See `docs/architecture/ui-architecture.md` §UI conventions (verified 2026-12-12)
-- [binding] Keep responsive behavior in shared tokens/components; do not fork a whole screen for mobile, and do not let one feature grow into a single giant page component — extract feature components as behavior becomes real. — See `docs/architecture/ui-architecture.md` §UI conventions (verified 2026-12-12)
-- [binding] Avoid generic abstractions until at least two real use cases need them. — See `docs/architecture/ui-architecture.md` §UI conventions (verified 2026-12-12)
-- [binding] Do not inherit the legacy `lawaty/moba-4fun-legacy` implementation or architecture; reuse proven Store backend capabilities selectively only after shared Identity and Benefits contracts exist, and rebuild Store UI and journeys. — See `README.md` §Repository boundaries (verified 2026-12-12)
-- [binding] Do not add a CI workflow unless explicitly requested. — See `NEXT.md` §Architecture constraints (verified 2026-12-12)
-- [binding] Record actual command output in `STATUS.md`; authored tests are not passing tests — run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` before claiming verification. — See `NEXT.md` §Release gate (verified 2026-12-12)
-- [binding] Use the canonical name "M4F Expert Team Member" consistently; there is no separate public "Verified Expert" role. — See `docs/product/product-overview.md` §Roles (verified 2026-12-12)
-- [binding] Keep the `m4f:` localStorage key prefix and versioned keys (`...:v1`, `...:v2`) when touching demo persistence, and clear only `m4f:`-prefixed keys on account closure. — See `src/modules/identity/ui/profile-page.tsx:29` (verified 2026-12-12)
-- [provisional] Prefer keeping components small and returning domain errors as thrown `Error` codes (e.g. `permission_denied`) that UI maps to Arabic messages; this is the dominant pattern today but is not documented as a rule. — See `src/modules/team/domain/capabilities.ts:8` (verified 2026-12-12)
+- Keep `src/app/**/page.tsx` route files thin. Compose feature-owned page components from `src/modules/*/ui/`.
+- Keep domain transitions and invariants in pure TypeScript under `domain/`; colocate unit tests.
+- Application workflows coordinate domain operations and repository/service ports. Keep ports in the owning feature's `application/` directory.
+- Infrastructure adapters implement ports. The current composition injects mock adapters; future API/provider adapters must implement the same contracts.
+- Do not import mock fixtures, concrete repositories, browser storage, or HTTP clients directly into feature UI.
+- Do not access localStorage keys from UI components. Inject `BrowserStorage` into infrastructure adapters.
+- Use feature-scoped workflow contexts. Do not introduce a universal context containing every feature's operations.
+- UI must expose loading, populated, empty, partial, denied, conflict, and recoverable failure states where relevant.
+- Never turn corrupt/unavailable persisted data into a successful empty state.
+- Authorization is enforced by domain/application operations. Hiding a UI control is not sufficient; production APIs must enforce permissions server-side.
+- Team membership is separate from capabilities. Test both allowed and denied operations.
+- Use deterministic mock fixtures for data and identity tests. Do not add a user-facing scenario/persona selector.
+- External effects such as email, verification delivery, payments, booking, media hosting, and notifications must be clearly represented as mock or unavailable.
+- Keep secrets out of the static frontend bundle. Browser API requests use public configuration only; sensitive credentials remain server-side.
+- Preserve Arabic/RTL as the current supported locale. Do not expose an unfinished locale selector.
+- Use the TDD workflow in `docs/delivery/tdd-delivery-plan.md`; update story-to-code/test traceability when behavior changes.
+- Do not add hosted CI workflows unless explicitly requested.

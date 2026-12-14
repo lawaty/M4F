@@ -26,7 +26,7 @@
 
 ## Shared application shell
 
-Arabic/RTL layout; responsive navigation; account entry; notification popover; Light/Dark/System themes; accent preferences; skip link and keyboard focus; reduced-motion support; route loading feedback; skeleton, error, and not-found states. No user-facing journey/story/persona selector.
+Arabic/RTL layout; responsive navigation; account entry; notification popover; Light/Dark/System themes; accent preferences; skip link and keyboard focus; reduced-motion support; route loading feedback; skeleton, error, and not-found states. No scenario selector or test-persona controls are included in the product UI.
 
 ## Feature behavior
 
@@ -34,7 +34,7 @@ Identity supports registration, verification, sign-in, recovery, onboarding, pro
 
 ## Mock adapter boundary
 
-Deterministic mock read models and workflow repositories supply current data. Browser persistence is injected through `BrowserStorage` and scoped to one browser profile. The frontend does not connect to a production backend. Mock identity/session, verification/recovery, media, email, coaching availability, Store payment/fulfillment, and notifications do not represent real external integrations.
+Deterministic mock read models and workflow repositories supply current data. Browser persistence is injected through `BrowserStorage` and scoped to one browser profile. The frontend currently connects to mock adapters; production backend integration is not part of this frontend workstream. Mock identity/session, verification/recovery, media, email, coaching availability, Store payment/fulfillment, and notifications do not represent real external integrations.
 
 The UI and domain/application layers depend on ports so production adapters can replace mock implementations. Browser storage is neither shared persistence nor a security boundary.
 

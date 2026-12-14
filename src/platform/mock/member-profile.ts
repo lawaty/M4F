@@ -7,7 +7,7 @@ export function readMockDisplayName(memberId: string, storage: BrowserStorage, f
       const profile = JSON.parse(publicProfile) as { displayName?: unknown };
       if (typeof profile.displayName === "string" && profile.displayName.trim()) return profile.displayName.trim();
     }
-    if (memberId === "demo-member") {
+    if (memberId === "mock-member") {
       const raw = storage.get("m4f:account");
       if (raw) {
         const account = JSON.parse(raw) as { displayName?: unknown; profile?: { displayName?: unknown } };
@@ -16,7 +16,7 @@ export function readMockDisplayName(memberId: string, storage: BrowserStorage, f
       }
     }
   } catch {
-    // Fall back to the stable demo identity when local profile data is unavailable.
+    // Fall back to the stable mock identity when local profile data is unavailable.
   }
   return fallback;
 }

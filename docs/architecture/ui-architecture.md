@@ -23,13 +23,12 @@ src/modules/<feature>/
   ui/                             pages, presentation components, UI hooks
 src/platform/
   data/                           shared read-model contracts and mock providers
-  mock/                           application provider entry point
-  demo/                           feature workflow contexts and mock repository composition
+  mock/                           mock application composition and repository wiring
   preferences/                    appearance preferences
   ui/                             shared shell and cross-feature presentation
 ```
 
-Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout. It contains no journey/story selector or user-facing persona switcher.
+Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout. It has no scenario selector or test-persona controls.
 
 ## Dependency direction
 
@@ -71,9 +70,9 @@ Each feature owns its repository/service ports. Current mock implementations pro
 
 ## Identity and authorization
 
-The application consumes one current principal from its identity/session provider. The mock composition supplies one configured account when signed in and an unauthenticated principal when signed out. Alternate principals and capability combinations are exercised through tests, not a product selector.
+The application consumes one current principal from its identity/session provider. The mock identity adapter supplies the current account when signed in and an unauthenticated principal when signed out. Alternate principals and capability combinations are exercised through automated tests, not through application controls.
 
-Team membership and capabilities are independent. The configured mock account's capabilities enable UI development; they do not define default permissions for real members. Every privileged operation enforces authorization at the application/domain boundary. Production APIs repeat authorization on the server.
+Team membership and capabilities are independent. The configured mock account has a deliberately limited set of capabilities for exercising the authorized application paths; it does not define default permissions for real members. Every privileged operation enforces authorization at the application/domain boundary. Production APIs repeat authorization on the server.
 
 ## Static hosting and API integration
 

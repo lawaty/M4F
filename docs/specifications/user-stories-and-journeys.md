@@ -2,7 +2,7 @@
 
 **Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Application Implementation Baseline](../delivery/application-implementation-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
 **Source of truth:** This catalogue + `product-interaction-specification.md` + accepted domain decisions  
-**Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted fake adapter. A screen is not complete because it renders.
+**Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted mock adapter. A screen is not complete because it renders.
 
 This document is the traceable inventory of actors, journeys, acceptance criteria, permission boundaries, and test coverage. Update it when product behavior changes. Do not silently invent policy while implementing.
 
@@ -271,7 +271,7 @@ As a member, I want to browse Funny/Memes, Gameplay, Highlights, Guides/Tips, an
 As a member, I want to share moments from my games in the format that fits.
 - Body-only, media-only (if product policy permits), and mixed posts follow validation rules.
 - Media kind and content category are explicit; media URLs are validated in mock mode.
-- Upload limits, supported formats, processing, and moderation states are explicit; no fake upload success.
+- Upload limits, supported formats, processing, and moderation states are explicit; no simulated upload success.
 - Tests: post factory validation, image/video/mixed posts, invalid URL/type/size, upload adapter pending/failure/success.
 
 #### US-C04 — Choose content category and interaction intent independently {#us-c04}
@@ -475,7 +475,7 @@ As a member, I want a transparent view of current entitlements and how they are 
 As a member, I want to explore personalized coaching options.
 - Offerings and availability come from coaching provider.
 - Eligibility/benefit is shown from Benefits Engine.
-- Empty/unavailable state is honest; no fake booking.
+- Empty/unavailable state is honest; no unconfirmed booking.
 - Tests: offering list, entitlement display, empty/error.
 
 #### US-I03 — Request or book coaching {#us-i03}
@@ -503,7 +503,7 @@ As a member, I want to place an order and track its actual status.
 #### US-J01 — Receive and manage notifications {#us-j01}
 As a member, I want relevant updates for replies, accepted answers, follows, guide updates, application decisions, and orders.
 - Header notification popover shows an unread badge, All/Unread filters, persistent mark-read and mark-all-read, and navigates to the relevant destination when an item is opened.
-- Empty state, skeleton loading, retryable errors, and unavailable delivery channels are explicit. In-app is the only configured channel; `/notifications` is a legacy redirect, not a separate page.
+- Empty state, skeleton loading, retryable errors, and unavailable delivery channels are explicit. In-app is the only configured channel; `/notifications` is a route alias, not a separate page.
 - Tests: event-to-notification mapping, read state, member isolation.
 
 #### US-J02 — Manage preferences {#us-j02}
@@ -539,14 +539,14 @@ Every list and detail feature must cover applicable states:
 | Conflict/stale state | Explain conflict and refresh/retry | Version mismatch fixture |
 | Deleted/hidden/locked | Safe tombstone/denial without leaking private details | State fixture |
 
-## 6. Required fake-adapter strategy
+## 6. Mock adapter architecture
 
 - Each bounded context owns application ports/interfaces; feature UI depends on application-facing contracts, not on mock fixture details.
-- Provide deterministic in-memory fake adapters with seeded scenarios and controllable outcomes: success, empty, delayed/pending, recoverable error, permission denied, conflict, and partial data.
-- Use a shared mock composition root to mount all fake adapters. UI must use the same application operations as future production adapters.
-- Do not put domain decisions inside React components or fake adapters. Fake adapters persist state and simulate external boundaries; application/domain code validates and decides.
+- Provide deterministic mock adapters with seeded scenarios and controllable outcomes: success, empty, delayed/pending, recoverable error, permission denied, conflict, and partial data.
+- Use a shared mock composition root to mount all mock adapters. UI must use the same application operations as future production adapters.
+- Do not put domain decisions inside React components or mock adapters. Mock adapters persist state and simulate external boundaries; application/domain code validates and decides.
 - Browser persistence is allowed for mock continuity, but wrap it behind a repository/session adapter and handle malformed storage.
-- Seed distinct principals/scenarios: visitor, unverified member, new member, established member, content author, team member with guide-author capability only, reviewer, publisher, reputation reviewer, application reviewer, and administrator. Do not make every team member a superuser.
+- Provide test fixtures for distinct principals and data conditions: visitor, unverified member, new member, established member, content author, team member with guide-author capability only, reviewer, publisher, reputation reviewer, application reviewer, and administrator. Do not make every team member a superuser. These fixtures are test inputs, not selectable application accounts.
 - Include deterministic media fixtures for image, video, mixed media, missing media, and failed media.
 - Never silently switch from an adapter error to an empty list.
 
@@ -558,7 +558,7 @@ Use test naming convention `[US-XXNN] scenario`. Keep a traceability table in `d
 3. UI/component or route test(s), including relevant empty/loading/error states.
 4. End-to-end journey test(s) for cross-screen critical paths.
 
-A story is Done only when all applicable layers pass, the fake adapter is mounted, acceptance criteria are met, and the implementation is reachable from the application shell. Do not mark stories done merely because a page exists.
+A story is Done only when all applicable layers pass, the mock adapter is injected, acceptance criteria are met, and the implementation is reachable from the application shell. Do not mark stories done merely because a page exists.
 
 ## 8. Definition of Ready / Done
 
@@ -571,7 +571,7 @@ A story is Done only when all applicable layers pass, the fake adapter is mounte
 - Tests are written first and fail for the expected reason.
 - Domain/application behavior passes tests.
 - UI implements the story and all relevant states.
-- Deterministic fake adapter is mounted through composition root.
+- Deterministic mock adapter is mounted through composition root.
 - Role/capability positive and negative cases are tested.
 - Responsive Arabic RTL behavior and accessible interaction are checked. English/LTR parity is deferred, not a current Done gate.
 - Story-to-test traceability is updated.

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { BenefitSummary, CoachingOffering } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useCoachingWorkflows } from "@/platform/demo/demo-workflows";
+import { useCoachingWorkflows } from "@/platform/mock/application-workflows";
 import type { CoachingRequest } from "../domain/coaching-request";
 
 export function useCoachingData() {

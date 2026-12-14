@@ -25,7 +25,7 @@ describe("social post domain [US-C03, US-C04]", () => {
   });
   it("rejects posts without caption or media", () => expect(createSocialPost(base, "p", "now")).toEqual({ ok: false, error: "content_required" }));
   it("rejects unsafe media URLs", () => expect(createSocialPost({ ...base, media: [{ kind: "image", url: "javascript:alert(1)" }] }, "p", "now")).toEqual({ ok: false, error: "invalid_media_url" }));
-  it("accepts bounded local image data for the browser demo", () => {
+  it("accepts bounded local image data for the browser-backed application", () => {
     const result = createSocialPost({ ...base, media: [{ kind: "image", url: "data:image/png;base64,AAAA" }] }, "p", "now");
     expect(result.ok).toBe(true);
   });

@@ -68,7 +68,7 @@ export function createTeamWorkflowActions(input: TeamWorkflowActionsInput) {
       }
 
       const updated = submitApplication({ ...activeApplication, evidence });
-      if (updated.id === "demo-application") setApplication(updated);
+      if (updated.id === "mock-application") setApplication(updated);
       setApplications((current) =>
         current.map((item) => item.id === updated.id ? updated : item),
       );
@@ -79,7 +79,7 @@ export function createTeamWorkflowActions(input: TeamWorkflowActionsInput) {
       reason: string,
     ) {
       const updated = decideApplication(activeApplication, principal, decision, reason);
-      if (updated.id === "demo-application") setApplication(updated);
+      if (updated.id === "mock-application") setApplication(updated);
       setApplications((current) =>
         current.map((item) => item.id === updated.id ? updated : item),
       );
@@ -135,7 +135,7 @@ export function createTeamWorkflowActions(input: TeamWorkflowActionsInput) {
 
     resubmit(evidence: string[]) {
       const updated = reviseApplication(activeApplication, principal, evidence);
-      if (updated.id === "demo-application") setApplication(updated);
+      if (updated.id === "mock-application") setApplication(updated);
       setApplications((current) =>
         current.map((item) => item.id === updated.id ? updated : item),
       );
@@ -143,7 +143,7 @@ export function createTeamWorkflowActions(input: TeamWorkflowActionsInput) {
 
     withdraw() {
       const updated = withdrawApplication(activeApplication, principal);
-      if (updated.id === "demo-application") setApplication(updated);
+      if (updated.id === "mock-application") setApplication(updated);
       setApplications((current) =>
         current.map((item) => item.id === updated.id ? updated : item),
       );

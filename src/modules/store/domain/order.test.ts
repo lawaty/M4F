@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateOrderTotal, completeDemoPayment, createOrder, createOrderFromAcceptedQuote, failDemoPayment, fulfillPaidOrder, markPayment, setOrderFulfillment, startDemoPayment, updateFulfillment } from "./order";
+import { calculateOrderTotal, completePayment, createOrder, createOrderFromAcceptedQuote, failPayment, fulfillPaidOrder, markPayment, setOrderFulfillment, startPayment, updateFulfillment } from "./order";
 import { acceptStoreQuote, createStoreQuoteRequest, issueStoreQuote } from "./quote";
 import type { Principal } from "@/modules/team/domain/capabilities";
 
@@ -31,20 +31,20 @@ describe("store order lifecycle [US-I04, US-I05]", () => {
     expect(() => createOrderFromAcceptedQuote(requested, "o")).toThrow("accepted_quote_required");
     const accepted = acceptStoreQuote(issueStoreQuote(requested, manager, 12.5, "USD", "now"), member);
     const order = createOrderFromAcceptedQuote(accepted, "o");
-    expect(() => startDemoPayment(order, { ...member, memberId: "other" })).toThrow("order_owner_required");
-    const pending = startDemoPayment(order, member);
-    expect(completeDemoPayment(pending, member).payment).toBe("paid");
-    const paid = completeDemoPayment(pending, member);
+    expect(() => startPayment(order, { ...member, memberId: "other" })).toThrow("order_owner_required");
+    const pending = startPayment(order, member);
+    expect(completePayment(pending, member).payment).toBe("paid");
+    const paid = completePayment(pending, member);
     expect(fulfillPaidOrder(setOrderFulfillment(paid, manager, "pending"), manager).fulfillment).toBe("fulfilled");
   });
-  it("allows an explicit retry after a failed demo payment", () => {
+  it("allows an explicit retry after a failed mock payment", () => {
     const order = createOrder({ id: "o-fail", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: 1, currency: "USD" });
-    const failed = failDemoPayment(startDemoPayment(order, member), member);
+    const failed = failPayment(startPayment(order, member), member);
     expect(failed.payment).toBe("failed");
-    expect(() => completeDemoPayment(failed, member)).toThrow("payment_not_pending");
-    const retry = startDemoPayment(failed, member);
+    expect(() => completePayment(failed, member)).toThrow("payment_not_pending");
+    const retry = startPayment(failed, member);
     expect(retry.payment).toBe("pending");
-    expect(completeDemoPayment(retry, member).payment).toBe("paid");
+    expect(completePayment(retry, member).payment).toBe("paid");
   });
   it("enforces explicit fulfillment transitions and manager capability", () => {
     const order = createOrder({ id: "o-status", memberId: "member", productId: "p", recipient: { playerId: "12345678", serverId: "1234" }, quantity: 1, unitPrice: 1, currency: "USD" });

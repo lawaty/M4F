@@ -18,9 +18,9 @@ function memoryStorage(): BrowserStorage {
 }
 
 const snapshot: TeamWorkflowSnapshot = {
-  application: { id: "demo-application", applicantId: "demo-member", evidence: ["Portfolio"], status: "pending" },
+  application: { id: "mock-application", applicantId: "mock-member", evidence: ["Portfolio"], status: "pending" },
   applications: [],
-  membership: { memberId: "demo-expert", status: "active", capabilities: ["guide:author"], contributionHistoryRetained: true },
+  membership: { memberId: "mock-expert", status: "active", capabilities: ["guide:author"], contributionHistoryRetained: true },
   membershipAudits: [],
   teamOnboardedMemberIds: ["member-1"],
 };

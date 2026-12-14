@@ -7,8 +7,8 @@ import { useGuideWorkflowPersistence } from "./use-guide-workflow-persistence";
 
 export function useMockGuideState(repositories: MockRepositories, hydrated: boolean) {
   const [guide, setGuide] = useState<Guide>({
-    id: "demo-guide",
-    authorId: "demo-expert",
+    id: "mock-guide",
+    authorId: "mock-expert",
     title: "",
     body: "",
     status: "draft",

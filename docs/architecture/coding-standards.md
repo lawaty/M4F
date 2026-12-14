@@ -82,5 +82,5 @@ Feature UI must not call `localStorage` or `sessionStorage` directly. Use the in
 - A composition root may assemble multiple feature providers, but its internal state object is not a public cross-feature API. Keep the composition root focused on wiring and avoid moving domain rules into it.
 - Community owns social relationships, member follows, content visibility, authored posts, comments, Q&A, analysis, likes, saves, and moderation visibility. Identity owns profile and privacy data.
 - Knowledge owns official-guide authoring workspaces and saved-guide preferences. Team owns membership governance, roster/audit, and reputation review state. Discovery owns topic-follow preferences.
-- Keep serialization, legacy-key migration, and browser-storage failure handling inside infrastructure adapters. UI hooks may orchestrate loading and React state but must not own storage keys or serialization formats.
+- Keep serialization, storage schema migration, and browser-storage failure handling inside infrastructure adapters. UI hooks may orchestrate loading and React state but must not own storage keys or serialization formats.
 - Feature UI must not import infrastructure adapters or access browser storage APIs directly.

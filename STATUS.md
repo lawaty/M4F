@@ -8,7 +8,7 @@
 - Unified Next.js/React application with routes for Community, Explore, Saved, Guides, Benefits, Coaching, Store, Team, Identity, and Profile.
 - Feature-owned domain, application, infrastructure, and UI modules.
 - Shared application shell, responsive navigation, theme preferences, loading/error/empty states, and reusable presentation components.
-- User journeys are implemented through normal routes and interactions. There is no journey/story selector or user-facing persona switcher.
+- User journeys are implemented through normal routes and interactions. No scenario selector or test-persona controls are included in the product UI.
 - A mock identity adapter supplies the current signed-in/visitor state. Authorization remains capability-based and is enforced by domain/application operations.
 
 ## Data and integrations
@@ -34,8 +34,8 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Remove remaining mock-adapter naming from composition and infrastructure modules.
-2. Complete mock identity/session composition without exposing test identities in the product UI.
+1. Keep mock-adapter composition and infrastructure naming consistent.
+2. Keep one configured mock identity in application composition; exercise alternate identities through tests.
 3. Strengthen adapter contracts and contract tests so production API adapters replace mocks without changing domain rules or page composition.
 4. Complete mounted UI and cross-route journey tests.
 5. Continue feature decomposition where page components own too much presentation.

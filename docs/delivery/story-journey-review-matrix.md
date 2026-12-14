@@ -16,7 +16,7 @@ For each story:
 
 ## Interpret implementation and verification separately
 
-The previous matrix used **Partial** for every story because the full Definition of Done has not been demonstrated. That label could incorrectly suggest that most user-facing journeys are absent. The more accurate current summary is:
+**Current implementation summary:**
 
 - Most story groups have a meaningful connected application path, with domain/application workflows and browser-local persistence.
 - Some paths are substantially implemented but still lack mounted UI/E2E coverage or manual review.

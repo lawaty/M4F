@@ -1,12 +1,12 @@
-import type { DemoOrder } from "../domain/order";
+import type { StoreOrder } from "../domain/order";
 import type { StoreQuote } from "../domain/quote";
 
 export interface StoreRepository {
-  load(): { quotes: StoreQuote[]; orders: DemoOrder[] };
+  load(): { quotes: StoreQuote[]; orders: StoreOrder[] };
   persist(): void;
   listQuotes(): StoreQuote[];
-  listOrders(): DemoOrder[];
+  listOrders(): StoreOrder[];
   saveQuote(quote: StoreQuote): void;
-  saveOrder(order: DemoOrder): void;
-  restore(quotes: StoreQuote[], orders: DemoOrder[]): void;
+  saveOrder(order: StoreOrder): void;
+  restore(quotes: StoreQuote[], orders: StoreOrder[]): void;
 }

@@ -13,13 +13,8 @@ export function useGuideWorkflowPersistence(
 ): void {
   useEffect(() => {
     const saved = repository.load();
-    if (!saved || saved.id !== "demo-guide") return;
-
-    setGuide(
-      saved.authorId === "demo-author"
-        ? { ...saved, authorId: "demo-expert" }
-        : saved,
-    );
+    if (!saved || saved.id !== "mock-guide") return;
+    setGuide(saved);
   }, [repository, setGuide]);
 
   useEffect(() => {

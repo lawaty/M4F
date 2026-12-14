@@ -6,7 +6,7 @@ import { useM4FData } from "@/platform/data/provider-context";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { CommunityComment } from "../domain/comment";
 import { intentLabels, typeLabels } from "./community-options";
-import { readDemoDisplayName } from "@/platform/demo/member-profile";
+import { readMockDisplayName } from "@/platform/mock/member-profile";
 
 interface CommunityPostCardProps {
   item: CommunityFeedItem;
@@ -149,7 +149,7 @@ export function CommunityPostCard({
       </div>
 
       <div className="community-post-actions">
-        {isOwner && item.id.startsWith("demo:") && (
+        {isOwner && item.id.startsWith("mock:") && (
           <>
             <button onClick={onEdit}>تعديل</button>
             <button onClick={onDelete}>حذف</button>
@@ -193,9 +193,9 @@ export function CommunityPostCard({
           <b>
             {comment.authorId === principal.memberId
               ? "أنت"
-              : comment.authorId === "legacy"
+              : comment.authorId === "unknown"
                 ? "عضو سابق"
-                : readDemoDisplayName(comment.authorId, storage, comment.authorId)}
+                : readMockDisplayName(comment.authorId, storage, comment.authorId)}
             :
           </b>{" "}
           {comment.body}

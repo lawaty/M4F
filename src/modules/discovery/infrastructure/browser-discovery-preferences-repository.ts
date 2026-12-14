@@ -6,11 +6,8 @@ export class BrowserDiscoveryPreferencesRepository implements DiscoveryPreferenc
 
   followedTopicIds(memberId: string): string[] {
     const key = `m4f:community:following-topics:${memberId}:v1`;
-    const legacy = memberId === "demo-member"
-      ? this.storage.get("m4f:community:following-topics:v1")
-      : null;
     try {
-      const value = this.storage.get(key) ?? legacy;
+      const value = this.storage.get(key);
       const parsed: unknown = value ? JSON.parse(value) : [];
       return Array.isArray(parsed)
         ? parsed.filter((id): id is string => typeof id === "string")

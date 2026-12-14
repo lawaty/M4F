@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { mockPrincipals } from "./mock-principals";
 
 describe("mock principal capability matrix", () => {
-  it("[US-A03] provides every supported journey actor", () => {
+  it("[US-A03] provides every supported principal fixture", () => {
     expect(Object.keys(mockPrincipals).sort()).toEqual([
       "administrator",
       "applicant-02",
@@ -45,7 +45,7 @@ describe("mock principal capability matrix", () => {
     expect(mockPrincipals["store-manager"].capabilities).toEqual(["store:manage"]);
   });
 
-  it("[US-G05] reserves broad governance capabilities for the administrator scenario", () => {
+  it("[US-G05] reserves broad governance capabilities for the administrator fixture", () => {
     expect(mockPrincipals.administrator.capabilities).toContain("team:manage");
     expect(mockPrincipals.administrator.capabilities).toContain("application:review");
   });

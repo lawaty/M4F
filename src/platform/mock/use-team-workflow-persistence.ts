@@ -49,19 +49,19 @@ export function useTeamWorkflowPersistence(
     setLoadError(false);
     try {
       const saved = repository.load();
-      if (saved?.application?.id === "demo-application") {
+      if (saved?.application?.id === "mock-application") {
         setApplication(saved.application);
       }
       if (Array.isArray(saved?.applications) && saved.applications.length > 0) {
         setApplications(saved.applications);
-      } else if (saved?.application?.id === "demo-application") {
+      } else if (saved?.application?.id === "mock-application") {
         setApplications((current) =>
           current.map((item) =>
-            item.id === "demo-application" ? saved.application! : item,
+            item.id === "mock-application" ? saved.application! : item,
           ),
         );
       }
-      if (saved?.membership?.memberId === "demo-expert") {
+      if (saved?.membership?.memberId === "mock-expert") {
         setMembership(saved.membership);
       }
       if (Array.isArray(saved?.membershipAudits)) {

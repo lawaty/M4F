@@ -2,6 +2,14 @@
 
 - M4F
 - Mobile Legends: Bang Bang
+- Frontend application
+- Mock adapter
+- Application port
+- Data contract
+- Mock identity
+- Principal
+- Team membership
+- Team capability
 - M4F Expert Team Member
 - Community
 - Official Guide
@@ -9,13 +17,7 @@
 - Benefits
 - Coaching
 - Store
-- Team
-- Principal
-- DemoScenario
-- DemoWorkflowProvider
-- DataProvider
-- M4FDataProviders
-- WorkspaceShell
+- Moderation
 - SocialPost
 - CommunityFeedItem
 - PostIntent
@@ -32,10 +34,11 @@
 - Entitlement
 - CoachingRequest
 - StoreQuote
-- DemoOrder
+- StoreOrder
 - M4FNotification
 - Topic
 - OnboardingProfile
 - ProfilePrivacy
 - Next.js
+- React
 - Vitest

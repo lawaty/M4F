@@ -253,7 +253,7 @@ export function useSocialPostDetailActions({
   }
 
   function savePostEdit(): void {
-    if (!post || post.author.id !== principal.memberId || !post.id.startsWith("demo:")) return;
+    if (!post || post.author.id !== principal.memberId || !post.id.startsWith("mock:")) return;
     const value = editBody.trim();
     if (!value) {
       onError("لا يمكن حفظ منشور فارغ.");
@@ -272,7 +272,7 @@ export function useSocialPostDetailActions({
   }
 
   function deletePost(): void {
-    if (!post || post.author.id !== principal.memberId || !post.id.startsWith("demo:")) return;
+    if (!post || post.author.id !== principal.memberId || !post.id.startsWith("mock:")) return;
     if (!window.confirm("هل تريد حذف هذا المنشور من بيانات العرض المحلية؟")) return;
     try {
       const stored = communityInteractions.ownPosts();

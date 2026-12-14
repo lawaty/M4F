@@ -3,7 +3,7 @@
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 import { completeOnboarding, moveOnboarding, updateOnboardingProfile, type OnboardingProfile } from "@/modules/identity/domain/onboarding";
-import { useIdentityWorkflows } from "@/platform/demo/demo-workflows";
+import { useIdentityWorkflows } from "@/platform/mock/application-workflows";
 import { useM4FData } from "@/platform/data/provider-context";
 
 type SetupData=OnboardingProfile;

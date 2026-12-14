@@ -15,12 +15,12 @@ import {
   type StoreQuote,
 } from "../domain/quote";
 import {
-  completeDemoPayment,
+  completePayment,
   createOrderFromAcceptedQuote,
-  failDemoPayment,
+  failPayment,
   setOrderFulfillment,
-  startDemoPayment,
-  type DemoOrder,
+  startPayment,
+  type StoreOrder,
 } from "../domain/order";
 
 interface UseStoreWorkflowInput {
@@ -44,7 +44,7 @@ export function useStoreWorkflow({
   const [recipientPlayerId, setRecipientPlayerId] = useState("");
   const [recipientServerId, setRecipientServerId] = useState("");
   const [quotes, setQuotes] = useState<StoreQuote[]>([]);
-  const [orders, setOrders] = useState<DemoOrder[]>([]);
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [workflowLoadError, setWorkflowLoadError] = useState(false);
@@ -105,7 +105,7 @@ export function useStoreWorkflow({
     setQuotes(repository.listQuotes());
   }
 
-  function saveOrder(order: DemoOrder): void {
+  function saveOrder(order: StoreOrder): void {
     repository.saveOrder(order);
     setOrders(repository.listOrders());
   }
@@ -217,34 +217,34 @@ export function useStoreWorkflow({
     }
   }
 
-  function startPayment(order: DemoOrder): void {
+  function startPayment(order: StoreOrder): void {
     try {
-      saveOrder(startDemoPayment(order, principal));
+      saveOrder(startPayment(order, principal));
       setMessage("تم بدء محاكاة الدفع. لا توجد بوابة دفع حقيقية.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر بدء الدفع.");
     }
   }
 
-  function finishPayment(order: DemoOrder): void {
+  function finishPayment(order: StoreOrder): void {
     try {
-      saveOrder(completeDemoPayment(order, principal));
+      saveOrder(completePayment(order, principal));
       setMessage("تم تسجيل نجاح الدفع في المحاكي فقط.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر إكمال الدفع.");
     }
   }
 
-  function failPayment(order: DemoOrder): void {
+  function failPayment(order: StoreOrder): void {
     try {
-      saveOrder(failDemoPayment(order, principal));
+      saveOrder(failPayment(order, principal));
       setMessage("تم تسجيل فشل الدفع في المحاكي فقط.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "تعذر تحديث الدفع.");
     }
   }
 
-  function fulfill(order: DemoOrder, status: "pending" | "fulfilled" | "failed"): void {
+  function fulfill(order: StoreOrder, status: "pending" | "fulfilled" | "failed"): void {
     try {
       saveOrder(setOrderFulfillment(order, principal, status));
       void notifications.add({

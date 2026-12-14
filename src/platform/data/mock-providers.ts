@@ -4,8 +4,8 @@ import { BrowserIdentityAuthRepository } from "@/modules/identity/infrastructure
 import { BrowserNotificationPreferencesRepository } from "@/modules/notifications/infrastructure/browser-notification-preferences-repository";
 import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/browser-appearance-preferences";
 import type { M4FDataProviders } from "./contracts";
-import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
-const member={id:"demo-member",displayName:"M4F Member",handle:"@member",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
+import { MOCK_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/mock-member-directory";
+const member={id:"mock-member",displayName:"M4F Member",handle:"@member",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
 const browserStorage = mockBrowserStorage;
 const seededMockProviders:M4FDataProviders={
  storage:browserStorage,
@@ -13,7 +13,7 @@ const seededMockProviders:M4FDataProviders={
  notificationPreferences:new BrowserNotificationPreferencesRepository(browserStorage),
  appearance:new BrowserAppearancePreferencesRepository(browserStorage),
  auth:new BrowserIdentityAuthRepository(browserStorage),
- identity:{async currentMember(){return member},async directory(){return DEMO_MEMBER_DIRECTORY.map(item=>({...item}))}},
+ identity:{async currentMember(){return member},async directory(){return MOCK_MEMBER_DIRECTORY.map(item=>({...item}))}},
  community:{async feed(){return [
  {id:"p1",intent:"general",contentType:"funny",title:"لما تقول للتيم آخر ماتش وبعدها تخسروا بالـ comeback 😂",excerpt:"الـ Lord كان في صفنا... تقريباً.",author:{...member,displayName:"Omar Khaled",avatarInitials:"O"},topic:"ميمز",publishedAt:"منذ ١٢ دقيقة",responseCount:24,likesCount:86,mediaUrl:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Gaming setup with colorful lighting"},
  {id:"p2",intent:"general",contentType:"highlight",title:"الـ Savage دي كانت آخر حاجة متوقعة 🔥",excerpt:"توقيت الدخول مع الـ Retribution خلّى الفايت يتحسم في ثانية.",author:{...member,displayName:"Nero",avatarInitials:"N",membershipLabel:"M4F Expert Team Member"},topic:"Highlights",publishedAt:"منذ ٤٥ دقيقة",responseCount:18,likesCount:142,mediaUrl:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=85",mediaAlt:"Esports arena and gaming stage",isVideo:false,hero:"Ling",rank:"Mythical Glory"},

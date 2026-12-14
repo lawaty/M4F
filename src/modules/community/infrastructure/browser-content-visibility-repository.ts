@@ -25,7 +25,7 @@ export class BrowserContentVisibilityRepository implements ContentVisibilityRepo
     try {
       this.storage.set(HIDDEN_CONTENT_KEY, JSON.stringify([...hidden]));
     } catch {
-      // The demo moderation decision remains recorded if visibility storage is unavailable.
+      // The mock moderation decision remains recorded if visibility storage is unavailable.
     }
   }
 }

@@ -1,16 +1,14 @@
-# Decisions
+# Current decisions
 
-- [binding] Build fresh in `lawaty/M4F`; do not inherit the legacy M4F implementation or architecture, whose assumptions do not define the new platform. — See `DECISIONS.md` §D-001 — Fresh implementation (verified 2026-12-12)
-- [binding] Treat `lawaty/moba-4fun-legacy` (the former Store/mobile funnel repo) as selective reference for proven backend capabilities only, after shared Identity and Benefits contracts are defined; rebuild Store UI and customer journeys. — See `DECISIONS.md` §D-002 — Legacy Store boundary (verified 2026-12-12)
-- [binding] Implement vertical slices end-to-end with real domain behavior and testable rules; the prototype is the working foundation, not a disconnected screen demo. — See `DECISIONS.md` §D-003 — Vertical slices (verified 2026-12-12)
-- [binding] Reputation penalties are never automated: feedback is an input for review, and only authorized reviewers may penalize after manual review, because disagreement and debate are not inherently harmful. — See `DECISIONS.md` §D-004 — Human-reviewed reputation penalties (verified 2026-12-12)
-- [binding] Keep expertise, contribution reputation, engagement progression, and M4F Expert Team Member status distinct; expertise eligibility alone grants neither team membership nor benefits. — See `DECISIONS.md` §D-005 — Separate expertise, reputation, progression, and team membership (verified 2026-12-12)
-- [binding] Route all entitlements through the central Benefits resolution consumed by Store, Coaching, and future features; approved team members receive the maximum applicable benefits, and progression is capped at that ceiling. — See `DECISIONS.md` §D-006 — Centralized Benefits (verified 2026-12-12)
-- [binding] Official M4F guides are governed resources distinct from community posts (which support general, question, discussion, analysis-request, and analysis-share intents); a member tip shared as a post must not be presented as an official guide. — See `DECISIONS.md` §D-007 — Community content and official guides are distinct (verified 2026-12-12)
-- [binding] Posts and guides reference curated canonical topics; members suggest additions and follow topics, rather than relying on uncontrolled duplicate hashtags. — See `DECISIONS.md` §D-008 — Canonical topics (verified 2026-12-12)
-- [binding] Response tracking is conditional on intent: questions use Open/Answered/Resolved with accepted-answer semantics, analysis requests use Open/Analysis received/Concluded without accepted answers, and other posts carry no response status. — See `DECISIONS.md` §D-009 — Conditional response tracking (verified 2026-12-12)
-- [binding] The UI is a modular monolith, not a microservice commitment: module UI depends on provider contracts supplied by the single composition root, so demo fixtures can later be swapped for API/application-service adapters without UI changes. — See `docs/architecture/ui-architecture.md` §Intent (verified 2026-12-12)
-- [binding] Do not migrate Store before Identity and Benefits contracts are stable, and do not add a CI workflow unless explicitly requested. — See `docs/delivery/prototype-scope.md` §Engineering constraints (verified 2026-12-12)
-- [binding] Notifications live in the header popover; `/notifications` redirects to the feed instead of rendering a separate page. — See `src/app/notifications/page.tsx:1` (verified 2026-12-12)
-- [binding] Community is the root screen at `/` (with `/community` as a redirect alias); Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same single application. — See `README.md` §UI implementation (verified 2026-12-12)
-- [binding] Arabic/RTL and English/LTR are both first-class, as are Light/Dark/System themes; Arabic/RTL is the current presentation default and English parity is unfinished. — See `docs/product/product-overview.md` §Product principles (verified 2026-12-12)
+- M4F is one modular Next.js + React frontend application, not a collection of feature microservices.
+- Next.js is used for development, routing, component composition, metadata, and static HTML generation. The production frontend is statically exported to `out/`.
+- Backend services are independently deployable and may use any suitable server technology. The browser communicates with them through API adapters.
+- The current application composition injects mock adapters behind feature-owned ports and data contracts.
+- Mock adapters supply deterministic data, identity/session behavior, browser-local persistence, and simulated external integrations. They are replaceable infrastructure, not product behavior.
+- Product journeys are ordinary routes and interactions. There is one current mock identity; alternate identities and permission states are test fixtures only.
+- Domain and application rules must not depend on mock implementations.
+- Team membership is distinct from explicitly assigned capabilities.
+- Community and Knowledge contribution are one operational responsibility in the current team organization. Community posts and Official Guides remain distinct content models.
+- Reputation penalties require explicit human review. Benefits, reputation thresholds, commercial values, topic governance, and moderation appeals must not be invented while unresolved.
+- Arabic/RTL is the supported current locale. English/LTR parity remains unimplemented.
+- Documentation describes current product requirements, architecture, implementation, and verification state. Do not add migration diaries or superseded-state narratives.

@@ -13,7 +13,7 @@ Implement one vertical slice at a time. For each story:
 4. Run the focused tests and confirm the expected failure (Red).
 5. Implement the smallest domain/application change (Green).
 6. Add UI/component/route tests for acceptance criteria and states.
-7. Implement the UI using the same application operation and mounted fake adapter.
+7. Implement the UI using the same application operation and mounted mock adapter.
 8. Refactor without changing behavior (Refactor).
 9. Run focused and full checks; update story traceability and project status.
 
@@ -34,14 +34,14 @@ Do not build a complete set of disconnected screens first. Do not use React stat
 
 Sequence may change when dependencies require it, but dependencies and decisions must be recorded.
 
-## 3. Architecture rules for fake adapters
+## 3. Mock adapter architecture rules
 
 - Define application ports close to the bounded context that owns them.
 - Domain entities/value objects/policies are independent of Next.js, React, localStorage, and provider-specific SDKs.
 - Application use cases orchestrate domain behavior and ports.
 - Infrastructure provides deterministic in-memory and browser-persistent mock adapters.
 - UI invokes application operations and renders results; it does not implement business policy.
-- Root composition mounts fake adapters explicitly. Replacing a fake with a production adapter must not require rewriting domain rules or UI contracts.
+- Root composition mounts mock adapters explicitly. Replacing a fake with a production adapter must not require rewriting domain rules or UI contracts.
 - Test adapters must be controllable per scenario and must not rely on network calls or wall-clock sleeps.
 - External simulations (email, Moonton verification, uploads, payment, booking, notifications) must be visibly labelled as simulated.
 

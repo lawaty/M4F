@@ -5,7 +5,6 @@ import type { MembershipAudit, TeamMembership } from "../domain/membership";
 
 const ROSTER_KEY = "m4f:team-roster:v1";
 const REPUTATION_KEY = "m4f:team-reputation:v1";
-const LEGACY_GOVERNANCE_KEY = "m4f:team-governance:v1";
 
 function readJson<T>(storage: BrowserStorage, key: string, fallback: T): T {
   storage.assertAvailable?.();
@@ -43,15 +42,7 @@ export class BrowserTeamGovernanceRepository implements TeamGovernanceRepository
   }
 
   reputationDecisions(): ReputationDecision[] {
-    const current = readJson<unknown>(this.storage, REPUTATION_KEY, null);
-    const legacy = current === null
-      ? readJson<{
-          reputationDecisions?: ReputationDecision[];
-          reputationDecision?: ReputationDecision | null;
-        } | null>(this.storage, LEGACY_GOVERNANCE_KEY, null)
-      : null;
-    const value = current ?? legacy?.reputationDecisions ??
-      (legacy?.reputationDecision ? [legacy.reputationDecision] : []);
+    const value = readJson<unknown>(this.storage, REPUTATION_KEY, []);
     if (!Array.isArray(value)) throw new Error("team_governance_storage_corrupt");
     return value as ReputationDecision[];
   }

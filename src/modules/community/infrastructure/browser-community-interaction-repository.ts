@@ -28,8 +28,8 @@ function normalizeComments(value: unknown): Record<string, CommunityComment[]> {
     result[postId] = entries.flatMap((entry, index) => {
       if (typeof entry === "string") {
         return [{
-          id: `legacy:${postId}:${index}`,
-          authorId: "legacy",
+          id: `stored:${postId}:${index}`,
+          authorId: "unknown",
           body: entry,
           createdAt: "",
         }];
@@ -75,10 +75,7 @@ export class BrowserCommunityInteractionRepository implements CommunityInteracti
     const read = (kind: keyof MemberCommunityInteractions): string[] => {
       const storageKind = kind === "liked" ? "likes" : kind;
       const key = `m4f:community:${storageKind}:${memberId}:v1`;
-      const legacy = memberId === "demo-member"
-        ? readJson<unknown>(this.storage, `m4f:community:${storageKind}:v1`, [])
-        : [];
-      const value = readJson<unknown>(this.storage, key, legacy);
+      const value = readJson<unknown>(this.storage, key, []);
       return Array.isArray(value)
         ? value.filter((item): item is string => typeof item === "string")
         : [];

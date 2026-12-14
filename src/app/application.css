@@ -72,9 +72,9 @@
 .auth-submit{width:100%;justify-content:center;margin-top:15px;min-height:44px}
 .auth-foot{font-size:12px;color:var(--w-muted);text-align:center;margin:18px 0 0}
 .auth-foot a{color:var(--w-accent)}
-.auth-demo-note{font-size:11px!important;color:var(--w-notice-text)!important;background:var(--w-notice-bg);padding:11px;border-radius:8px;margin-top:16px!important}
-.auth-demo-code{background:var(--w-notice-bg);border:1px dashed var(--w-accent-border);border-radius:8px;padding:13px;color:var(--w-notice-text);font-size:13px;margin:12px 0}
-.auth-demo-code b{font:700 18px Inter;letter-spacing:.15em;margin-inline-start:8px;color:var(--w-accent)}
+.auth-mock-note{font-size:11px!important;color:var(--w-notice-text)!important;background:var(--w-notice-bg);padding:11px;border-radius:8px;margin-top:16px!important}
+.auth-mock-code{background:var(--w-notice-bg);border:1px dashed var(--w-accent-border);border-radius:8px;padding:13px;color:var(--w-notice-text);font-size:13px;margin:12px 0}
+.auth-mock-code b{font:700 18px Inter;letter-spacing:.15em;margin-inline-start:8px;color:var(--w-accent)}
 .auth-error{color:var(--w-danger-text)!important;font-size:12px!important}
 
 .community-media video{width:100%;max-height:460px;display:block;background:var(--w-media-bg)}
@@ -228,7 +228,7 @@
 
 /* Minimum readable scale for helper text, labels, and feedback. */
 .workspace :where(.workspace-empty,.workspace-notice,.workspace-form-field label,.onboarding-field label,
-  .auth-check,.auth-foot,.auth-demo-note,.composer-actions span,.community-post-meta,
+  .auth-check,.auth-foot,.auth-mock-note,.composer-actions span,.community-post-meta,
   .community-author small,.community-feed-modes button,.community-filters button,
   .community-post-actions button,.community-follow,.workspace-tag,.workspace-eyebrow){
   font-size:13px;
@@ -616,7 +616,7 @@
 @media(prefers-reduced-motion:reduce){.workspace-route-progress:after{width:100%;animation:none;transform:none}}
 
 
-/* Shared actor control makes every demo persona reachable from every journey. */
+
 
 .community-post-actions a{color:var(--w-muted-strong);font-size:12px;padding:3px}
 .community-post-actions a:hover{color:var(--w-accent)}

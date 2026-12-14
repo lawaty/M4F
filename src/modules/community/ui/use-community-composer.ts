@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
-import { readDemoDisplayName } from "@/platform/demo/member-profile";
+import { readMockDisplayName } from "@/platform/mock/member-profile";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import type { SocialPostRepository } from "../application/social-post-repository";
 import { createSocialPost } from "../domain/social-post";
-import { validateDemoImageUpload } from "../domain/media-upload";
+import { validateImageUpload } from "../domain/media-upload";
 import { typeLabels, type FeedMode } from "./community-options";
 
 interface UseCommunityComposerInput {
@@ -77,7 +77,7 @@ export function useCommunityComposer({
       topics: availableTopics
         .filter(topic => selectedTopicIds.includes(topic.id))
         .map(topic => topic.name),
-    }, "demo:" + principal.memberId + ":" + crypto.randomUUID(), new Date().toISOString());
+    }, "mock:" + principal.memberId + ":" + crypto.randomUUID(), new Date().toISOString());
 
     if (!result.ok) {
       onError(
@@ -114,7 +114,7 @@ export function useCommunityComposer({
       excerpt: result.post.caption,
       author: {
         id: principal.memberId,
-        displayName: readDemoDisplayName(principal.memberId, storage, principal.memberId === "demo-member" ? "Lawaty" : principal.memberId),
+        displayName: readMockDisplayName(principal.memberId, storage, principal.memberId === "mock-member" ? "Lawaty" : principal.memberId),
         handle: "@" + principal.memberId,
         avatarInitials: principal.memberId.slice(0, 1).toUpperCase(),
         membershipLabel: principal.teamMember ? "M4F Expert Team Member" : "عضو جديد",
@@ -150,7 +150,7 @@ export function useCommunityComposer({
     setUploadingMedia(false);
     setUploadProgress(0);
 
-    const validation = validateDemoImageUpload(file);
+    const validation = validateImageUpload(file);
     if (!validation.ok) {
       resetInput?.();
       onError(

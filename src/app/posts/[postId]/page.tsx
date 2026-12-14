@@ -1,8 +1,8 @@
 import { SocialPostDetail } from "@/modules/community/ui/social-post-detail";
-import { demoProviders } from "@/platform/data/demo-providers";
+import { mockProviders } from "@/platform/data/mock-providers";
 
 export async function generateStaticParams() {
- const posts = await demoProviders.community.feed();
+ const posts = await mockProviders.community.feed();
  return posts.map((post) => ({ postId: post.id }));
 }
 

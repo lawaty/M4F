@@ -1,7 +1,7 @@
 import type { BrowserStorage } from "@/platform/data/storage";
 import type {
-  DemoAccountRecord,
-  DemoVerificationState,
+  AccountRecord,
+  VerificationState,
   IdentityAuthRepository,
   PasswordResetChallenge,
   PendingAccountRecord,
@@ -32,11 +32,11 @@ export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
     this.storage.remove("m4f:login-throttle");
   }
 
-  account(): DemoAccountRecord | null {
-    return readJson<DemoAccountRecord>(this.storage, "m4f:account");
+  account(): AccountRecord | null {
+    return readJson<AccountRecord>(this.storage, "m4f:account");
   }
 
-  saveAccount(account: DemoAccountRecord): void {
+  saveAccount(account: AccountRecord): void {
     this.storage.set("m4f:account", JSON.stringify(account));
   }
 
@@ -52,28 +52,28 @@ export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
     this.storage.remove("m4f:pending-account");
   }
 
-  verification(): DemoVerificationState {
+  verification(): VerificationState {
     return {
-      code: this.storage.get("m4f:demo-verification-code") || "",
-      expiresAt: Number(this.storage.get("m4f:demo-verification-expires") || 0),
-      resendAfter: Number(this.storage.get("m4f:demo-verification-resend-after") || 0),
+      code: this.storage.get("m4f:mock-verification-code") || "",
+      expiresAt: Number(this.storage.get("m4f:mock-verification-expires") || 0),
+      resendAfter: Number(this.storage.get("m4f:mock-verification-resend-after") || 0),
     };
   }
 
-  saveVerification(state: DemoVerificationState): void {
-    this.storage.set("m4f:demo-verification-code", state.code);
-    this.storage.set("m4f:demo-verification-expires", String(state.expiresAt));
-    this.storage.set("m4f:demo-verification-resend-after", String(state.resendAfter));
+  saveVerification(state: VerificationState): void {
+    this.storage.set("m4f:mock-verification-code", state.code);
+    this.storage.set("m4f:mock-verification-expires", String(state.expiresAt));
+    this.storage.set("m4f:mock-verification-resend-after", String(state.resendAfter));
   }
 
   clearVerification(): void {
-    this.storage.remove("m4f:demo-verification-code");
-    this.storage.remove("m4f:demo-verification-expires");
-    this.storage.remove("m4f:demo-verification-resend-after");
+    this.storage.remove("m4f:mock-verification-code");
+    this.storage.remove("m4f:mock-verification-expires");
+    this.storage.remove("m4f:mock-verification-resend-after");
   }
 
   saveSession(): void {
-    this.storage.set("m4f:session", "demo");
+    this.storage.set("m4f:session", "mock");
   }
 
   clearSession(): void {
@@ -93,7 +93,7 @@ export class BrowserIdentityAuthRepository implements IdentityAuthRepository {
   }
 
   hasSession(): boolean {
-    return this.storage.get("m4f:session") === "demo";
+    return this.storage.get("m4f:session") === "mock";
   }
 
   onboardingComplete(): boolean {

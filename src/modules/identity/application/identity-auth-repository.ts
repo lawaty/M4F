@@ -1,6 +1,6 @@
 import type { LoginThrottleState } from "../domain/login-throttle";
 
-export interface DemoAccountRecord {
+export interface AccountRecord {
   email: string;
   displayName: string;
   passwordHash: string;
@@ -15,7 +15,7 @@ export interface PendingAccountRecord {
   verified: false;
 }
 
-export interface DemoVerificationState {
+export interface VerificationState {
   code: string;
   expiresAt: number;
   resendAfter: number;
@@ -31,13 +31,13 @@ export interface IdentityAuthRepository {
   loginThrottle(): LoginThrottleState;
   saveLoginThrottle(state: import("../domain/login-throttle").LoginThrottleState): void;
   clearLoginThrottle(): void;
-  account(): DemoAccountRecord | null;
-  saveAccount(account: DemoAccountRecord): void;
+  account(): AccountRecord | null;
+  saveAccount(account: AccountRecord): void;
   pendingAccount(): PendingAccountRecord | null;
   savePendingAccount(account: PendingAccountRecord): void;
   clearPendingAccount(): void;
-  verification(): DemoVerificationState;
-  saveVerification(state: DemoVerificationState): void;
+  verification(): VerificationState;
+  saveVerification(state: VerificationState): void;
   clearVerification(): void;
   saveSession(): void;
   clearSession(): void;

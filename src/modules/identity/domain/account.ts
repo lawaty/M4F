@@ -1,5 +1,5 @@
 export type AccountStatus = "unverified" | "active" | "disabled";
-export type DemoAccount = { id: string; displayName: string; email: string; status: AccountStatus };
+export type Account = { id: string; displayName: string; email: string; status: AccountStatus };
 export type RegistrationInput = { displayName: string; email: string; password: string; confirmation: string; acceptedTerms: boolean };
 export function isValidEmailAddress(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -15,7 +15,7 @@ export function validateRegistration(input: RegistrationInput, existingEmails: s
   if (!input.acceptedTerms) return "terms_required";
   return null;
 }
-export function activateAccount(account: DemoAccount): DemoAccount {
+export function activateAccount(account: Account): Account {
   if (account.status !== "unverified") throw new Error("account_not_verifiable");
   return { ...account, status: "active" };
 }

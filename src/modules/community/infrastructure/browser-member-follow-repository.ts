@@ -6,11 +6,8 @@ export class BrowserMemberFollowRepository implements MemberFollowRepository {
 
   following(memberId: string): string[] {
     const currentKey = `m4f:community:following:${memberId}:v1`;
-    const legacy = memberId === "demo-member"
-      ? this.storage.get("m4f:community:following:v1")
-      : null;
     try {
-      const raw = this.storage.get(currentKey) ?? legacy;
+      const raw = this.storage.get(currentKey);
       const parsed: unknown = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed)
         ? parsed.filter((id): id is string => typeof id === "string")

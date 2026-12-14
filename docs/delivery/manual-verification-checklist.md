@@ -6,8 +6,8 @@
 
 - Use a clean browser profile when testing first-time registration and onboarding.
 - The application has one configured mock account. Sign out to inspect visitor behavior and sign in normally to inspect authenticated behavior.
-- The configured mock account has explicit team capabilities so the team, guide, moderation, coaching, and Store workspaces can be inspected. This is a local integration fixture, not the default permission policy for real members.
-- Alternate identities and permission combinations are verified through automated tests; there is no persona selector in the application.
+- The configured mock account represents an approved team member with Community and Knowledge contribution capabilities. Store management, coaching operations, and other capability combinations are covered by isolated test fixtures rather than a product selector.
+- Alternate identities and permission combinations are verified through automated tests; there is no scenario selector in the application.
 - Mock data is stored in the current browser profile. It does not synchronize across browsers, devices, or users.
 - Verification and recovery codes are supplied by mock adapters. No email is sent.
 

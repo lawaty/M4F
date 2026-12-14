@@ -151,7 +151,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ## 4. Community and topic discovery
 
-### 4.1 Community feed — `/` (legacy `/community` redirects)
+### 4.1 Community feed — `/` (`/community` is an alternate route alias)
 **Desktop**
 - Page header “Community” and Create post primary CTA.
 - Main column: tabs For You / Following / Latest.
@@ -338,7 +338,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ### 7.3 Request coaching — request flow within `/coaching`
 Current request form captures the goal, primary role, heroes, and preferred availability text. It submits a local request; it is not a booking.
-- A provider persona can accept/decline, set or change a future appointment, and mark a scheduled session complete. The member can cancel an eligible request/session.
+- An authorized coaching provider can accept or decline a request, set or change a future appointment, and mark a scheduled session complete. The member can cancel an eligible request/session.
 - There is no calendar integration, chat, meeting link, payment, or real provider availability.
 
 ### 7.4 My coaching — request/session views within `/coaching`
@@ -380,7 +380,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 ### 8.4 Quotes and orders — lists within `/store`
 - The current page shows quote requests and orders in separate lists on the same route; it does not expose the proposed order-history tabs or search filter.
-- Members can inspect their own quote/order state; manager persona actions are scoped to quote and fulfillment operations.
+- Members can inspect their own quote/order state; Store manager actions are scoped to quote and fulfillment operations.
 
 ### 8.5 Order detail — detail panel within `/store`
 - Status timeline: Created → Payment → Fulfilment → Completed or terminal failure/refund path as applicable.
@@ -460,7 +460,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 - Clicking a row marks it read and navigates to the destination.
 - Empty states distinguish no notifications from no unread notifications; loading uses skeleton rows and recoverable failures expose Retry.
 - Only in-app delivery is implemented. Do not show email/push controls or imply external delivery.
-- The legacy `/notifications` URL redirects to the Community feed.
+- The `/notifications` route is an alternate URL that redirects to the Community feed.
 
 ### 10.2 Notification preferences — Profile settings surface (`/profile`)
 - The current Profile page exposes per-kind notification toggles (replies/comments, accepted answers, guide updates, team applications, Store/order updates, and system messages).
@@ -519,7 +519,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 The table below reflects route files currently present under `src/app`. Some headings earlier in this document describe conceptual screens or steps inside a feature page/dialog; they are not separate routes unless listed here.
 
-| Route | Current screen / behavior | Visitor | mock member / scoped persona |
+| Route | Current screen / behavior | Signed-out visitor | Authenticated account |
 |---|---|---|---|
 | `/` | Community feed and application landing | Public read | Feed and gated interactions |
 | `/community` | Redirect to `/` | Redirect | Redirect |
@@ -533,14 +533,14 @@ The table below reflects route files currently present under `src/app`. Some hea
 | `/profile` | Own profile, privacy and preferences | Sign-in gate | Own profile/settings |
 | `/guides` | Published library, reader dialog, requests and authorized guide workspace | Published reading | Save/request and capability-scoped author/reviewer/publisher actions |
 | `/benefits` | Benefits/progression state | Visitor state as rendered | Own state; values currently unconfigured |
-| `/coaching` | Offerings and request/session workflow | Browse | Member/provider actions by scenario |
-| `/store` | Catalogue, quote/order/payment simulation and fulfillment | Browse | Member/manager actions by scenario |
+| `/coaching` | Offerings and request/session workflow | Browse | Member actions and authorized provider operations |
+| `/store` | Catalogue, quote/order/payment simulation and fulfillment | Browse | Member actions and authorized Store operations |
 | `/team` | Team information, applications, applicant/reviewer, roster, reputation and moderation surfaces | Public information / gated actions | Capability-scoped operations |
 | `/notifications` | Redirect to `/`; actual notifications live in header popover | No separate page | Own in-app notifications |
 
 Route-level names such as `/search`, `/topics` directory, `/settings/*`, `/reset-password`, `/team/apply`, `/team/workspace`, `/coaching/:slug`, and `/store/orders/:id` are not current route files. The corresponding flows, where implemented, are composed inside the feature routes above. Do not create links to those paths without an explicit route implementation.
 
-**Authorization rule:** persona switching is a local development simulation. Hiding a control is not sufficient authorization; domain/application operations must enforce the relevant Principal/capability. No server-side authorization exists in this application.
+**Authorization rule:** The application has one current mock identity supplied by the identity adapter; alternate principals are test fixtures and are not selectable in the UI. Hiding a control is not sufficient authorization; application/domain operations must enforce the relevant Principal/capability. Production APIs must repeat authorization on the server.
 
 
 ## 14. Explicitly deferred or configuration-dependent
@@ -556,7 +556,7 @@ When a deferred capability is essential to a flow, show a clearly labelled mock-
 ## 15. Builder implementation guidance
 
 ### 15.1 Original build sequence (historical, not a remaining-work plan)
-The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. These journeys are implemented through the normal application routes and mock adapters. Current implementation detail and remaining gaps are tracked in [Application Implementation Baseline](../delivery/application-implementation-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured mock entitlements” as current behavior.
+A practical vertical-slice order is global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. These journeys are implemented through the application routes and mock adapters. Current implementation detail and remaining gaps are tracked in [Application Implementation Baseline](../delivery/application-implementation-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured mock entitlements” as current behavior.
 
 ### 15.2 Definition of done for each screen
 - Layout follows the regions and order defined here.

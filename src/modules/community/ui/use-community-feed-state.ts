@@ -80,7 +80,7 @@ export function useCommunityFeedState({
   useEffect(() => {
     if (!ready) return;
     try {
-      interactions.saveOwnPosts(items.filter(item => item.id.startsWith("demo:")));
+      interactions.saveOwnPosts(items.filter(item => item.id.startsWith("mock:")));
       if (interactionLoadedFor !== principal.memberId) return;
       interactions.saveMemberInteractions(principal.memberId, { liked, saved });
       memberFollows.saveFollowing(principal.memberId, following);

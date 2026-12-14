@@ -8,21 +8,21 @@ import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 
 export function useMockTeamState(repositories: MockRepositories, hydrated: boolean) {
   const [application, setApplication] = useState<TeamApplication>({
-    id: "demo-application",
-    applicantId: "demo-member",
+    id: "mock-application",
+    applicantId: "mock-member",
     evidence: [],
     status: "draft",
   });
   const [applications, setApplications] = useState<TeamApplication[]>([
     {
-      id: "demo-application",
-      applicantId: "demo-member",
+      id: "mock-application",
+      applicantId: "mock-member",
       evidence: [],
       status: "draft",
     },
     {
-      id: "demo-application-2",
-      applicantId: "demo-applicant-02",
+      id: "mock-application-2",
+      applicantId: "mock-applicant-02",
       evidence: [
         "تحليل مباراة Ranked مع شرح القرارات",
         "مساهمات في نقاشات الـ Macro",
@@ -30,13 +30,13 @@ export function useMockTeamState(repositories: MockRepositories, hydrated: boole
       status: "pending",
       history: [{
         action: "submitted",
-        actorId: "demo-applicant-02",
+        actorId: "mock-applicant-02",
         createdAt: "2026-12-08T12:00:00.000Z",
       }],
     },
     {
-      id: "demo-application-3",
-      applicantId: "demo-applicant-03",
+      id: "mock-application-3",
+      applicantId: "mock-applicant-03",
       evidence: [
         "مجموعة أدلة تعليمية",
         "مراجعات لمحتوى لاعبين جدد",
@@ -44,17 +44,17 @@ export function useMockTeamState(repositories: MockRepositories, hydrated: boole
       status: "pending",
       history: [{
         action: "submitted",
-        actorId: "demo-applicant-03",
+        actorId: "mock-applicant-03",
         createdAt: "2026-12-10T09:30:00.000Z",
       }],
     },
   ]);
   const [membership, setMembership] = useState<TeamMembership>({
-    memberId: "demo-member",
+    memberId: "mock-member",
     status: "active",
-    // One configured mock operator account can exercise privileged application surfaces.
-    // Production members receive only capabilities explicitly granted by the backend.
-    capabilities: ["guide:author", "guide:review", "guide:publish", "application:review", "reputation:review", "content:moderate", "coaching:manage", "store:manage", "team:manage"],
+    // This account represents the combined Community and Knowledge contribution responsibility.
+    // Other operational capabilities are exercised through isolated test fixtures.
+    capabilities: ["content:moderate", "guide:author", "guide:review", "guide:publish"],
     contributionHistoryRetained: true,
   });
   const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);

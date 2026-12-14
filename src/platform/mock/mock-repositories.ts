@@ -1,15 +1,15 @@
 import { BrowserOnboardingRepository } from "@/modules/identity/infrastructure/browser-onboarding-repository";
-import { DemoSocialPostRepository } from "@/modules/community/infrastructure/demo-social-post-repository";
-import { DemoModerationRepository } from "@/modules/community/infrastructure/demo-moderation-repository";
-import { DemoTopicRepository } from "@/modules/discovery/infrastructure/demo-topic-repository";
-import { DemoNotificationRepository } from "@/modules/notifications/infrastructure/demo-notification-repository";
-import { DemoGuideRequestRepository } from "@/modules/knowledge/infrastructure/demo-guide-request-repository";
-import { DemoCoachingRequestRepository } from "@/modules/coaching/infrastructure/demo-coaching-request-repository";
-import { DemoStoreRepository } from "@/modules/store/infrastructure/demo-store-repository";
+import { MockSocialPostRepository } from "@/modules/community/infrastructure/mock-social-post-repository";
+import { MockModerationRepository } from "@/modules/community/infrastructure/mock-moderation-repository";
+import { MockTopicRepository } from "@/modules/discovery/infrastructure/mock-topic-repository";
+import { MockNotificationRepository } from "@/modules/notifications/infrastructure/mock-notification-repository";
+import { MockGuideRequestRepository } from "@/modules/knowledge/infrastructure/mock-guide-request-repository";
+import { MockCoachingRequestRepository } from "@/modules/coaching/infrastructure/mock-coaching-request-repository";
+import { MockStoreRepository } from "@/modules/store/infrastructure/mock-store-repository";
 import { BrowserMemberProfileRepository } from "@/modules/identity/infrastructure/browser-member-profile-repository";
 import { createReport } from "@/modules/community/domain/moderation";
 import { BrowserTeamWorkflowRepository } from "@/modules/team/infrastructure/browser-team-workflow-repository";
-import { BrowserDemoSessionRepository } from "@/modules/identity/infrastructure/browser-demo-session-repository";
+import { BrowserMockSessionRepository } from "@/modules/identity/infrastructure/browser-mock-session-repository";
 import { BrowserGuideWorkflowRepository } from "@/modules/knowledge/infrastructure/browser-guide-workflow-repository";
 import { BrowserModerationWorkflowRepository } from "@/modules/community/infrastructure/browser-moderation-workflow-repository";
 import { BrowserContentVisibilityRepository } from "@/modules/community/infrastructure/browser-content-visibility-repository";
@@ -24,14 +24,14 @@ export function createMockRepositories() {
   const storage = mockBrowserStorage;
   return {
     onboarding: new BrowserOnboardingRepository(storage),
-    session: new BrowserDemoSessionRepository(storage),
-    socialPosts: new DemoSocialPostRepository(),
-    topics: new DemoTopicRepository(),
+    session: new BrowserMockSessionRepository(storage),
+    socialPosts: new MockSocialPostRepository(),
+    topics: new MockTopicRepository(),
     discoveryPreferences: new BrowserDiscoveryPreferencesRepository(storage),
-    notifications: new DemoNotificationRepository(storage),
-    guideRequests: new DemoGuideRequestRepository(storage),
-    coachingRequests: new DemoCoachingRequestRepository(storage),
-    storeRepository: new DemoStoreRepository([], [], storage),
+    notifications: new MockNotificationRepository(storage),
+    guideRequests: new MockGuideRequestRepository(storage),
+    coachingRequests: new MockCoachingRequestRepository(storage),
+    storeRepository: new MockStoreRepository([], [], storage),
     memberProfiles: new BrowserMemberProfileRepository(storage),
     contentVisibility: new BrowserContentVisibilityRepository(storage),
     memberFollows: new BrowserMemberFollowRepository(storage),
@@ -41,12 +41,12 @@ export function createMockRepositories() {
     guideWorkflows: new BrowserGuideWorkflowRepository(storage),
     guideWorkspace: new BrowserGuideWorkspaceRepository(storage),
     moderationWorkflows: new BrowserModerationWorkflowRepository(storage),
-    moderation: new DemoModerationRepository([
+    moderation: new MockModerationRepository([
       createReport({
-        id: "demo-report",
-        reporterId: "demo-member",
+        id: "mock-report",
+        reporterId: "mock-member",
         targetId: "sample-post",
-        reason: "بلاغ تجريبي: محتوى يحتاج مراجعة بشرية",
+        reason: "بلاغ محاكاة: محتوى يحتاج مراجعة بشرية",
       }),
     ]),
   };

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {useNotificationWorkflows} from "@/platform/demo/demo-workflows";
+import {useNotificationWorkflows} from "@/platform/mock/application-workflows";
 import {markAllNotificationsRead,markNotificationRead,type M4FNotification} from "../domain/notification";
 import {notificationDestination} from "../domain/destination";
 
