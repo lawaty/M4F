@@ -11,6 +11,7 @@ import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { ExploreResults } from "./explore-results";
 import { ExploreFilters } from "./explore-filters";
 import { useExploreSearch } from "./use-explore-search";
+import { useExploreFilterState } from "./use-explore-filter-state";
 export function ExplorePage(){
  const {topics:repository,principal,discoveryPreferences}=useDiscoveryWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
@@ -24,14 +25,12 @@ export function ExplorePage(){
  const [guideItems,setGuideItems]=useState<OfficialGuide[]>([]);
  const publicGuides=useMemo(()=>projectPublishedGuides(guideItems,workspaceGuideDrafts),[guideItems,workspaceGuideDrafts]);
  const [directory,setDirectory]=useState<import("@/platform/data/contracts").MemberSummary[]>([]);
- const [query,setQuery]=useState("");
- const [activeTab,setActiveTab]=useState<"all"|"posts"|"topics"|"guides"|"members">("all");
- const [postIntentFilter,setPostIntentFilter]=useState<"all"|CommunityIntent>("all");
- const [postTopicFilter,setPostTopicFilter]=useState("all");
- const [topicCategoryFilter,setTopicCategoryFilter]=useState("all");
- const [guideHeroFilter,setGuideHeroFilter]=useState("all");
- const [guideRoleFilter,setGuideRoleFilter]=useState("all");
- const [guidePatchFilter,setGuidePatchFilter]=useState("all");
+ const {
+  query,setQuery,activeTab,setActiveTab,
+  postIntentFilter,setPostIntentFilter,postTopicFilter,setPostTopicFilter,
+  topicCategoryFilter,setTopicCategoryFilter,guideHeroFilter,setGuideHeroFilter,
+  guideRoleFilter,setGuideRoleFilter,guidePatchFilter,setGuidePatchFilter,
+ }=useExploreFilterState();
  const [followed,setFollowed]=useState<string[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState(false);
