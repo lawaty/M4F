@@ -16,7 +16,7 @@ export function useMockModerationState(
     () => moderationRepository.listDecisions(),
   );
 
-  const persistence = useModerationWorkflowPersistence(
+  const persistence = useMockModerationWorkflowPersistence(
     workflowRepository,
     moderationRepository,
     reports,
