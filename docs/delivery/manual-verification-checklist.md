@@ -1,13 +1,13 @@
 # M4F Manual Verification Checklist
 
-**Purpose:** A practical browser walkthrough for the local demo prototype. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Current Prototype Baseline](current-prototype-baseline.md) for the actual route map and implemented behavior.
+**Purpose:** A practical browser walkthrough for the local demo application. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Application Implementation Baseline](current-application-baseline.md) for the actual route map and implemented behavior.
 
 ## Before starting
 
 - Start with a clean browser profile if you want to verify first-time registration and onboarding.
-- Use one browser profile for the ordinary member journey. Demo data is stored in that browser's local storage.
+- Use one browser profile for the ordinary member journey. mock data is stored in that browser's local storage.
 - Registration and password recovery are simulated locally. The verification/reset code is displayed in the UI; no email is sent.
-- Use the shared demo actor switcher in the application header to inspect role-specific screens. Selecting a persona is a development simulation, not real sign-in or authorization.
+- Use the shared user-facing identity/persona selector in the application header to inspect role-specific screens. Selecting a persona is a development simulation, not real sign-in or authorization.
 - Do not expect data to synchronize across browsers, devices, or users.
 
 ## 1. Public discovery and account
@@ -24,11 +24,11 @@
 
 - [ ] Edit display name, bio, Player ID, and self-reported rank.
 - [ ] Confirm the display name refreshes in the shared shell, composer, community feed, Explore results, topic feeds, and post discussion attribution.
-- [ ] Set the profile private and confirm another demo persona cannot view its private fields.
+- [ ] Set the profile private and confirm another mock identity fixture cannot view its private fields.
 - [ ] Re-enable public visibility; independently toggle Player ID and rank visibility.
 - [ ] Change Light/Dark/System theme and reload.
 - [ ] Disable one notification kind, generate that event, and confirm it is suppressed.
-- [ ] Sign out, then use the explicit local-data closure flow only if you intend to clear this browser's M4F demo data.
+- [ ] Sign out, then use the explicit local-data closure flow only if you intend to clear this browser's M4F mock data.
 
 ## 3. Community publishing and discussion
 
@@ -61,7 +61,7 @@
 
 ## 6. Official guide governance
 
-Use the shared demo actor switcher in the application header:
+Use the shared user-facing identity/persona selector in the application header:
 - [ ] As Guide Author, create multiple drafts, switch between them, edit, save, and submit one for review.
 - [ ] Change a draft without saving, then switch drafts or create another. Confirm the discard warning.
 - [ ] Open the same authoring workspace in two tabs. Edit in both and confirm a cross-tab conflict requires an explicit choice.
@@ -74,7 +74,7 @@ Use the shared demo actor switcher in the application header:
 
 ## 7. Team application and governance
 
-Use the shared demo actor switcher in the application header:
+Use the shared user-facing identity/persona selector in the application header:
 - [ ] As an ordinary member, submit an application with evidence.
 - [ ] As an applicant, revise a request for more information and withdraw a pending application.
 - [ ] As Application Reviewer, inspect multiple applicants, add an internal note, and record approve/request-information/reject decisions with reasons.
@@ -94,7 +94,7 @@ Use the shared demo actor switcher in the application header:
 
 ## 9. Coaching and Store
 
-Use the shared demo actor switcher in the application header:
+Use the shared user-facing identity/persona selector in the application header:
 - [ ] As a member, submit a coaching request and cancel it while permitted.
 - [ ] As Coach, accept/decline a request, schedule a future appointment, and complete it. Try a past appointment.
 - [ ] Confirm requests are inquiries, not confirmed provider bookings.
@@ -114,7 +114,7 @@ Use the shared demo actor switcher in the application header:
 - [ ] Confirm an unknown or malformed notification destination cannot navigate to an external website.
 - [ ] Confirm local data remains local to the current browser.
 
-## Not represented by this prototype
+## Not represented by this application
 
 - Production authentication, secure sessions, email delivery, server authorization, shared database state, cross-device synchronization, durable media upload/storage, video upload/transcoding, push notifications, payment processing, shipping/fulfillment provider calls, and real coaching availability/booking.
 - Benefits amounts, reputation thresholds, discount rules, prices, and eligibility policy remain unconfigured where product decisions have not been made.
@@ -140,4 +140,4 @@ Use the shared demo actor switcher in the application header:
 - [ ] As a team administrator, inspect a member with only `guide:author`. Confirm no moderation, Store, or other capability is implied by membership.
 - [ ] Attempt roster membership/capability changes with an empty reason. Confirm mutation controls remain disabled; supply a reason and verify the expected action and audit entry.
 - [ ] Inspect a suspended member. Confirm reinstatement/revocation controls are explicit and capability changes remain unavailable until active.
-- [ ] English/LTR parity is intentionally deferred. Do not expose or test a locale switch in this prototype pass.
+- [ ] English/LTR parity is intentionally deferred. Do not expose or test a locale switch in this application pass.

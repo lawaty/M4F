@@ -26,7 +26,7 @@ The current code separates Discovery topics from Knowledge guides (`modules/disc
 - M4F Expert Team Member: member with an approved, active team membership.
 - Reviewer/Administrator: explicitly assigned review or administration capabilities.
 
-Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The prototype's actor switcher simulates principals and is not an authentication boundary.
+Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The application's identity selector (not part of the application UI) simulates principals and is not an authentication boundary.
 
 ## Identity and onboarding
 Conceptual lifecycle: Visitor → Registration started → Account created → Contact verification pending → Active member → optional team application → approved team member.
@@ -41,7 +41,7 @@ A CommunityPost has an author, intent, content category, content/media, canonica
 Content categories: Funny/Memes, Gameplay, Highlights, Guides/Tips, General.  
 Intents: `general`, `question`, `discussion`, `analysis_request`, `analysis_share`.
 
-A post may contain text, image, or remote image/video URL. The prototype supports local raster image selection up to 2 MB and remote media URLs; it does not upload/transcode local video. An official guide is not a CommunityPost intent.
+A post may contain text, image, or remote image/video URL. The application supports local raster image selection up to 2 MB and remote media URLs; it does not upload/transcode local video. An official guide is not a CommunityPost intent.
 
 ### Response lifecycle
 - Question: Open → Answered → Resolved. An accepted answer is a distinct relationship. The author or a principal with explicit `content:moderate` capability can accept an answer and resolve; reopening is author-only and clears the accepted answer.
@@ -58,7 +58,7 @@ Topic-suggestion governance is unresolved: who may submit, approve, merge, renam
 ## Official guides
 An OfficialGuide has title, summary, structured article body/sections, topic/hero/role associations, author and reviewer attribution, publication state, revision history, optional patch/version metadata, review timestamp, and optional outdated flag.
 
-The prototype supports multiple independent drafts, immutable submitted revision snapshots, request-changes, approval, final rejection, publication by a separate capability, new revision drafts with stable public lineage, and retirement. Authors cannot review their own guide. Members can request guides. A complete correction-suggestion governance flow is not established.
+The application supports multiple independent drafts, immutable submitted revision snapshots, request-changes, approval, final rejection, publication by a separate capability, new revision drafts with stable public lineage, and retirement. Authors cannot review their own guide. Members can request guides. A complete correction-suggestion governance flow is not established.
 
 ## Contribution, reputation, progression
 Keep separate:
@@ -68,10 +68,10 @@ Keep separate:
 - Expertise: assessed capability.
 - Team membership: organizational approval and authority.
 
-Community feedback is an input to review, not an authoritative verdict. Only authorized human reviewers can issue or reverse reasoned reputation decisions. No automatic penalties from downvotes, reports, disagreement, or controversy. The prototype stores evidence/reasons and reviewer-attributed reversals, but does not configure a numerical scoring policy.
+Community feedback is an input to review, not an authoritative verdict. Only authorized human reviewers can issue or reverse reasoned reputation decisions. No automatic penalties from downvotes, reports, disagreement, or controversy. The application stores evidence/reasons and reviewer-attributed reversals, but does not configure a numerical scoring policy.
 
 ## Benefits
-Benefits owns definitions, grants, eligibility rules, effective entitlement resolution, and configured expiry/usage limits. Grant sources may include engagement level and explicit team membership. Store and Coaching consume resolved entitlements; they do not recalculate reputation or progression. The current prototype intentionally returns unconfigured benefits; no amounts, thresholds, discounts, or usage caps should be fabricated.
+Benefits owns definitions, grants, eligibility rules, effective entitlement resolution, and configured expiry/usage limits. Grant sources may include engagement level and explicit team membership. Store and Coaching consume resolved entitlements; they do not recalculate reputation or progression. The current application intentionally returns unconfigured benefits; no amounts, thresholds, discounts, or usage caps should be fabricated.
 
 ## Team application and membership
 Applications support submission, review, request-information, applicant revision/withdrawal, decision history, reviewer-only internal notes, and approved-applicant conduct acceptance before local membership activation. Membership and capabilities are separate. Roster operations require reasons and produce local audit history. Suspension/revocation removes privileged actions; reinstatement is explicit.
@@ -82,7 +82,7 @@ Coaching supports local member requests/cancellation and provider accept/decline
 Store supports quote requests, numeric Player ID/Server ID, owner correction before quote issuance, manager-set per-quote price/currency, quote accept/decline, order creation from accepted quotes, simulated payment failure/retry, and local fulfillment timeline. No real payment, inventory, shipping, or distributor fulfillment exists.
 
 ## Notifications and preferences
-Notifications are in-app records surfaced through the shared header popover. The prototype supports unread count, All/Unread filters, mark-one/mark-all, event-triggered refresh, retry, safe internal destinations, and per-kind notification preferences. Delivery is browser-local; no push/email delivery exists.
+Notifications are in-app records surfaced through the shared header popover. The application supports unread count, All/Unread filters, mark-one/mark-all, event-triggered refresh, retry, safe internal destinations, and per-kind notification preferences. Delivery is browser-local; no push/email delivery exists.
 
 ## Persistence and security boundary
-Feature-owned browser repositories persist demo state behind an injected BrowserStorage abstraction. This provides continuity within the current browser profile only. It is not a shared database, secure authentication, server-side authorization, or cross-device synchronization. Demo persona switching is not production identity.
+Feature-owned browser repositories persist mock state behind an injected BrowserStorage abstraction. This provides continuity within the current browser profile only. It is not a shared database, secure authentication, server-side authorization, or cross-device synchronization. mock identity fixture switching is not production identity.

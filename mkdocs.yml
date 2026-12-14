@@ -1,4 +1,4 @@
-site_name: M4F Product & Prototype Documentation
+site_name: M4F Product & Application Documentation
 site_description: Current M4F product requirements, user journeys, implementation review, and preserved legacy documentation.
 repo_url: https://github.com/lawaty/M4F
 edit_uri: edit/main/docs/
@@ -79,45 +79,10 @@ nav:
   - Architecture:
       - UI architecture: architecture/ui-architecture.md
       - Coding standards: architecture/coding-standards.md
-  - Prototype review:
-      - Current prototype baseline: delivery/current-prototype-baseline.md
+  - Application review:
+      - Current application baseline: delivery/current-application-baseline.md
       - Story & journey review matrix: delivery/story-journey-review-matrix.md
       - Manual verification checklist: delivery/manual-verification-checklist.md
       - Story-to-test coverage: delivery/test-coverage.md
-      - Prototype scope: delivery/prototype-scope.md
+      - Application scope: delivery/application-scope.md
       - TDD delivery plan: delivery/tdd-delivery-plan.md
-  - Legacy archive:
-      - Archive guide: reference/legacy/README.md
-      - Original documentation home: reference/legacy/index.md
-      - Product:
-          - Overview: reference/legacy/product/overview.md
-      - Domain:
-          - Overview: reference/legacy/domain/overview.md
-          - Glossary: reference/legacy/domain/glossary.md
-          - Contexts:
-              - Identity: reference/legacy/domain/contexts/identity.md
-              - Community: reference/legacy/domain/contexts/community.md
-              - Moderation: reference/legacy/domain/contexts/moderation.md
-              - Reputation & benefits: reference/legacy/domain/contexts/reputation-and-benefits.md
-              - Coaching: reference/legacy/domain/contexts/coaching.md
-              - Store: reference/legacy/domain/contexts/store.md
-              - AI tools: reference/legacy/domain/contexts/ai-tools.md
-      - Specifications:
-          - Journeys: reference/legacy/specifications/journeys.md
-          - Features:
-              - Community: reference/legacy/specifications/features/community.md
-              - Store: reference/legacy/specifications/features/store.md
-              - Surfaces: reference/legacy/specifications/features/surfaces.md
-          - Quality requirements: reference/legacy/specifications/quality-requirements.md
-      - Architecture:
-          - Overview: reference/legacy/architecture/overview.md
-          - Diagrams: reference/legacy/architecture/diagrams.md
-          - Decisions: reference/legacy/architecture/decisions.md
-          - Data & persistence: reference/legacy/architecture/data-and-persistence.md
-          - Security: reference/legacy/architecture/security.md
-          - Integrations: reference/legacy/architecture/integrations.md
-      - Operations:
-          - Development: reference/legacy/operations/development.md
-          - Deployment: reference/legacy/operations/deployment.md
-          - Runbook: reference/legacy/operations/runbook.md
-          - Legal & consent: reference/legacy/operations/legal-and-consent.md

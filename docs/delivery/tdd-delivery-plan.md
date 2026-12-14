@@ -39,7 +39,7 @@ Sequence may change when dependencies require it, but dependencies and decisions
 - Define application ports close to the bounded context that owns them.
 - Domain entities/value objects/policies are independent of Next.js, React, localStorage, and provider-specific SDKs.
 - Application use cases orchestrate domain behavior and ports.
-- Infrastructure provides deterministic in-memory and browser-persistent demo adapters.
+- Infrastructure provides deterministic in-memory and browser-persistent mock adapters.
 - UI invokes application operations and renders results; it does not implement business policy.
 - Root composition mounts fake adapters explicitly. Replacing a fake with a production adapter must not require rewriting domain rules or UI contracts.
 - Test adapters must be controllable per scenario and must not rely on network calls or wall-clock sleeps.
@@ -57,26 +57,11 @@ Sequence may change when dependencies require it, but dependencies and decisions
 
 Every story gets all applicable layers. Privileged operations always require positive and negative authorization tests. Every list page requires loading/populated/empty/error tests. Every form requires validation/pending/success/failure tests.
 
-## 5. Demo scenario matrix
+## 5. Identity and permission test fixtures
 
-The root demo provider must allow selecting seeded scenarios without editing source code:
+The application composition uses one configured mock current identity and does not expose a persona selector. Test suites construct principals directly to cover visitors, unverified and verified members, ordinary members, team members without special capabilities, members with individual capability grants, suspended/revoked membership, and administrators where required.
 
-- Visitor (signed out)
-- Unverified account
-- New member with incomplete onboarding
-- New member with completed onboarding and no posts/follows
-- Established member with posts, follows, saved content, and contributions
-- Content author with owned content and moderation state
-- M4F Expert Team Member with no privileged capability
-- Team member with guide-author capability
-- Guide reviewer
-- Guide publisher
-- Team application reviewer
-- Reputation reviewer/moderator
-- Platform administrator
-- Empty data, delayed data, recoverable error, permission denied, conflict
-
-The distinction between team membership and capabilities must be testable in the demo UI.
+Mock provider tests cover empty, partial, delayed, failed, denied, corrupt, unavailable, and conflicting outcomes. These are test inputs, not selectable product personas.
 
 ## 6. UI and accessibility baseline
 

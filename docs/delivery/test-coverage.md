@@ -1,13 +1,12 @@
 # Story-to-Test Coverage
 
-**Status:** Broad demo implementation on `main`; verification remains outstanding. See [Current Prototype Baseline](current-prototype-baseline.md) for the reconciled implementation and route snapshot. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
+**Status:** Broad demo implementation on `main`; verification remains outstanding. See [Application Implementation Baseline](current-application-baseline.md) for the reconciled implementation and route snapshot. Paths below identify tests that have been authored; none are marked passing until run in a local runtime.
 
 `Partial` means the story has not met its complete Definition of Done and verification evidence; it does not necessarily mean its main local-demo journey is absent. Most journeys now have meaningful local workflow coverage, but mounted interaction and end-to-end evidence is still incomplete.
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
-| US-A01–A03 Public shell and shared states | `src/platform/data/demo-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `src/platform/ui/demo-actor-switcher.test.tsx` verifies the shared actor inventory; shared empty/error/loading states still lack broad component/accessibility coverage | Partial |
-| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
+| US-A01–A03 Public shell and shared states | `src/platform/data/demo-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local demo code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts`, `src/modules/identity/domain/login-throttle.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | Demo login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring demo reset challenge, password update; no real email/token | Partial |
@@ -57,15 +56,9 @@
 - Onboarding restore failures now have an explicit retry screen; save failures remain visible while preserving the current form state.
 
 
-## Cross-route demo actor coverage
-- `src/platform/ui/demo-actor-switcher.tsx` exposes all 15 demo personas from the shared header on every route; feature-local persona controls were removed from Team, Guides, Coaching, and Store.
-- `src/platform/demo/demo-scenarios.test.ts` guards the actor inventory and capability separation. Tests are authored, not run.
-
-
 ## UI journey tests added in this pass
 - `src/modules/community/ui/community-post-card.test.tsx` server-renders the feed card for visitor, unverified, and verified actors and asserts that protected actions route into sign-in/verification rather than silently doing nothing.
-- `src/platform/ui/demo-actor-switcher.test.tsx` asserts that all demo actors are available through the shared application header.
-- Vitest now includes `.test.tsx` files. These UI tests are authored but not executed.
+- `- Vitest now includes `.test.tsx` files. These UI tests are authored but not executed.
 
 
 ## Official guide metadata and governance

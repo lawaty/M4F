@@ -1,0 +1,47 @@
+# Application Implementation Baseline
+
+**Reconciled:** 2026-12-14  
+**Repository:** `lawaty/M4F`, branch `main`.  
+**Application:** Next.js + React frontend with mock adapters.
+
+## Routes
+
+| Route | Responsibility | Feature |
+|---|---|---|
+| `/` | Community feed and application landing | Community |
+| `/community` | Feed alias | Routing |
+| `/explore` | Search and discovery across posts, topics, guides, members | Discovery |
+| `/saved` | Saved posts and published guides | Discovery |
+| `/topics/:slug` | Topic detail and following | Discovery |
+| `/posts/:postId` | Post detail, comments, answers, analysis, reporting | Community |
+| `/members/:memberId` | Public member profile | Identity |
+| `/register`, `/verify`, `/login`, `/forgot-password` | Account lifecycle | Identity |
+| `/onboarding`, `/profile` | Player setup, profile, privacy, preferences | Identity |
+| `/guides` | Official guide library, reader, requests, authoring/governance | Knowledge |
+| `/benefits` | Benefits and progression | Benefits |
+| `/coaching` | Coaching offerings and request/session lifecycle | Coaching |
+| `/store` | Catalogue, quotes, orders, fulfillment | Store |
+| `/team` | Team information, applications, governance, capability-scoped workspace | Team + Moderation |
+| `/notifications` | Feed redirect; notifications are in the header popover | Routing |
+
+## Shared application shell
+
+Arabic/RTL layout; responsive navigation; account entry; notification popover; Light/Dark/System themes; accent preferences; skip link and keyboard focus; reduced-motion support; route loading feedback; skeleton, error, and not-found states. No user-facing journey/story/persona selector.
+
+## Feature behavior
+
+Identity supports registration, verification, sign-in, recovery, onboarding, profile, visibility, preferences, and local account-data closure. Community supports posts, media references, comments, reactions, saves, follows, question and analysis lifecycles, and reporting. Discovery supports Explore, canonical topics, member projections, follows, and saved content. Knowledge supports guide reading, requests, drafts, revisions, review, approval, publication, and retirement. Team supports applications, membership, scoped capabilities, roster, reasons, and audit. Moderation supports reports and reasoned human decisions. Benefits exposes configured/unconfigured entitlements. Coaching supports request and session lifecycle. Store supports quote/order/payment-simulation/fulfillment workflow. Notifications and preferences support in-app state.
+
+## Mock adapter boundary
+
+Deterministic mock read models and workflow repositories supply current data. Browser persistence is injected through `BrowserStorage` and scoped to one browser profile. The frontend does not connect to a production backend. Mock identity/session, verification/recovery, media, email, coaching availability, Store payment/fulfillment, and notifications do not represent real external integrations.
+
+The UI and domain/application layers depend on ports so production adapters can replace mock implementations. Browser storage is neither shared persistence nor a security boundary.
+
+## Product constraints
+
+Community and Knowledge contribution are one operational team responsibility for now, while community posts and official guides remain distinct product models. Team membership does not grant blanket capabilities. Benefits and reputation values remain unconfigured until policy is approved. Topic-suggestion governance and moderation appeals remain unresolved. Arabic/RTL is implemented; English/LTR parity is deferred.
+
+## Verification
+
+Authored tests and source inspection are not runtime verification. Do not claim the current repository has passed typecheck, lint, tests, production build, mounted browser journeys, accessibility review, or responsive review without recorded execution evidence.

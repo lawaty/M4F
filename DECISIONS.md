@@ -10,7 +10,7 @@
 
 ## D-003 — Vertical slices
 **Decision:** Implement end-to-end product capabilities with real domain behavior and testable rules.
-**Reason:** The prototype is the working foundation, not a disconnected screen demo.
+**Reason:** The application is the working foundation, not a disconnected screen demo.
 
 ## D-004 — Human-reviewed reputation penalties
 **Decision:** Feedback is an input for review, not an automatic penalty. Only authorized reviewers may issue penalties after manual review.
@@ -37,11 +37,17 @@
 **Reason:** The lifecycle must reflect the kind of response the author is seeking.
 
 ## D-010 — Defer English/LTR parity
-**Decision:** The current prototype remains Arabic/RTL. Do not expose a locale selector or spend the current prototype pass on English/LTR parity unless the product owner explicitly reactivates it.
-**Reason:** Keep the current review scope focused on the agreed Arabic-first prototype journeys and avoid presenting a partial translation as a supported locale.
+**Decision:** The current application remains Arabic/RTL. Do not expose a locale selector or spend the current application pass on English/LTR parity unless the product owner explicitly reactivates it.
+**Reason:** Keep the current review scope focused on the agreed Arabic-first application journeys and avoid presenting a partial translation as a supported locale.
 
-## D-011 — Next.js is UI-only and the app ships as a static export
+## D-011 — Next.js is the frontend build framework and the application is statically exported
 
-**Decision:** Use Next.js only as the front-end UI framework. `next build` runs with `output: "export"` and `trailingSlash: true` and writes the deployable site to `out/`; the deployment static host (OpenLiteSpeed) serves those files directly. The delivered application has no Next.js Node server, no `next start`, no middleware, no API routes, and no request-time rendering. The three dynamic routes are enumerated at build time with `generateStaticParams` from the demo data.
+**Decision:** Use Next.js and React for frontend routes, page composition, components, metadata, and build-time HTML generation. Configure `output: "export"` and `trailingSlash: true`; deploy the generated `out/` directory to a static web server. Production does not require a Next.js server.
 
-**Reason:** The prototype is browser-local (demo repositories over `localStorage`) and needs no shared persistence, server authorization, or server-side rendering. Static hosting behind the deployment static host (OpenLiteSpeed) is simpler, matches the intended deployment model, and keeps the front end independent of a Next.js server process. Server-backed features remain out of scope until explicitly introduced.
+**Reason:** The frontend is independently deployable and communicates with backend services through browser-side API adapters. Static export provides pre-rendered public pages while preserving client-side interactivity and API communication. Features requiring request-time server execution must be implemented by the backend or trigger a separately reviewed rendering decision.
+
+## D-012 — The application uses replaceable mock adapters
+
+**Decision:** Build the actual M4F routes, pages, reusable components, domain workflows, application services, and data contracts. The current composition injects deterministic mock adapters for identity, read models, persistence, and external integrations. Production adapters implement the same ports/contracts. Mock identities are configuration and test fixtures, not product roles or a user-facing selector.
+
+**Reason:** The frontend is a durable application foundation. Replacing infrastructure must not require rebuilding the UI or rewriting domain behavior. Product journeys remain normal application flows; tests exercise alternate principals and adapter outcomes without a user-facing persona selector.

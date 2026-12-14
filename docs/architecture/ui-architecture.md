@@ -1,103 +1,89 @@
-# UI Architecture
+# Frontend Application Architecture
 
-**Status:** Current implementation baseline, reconciled against `src/` on 2026-12-13.
-**Architecture style:** Modular monolith / Next.js application with feature-owned workflows and browser-local demo adapters. This is not a microservice design.
+**Architecture style:** Modular frontend application with feature-owned domain/application layers and replaceable infrastructure adapters.  
+**Framework:** Next.js + React.  
+**Deployment:** Static export served by a static web server; backend APIs are independently deployed.
 
-## Static export and hosting
+## Build and runtime model
 
-Next.js is used only as the front-end UI framework. `next build` runs with `output: "export"` and `trailingSlash: true`, emitting a static site to `out/`; no Next.js server, middleware, API route, or request-time rendering is part of the delivered application. The three dynamic routes (`/members/[memberId]`, `/posts/[postId]`, `/topics/[slug]`) are enumerated at build time with `generateStaticParams` from the demo data. The deployment static host (OpenLiteSpeed) serves `out/` directly, with `404.html` as the not-found page; the legacy `/community` and `/notifications` routes export as static redirect stubs. Because all demo data is browser-local (`localStorage`), static hosting preserves the current behavior. See `DECISIONS.md` §D-011.
+Next.js is the frontend development and build framework. With `output: "export"` and `trailingSlash: true`, `next build` emits HTML, CSS, JavaScript, and assets into `out/`. The production host serves those files directly. No Next.js Node server is required.
 
-## Runtime composition
+Static export does not make the application non-interactive. Client components can manage state, submit forms, call remote APIs, upload files, and use browser-compatible real-time transports. API calls target independently deployed backend services.
+
+Public pages that need indexing should contain meaningful pre-rendered HTML. Private or frequently changing data can be fetched from APIs after the application loads. Build-time route generation requires known paths; request-time rendering requires a separately reviewed deployment strategy.
+
+## Application composition
 
 ```text
-src/app/layout.tsx
-  ├── DataProvider
-  │     └── M4FDataProviders (read models + shared infrastructure contracts)
-  ├── DemoWorkflowProvider
-  │     ├── createDemoRepositories()
-  │     ├── demo scenarios / current Principal
-  │     ├── feature application workflow services
-  │     └── feature-scoped workflow contexts
-  └── WorkspaceShell
-        ├── shared navigation / route loading
-        ├── demo actor switcher
-        ├── notifications popover
-        └── feature route content
+src/app/                         route files and layouts
+src/modules/<feature>/
+  domain/                        entities, policies, lifecycle transitions
+  application/                   use cases, ports, repository contracts
+  infrastructure/                mock and future production adapters
+  ui/                             pages, presentation components, UI hooks
+src/platform/
+  data/                           shared read-model contracts and providers
+  demo/                           current mock-backed composition
+  preferences/                    appearance preferences
+  ui/                             shared shell and cross-feature presentation
 ```
 
-Route files under `src/app` are intentionally thin. The root route renders the Community feed. Exact routes are listed in [Product Screen & Interaction Specification §16](../specifications/product-interaction-specification.md#16-current-implementation-mapping).
+Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout. It contains no journey/story selector or user-facing persona switcher.
 
 ## Dependency direction
 
 ```text
 Next.js route
-  -> feature UI screen / presentation components
-      -> feature workflow hook / scoped context
-          -> application service / repository port
-              -> browser-local demo repository adapter
-                  -> injected BrowserStorage
+  -> feature page and reusable presentation components
+      -> feature UI hook
+          -> application use case
+              -> domain policy and application port
+                  -> injected infrastructure adapter
+                      -> mock implementation (current)
+                      -> production API/provider implementation (future)
 ```
 
-- Domain modules own invariants, lifecycle transitions, and capability decisions.
-- Application modules coordinate use cases and repository operations.
-- Infrastructure adapters own browser persistence and compatibility/migration behavior.
-- UI components render state and invoke workflow operations; they must not own domain policy or manipulate storage keys directly.
-- `platform/demo` is the prototype composition root. It selects the demo Principal, creates repositories/services, and supplies feature-scoped contexts.
-- `platform/data` supplies seeded/read-model providers and shared contracts. Its read-model providers are not the only workflow mechanism: mutations and persistence are handled through feature repository ports and scoped workflow contexts.
-- `platform/ui` owns the shared shell and cross-feature presentation such as the global demo actor switcher.
+- Domain modules own invariants, lifecycle transitions, and authorization policy.
+- Application modules coordinate use cases and depend on domain types and ports.
+- Infrastructure implements ports and owns browser storage, network access, serialization, and provider SDKs.
+- UI renders state and captures intent; it does not own domain policy or manipulate storage keys.
+- Composition selects adapters and injects them. Feature screens do not construct concrete repositories.
+- Mock and production adapters implement the same contracts.
 
 ## Feature ownership
 
-| Feature | Current code ownership |
-|---|---|
-| Identity | Demo account lifecycle, session/return path, onboarding, profile and privacy settings |
-| Community | Posts, media metadata, comments, Q&A/analysis lifecycles, reactions, saves, member follows, visibility and reports |
-| Discovery | Explore/search projections, canonical topic detail and follow preferences, saved-content discovery |
-| Knowledge | Official guides, revisions, authoring/review/publish/retire, guide requests and saved-guide workspace state |
-| Team | Applications, applicant/reviewer workflow, conduct acceptance, membership, capabilities, roster, audit and reputation decisions |
-| Benefits | Entitlement resolution and explicit unconfigured states |
-| Coaching | Offerings and local coaching request/session lifecycle |
-| Store | Catalogue, quotes, recipient IDs, simulated payment and fulfillment/order state |
-| Notifications | In-app notification records, destinations, unread state and preferences |
+Identity owns account lifecycle, session, onboarding, and profile. Community owns posts, media metadata, comments, Q&A/analysis lifecycles, reactions, saves, follows, and reports. Discovery owns canonical topics, search projections, and saved-content discovery. Knowledge owns official guides, requests, drafts, revisions, review, publication, and retirement. Team owns applications, membership, capability grants, roster, governance, and audit. Moderation owns reports and human decisions. Benefits owns entitlements. Coaching owns offerings and request/session lifecycle. Store owns catalogue, quotes, orders, and payment/fulfillment boundaries. Notifications owns records, destinations, unread state, and preferences.
 
-This describes code ownership, not a one-to-one mapping to future services. See the [Domain Model](../domain/domain-model.md) for conceptual boundaries.
+Community and Knowledge contribution are one operational team responsibility for now; their product content models remain distinct.
 
-## Workflow contexts and application services
+## Ports, adapters, and data contracts
 
-The demo composition exposes independently memoized contexts for Team, Guide, Moderation, Community, Discovery, Coaching, Identity, Notifications, and Store. Feature screens consume the narrowest context that provides their use cases. Team moderation surfaces compose Team governance with Moderation rather than treating moderation as a Team domain responsibility.
+Each feature owns its repository/service ports. Current mock implementations provide deterministic read models and workflow behavior. Browser persistence uses the injected `BrowserStorage` contract. Production adapters implement the same ports and contracts.
 
-Workflow mutations are delegated to feature-owned application services and hooks. Extracted examples include Team application/membership and roster governance; Guide authoring and guide requests; Moderation report/decision actions; Community feed, composer, post detail and interaction actions; Coaching request actions; Store quote/order workflow; Identity/profile/onboarding; and Discovery topic-follow/saved-content projections.
+- Name ports by capability, not implementation.
+- Keep fixture data outside domain entities and UI components.
+- Map API payloads into stable application read models.
+- Model loading, empty, partial, denied, conflict, and failure states explicitly.
+- Browser storage is not shared persistence or a security boundary.
+- Do not represent mock email, payment, booking, fulfillment, verification, or media hosting as real.
+- Replacing an adapter should not require changing domain rules or page composition.
 
-A composite `useDemoWorkflows()` helper remains exported for compatibility/composition convenience, but feature UI files have been migrated away from importing it. New feature screens must use scoped contexts.
+## Identity and authorization
 
-## Browser persistence
+The application consumes one current principal from its identity/session provider. The mock composition supplies one configured account when signed in and an unauthenticated principal when signed out. Alternate principals and capability combinations are exercised through tests, not a product selector.
 
-A shared `BrowserStorage` contract is injected into browser-backed repositories. Feature-owned repositories isolate data/key ownership for identity/auth/session, profile/privacy, onboarding, community interactions and visibility, member/topic follows, guide requests/workspace, team applications/workflows/governance, moderation, coaching, Store, notifications, and appearance/preferences.
+Team membership and capabilities are independent. The configured mock account's capabilities enable UI development; they do not define default permissions for real members. Every privileged operation enforces authorization at the application/domain boundary. Production APIs repeat authorization on the server.
 
-- Browser persistence is local to the current browser profile. It is not a shared database and does not synchronize between users/devices.
-- Repositories distinguish first-use absence from malformed or unavailable storage where implemented. Restore failures surface retry/error states and must not be silently replaced with empty defaults.
-- Existing keys may be read for compatibility/migration; new writes belong to the owning feature adapter.
-- The inline pre-hydration theme bootstrap in `app/layout.tsx` is an intentional exception so theme/accent can be applied before React hydration.
+## Static hosting and API integration
 
-## Demo and authorization model
-
-The shared header exposes 15 deterministic demo personas. Switching persona is a development simulation, not authentication. Team membership and capabilities are separate; privileged actions require explicit capabilities and reasoned/audited operations where specified. Domain authorization is still required even when the UI hides a control.
-
-Demo adapters simulate external boundaries. They do not provide secure sessions, server-side authorization, real email, durable media hosting, real coaching availability, payment, inventory, shipping, or fulfillment.
-
-## Current limitations and architecture debt
-
-- The root demo composition remains responsible for scenario/principal selection and wiring many feature services. It is smaller and feature-scoped, but remains a composition hotspot.
-- Some screens—especially Team governance and parts of Guides/Community—remain large and combine several presentation regions. Further decomposition is maintainability work, not a reason to change accepted journeys.
-- Read-model fixtures and workflow repositories are browser-local; there is no backend adapter in this prototype.
-- UI/interaction and end-to-end coverage is incomplete. Server-rendered component tests do not prove mounted callbacks, persistence, cross-route journeys, accessibility, or browser behavior.
-- A source scan showing no storage calls in feature UI is not a full architecture or compilation guarantee.
+The static frontend can be hosted on OpenLiteSpeed, Nginx, Apache, a CDN, or another static host. Backend APIs can be implemented independently in PHP, ASP.NET, Python, Java, or another suitable technology. Browser API requests require an agreed base URL, CORS policy, authentication mechanism, CSRF strategy where applicable, and secure token/session handling. Secrets must not be embedded in the static bundle.
 
 ## Change rules
 
 1. Keep domain invariants out of JSX and infrastructure adapters.
-2. Keep repository interfaces owned by the feature that owns the data.
-3. Use scoped feature contexts; do not recreate a universal feature context.
+2. Keep repository interfaces owned by their feature.
+3. Use scoped feature contexts rather than a universal workflow context.
 4. Keep route components thin and presentation components explicit-prop where practical.
-5. Preserve visible restore/save errors; never turn an adapter failure into a false empty state or success.
-6. Update this document and the [Current Prototype Baseline](../delivery/current-prototype-baseline.md) when ownership, persistence, composition, or route structure changes.
+5. Preserve visible restore/save errors.
+6. Test alternate identities and permissions without adding a persona selector.
+7. Update this document and the application implementation baseline when routes, ownership, persistence, or composition changes.

@@ -1,6 +1,6 @@
 # M4F User Stories & Journey Catalogue
 
-**Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Current Prototype Baseline](../delivery/current-prototype-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
+**Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Application Implementation Baseline](../delivery/current-application-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
 **Source of truth:** This catalogue + `product-interaction-specification.md` + accepted domain decisions  
 **Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted fake adapter. A screen is not complete because it renders.
 
@@ -482,7 +482,7 @@ As a member, I want to explore personalized coaching options.
 As an eligible member, I want to request a session or plan.
 - Request captures purpose, role/hero, availability, and relevant context.
 - Booking status comes from provider; cancellation/reschedule follows explicit policy.
-- Demo adapter labels simulated booking and does not claim external confirmation.
+- mock adapter labels simulated booking and does not claim external confirmation.
 - Tests: validation, eligibility, status transitions, provider failures.
 
 #### US-I04 — Browse Store products {#us-i04}
@@ -508,7 +508,7 @@ As a member, I want relevant updates for replies, accepted answers, follows, gui
 
 #### US-J02 — Manage preferences {#us-j02}
 As a member, I want to control language, theme, and notification preferences.
-- Arabic/RTL and Light/Dark/System persist and restore. English/LTR locale switching is deferred and unavailable in this prototype.
+- Arabic/RTL and Light/Dark/System persist and restore. English/LTR locale switching is deferred and unavailable in this application.
 - Unsupported preference is not shown as working.
 - Tests: preference persistence, route preservation, layout direction, contrast/accessibility.
 
@@ -580,12 +580,12 @@ A story is Done only when all applicable layers pass, the fake adapter is mounte
 
 ## 9. Explicitly blocked product decisions
 
-These are intentional open decisions, not permission to invent a workflow in the prototype:
+These are intentional open decisions, not permission to invent a workflow in the application:
 
 1. **Topic suggestions and governance (US-E01):** define who may approve, merge, rename, archive, or reject a suggestion; whether a dedicated `topic:manage` capability is required; how duplicate suggestions are consolidated; and who may submit. Until approved, do not grant topic governance to all moderators or administrators by implication.
 2. **Moderation appeals (US-H02–H03):** define eligible appellants, appeal window, required evidence, independent reviewer requirements, appeal outcomes, and whether a decision is final. A reputation-decision reversal is not a substitute for a moderation appeal.
 3. **English/LTR parity (US-A02, US-J02) — deferred:** do not expose a locale selector or treat English/LTR as current implementation work. When reactivated, translate all route/state copy and verify mixed-direction content, navigation, form errors, dialogs, media descriptions, and responsive behavior. The onboarding content-language preference is not an application locale switch.
 4. **Benefits and reputation policy (US-H01, US-H04, US-I01):** approve contribution signals, thresholds, review cadence, caps, entitlements, discounts, and expiration before showing scores or amounts.
-5. **External provider and backend contracts (US-B01–B04, US-C03, US-I02–I05, US-J01):** approve authentication/email, media storage, coaching scheduling, inventory, payment, fulfillment, and notification provider contracts. This prototype deliberately simulates local behavior only.
+5. **External provider and backend contracts (US-B01–B04, US-C03, US-I02–I05, US-J01):** approve authentication/email, media storage, coaching scheduling, inventory, payment, fulfillment, and notification provider contracts. This application deliberately simulates local behavior only.
 
 A journey may be implemented as a clearly labelled local simulation while these decisions remain open, but it must not imply production delivery, shared state, policy approval, or real-world completion.

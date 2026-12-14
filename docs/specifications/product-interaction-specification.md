@@ -2,7 +2,7 @@
 
 **Status:** Accepted product interaction specification  
 **Audience:** Product builder, designer, frontend implementer  
-**Purpose:** Define required product journeys, screen responsibilities, available actions, states, and permission rules. This document is a functional product specification, not a low-fidelity UI implementation or a visual design. The running application is the modular implementation under `src/app` and `src/modules`; do not recreate a separate wireframe/prototype mode.
+**Purpose:** Define required product journeys, screen responsibilities, available actions, states, and permission rules. This document is a functional product specification, not a low-fidelity UI implementation or a visual design. The running application is the modular implementation under `src/app` and `src/modules`; do not recreate a separate wireframe/application mode.
 
 This document supersedes the earlier route-and-feature checklist. It describes layouts in text so they can be translated directly into components. Use the named regions and order as the default composition. Responsive behavior is specified per screen. If a state or value is not configured, show an explicit unavailable/coming-soon state; do not invent product policy or numeric benefits.
 
@@ -19,13 +19,13 @@ This document supersedes the earlier route-and-feature checklist. It describes l
 
 ### 1.2 Desktop shell
 The current shell is a unified workspace for visitor and demo-member personas:
-1. Header: M4F mark, Explore search entry, shared demo actor switcher, notification popover, and profile/sign-in entry.
+1. Header: M4F mark, Explore search entry, shared user-facing identity/persona selector, notification popover, and profile/sign-in entry.
 2. Main navigation: Community, Explore, Saved, Guides, Benefits, Coaching, Store, and Team.
 3. Main content region with route-level loading/error states and a navigation progress/skeleton overlay.
 4. Contextual right-side information rail on wide layouts.
 5. Skip-to-content link and keyboard-accessible shared navigation.
 
-There is no separate public/authenticated shell. Protected actions are gated within feature journeys. The actor switcher is a development simulation, not authentication.
+There is no separate public/authenticated shell. Protected actions are gated within feature journeys. The identity selector (not part of the application UI) is a development simulation, not authentication.
 
 **Responsive behavior:** the workspace uses a responsive horizontal destination rail on smaller screens. The earlier proposed mobile bottom-navigation layout is not the current implementation.
 
@@ -39,7 +39,7 @@ There is no separate public/authenticated shell. Protected actions are gated wit
 - **Destructive confirmation:** explain what will be affected; Cancel and explicit confirm.
 - **Permission denied:** explain that the current account lacks access; do not expose private content or controls.
 - **Unavailable feature:** clearly label as unavailable; do not show a dead interactive control.
-- **Demo simulation:** identify simulated email delivery, game verification, booking, payment, fulfilment, or notifications in the UI.
+- **mock-adapter simulation:** identify simulated email delivery, game verification, booking, payment, fulfilment, or notifications in the UI.
 
 ### 1.4 Shared reusable components
 ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, FilterBar, TopicChip, TopicPicker, HeroChip, RoleChip, MemberIdentity, TeamMemberBadge, Avatar, PostCard, GuideCard, BenefitCard, ProgressSummary, StatusBadge, EmptyState, ErrorState, LoadingSkeleton, FormField, PasswordField, VerificationCodeInput, FileOrLinkEvidenceInput, ConfirmationDialog, Toast/InlineNotice, Pagination/LoadMore, ReportDialog, and ActivityTimeline.
@@ -86,7 +86,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 ### 2.4 Forgot password — `/forgot-password`
 - Single email field, Send reset link, Back to sign in.
 - Confirmation is neutral and does not reveal whether an account exists.
-- Prototype explicitly labels email sending as simulated.
+- Application explicitly labels email sending as simulated.
 
 ### 2.5 Reset password — part of `/forgot-password` (no separate route)
 - New password and confirmation fields; password rules; Reset password.
@@ -131,7 +131,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Finish setup → Feed.
 - If optional details were skipped, show them as “Not added”, not as errors.
 
-### 3.2 Welcome panel — not present in the current prototype
+### 3.2 Welcome panel — not present in the current application
 - A first-visit welcome card was an earlier screen concept. The current Community page does not render this panel; do not count it as implemented.
 
 ### 3.3 Own profile — `/profile`
@@ -210,7 +210,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Answer composer for signed-in members.
 - Answers listed separately from comments; each answer has author, body, timestamp, reactions, and comments if supported.
 - Question author sees “Accept answer” on each answer; accepted answer is visually highlighted.
-- The question author or a principal with the explicit `content:moderate` capability may accept an answer and resolve the question. Reopening is author-only and clears the accepted answer in the prototype.
+- The question author or a principal with the explicit `content:moderate` capability may accept an answer and resolve the question. Reopening is author-only and clears the accepted answer in the application.
 - Other members cannot accept, resolve, or reopen.
 
 **Analysis request detail**
@@ -232,13 +232,13 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 ### 4.4 Topics discovery — Topics tab within `/explore`
 - The current Explore page exposes a Topics tab with a category filter and loaded canonical topic cards.
 - Each topic shows its category/name and opens `/topics/:slug`; verified members can follow/unfollow it.
-- There is no dedicated `/topics` directory route, onboarding-ranked suggestions panel, or topic-suggestion CTA in the current prototype.
+- There is no dedicated `/topics` directory route, onboarding-ranked suggestions panel, or topic-suggestion CTA in the current application.
 - Topic-suggestion submission and governance remain unresolved; do not add a submission or approval control until the policy is decided.
 
 ### 4.5 Topic detail — `/topics/:slug`
 - The current page shows the topic name/category, follow/unfollow action, count of matching available posts, and matching post previews with links to post detail.
 - It does not currently expose related-topic rows, Posts/Questions/Guides tabs, or per-tab filters.
-- Unknown or unavailable topic slugs show an unavailable state with a return-to-Explore link. Topic merge/archive destination handling is not implemented in the current prototype.
+- Unknown or unavailable topic slugs show an unavailable state with a return-to-Explore link. Topic merge/archive destination handling is not implemented in the current application.
 - No topic-suggestion or correction action is exposed; topic governance remains unresolved.
 
 ### 4.6 Search — tabs within `/explore`
@@ -259,7 +259,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 
 ### 5.1 Guide library — `/guides`
 - Page header “Official M4F Guides” with short description that guides are maintained by the M4F Expert Team.
-- Current prototype: published guide cards are listed in the Guides page with available metadata. Search, featured/recommended rows, category navigation, and the proposed filter panel are not currently implemented; do not present them as existing controls.
+- Current application: published guide cards are listed in the Guides page with available metadata. Search, featured/recommended rows, category navigation, and the proposed filter panel are not currently implemented; do not present them as existing controls.
 - Guide cards show title, summary, hero/topic chips, patch compatibility, author attribution, reviewer attribution where appropriate, last-reviewed date, and outdated/review-needed notice.
 - Public visitor can read published guides; Save prompts sign-in.
 - Empty state offers topic browse and Request a guide.
@@ -271,7 +271,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Main article body: table of contents on desktop; structured sections with headings, text, images/media, build/draft examples, and references.
 - Side rail: related guides, related topics, relevant community questions/discussions.
 - Current reader dialog exposes Save/Remove saved and Return to library. It does not currently expose Share, Report issue, or Suggest correction actions.
-- The prototype shows available author/reviewer/revision/patch/freshness metadata; the full public revision-history browser described in earlier designs is not exposed in the reader.
+- The application shows available author/reviewer/revision/patch/freshness metadata; the full public revision-history browser described in earlier designs is not exposed in the reader.
 - Visitors may read; gated actions route to authentication.
 - Archived/unpublished guide route shows unavailable message, not draft content.
 
@@ -282,7 +282,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Requesting a guide does not grant authoring permissions.
 
 ### 5.4 Guide correction suggestions — deferred
-- No correction-suggestion action, submission form, or review lifecycle is available in the current prototype.
+- No correction-suggestion action, submission form, or review lifecycle is available in the current application.
 - Do not imply that members can submit corrections or that the team can process them until governance and workflow policy are agreed.
 
 ### 5.5 Guide authoring workspace — capability-scoped surface within `/guides`
@@ -350,7 +350,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 ### 8.1 Store catalogue — `/store`
 - The current page shows a product grid with product name, description, category, and configured display-price label.
-- Search, category navigation, and catalogue filters from the earlier design are not currently exposed. The prototype does not calculate Benefits discounts in the UI.
+- Search, category navigation, and catalogue filters from the earlier design are not currently exposed. The application does not calculate Benefits discounts in the UI.
 
 ### 8.2 Product selection — inline on `/store`
 - Selecting a product opens an inline detail panel with description, category, display-price label, quantity, numeric Player ID, and Server ID.
@@ -371,7 +371,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 **Step 4: Payment**
 - Payment method list only for configured methods.
-- Prototype payment simulation clearly labelled. Never claim real money was charged.
+- Application payment simulation clearly labelled. Never claim real money was charged.
 - Show Pending/Failed/Cancelled states and retry only when allowed.
 
 **Step 5: Result**
@@ -401,7 +401,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 - Existing applicant sees View application status instead of Apply.
 
 ### 9.2 Team application — evidence form within `/team`
-- Current prototype presents a compact evidence textarea: applicants add work links or contribution examples, then submit or resubmit when more information is requested.
+- Current application presents a compact evidence textarea: applicants add work links or contribution examples, then submit or resubmit when more information is requested.
 - It is not the earlier multi-step application wizard and does not currently collect every proposed motivation, expertise, contribution-area, availability, or attachment field.
 - Applicants can inspect their status/history, respond by updating evidence when requested, and withdraw an eligible pending request. Duplicate active applications are prevented.
 
@@ -470,7 +470,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 ## 11. Settings and account management
 
 ### 11.1 Settings layout (conceptual; current surface is `/profile`)
-- The current prototype groups profile, privacy, theme/accent, and notification-preference controls within the Profile screen.
+- The current application groups profile, privacy, theme/accent, and notification-preference controls within the Profile screen.
 - There is no separate settings index, desktop settings navigation, or dedicated `/settings/*` route family.
 
 ### 11.2 Account & security — Profile surface
@@ -493,9 +493,9 @@ Current page shows the member’s requests or provider queue in a single list, w
 ### 11.5 Connected accounts — not implemented
 - There is no MLBB account-linking integration or link/unlink control. Player ID and rank are self-reported profile fields and must be labelled unverified.
 
-### 11.6 Account deletion — Local demo data closure
+### 11.6 Account deletion — Local mock data closure
 - The Profile screen provides an explicit confirmation phrase before clearing M4F-prefixed browser-local account data.
-- Explain that this does not delete a server-side account or data on other devices; no server account exists in this prototype.
+- Explain that this does not delete a server-side account or data on other devices; no server account exists in this application.
 
 ## 12. Cross-screen states and behavior matrix
 
@@ -541,7 +541,7 @@ The table below reflects route files currently present under `src/app`. Some hea
 
 Route-level names such as `/search`, `/topics` directory, `/settings/*`, `/reset-password`, `/team/apply`, `/team/workspace`, `/coaching/:slug`, and `/store/orders/:id` are not current route files. The corresponding flows, where implemented, are composed inside the feature routes above. Do not create links to those paths without an explicit route implementation.
 
-**Authorization rule:** persona switching is a local development simulation. Hiding a control is not sufficient authorization; domain/application operations must enforce the relevant Principal/capability. No server-side authorization exists in this prototype.
+**Authorization rule:** persona switching is a local development simulation. Hiding a control is not sufficient authorization; domain/application operations must enforce the relevant Principal/capability. No server-side authorization exists in this application.
 
 
 ## 14. Explicitly deferred or configuration-dependent
@@ -552,12 +552,12 @@ Do not design fake controls for:
 - Live chat/direct messaging, public leaderboards, social login, arbitrary private communities, or advanced media editing unless separately agreed.
 - Any moderation penalty automation.
 
-When a deferred capability is essential to a flow, show a clearly labelled demo simulation or an unavailable state. Do not imply production integration.
+When a deferred capability is essential to a flow, show a clearly labelled mock-adapter simulation or an unavailable state. Do not imply production integration.
 
 ## 15. Builder implementation guidance
 
 ### 15.1 Original build sequence (historical, not a remaining-work plan)
-The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Current Prototype Baseline](../delivery/current-prototype-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
+The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Application Implementation Baseline](../delivery/current-application-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
 
 ### 15.2 Definition of done for each screen
 - Layout follows the regions and order defined here.
@@ -596,8 +596,8 @@ The actual route-to-module mapping is:
 | `/team` | `modules/team/ui/team-page.tsx`, composed with Moderation surfaces |
 | `/notifications` | Redirect alias to `/`; `modules/notifications/ui/notifications-popover.tsx` is mounted in the shared header |
 
-The shared application shell is `platform/ui/workspace-shell.tsx`. Root composition is `app/layout.tsx`, which mounts `DataProvider`, `DemoWorkflowProvider`, and `WorkspaceShell`. Read-model fixtures/contracts live under `platform/data`; demo repository and workflow composition live under `platform/demo`.
+The shared application shell is `platform/ui/workspace-shell.tsx`. Root composition is `app/layout.tsx`, which mounts `DataProvider`, `MockApplicationProvider`, and `WorkspaceShell`. Read-model fixtures/contracts live under `platform/data`; mock repository and workflow composition live under `platform/demo`.
 
-The current implementation uses feature-scoped workflow contexts and browser-backed repositories behind injected BrowserStorage. See [UI Architecture](../architecture/ui-architecture.md) for ownership and dependency direction, and [Current Prototype Baseline](../delivery/current-prototype-baseline.md) for concrete behavior by journey.
+The current implementation uses feature-scoped workflow contexts and browser-backed repositories behind injected BrowserStorage. See [UI Architecture](../architecture/ui-architecture.md) for ownership and dependency direction, and [Application Implementation Baseline](../delivery/current-application-baseline.md) for concrete behavior by journey.
 
 The route mapping establishes where the current flows live; it does not imply every acceptance criterion is complete or runtime-verified. The local demo is not production identity, shared persistence, email, media hosting, payment, coaching booking, or fulfillment.

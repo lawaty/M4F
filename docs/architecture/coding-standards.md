@@ -42,7 +42,7 @@ Not every module needs every directory. Add a layer when it has a real responsib
 - Name interfaces by capability, not implementation (for example, `MemberProfileRepository`, not `LocalStorageMemberProfileRepository`).
 - Put demo/browser persistence in infrastructure. Keep serialization, key migration, malformed-data handling, and storage failures out of JSX.
 - Do not expose database/ORM records directly to UI. Map them to stable read models.
-- Demo data and local browser state are not production identity, authorization, or shared persistence.
+- mock data and local browser state are not production identity, authorization, or shared persistence.
 - Avoid storing duplicate representations of the same state unless a migration or explicit projection requires it.
 
 ## TypeScript and React
@@ -67,13 +67,13 @@ Not every module needs every directory. Add a layer when it has a real responsib
 - Keep route files thin and keep feature-specific components inside their feature module.
 - Do not mark a journey verified without actual passing evidence.
 - Tests should cover domain invariants and important application workflows; UI journey tests should cover critical user paths.
-- During the current prototype phase, source changes may be committed without running local validation at the product owner's request. In that case, explicitly report that builds, lint, typecheck, tests, and browser verification were not run.
+- During the current application phase, source changes may be committed without running local validation at the product owner's request. In that case, explicitly report that builds, lint, typecheck, tests, and browser verification were not run.
 - Do not add backend behavior, production security claims, or real-world commercial outcomes to browser-local demo flows.
 
 
 ### Browser storage access
 
-Feature UI must not call `localStorage` or `sessionStorage` directly. Use the injected `BrowserStorage` provider for browser-local prototype state. Prefer a feature-owned repository when the data has domain meaning, lifecycle rules, migration behavior, or multiple consumers. The generic storage provider is a low-level adapter, not a replacement for feature repositories. The only intentional direct-storage exception is the root layout's pre-hydration theme bootstrap.
+Feature UI must not call `localStorage` or `sessionStorage` directly. Use the injected `BrowserStorage` provider for browser-local application state. Prefer a feature-owned repository when the data has domain meaning, lifecycle rules, migration behavior, or multiple consumers. The generic storage provider is a low-level adapter, not a replacement for feature repositories. The only intentional direct-storage exception is the root layout's pre-hydration theme bootstrap.
 
 
 ### Feature ownership and scoped composition

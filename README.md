@@ -1,60 +1,40 @@
 # M4F
 
-M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player-improvement platform.
+M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang community and player-improvement application.
 
-## Documentation
-Start at the [M4F documentation index](./docs/README.md) for the complete navigable documentation set, including product/domain decisions, all 18 journeys and 48 user stories, screen-level interactions, code-review traceability, test coverage, and the preserved legacy archive.
+## Product and engineering documentation
 
-Key entry points:
-- [User stories and journeys](./docs/specifications/user-stories-and-journeys.md)
-- [Screen and interaction specification](./docs/specifications/product-interaction-specification.md)
-- [Story & journey review matrix](./docs/delivery/story-journey-review-matrix.md)
-- [Manual verification checklist](./docs/delivery/manual-verification-checklist.md)
-- [Legacy documentation archive](./docs/reference/legacy/README.md)
+Start with the [documentation index](docs/index.md), then review the [product overview](docs/product/product-overview.md), [user stories and journeys](docs/specifications/user-stories-and-journeys.md), [interaction specification](docs/specifications/product-interaction-specification.md), [domain model](docs/domain/domain-model.md), and [frontend architecture](docs/architecture/ui-architecture.md).
 
-Build and preview the documentation site locally with MkDocs (see the commands below).
+## Frontend application
 
-## Repository boundaries
-- This repository, lawaty/M4F, is the active prototype and implementation foundation.
-- The former Store/mobile funnel repository is now lawaty/moba-4fun-legacy. Treat it as legacy/reference material only.
-- Do not inherit the legacy M4F implementation or architecture.
-- Reuse proven Store backend capabilities selectively only after shared Identity and Benefits contracts are defined. Rebuild Store UI and customer journeys.
+This repository contains the M4F frontend application. It uses Next.js and React for routes, layouts, pages, reusable UI, and static HTML generation. Feature-owned domain and application workflows depend on ports; the current composition injects mock adapters for identity, data, persistence, and external integrations.
 
-## Product rules
-- Expertise, contribution reputation, engagement progression, and approved team membership are distinct.
-- M4F Expert Team Member is an approved organizational role; expertise eligibility alone is not acceptance.
-- Official guides are distinct from community posts and governed by team permissions.
-- Benefits are centralized and consumed by Store, Coaching, and future features.
-- Reputation penalties require authorized human review; no automated penalties.
-- Arabic/RTL is the implemented locale. English/LTR parity is deferred; no locale selector is exposed. Light/Dark/System themes are supported.
-
-## UI implementation
-The single M4F application runs at `/`. Community is the root screen; Explore, Saved, Guides, Benefits, Coaching, Store, Team, and Profile are routes within the same application. Thin Next.js routes compose feature screens under `modules/*/ui`. Feature-owned domain/application workflows use browser-backed repositories behind injected storage; the root demo composition supplies local personas and adapters. These are browser-local simulations, not production authentication, shared persistence, or server authorization.
-
-See [UI architecture](./docs/architecture/ui-architecture.md) for dependency direction, current limitations, and adapter replacement rules.
+The product UI has no separate prototype mode, journey/story selector, or user-facing persona switcher. The mock identity provider supplies the current account. Alternate identities and permissions are exercised by tests.
 
 ## Development
-Local UI development uses the Next.js dev server only:
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build and serve the static application
-The product is a static export. Next.js is used only as the front-end UI framework; there is no Node/Next.js production server and `npm start` is not part of the workflow.
+## Static production build
+
 ```bash
 npm run build
 ```
-This writes the deployable site to `out/`. Serve that directory with the deployment static host (OpenLiteSpeed); no Node process is required. See [D-011](./DECISIONS.md) for the decision.
 
-## Build the documentation site
+Next.js static export writes deployable HTML, CSS, JavaScript, and assets to `out/`. A static web server serves those files; no Next.js production server is required. The browser can still communicate with independently deployed backend APIs.
+
+## Documentation build
+
 ```bash
 python -m venv .venv-docs
 source .venv-docs/bin/activate
-pip install -r requirements-docs.txt
+python -m pip install -r requirements-docs.txt
 mkdocs serve
-# or produce the static site in public/docs
 mkdocs build --strict
 ```
 
-See [STATUS.md](./STATUS.md), [DECISIONS.md](./DECISIONS.md), and [NEXT.md](./NEXT.md).
+Documentation builds are local; no GitHub Actions workflow is required.

@@ -2,7 +2,7 @@
 
 **Decision status:** Accepted product baseline  
 **Implementation status:** Broad local-demo journey coverage; incomplete acceptance/verification evidence.  
-**Purpose:** Use this index to inspect every agreed journey and user story against the current implementation. The [Current Prototype Baseline](current-prototype-baseline.md) records what the code currently does and where the boundaries remain.
+**Purpose:** Use this index to inspect every agreed journey and user story against the current implementation. The [Application Implementation Baseline](current-application-baseline.md) records what the code currently does and where the boundaries remain.
 
 ## How to review a story
 
@@ -30,7 +30,7 @@ The previous matrix used **Partial** for every story because the full Definition
 
 ## Journey index
 
-| Journey | User outcome | Stories | Prototype entry points | Manual review |
+| Journey | User outcome | Stories | Application entry points | Manual review |
 |---|---|---|---|---|
 | [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#j01) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
 | [J02 — Create account](../specifications/user-stories-and-journeys.md#j02) | Register with validated account details. | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | `/register` | Checklist §1 |
@@ -53,7 +53,7 @@ The previous matrix used **Partial** for every story because the full Definition
 
 ## Current implementation reading guide
 
-The prototype now contains substantial local workflow paths across the 18 journey groups. See [Current Prototype Baseline](current-prototype-baseline.md) for concrete behavior in Identity, Community, Discovery, Guides, Team, Moderation, Coaching, Store, and Notifications. Do not equate broad coverage with completed production delivery or verified acceptance.
+The application now contains substantial local workflow paths across the 18 journey groups. See [Application Implementation Baseline](current-application-baseline.md) for concrete behavior in Identity, Community, Discovery, Guides, Team, Moderation, Coaching, Store, and Notifications. Do not equate broad coverage with completed production delivery or verified acceptance.
 
 ## Story-to-code review matrix
 
@@ -112,7 +112,7 @@ The code references below are starting points, not an assertion that the story i
 
 ## Important implementation boundaries
 
-- This is a frontend prototype. Demo repositories and browser-local persistence do not provide shared accounts, cross-device synchronization, production authentication, server authorization, email delivery, media hosting, real payments, real fulfilment, or provider-backed coaching availability.
+- This is a frontend application. mock repositories and browser-local persistence do not provide shared accounts, cross-device synchronization, production authentication, server authorization, email delivery, media hosting, real payments, real fulfilment, or provider-backed coaching availability.
 - English/LTR parity is deferred by the product owner. The locale selector remains unavailable; do not count this as active implementation work.
 - Topic-suggestion governance and moderation-appeal policy remain unresolved. Do not invent permissions, appeal windows, reviewer independence, or finality.
 - Benefits/reputation thresholds and commercial values remain unconfigured. A not-configured state is correct; invented numbers are not.
@@ -124,5 +124,5 @@ The code references below are starting points, not an assertion that the story i
 - [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md) — screen-by-screen behavior and interaction states.
 - [Story-to-Test Coverage](test-coverage.md) — exact tests and implementation evidence.
 - [Manual Verification Checklist](manual-verification-checklist.md) — browser walkthrough.
-- [Prototype Scope](prototype-scope.md) — demo/backend boundaries.
+- [Application Scope](application-scope.md) — demo/backend boundaries.
 - [Current Status](https://github.com/lawaty/M4F/blob/main/STATUS.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md) — delivery state and remaining tasks.
