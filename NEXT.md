@@ -24,7 +24,7 @@ Continue building the M4F frontend application with mock adapters. Product journ
 ## Priorities
 
 1. Defer adoption of `VersionedRepository<T>` until production API adapters and concurrent-edit workflows are introduced. The frontend contract is defined; it requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins.
-2. Continue decomposing the remaining high-density orchestration pages, especially Store quote/order workflows, Community feed-card orchestration, Team application/moderation governance and membership onboarding, and Explore search/filter orchestration. Community composer/feed controls, Team reputation presentation, Explore result rendering, Store catalogue, Team application presentation, and Guide request/review presentation are now separated components; page orchestration and some dense interactions remain.
+2. Continue decomposing the remaining workflow orchestration where it materially improves ownership: Store quote/order command coordination, Team application/moderation action handling, and Explore query/search state. Community composer/feed/card composition, Team reputation/onboarding panels, Explore filters/results, Store product-request/catalogue/quote/order presentation, Team application/roster/moderation queues, and Guide request/review presentation are now separated components; the remaining pages primarily coordinate state and application actions.
 3. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
 4. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
 
