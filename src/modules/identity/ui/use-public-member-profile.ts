@@ -7,7 +7,7 @@ import type {
   MemberSummary,
 } from "@/platform/data/contracts";
 import { useM4FData } from "@/platform/data/provider-context";
-import { useIdentityWorkflows, useCommunityWorkflows } from "@/platform/mock/application-workflows";
+import { useIdentityWorkflows, useCommunityWorkflows } from "@/platform/application/workflow-contexts";
 import {
   canViewProfile,
   publicProfileFields,
