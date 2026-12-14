@@ -59,7 +59,7 @@ Every story gets all applicable layers. Privileged operations always require pos
 
 ## 5. Identity and permission test fixtures
 
-The application composition uses one configured mock current identity and does not expose a persona selector. Test suites construct principals directly to cover visitors, unverified and verified members, ordinary members, team members without special capabilities, members with individual capability grants, suspended/revoked membership, and administrators where required.
+The running application composition uses the visitor or the account reached through the normal identity journeys. Test suites construct principals directly to cover visitors, unverified and verified members, ordinary members, team members without special capabilities, members with individual capability grants, suspended/revoked membership, and administrators where required.
 
 Mock provider tests cover empty, partial, delayed, failed, denied, corrupt, unavailable, and conflicting outcomes. These are test inputs, not selectable product personas.
 
