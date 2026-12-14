@@ -26,6 +26,17 @@ describe("mock coaching request repository [US-I02, US-I03]", () => {
     expect(() => repository.list()).toThrow("coaching_storage_unavailable");
   });
 
+  it("rejects structurally invalid saved requests", () => {
+    const storage = {
+      get: () => JSON.stringify([{ id: "c1", status: "unknown" }]),
+      set: () => undefined,
+      remove: () => undefined,
+      keys: () => [],
+      removeByPrefix: () => undefined,
+    };
+    expect(() => new MockCoachingRequestRepository(storage).list()).toThrow("coaching_storage_unavailable");
+  });
+
   it("surfaces unavailable storage so the UI can offer recovery", () => {
     const storage = {
       get: () => { throw new Error("storage_blocked"); },
