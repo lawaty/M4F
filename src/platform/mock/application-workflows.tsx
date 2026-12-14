@@ -19,7 +19,7 @@ import { createModerationWorkflowActions } from "@/modules/community/application
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
 
 import { createMockRepositories } from "./mock-repositories";
-import { mockPrincipals as mockPrincipals } from "./mock-principals";
+import { mockPrincipals, type MockIdentityState } from "./mock-principals";
 import {
   TeamWorkflowContext,
   GuideWorkflowContext,
@@ -81,7 +81,7 @@ export function useApplicationWorkflows(): ApplicationWorkflowShape {
 }
 
 export function MockApplicationProvider({ children }: { children: ReactNode }) {
-  const [identityState, setIdentityState] = useState<"visitor" | "member">("visitor");
+  const [identityState, setIdentityState] = useState<MockIdentityState>("visitor");
   const [hydrated, setHydrated] = useState(false);
   const [repositories] = useState(() => createMockRepositories());
 
