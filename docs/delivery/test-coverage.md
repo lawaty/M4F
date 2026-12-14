@@ -6,7 +6,7 @@
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
-| US-A01–A03 Public shell and shared states | `src/platform/data/mock-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
+| US-A01–A03 Public shell and shared states | `src/platform/data/mock-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | Seeded public data and provider outcome states | Partial |\n| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local mock code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts`, `src/modules/identity/domain/login-throttle.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | mock login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring mock reset challenge, password update; no real email/token | Partial |

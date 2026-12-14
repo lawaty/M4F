@@ -34,7 +34,7 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Remove remaining demo-oriented naming from composition and infrastructure modules.
+1. Remove remaining mock-adapter naming from composition and infrastructure modules.
 2. Complete mock identity/session composition without exposing test identities in the product UI.
 3. Strengthen adapter contracts and contract tests so production API adapters replace mocks without changing domain rules or page composition.
 4. Complete mounted UI and cross-route journey tests.

@@ -41,9 +41,9 @@ const seededMockProviders:M4FDataProviders={
  {id:"s3",name:"Twilight Pass",description:"محتوى ومزايا داخل اللعبة.",priceLabel:"السعر عند اختيار المنتج",category:"Special"}
  ]}},
  team:{async contributionPaths(){return [
- {id:"author",title:"إعداد الأدلة الرسمية",description:"تحويل الخبرة العملية إلى أدلة واضحة قابلة للمراجعة."},
- {id:"review",title:"مراجعة محتوى المجتمع",description:"مساعدة المجتمع على الوصول لمحتوى دقيق ومفيد."},
- {id:"coach",title:"مساعدة اللاعبين والتدريب",description:"مشاركة المعرفة ومساندة اللاعبين في تطوير مستواهم."}
+ {id:"community-knowledge",title:"المجتمع والمعرفة",description:"مراجعة محتوى المجتمع، المساهمة في الأدلة والدروس الرسمية، والإبلاغ عن المحتوى الذي يحتاج مراجعة."},
+ {id:"coaching",title:"مساعدة اللاعبين والتدريب",description:"مشاركة المعرفة ومساندة اللاعبين في تطوير مستواهم."},
+ {id:"store",title:"إدارة المتجر والطلبات",description:"إدارة عروض الأسعار والطلبات ومتابعة عمليات التنفيذ."}
  ]}}
 };
 
