@@ -20,13 +20,16 @@ Continue building the M4F frontend application with mock adapters. Product journ
 - Extracted Community composer and feed controls, Team reputation and onboarding presentation, Explore filters/results, and Store product request, catalogue, quote-list, order-list, and order-detail presentation into focused feature UI components.
 - Explore now loads followed-topic preferences within the page's recoverable loading/error path; a corrupt or inaccessible preference record no longer throws outside the error boundary and leaves the screen stuck loading. Query/filter selection state and search projections now live in focused Explore hooks.
 - Completed a repository-wide source UI import audit across 61 production `.ts`/`.tsx` files under `src/modules/**/ui`: no direct imports from `platform/mock` or feature `infrastructure` were found.
+- Added `MockApplicationHarness` as the single replaceable frontend composition root. It mounts the generic `DataProvider` and adapter-neutral `ApplicationWorkflowProvider`; the root layout now mounts through this seam.
+- Made fake data providers and workflow repositories injectable. `createMockProviders(outcomes, storage)` accepts deterministic outcome behavior and isolated storage; `createMockRepositories(storage)` builds the workflow repository set over the same injected storage. The harness accepts fully supplied `M4FDataProviders` and `MockRepositories`, so tests can replace either side independently.
+- Added a composition smoke test proving independently injected data and workflow adapters reach the feature context hooks. This is server-rendered composition coverage, not yet a browser-mounted interaction or full route-journey test.
 
 ## Priorities
 
 1. Defer adoption of `VersionedRepository<T>` until production API adapters and concurrent-edit workflows are introduced. The frontend contract is defined; it requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins.
 2. The previously identified Community, Team, Store, and Explore decomposition targets now have focused components/hooks or an application service. Continue only when future changes introduce a new concrete ownership or complexity problem; avoid extracting components solely to reduce line count. Team application and moderation action handling now live in focused hooks; Community composer/feed/card composition, Team reputation/onboarding panels, Explore filters/results and search projection hook, Store product-request/catalogue/quote/order presentation, Team application/roster/moderation queues, and Guide request/review presentation are separated from page orchestration.
 3. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
-4. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
+4. Add browser-mounted interaction and route-journey coverage. The composition root and fake adapter injection points now exist; the current Vitest environment is Node-only and the new composition smoke test does not simulate DOM interactions.
 
 ## Constraints
 
