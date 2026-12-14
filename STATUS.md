@@ -20,6 +20,7 @@
 - No production backend, shared database, cross-device persistence, secure server session, server-side authorization, or real payment/booking/shipping integration is included.
 - Domain rules and application ports remain independent of mock implementations.
 - The root layout explicitly injects mock data and workflow providers. The neutral data context has no implicit mock fallback, and feature workflow consumers use contracts/hooks from `src/platform/application`.
+- Feature UI modules use application-facing workflow contexts and identity profile ports; mock composition and mock-specific persistence helpers remain behind the infrastructure boundary.
 
 ## Product boundaries
 
