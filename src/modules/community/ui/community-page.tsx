@@ -8,6 +8,7 @@ import type { SocialPost } from "../domain/social-post";
 import { contentTypes, intents, intentLabels, typeLabels, type FeedMode } from "./community-options";
 import { useCommunityComposer } from "./use-community-composer";
 import { CommunityPostCard } from "./community-post-card";
+import { WorkspaceError } from "@/platform/ui/workspace-error";
 import { useCommunityFeedActions } from "./use-community-feed-actions";
 import { useCommunityFeedState } from "./use-community-feed-state";
 
@@ -38,7 +39,7 @@ export function CommunityPage(){
 
   const mapPostToFeedItem = useCallback((post: SocialPost) => toFeedItem(post, memberProfiles), [memberProfiles]);
 
-  const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments}=useCommunityFeedState({
+  const {items,setItems,availableTopics,loading,loadError,feedRetry,setFeedRetry,liked,setLiked,saved,setSaved,following,setFollowing,comments,setComments,interactionLoadError,retryInteractions}=useCommunityFeedState({
   community,
   socialPosts,
   topics,
@@ -86,6 +87,7 @@ export function CommunityPage(){
  return <>
   <header className="workspace-page-header community-heading"><div><span className="workspace-eyebrow">M4F COMMUNITY</span><h1>المجتمع بتاعك، بطريقتك.</h1><p>اتفرج، شارك لحظاتك، اضحك، اتعلم، وناقش لاعبين شبهك.</p></div>{principal.authenticated&&principal.verified!==false?<button className="workspace-button" onClick={()=>setComposerOpen(v=>!v)}>＋ شارك حاجة</button>:<Link className="workspace-button" href="/login?next=/">سجّل الدخول للمشاركة</Link>}</header>
   {error&&!composerOpen&&<p role="status" className="workspace-notice">{error}</p>}
+  {interactionLoadError&&<WorkspaceError message="تعذر استعادة تفاعلاتك المحفوظة. لن يتم استبدالها ببيانات فارغة أو حفظ تغييرات فوقها." onRetry={retryInteractions}/>}
   <section className="community-stories" aria-label="استكشف أنواع المحتوى">
    <button className="community-story story-funny" aria-pressed={filter==="funny"} onClick={()=>setFilter("funny")}><span>😂</span><b>ميمز وضحك</b></button><button className="community-story story-gameplay" aria-pressed={filter==="gameplay"} onClick={()=>setFilter("gameplay")}><span>🎮</span><b>Gameplay</b></button><button className="community-story story-highlight" aria-pressed={filter==="highlight"} onClick={()=>setFilter("highlight")}><span>🔥</span><b>Highlights</b></button><button className="community-story story-guides" aria-pressed={filter==="guide"} onClick={()=>setFilter("guide")}><span>🧠</span><b>Tips & Guides</b></button>
   </section>
