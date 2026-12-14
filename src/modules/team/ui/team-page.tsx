@@ -16,6 +16,7 @@ import { TeamModerationQueue } from "./team-moderation-queue";
 import { TeamApplicationPanel } from "./team-application-panel";
 import { TeamReputationPanel } from "./team-reputation-panel";
 import { TeamOnboardingPanel } from "./team-onboarding-panel";
+import { useTeamApplicationActions } from "./use-team-application-actions";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
@@ -24,8 +25,8 @@ export function TeamPage() {
  const isApplicant = principal.authenticated && principal.memberId === application.applicantId;
  const { items, loadError, setRetry } = useTeamContributionPaths(team);
  const [evidence,setEvidence]=useState("");
- const [reviewerNoteDrafts,setReviewerNoteDrafts]=useState<Record<string,string>>({});
  const [message,setMessage]=useState("");
+ const applicationActions=useTeamApplicationActions({evidence,submit,resubmit,withdraw,addReviewerNote,reviewApplication,onMessage:setMessage});
  const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, loadError: governanceLoadError, saveError: governanceSaveError, retry: retryGovernance } = useTeamGovernanceData(teamGovernance,membership,setMessage);
  const [moderationReasons,setModerationReasons]=useState<Record<string,string>>({});
  const [reputationReason,setReputationReason]=useState("");
@@ -59,7 +60,6 @@ const [reputationEvidence,setReputationEvidence]=useState("");
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
 
 
- function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم حفظ طلبك في مساحة التشغيل المحلية وإرساله إلى قائمة المراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
 
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
@@ -71,19 +71,20 @@ const [reputationEvidence,setReputationEvidence]=useState("");
    canReview={can(principal,"application:review")}
    evidence={evidence}
    onEvidenceChange={setEvidence}
-   onSubmitEvidence={revise=>{try{if(revise){resubmit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم تحديث الطلب وإعادته للمراجعة.");}else{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم حفظ طلبك في مساحة التشغيل المحلية وإرساله إلى قائمة المراجعة.");}}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}}
-   onWithdraw={()=>{try{withdraw();setMessage("تم سحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر سحب الطلب.");}}}
+   onSubmitEvidence={applicationActions.submitEvidence}
+   onWithdraw={applicationActions.withdrawApplication}
+
    saveError={Boolean(teamWorkflowSaveError||governanceSaveError||moderationWorkflowSaveError)}
    message={message}
   />}
   {can(principal,"application:review")&&<TeamApplicationReviewQueue
    applications={applications}
-   reviewReasons={applicationReviewReasons}
-   onReviewReasonChange={(id,value)=>setApplicationReviewReasons(current=>({...current,[id]:value}))}
-   reviewerNoteDrafts={reviewerNoteDrafts}
-   onReviewerNoteDraftChange={(id,value)=>setReviewerNoteDrafts(current=>({...current,[id]:value}))}
-   onAddReviewerNote={(id,body)=>{try{addReviewerNote(id,body);setReviewerNoteDrafts(current=>({...current,[id]:""}));setMessage("تم حفظ الملاحظة الداخلية للمراجعين.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر حفظ الملاحظة.");}}}
-   onReview={(id,action,reviewReason)=>{try{reviewApplication(id,action,reviewReason);setApplicationReviewReasons(current=>({...current,[id]:""}));setMessage("تم تسجيل القرار وإشعار صاحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}
+   reviewReasons={applicationActions.reviewReasons}
+   onReviewReasonChange={applicationActions.setReviewReason}
+   reviewerNoteDrafts={applicationActions.reviewerNoteDrafts}
+   onReviewerNoteDraftChange={applicationActions.setReviewerNoteDraft}
+   onAddReviewerNote={applicationActions.addNote}
+   onReview={applicationActions.decide}
   />}
   {isApplicant&&application.status==="approved"&&<TeamOnboardingPanel
    active={teamOnboardedMemberIds.includes(principal.memberId)}
