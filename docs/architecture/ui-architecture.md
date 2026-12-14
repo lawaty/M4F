@@ -49,7 +49,7 @@ Next.js route
 - Infrastructure implements ports and owns browser storage, network access, serialization, and provider SDKs.
 - UI renders state and captures intent; it does not own domain policy or manipulate storage keys.
 - Composition selects adapters and injects them. Feature screens do not construct concrete repositories. The scoped workflow context module exposes feature-specific hooks only; it does not export a universal aggregate workflow hook.
-- Feature UI consumes workflow contracts from `platform/application`; it must not import the mock composition root or infrastructure-specific profile helpers. A repository-wide source audit across 52 production feature UI files found no direct imports from `platform/mock` or feature `infrastructure` modules.
+- Feature UI consumes workflow contracts from `platform/application`; it must not import the mock composition root or infrastructure-specific profile helpers. A repository-wide source audit across 59 production feature UI files found no direct imports from `platform/mock` or feature `infrastructure` modules.
 - Member display-name resolution is part of the identity profile repository port; the browser implementation reads local profile state, while other adapters can resolve names from their own source.
 - The root layout currently selects `MockDataProvider` and `MockApplicationProvider`. The neutral data context requires explicit provider injection and has no implicit mock fallback.
 - Mock and production adapters implement the same contracts.
