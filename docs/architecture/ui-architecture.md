@@ -23,7 +23,7 @@ src/modules/<feature>/
   ui/                             pages, presentation components, UI hooks
 src/platform/
   application/                    cross-feature workflow contracts and UI-facing hooks
-  data/                            shared read-model contracts and provider context
+  data/                            shared read-model contracts, provider context, and mock data composition
   mock/                            shared mock composition and cross-feature repository wiring
   preferences/                     appearance preferences
   ui/                              shared shell and cross-feature presentation
