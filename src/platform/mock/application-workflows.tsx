@@ -40,7 +40,7 @@ import {
   useNotificationWorkflows,
   useStoreWorkflows,
   type ApplicationWorkflowShape,
-} from "./workflow-contexts";
+} from "../application/workflow-contexts";
 export {
   useTeamWorkflows,
   useGuideWorkflows,
@@ -51,7 +51,7 @@ export {
   useIdentityWorkflows,
   useNotificationWorkflows,
   useStoreWorkflows,
-} from "./workflow-contexts";
+} from "../application/workflow-contexts";
 import { useMockTeamState } from "./use-team-state";
 import { useMockGuideState } from "./use-guide-state";
 import { useMockModerationState } from "./use-moderation-state";
