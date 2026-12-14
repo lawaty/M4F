@@ -89,7 +89,7 @@ The static frontend is hosted on OpenLiteSpeed. Backend APIs can be implemented 
 1. Keep domain invariants out of JSX and infrastructure adapters.
 2. Keep repository interfaces owned by their feature.
 3. Use scoped feature contexts rather than a universal workflow context.
-4. Keep route components thin and presentation components explicit-prop where practical. Team application/onboarding/reputation presentation and application/moderation action hooks, Store product-request/catalogue/quote/order lists and order details, Community composer/feed controls/card composition, Explore filters/results and search projection hook, and Guide request/review UI are separated from page orchestration. Store quote/order workflow orchestration and the remaining feed/search state orchestration are still candidates for further decomposition.
+4. Keep route components thin and presentation components explicit-prop where practical. Team application/onboarding/reputation presentation and application/moderation action hooks, Store product-request/catalogue/quote/order lists and order details, Community composer/feed controls/card composition, Explore filters/results and search projection hook, and Guide request/review UI are separated from page orchestration. Store command transitions are coordinated by a feature application service; UI hooks coordinate view state and adapter outcomes. Explore query/filter selection state and remaining feed/search state orchestration remain candidates for further decomposition.
 5. Preserve visible restore/save errors.
 6. Test alternate identities and permissions without adding a persona selector.
 7. Update this document and the application implementation baseline when routes, ownership, persistence, or composition changes.
