@@ -61,7 +61,13 @@ export class BrowserProfileSettingsRepository implements ProfileSettingsReposito
     const raw = this.storage.get(`m4f:profile-privacy:${memberId}:v1`);
     if (raw === null) return defaultProfilePrivacy;
     try {
-      return normalizeProfilePrivacy(JSON.parse(raw));
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+      const value = parsed as Record<string, unknown>;
+      if ((value.visibility !== undefined && value.visibility !== "public" && value.visibility !== "private")
+        || (value.showPlayerId !== undefined && typeof value.showPlayerId !== "boolean")
+        || (value.showRank !== undefined && typeof value.showRank !== "boolean")) throw new Error();
+      return normalizeProfilePrivacy(value);
     } catch {
       throw new Error("profile_privacy_storage_corrupt");
     }
