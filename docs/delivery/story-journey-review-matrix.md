@@ -61,9 +61,9 @@ The code references below are starting points, not an assertion that the story i
 
 | Story | Story | Journey | Primary code to inspect | Current evidence |
 |---|---|---|---|---|
-| [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/demo-providers.ts` | Partial |
+| [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/mock-providers.ts` | Partial |
 | [US-A02](../specifications/user-stories-and-journeys.md#us-a02) | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
-| [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/demo-providers.ts`, feature page state hooks | Partial |
+| [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/mock-providers.ts`, feature page state hooks | Partial |
 | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
 | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
 | [US-B03](../specifications/user-stories-and-journeys.md#us-b03) | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |

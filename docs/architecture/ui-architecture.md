@@ -22,8 +22,9 @@ src/modules/<feature>/
   infrastructure/                mock and future production adapters
   ui/                             pages, presentation components, UI hooks
 src/platform/
-  data/                           shared read-model contracts and providers
-  demo/                           current mock-backed composition
+  data/                           shared read-model contracts and mock providers
+  mock/                           application provider entry point
+  demo/                           feature workflow contexts and mock repository composition
   preferences/                    appearance preferences
   ui/                             shared shell and cross-feature presentation
 ```
