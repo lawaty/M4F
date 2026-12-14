@@ -10,7 +10,7 @@ Start with the [documentation index](docs/index.md), then review the [product ov
 
 This repository contains the M4F frontend application. It uses Next.js and React for routes, layouts, pages, reusable UI, and static HTML generation. Feature-owned domain and application workflows depend on ports; the current composition injects mock adapters for identity, data, persistence, and external integrations.
 
-The root application composition explicitly injects mock data and workflow providers. Feature-specific mock read fixtures and workflow persistence live under each feature's `infrastructure` module; `src/platform/mock` assembles them at the root. Feature UI consumes neutral workflow contracts from `src/platform/application`; the data provider context requires an explicit adapter and has no implicit mock fallback. The application has one current identity supplied by the mock identity adapter. Test fixtures cover alternate identities and capability combinations; no scenario selector is included in the product UI.
+The root application composition explicitly injects mock data and workflow providers. Feature-specific mock read fixtures and workflow persistence live under each feature's `infrastructure` module; `src/platform/data` and `src/platform/mock` assemble them at the root. Feature UI consumes neutral workflow contracts from `src/platform/application`; the data provider context requires an explicit adapter and has no implicit mock fallback. The application has one current identity supplied by the mock identity adapter. Test fixtures cover alternate identities and capability combinations; no scenario selector is included in the product UI.
 
 ## Development
 
