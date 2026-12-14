@@ -6,11 +6,11 @@ Continue building the M4F frontend application with mock adapters. Product journ
 
 ## Priorities
 
-1. Continue extracting feature workflow orchestration from `src/platform/mock/application-workflows.tsx` into feature-owned application services/use cases and ports. Principal membership resolution is now owned by `src/modules/team/application/resolve-principal-membership.ts`; keep the mock composition root responsible for selecting adapters, hydrating mock state, and composing providers—not owning feature policy.
+1. Keep extracting feature policy and visibility projections from `src/platform/mock/application-workflows.tsx` into feature-owned application services. Principal membership resolution and team application privacy projection are now owned by `src/modules/team/application/`; keep the mock composition root responsible for selecting adapters, hydrating mock state, and composing providers.
 2. Complete adapter contracts for persistence, failures, empty results, conflicts, authorization, and concurrent updates so production API adapters can replace mocks without page/domain rewrites.
 3. Keep one configured mock current identity in application composition. Use test fixtures for alternate identity and permission states.
-5. Continue splitting large page components into reusable presentation components and feature workflow hooks without moving business rules into JSX.
-6. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
+4. Continue splitting large page components into reusable presentation components and feature workflow hooks without moving business rules into JSX.
+5. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
 
 ## Constraints
 
