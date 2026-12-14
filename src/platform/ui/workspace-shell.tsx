@@ -3,7 +3,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {NotificationsPopover} from "@/modules/notifications/ui/notifications-popover";
-import {useIdentityWorkflows} from "@/platform/mock/application-workflows";
+import {useIdentityWorkflows} from "@/platform/application/workflow-contexts";
 import { useM4FData } from "@/platform/data/provider-context";
 import {readMockDisplayName} from "@/platform/mock/member-profile";
 const navigation=[{href:"/",label:"المجتمع",icon:"◈"},{href:"/explore",label:"اكتشف",icon:"⌕"},{href:"/saved",label:"المحفوظات",icon:"☆"},{href:"/guides",label:"الأدلة الرسمية",icon:"▤"},{href:"/benefits",label:"مزاياك وتقدمك",icon:"✳"},{href:"/coaching",label:"التدريب",icon:"◎"},{href:"/store",label:"المتجر",icon:"▣"},{href:"/team",label:"فريق M4F",icon:"✦"}];
