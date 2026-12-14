@@ -35,8 +35,8 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Remove the remaining direct mock-profile display-name utility imports from feature UI and the shared shell; resolve display names through an identity/profile port.
-2. Continue extracting workflow orchestration from the mock composition root into feature-owned application use cases and ports.
-3. Strengthen adapter contracts so production API adapters replace mocks without changing domain rules or page composition.
-4. Expand feature-owned mock adapters where browser persistence and mock read models are still mixed.
-5. Continue decomposing large page components into reusable presentation components and focused workflow hooks.
+1. Continue extracting feature workflow orchestration from the mock composition root into feature-owned application services/use cases and ports, keeping the root responsible for adapter selection, state hydration, and provider composition.
+2. Strengthen adapter contracts for persistence, failures, empty results, conflicts, authorization, and concurrent updates so production API adapters replace mocks without page/domain rewrites.
+3. Expand feature-owned mock adapters where browser persistence and seeded read models are still mixed.
+4. Continue decomposing large page components into reusable presentation components and focused workflow hooks.
+5. Audit all feature UI imports to ensure infrastructure-specific modules remain behind application ports.
