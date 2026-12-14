@@ -12,7 +12,6 @@ import { StoreCatalogue } from "./store-catalogue";
 import { StoreOrderList } from "./store-order-list";
 import { StoreQuoteList } from "./store-quote-list";
 
-const quoteLabels={requested:"بانتظار عرض سعر",quoted:"عرض السعر جاهز",accepted:"تم قبول العرض",declined:"تم رفض العرض",expired:"منتهي"};
 function formatAmount(value:number,currency:string){return new Intl.NumberFormat("en-US",{style:"currency",currency,maximumFractionDigits:2}).format(value);}
 
 export function StorePage(){
