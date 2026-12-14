@@ -14,6 +14,7 @@ import { useTeamContributionPaths } from "./use-team-contribution-paths";
 import { TeamRosterPanel } from "./team-roster-panel";
 import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 import { TeamModerationQueue } from "./team-moderation-queue";
+import { TeamApplicationPanel } from "./team-application-panel";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
@@ -62,13 +63,17 @@ const [reputationEvidence,setReputationEvidence]=useState("");
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
   <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
-  {canViewApplication&&<section className="workspace-card"><h2>طلب الانضمام لفريق M4F</h2><p>أضف روابط أعمال أو أمثلة مساهمة. لا توجد حدود نقاط أو شروط رقمية مخترعة في هذه النسخة.</p>
-   {isApplicant&&(application.status==="draft"||application.status==="more_information")?<><div className="workspace-form-field"><label htmlFor="application-evidence">الأدلة والخبرات (رابط أو وصف في كل سطر)</label><textarea id="application-evidence" value={evidence} onChange={e=>setEvidence(e.target.value)} placeholder={"رابط تحليل أو دليل كتبته\nمساهمة مجتمعية ذات صلة"} /></div><button className="workspace-button" onClick={application.status==="draft"?apply:()=>{try{resubmit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم تحديث الطلب وإعادته للمراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إعادة إرسال الطلب.");}}} disabled={!evidence.trim()}>{application.status==="draft"?"إرسال الطلب":"إعادة إرسال الطلب"}</button></>:<><div className="workspace-notice">حالة الطلب: {({pending:"قيد المراجعة",approved:"تمت الموافقة",rejected:"مرفوض",more_information:"مطلوب معلومات إضافية",withdrawn:"مسحوب",draft:"مسودة"} as const)[application.status]}</div><p>الأدلة: {application.evidence.join(" · ")}</p>{application.decisionReason&&<p>سبب القرار: {application.decisionReason}</p>}<details><summary>سجل الطلب ({application.history?.length||0})</summary>{application.history?.length?application.history.map((entry,index)=><p className="workspace-muted" key={index}>{({submitted:"تم الإرسال",approved:"تمت الموافقة",rejected:"تم الرفض",request_information:"طُلبت معلومات إضافية",revised:"تم تحديث الأدلة",withdrawn:"تم سحب الطلب"} as Record<string,string>)[entry.action]} · {new Date(entry.createdAt).toLocaleString("ar-EG")}{entry.reason?" · "+entry.reason:""}</p>):<p className="workspace-muted">لا يوجد سجل سابق.</p>}</details></>}{isApplicant&&(application.status==="pending"||application.status==="more_information")&&<button className="workspace-button secondary" onClick={()=>{try{withdraw();setMessage("تم سحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر سحب الطلب.");}}}>سحب الطلب</button>}
-   {(teamWorkflowSaveError||governanceSaveError||moderationWorkflowSaveError)&&<p role="alert" className="workspace-notice">تعذر حفظ بعض تغييرات الفريق أو سجل الحوكمة محلياً. تحقق من مساحة التخزين قبل متابعة التعديلات.</p>}
-   {message&&<p role="status" className="workspace-notice">{message}</p>}
-   {application.status==="pending"&&!can(principal,"application:review")&&<p className="workspace-muted">طلبك قيد المراجعة. لا تظهر لك ملاحظات المراجعين الداخلية.</p>}
-  </section>}
-
+  {canViewApplication&&<TeamApplicationPanel
+   application={application}
+   isApplicant={isApplicant}
+   canReview={can(principal,"application:review")}
+   evidence={evidence}
+   onEvidenceChange={setEvidence}
+   onSubmitEvidence={revise=>{try{if(revise){resubmit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم تحديث الطلب وإعادته للمراجعة.");}else{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم حفظ طلبك في مساحة التشغيل المحلية وإرساله إلى قائمة المراجعة.");}}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}}
+   onWithdraw={()=>{try{withdraw();setMessage("تم سحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر سحب الطلب.");}}}
+   saveError={Boolean(teamWorkflowSaveError||governanceSaveError||moderationWorkflowSaveError)}
+   message={message}
+  />}
   {can(principal,"application:review")&&<TeamApplicationReviewQueue
    applications={applications}
    reviewReasons={applicationReviewReasons}
