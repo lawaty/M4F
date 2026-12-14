@@ -1,3 +1,3 @@
 "use client";
 
-export { MockApplicationProvider } from "@/platform/demo/demo-workflows";
+export { MockApplicationProvider } from "./application-workflows";
