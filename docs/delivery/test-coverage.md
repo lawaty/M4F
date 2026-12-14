@@ -166,3 +166,12 @@
 - UI decomposition: `team-application-panel.tsx`, `store-catalogue.tsx`, and the existing `guide-request-workspace.tsx` separate focused presentation from page orchestration.
 - Fixed the Community composer avatar to use the Identity member-profile repository port instead of a removed mock-only helper.
 - All tests listed here are authored only and have not been run. No typecheck, lint, build, or browser verification was performed.
+
+
+## Expanded adapter validation and presentation coverage — 2026-12-14
+- Community persisted feed items and question/analysis workflow snapshots now receive structural validation; legacy string comments remain supported.
+- Profile settings reject malformed nested profile records before saving, and notification preference records reject non-boolean values.
+- Coaching and Store repositories validate individual records as well as collection envelopes; Store returns deep copies of nested recipient values.
+- Added `team-application-panel.test.tsx` and `store-catalogue.test.tsx` for the extracted presentation components.
+- Added `platform/application/versioned-repository.ts` as the production conditional-write port: opaque revisions, expected-revision saves/deletes, and explicit conflict results. No browser-local mock adapter implements it because localStorage cannot provide atomic compare-and-swap.
+- All new tests are authored only and remain unexecuted.
