@@ -17,7 +17,8 @@ Continue building the M4F frontend application with mock adapters. Product journ
 - Store order history now renders an explicit retryable restore-error state instead of presenting an empty order list when local persistence cannot be read.
 - Community interaction restore now fails closed: corrupt or inaccessible likes, saves, follows, and comments are not replaced with empty collections or written back over the unreadable record. The page exposes a retryable restore error.
 - Team governance now exposes a retryable restore error and hides roster/reputation editing panels when their persisted records cannot be restored.
-- Extracted Community composer and feed controls, Team reputation review presentation, and Explore result rendering into focused feature UI components.
+- Extracted Community composer and feed controls, Team reputation review presentation, Explore result rendering, and Store order-list presentation into focused feature UI components.
+- Explore now loads followed-topic preferences within the page's recoverable loading/error path; a corrupt or inaccessible preference record no longer throws outside the error boundary and leaves the screen stuck loading.
 
 ## Priorities
 
