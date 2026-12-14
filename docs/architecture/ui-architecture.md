@@ -22,10 +22,11 @@ src/modules/<feature>/
   infrastructure/                mock and future production adapters
   ui/                             pages, presentation components, UI hooks
 src/platform/
-  data/                           shared read-model contracts and mock providers
-  mock/                           mock application composition and repository wiring
-  preferences/                    appearance preferences
-  ui/                             shared shell and cross-feature presentation
+  application/                    cross-feature workflow contracts and UI-facing hooks
+  data/                            shared read-model contracts and provider context
+  mock/                            mock application/data composition and repository wiring
+  preferences/                     appearance preferences
+  ui/                              shared shell and cross-feature presentation
 ```
 
 Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout.
@@ -48,6 +49,8 @@ Next.js route
 - Infrastructure implements ports and owns browser storage, network access, serialization, and provider SDKs.
 - UI renders state and captures intent; it does not own domain policy or manipulate storage keys.
 - Composition selects adapters and injects them. Feature screens do not construct concrete repositories.
+- Feature UI consumes workflow contracts from `platform/application`; it must not import the mock composition root.
+- The root layout currently selects `MockDataProvider` and `MockApplicationProvider`. The neutral data context requires explicit provider injection and has no implicit mock fallback.
 - Mock and production adapters implement the same contracts.
 
 ## Feature ownership
@@ -58,7 +61,7 @@ Community and Knowledge contribution are one operational team responsibility for
 
 ## Ports, adapters, and data contracts
 
-Each feature owns its repository/service ports. Current mock implementations provide deterministic read models and workflow behavior. Browser persistence uses the injected `BrowserStorage` contract. Production adapters implement the same ports and contracts.
+Each feature owns its repository/service ports. Current mock implementations provide deterministic read models and workflow behavior. Browser persistence uses the injected `BrowserStorage` contract. The mock provider is selected only at the root composition boundary; application-facing data and workflow contexts do not choose an implementation. Production adapters implement the same ports and contracts.
 
 - Name ports by capability, not implementation.
 - Keep fixture data outside domain entities and UI components.
