@@ -47,6 +47,7 @@ export function useCommunityFeedState({
   const [ready, setReady] = useState(false);
   const [interactionLoadedFor, setInteractionLoadedFor] = useState<string | null>(null);
   const [interactionLoadError, setInteractionLoadError] = useState(false);
+  const [interactionSaveError, setInteractionSaveError] = useState(false);
   const [interactionRetry, setInteractionRetry] = useState(0);
 
   useEffect(() => {
@@ -78,13 +79,14 @@ export function useCommunityFeedState({
   }, [community, socialPosts, topics, interactions, visibility, toFeedItem, feedRetry]);
 
   useEffect(() => {
-    if (!ready || interactionLoadError || interactionLoadedFor !== principal.memberId) return;
+    if (!ready || interactionLoadError || interactionSaveError || interactionLoadedFor !== principal.memberId) return;
     try {
       interactions.saveOwnPosts(items.filter(item => item.id.startsWith("mock:")));
       interactions.saveMemberInteractions(principal.memberId, { liked, saved });
       memberFollows.saveFollowing(principal.memberId, following);
       interactions.saveComments(comments);
     } catch {
+      setInteractionSaveError(true);
       onError("مساحة التخزين التجريبية ممتلئة؛ تعذر حفظ بعض التغييرات.");
     }
   }, [
@@ -96,6 +98,7 @@ export function useCommunityFeedState({
     comments,
     interactionLoadedFor,
     interactionLoadError,
+    interactionSaveError,
     principal.memberId,
     interactions,
     memberFollows,
@@ -105,6 +108,7 @@ export function useCommunityFeedState({
   useEffect(() => {
     setInteractionLoadedFor(null);
     setInteractionLoadError(false);
+    setInteractionSaveError(false);
     try {
       const memberInteractions = interactions.memberInteractions(principal.memberId);
       const nextFollowing = memberFollows.following(principal.memberId);
@@ -139,6 +143,7 @@ export function useCommunityFeedState({
     setComments,
     ready,
     interactionLoadError,
+    interactionUnavailable: interactionLoadError || interactionSaveError,
     retryInteractions: () => setInteractionRetry(value => value + 1),
   };
 }
