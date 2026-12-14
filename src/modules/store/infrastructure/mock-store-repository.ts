@@ -63,9 +63,11 @@ export class MockStoreRepository implements StoreRepository {
         const saved: unknown = JSON.parse(raw);
         if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error();
         const state = saved as Record<string, unknown>;
-        if (!Array.isArray(state.quotes) || !state.quotes.every(isQuote)
-          || !Array.isArray(state.orders) || !state.orders.every(isOrder)) throw new Error();
-        this.restore(state.quotes, state.orders);
+        const quotes = state.quotes;
+        const orders = state.orders;
+        if (!Array.isArray(quotes) || !quotes.every(isQuote)
+          || !Array.isArray(orders) || !orders.every(isOrder)) throw new Error();
+        this.restore(quotes, orders);
       }
     } catch {
       throw new Error("store_storage_unavailable");
