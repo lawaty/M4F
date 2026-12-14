@@ -68,7 +68,7 @@ Each feature owns its repository/service ports. Current mock implementations pro
 - Keep fixture data outside domain entities and UI components. Feature-specific read fixtures and workflow persistence hooks live in the owning feature's infrastructure; `platform/mock` owns cross-feature composition only.
 - Map API payloads into stable application read models.
 - Model loading, empty, partial, denied, conflict, and failure states explicitly.
-- A missing browser-storage key means first use; inaccessible storage and malformed persisted records are errors. Adapters must surface those failures rather than silently substituting empty state or swallowing failed writes.
+- A missing browser-storage key means first use; inaccessible storage and malformed persisted records are errors. Adapters must surface those failures rather than silently substituting empty state or swallowing failed writes. This applies across Identity, Profile, Notifications, Appearance, Community, Discovery, Knowledge, Team, Coaching, and Store persistence. Narrow display-name fallback is permitted only for non-critical labels; privacy and workflow restoration must fail closed.
 - Browser storage is not shared persistence or a security boundary. The current synchronous `BrowserStorage` seam has no transaction, compare-and-swap, or cross-tab locking guarantee; concurrent writes can overwrite one another. Do not claim conflict-safe multi-tab behavior from localStorage alone.
 - A production adapter that requires concurrent editing must add server-issued revisions/ETags or another explicit concurrency protocol and map stale writes to a conflict result.
 - Do not represent mock email, payment, booking, fulfillment, verification, or media hosting as real.
@@ -89,7 +89,7 @@ The static frontend can be hosted on OpenLiteSpeed, Nginx, Apache, a CDN, or ano
 1. Keep domain invariants out of JSX and infrastructure adapters.
 2. Keep repository interfaces owned by their feature.
 3. Use scoped feature contexts rather than a universal workflow context.
-4. Keep route components thin and presentation components explicit-prop where practical.
+4. Keep route components thin and presentation components explicit-prop where practical. Team application submission and Store catalogue display are separated from their page orchestration; Guide request/review UI follows the same boundary.
 5. Preserve visible restore/save errors.
 6. Test alternate identities and permissions without adding a persona selector.
 7. Update this document and the application implementation baseline when routes, ownership, persistence, or composition changes.
