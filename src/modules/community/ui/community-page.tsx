@@ -14,7 +14,7 @@ import { useCommunityFeedState } from "./use-community-feed-state";
 function toFeedItem(post:SocialPost,memberProfiles:ReturnType<typeof useIdentityWorkflows>["memberProfiles"]):CommunityFeedItem{
  const contentType:CommunityContentType=post.category==="guide_tip"?"guide":post.category;
  const media=post.media[0];
- return {id:post.id,intent:post.intent,contentType,title:post.title||post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:memberProfiles.displayName(post.authorId,post.authorId==="demo-member"?"Lawaty":post.authorId),handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",topics:post.topics,publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
+ return {id:post.id,intent:post.intent,contentType,title:post.title||post.caption.slice(0,90)||typeLabels[contentType],excerpt:post.caption,author:{id:post.authorId,displayName:memberProfiles.displayName(post.authorId,post.authorId),handle:"@"+post.authorId,avatarInitials:post.authorId.slice(0,1).toUpperCase(),membershipLabel:"عضو جديد"},topic:post.topics[0]||"Community",topics:post.topics,publishedAt:"الآن",responseCount:0,likesCount:0,mediaUrl:media?.url,isVideo:media?.kind==="video",mediaAlt:media?.alt};
 }
 function relativePublishedAt(value:string):number{
  const direct=Date.parse(value);if(Number.isFinite(direct))return direct;
