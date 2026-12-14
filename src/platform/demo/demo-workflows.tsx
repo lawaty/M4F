@@ -18,8 +18,8 @@ import { createGuideWorkflowActions } from "@/modules/knowledge/application/guid
 import { createModerationWorkflowActions } from "@/modules/community/application/moderation-workflow-actions";
 import { createTeamWorkflowActions } from "@/modules/team/application/team-workflow-actions";
 
-import { createDemoRepositories } from "./demo-repositories";
-import { demoScenarios, type DemoScenario } from "./demo-scenarios";
+import { createMockRepositories } from "./demo-repositories";
+import { demoScenarios as mockPrincipals } from "./demo-scenarios";
 import {
   TeamWorkflowContext,
   GuideWorkflowContext,
@@ -56,9 +56,8 @@ import { useDemoTeamState } from "./use-demo-team-state";
 import { useDemoGuideState } from "./use-demo-guide-state";
 import { useDemoModerationState } from "./use-demo-moderation-state";
 
-export { type DemoScenario } from "./demo-scenarios";
 
-export function useDemoWorkflows(): DemoWorkflowShape {
+export function useApplicationWorkflows(): DemoWorkflowShape {
   const team = useTeamWorkflows();
   const guide = useGuideWorkflows();
   const moderation = useModerationWorkflows();
@@ -82,9 +81,9 @@ export function useDemoWorkflows(): DemoWorkflowShape {
 }
 
 export function MockApplicationProvider({ children }: { children: ReactNode }) {
-  const [identityState, setIdentityState] = useState<DemoScenario>("visitor");
+  const [identityState, setIdentityState] = useState<"visitor" | "member">("visitor");
   const [hydrated, setHydrated] = useState(false);
-  const [repositories] = useState(() => createDemoRepositories());
+  const [repositories] = useState(() => createMockRepositories());
 
   const {
     onboarding,
@@ -131,14 +130,14 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
   } = useDemoModerationState(repositories, hydrated);
 
   useEffect(() => {
-    const syncScenario = () => {
+    const syncIdentity = () => {
       setIdentityState(
         repositories.session.hasActiveSession() ? "member" : "visitor",
       );
     };
 
-    syncScenario();
-    window.addEventListener("m4f:session-changed", syncScenario);
+    syncIdentity();
+    window.addEventListener("m4f:session-changed", syncIdentity);
     return () => window.removeEventListener("m4f:session-changed", syncScenario);
   }, [repositories.session]);
 
@@ -147,7 +146,7 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const principal = useMemo<Principal>(() => {
-    const base = demoScenarios[identityState];
+    const base = mockPrincipals[identityState];
 
     if (base.memberId === membership.memberId) {
       if (!hydrated) {
@@ -258,14 +257,12 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
 
   const guideValue = useMemo(() => ({
     principal,
-    selectScenario: setScenario,
     guide,
     guideRequests,
     guideWorkspace,
     notifications,
     ...guideActions,
   }), [
-    scenario,
     principal,
     guide,
     guideRequests,
@@ -321,12 +318,11 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
   }), [principal, topics, discoveryPreferences]);
 
   const coachingValue = useMemo(() => ({
-    scenario,
     principal,
-    selectScenario: setScenario,
+
     notifications,
     coachingRequests,
-  }), [scenario, principal, notifications, coachingRequests]);
+  }), [principal, notifications, coachingRequests]);
 
   const identityValue = useMemo(() => ({
     principal,
@@ -340,12 +336,11 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
   }), [principal, notifications]);
 
   const storeValue = useMemo(() => ({
-    scenario,
     principal,
-    selectScenario: setScenario,
+
     notifications,
     storeRepository,
-  }), [scenario, principal, notifications, storeRepository]);
+  }), [principal, notifications, storeRepository]);
 
   return (
       <TeamWorkflowContext.Provider value={teamValue}>

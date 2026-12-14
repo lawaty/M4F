@@ -1,5 +1,5 @@
 site_name: M4F Product & Application Documentation
-site_description: Current M4F product requirements, user journeys, implementation review, and preserved legacy documentation.
+site_description: M4F product requirements, frontend architecture, mock adapters, and implementation verification.
 repo_url: https://github.com/lawaty/M4F
 edit_uri: edit/main/docs/
 docs_dir: docs
@@ -79,8 +79,8 @@ nav:
   - Architecture:
       - UI architecture: architecture/ui-architecture.md
       - Coding standards: architecture/coding-standards.md
-  - Application review:
-      - Current application baseline: delivery/current-application-baseline.md
+  - Application delivery:
+      - Current application baseline: delivery/application-implementation-baseline.md
       - Story & journey review matrix: delivery/story-journey-review-matrix.md
       - Manual verification checklist: delivery/manual-verification-checklist.md
       - Story-to-test coverage: delivery/test-coverage.md

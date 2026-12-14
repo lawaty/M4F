@@ -3,7 +3,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 
 import type { M4FDataProviders } from "./contracts";
-import { demoProviders } from "./demo-providers";
+import { mockProviders } from "./demo-providers";
 
 const DataContext = createContext<M4FDataProviders>(demoProviders);
 

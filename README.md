@@ -10,7 +10,7 @@ Start with the [documentation index](docs/index.md), then review the [product ov
 
 This repository contains the M4F frontend application. It uses Next.js and React for routes, layouts, pages, reusable UI, and static HTML generation. Feature-owned domain and application workflows depend on ports; the current composition injects mock adapters for identity, data, persistence, and external integrations.
 
-The product UI has no separate prototype mode, journey/story selector, or user-facing persona switcher. The mock identity provider supplies the current account. Alternate identities and permissions are exercised by tests.
+The product UI has no journey/story selector or user-facing persona switcher. The mock identity provider supplies the current account. Alternate identities and permissions are exercised by tests.
 
 ## Development
 

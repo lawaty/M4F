@@ -20,7 +20,7 @@ import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastruct
 import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
 import { demoBrowserStorage } from "@/platform/data/demo-storage";
 
-export function createDemoRepositories() {
+export function createMockRepositories() {
   const storage = demoBrowserStorage;
   return {
     onboarding: new BrowserOnboardingRepository(storage),

@@ -82,10 +82,10 @@ export type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
   | "guideRequests" | "guideWorkspace" | "notifications"
 >;
-export type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "coachingRequests">;
+export type CoachingDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications" | "coachingRequests">;
 export type IdentityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "memberProfiles" | "onboarding">;
 export type NotificationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications">;
-export type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "scenario" | "principal" | "selectScenario" | "notifications" | "storeRepository">;
+export type StoreDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "notifications" | "storeRepository">;
 export type DiscoveryDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "topics" | "discoveryPreferences">;
 export type CommunityDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "socialPosts" | "topics" | "notifications" | "contentVisibility" | "communityInteractions" | "memberFollows">;
 export type ModerationDemoWorkflowShape = Pick<DemoWorkflowShape, "principal" | "reports" | "moderationDecisions" | "moderationWorkflowLoadError" | "moderationWorkflowSaveError" | "retryModerationWorkflow" | "moderate" | "submitReport" | "contentVisibility" | "notifications">;
@@ -110,7 +110,7 @@ export function useTeamWorkflows(): TeamDemoWorkflowShape {
   return useRequiredContext(TeamWorkflowContext, "MockApplicationProvider");
 }
 export function useGuideWorkflows(): GuideDemoWorkflowShape {
-  return useRequiredContext(GuideWorkflowContext, "DemoWorkflowProvider");
+  return useRequiredContext(GuideWorkflowContext, "MockApplicationProvider");
 }
 export function useModerationWorkflows(): ModerationDemoWorkflowShape {
   return useRequiredContext(ModerationWorkflowContext, "DemoWorkflowProvider");

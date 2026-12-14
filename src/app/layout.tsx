@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { DataProvider } from "@/platform/data/provider-context";
 import { WorkspaceShell } from "@/platform/ui/workspace-shell";
-import { MockApplicationProvider } from "@/platform/demo/demo-workflows";
+import { MockApplicationProvider } from "@/platform/mock/application-provider";
 import "./globals.css";
 import "./application.css";
 

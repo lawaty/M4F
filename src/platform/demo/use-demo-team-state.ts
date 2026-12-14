@@ -50,9 +50,11 @@ export function useDemoTeamState(repositories: DemoRepositories, hydrated: boole
     },
   ]);
   const [membership, setMembership] = useState<TeamMembership>({
-    memberId: "demo-expert",
+    memberId: "demo-member",
     status: "active",
-    capabilities: ["guide:author"],
+    // One configured mock operator account can exercise privileged application surfaces.
+    // Production members receive only capabilities explicitly granted by the backend.
+    capabilities: ["guide:author", "guide:review", "guide:publish", "application:review", "reputation:review", "content:moderate", "coaching:manage", "store:manage", "team:manage"],
     contributionHistoryRetained: true,
   });
   const [membershipAudits, setMembershipAudits] = useState<MembershipAudit[]>([]);

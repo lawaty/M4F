@@ -5,7 +5,7 @@ import { BrowserNotificationPreferencesRepository } from "@/modules/notification
 import { BrowserAppearancePreferencesRepository } from "@/platform/preferences/browser-appearance-preferences";
 import type { M4FDataProviders } from "./contracts";
 import { DEMO_MEMBER_DIRECTORY } from "@/modules/identity/infrastructure/demo-member-directory";
-const member={id:"demo-member",displayName:"Lawaty",handle:"@lawaty",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
+const member={id:"demo-member",displayName:"M4F Member",handle:"@member",avatarInitials:"ل",membershipLabel:"عضو في المجتمع"};
 const browserStorage = demoBrowserStorage;
 const seededDemoProviders:M4FDataProviders={
  storage:browserStorage,
