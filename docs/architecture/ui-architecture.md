@@ -28,7 +28,7 @@ src/platform/
   ui/                             shared shell and cross-feature presentation
 ```
 
-Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout. It has no scenario selector or test-persona controls.
+Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout.
 
 ## Dependency direction
 
@@ -70,7 +70,7 @@ Each feature owns its repository/service ports. Current mock implementations pro
 
 ## Identity and authorization
 
-The application consumes one current principal from its identity/session provider. The mock identity adapter supplies the current account when signed in and an unauthenticated principal when signed out. Alternate principals and capability combinations are exercised through automated tests, not through application controls.
+The application consumes one current principal from its identity/session provider. The mock identity adapter supplies the current account when signed in and an unauthenticated principal when signed out. Alternate principals and capability combinations are instantiated directly by automated tests.
 
 Team membership and capabilities are independent. The configured mock account has a deliberately limited set of capabilities for exercising the authorized application paths; it does not define default permissions for real members. Every privileged operation enforces authorization at the application/domain boundary. Production APIs repeat authorization on the server.
 
