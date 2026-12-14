@@ -52,4 +52,4 @@ export function createMockRepositories() {
   };
 }
 
-export type DemoRepositories = ReturnType<typeof createDemoRepositories>;
+export type MockRepositories = ReturnType<typeof createMockRepositories>;

@@ -39,7 +39,7 @@ import {
   useIdentityWorkflows,
   useNotificationWorkflows,
   useStoreWorkflows,
-  type DemoWorkflowShape,
+  type ApplicationWorkflowShape,
 } from "./demo-workflow-contexts";
 export {
   useTeamWorkflows,
@@ -52,9 +52,9 @@ export {
   useNotificationWorkflows,
   useStoreWorkflows,
 } from "./demo-workflow-contexts";
-import { useDemoTeamState } from "./use-demo-team-state";
-import { useDemoGuideState } from "./use-demo-guide-state";
-import { useDemoModerationState } from "./use-demo-moderation-state";
+import { useMockTeamState } from "./use-demo-team-state";
+import { useMockGuideState } from "./use-demo-guide-state";
+import { useMockModerationState } from "./use-demo-moderation-state";
 
 
 export function useApplicationWorkflows(): DemoWorkflowShape {
@@ -116,8 +116,8 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     loadError: teamWorkflowLoadError,
     saveError: teamWorkflowSaveError,
     retry: retryTeamWorkflow,
-  } = useDemoTeamState(repositories, hydrated);
-  const { guide, setGuide } = useDemoGuideState(repositories, hydrated);
+  } = useMockTeamState(repositories, hydrated);
+  const { guide, setGuide } = useMockGuideState(repositories, hydrated);
   const {
     moderationRepository,
     reports,
@@ -127,7 +127,7 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     loadError: moderationWorkflowLoadError,
     saveError: moderationWorkflowSaveError,
     retry: retryModerationWorkflow,
-  } = useDemoModerationState(repositories, hydrated);
+  } = useMockModerationState(repositories, hydrated);
 
   useEffect(() => {
     const syncIdentity = () => {
@@ -138,7 +138,7 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
 
     syncIdentity();
     window.addEventListener("m4f:session-changed", syncIdentity);
-    return () => window.removeEventListener("m4f:session-changed", syncScenario);
+    return () => window.removeEventListener("m4f:session-changed", syncIdentity);
   }, [repositories.session]);
 
   useEffect(() => {

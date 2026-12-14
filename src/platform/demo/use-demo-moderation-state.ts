@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import type { ContentReport, ModerationDecision } from "@/modules/community/domain/moderation";
-import type { DemoRepositories } from "./demo-repositories";
+import type { MockRepositories } from "./demo-repositories";
 import { useModerationWorkflowPersistence } from "./use-moderation-workflow-persistence";
 
-export function useDemoModerationState(repositories: DemoRepositories, hydrated: boolean) {
+export function useMockModerationState(repositories: DemoRepositories, hydrated: boolean) {
   const moderationRepository = repositories.moderation;
   const [reports, setReports] = useState<ContentReport[]>(() => moderationRepository.list());
   const [moderationDecisions, setModerationDecisions] = useState<ModerationDecision[]>(

@@ -5,7 +5,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import type { M4FDataProviders } from "./contracts";
 import { mockProviders } from "./demo-providers";
 
-const DataContext = createContext<M4FDataProviders>(demoProviders);
+const DataContext = createContext<M4FDataProviders>(mockProviders);
 
 interface DataProviderProps {
   providers?: M4FDataProviders;
@@ -13,7 +13,7 @@ interface DataProviderProps {
 }
 
 export function DataProvider({
-  providers = demoProviders,
+  providers = mockProviders,
   children,
 }: DataProviderProps) {
   return (

@@ -3,10 +3,10 @@
 import { useState } from "react";
 import type { TeamApplication } from "@/modules/team/domain/application";
 import type { TeamMembership, MembershipAudit } from "@/modules/team/domain/membership";
-import type { DemoRepositories } from "./demo-repositories";
+import type { MockRepositories } from "./demo-repositories";
 import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 
-export function useDemoTeamState(repositories: DemoRepositories, hydrated: boolean) {
+export function useMockTeamState(repositories: DemoRepositories, hydrated: boolean) {
   const [application, setApplication] = useState<TeamApplication>({
     id: "demo-application",
     applicantId: "demo-member",
