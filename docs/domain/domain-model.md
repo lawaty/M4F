@@ -26,7 +26,7 @@ The current code separates Discovery topics from Knowledge guides (`modules/disc
 - M4F Expert Team Member: member with an approved, active team membership.
 - Reviewer/Administrator: explicitly assigned review or administration capabilities.
 
-Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The mock identity adapter supplies the current principal. Tests instantiate alternate principals and capability combinations directly.
+Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The mock identity adapter supplies the current principal. Team application logic resolves active membership into the principal only after state hydration and carries only explicitly assigned capabilities; ordinary or unhydrated accounts receive none. Tests instantiate alternate principals and capability combinations directly.
 
 ## Identity and onboarding
 Conceptual lifecycle: Visitor → Registration started → Account created → Contact verification pending → Active member → optional team application → approved team member.
