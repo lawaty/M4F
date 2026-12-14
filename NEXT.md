@@ -18,7 +18,7 @@ Continue building the M4F frontend application with mock adapters. Product journ
 ## Priorities
 
 1. Adopt the new `VersionedRepository<T>` port in production adapters for concurrent-edit workflows. It requires opaque server revisions/ETags, conditional writes, and explicit conflict results. Current browser-local mock repositories remain last-write-wins and do not implement this contract.
-2. Continue decomposing high-density page components (Identity auth, Community composer/feed, Team governance, Store order workflows, Explore) into focused presentation components and workflow hooks without moving business rules into JSX.
+2. Continue decomposing high-density page components (Community composer/feed, Team governance, Store order workflows, Explore) into focused presentation components and workflow hooks without moving business rules into JSX. Identity auth has been split into registration, verification, sign-in, recovery, and shared UI/helper modules.
 3. Reconcile implementation-baseline and story coverage documentation whenever a journey's actual behavior changes.
 4. Review the remaining UI-to-application boundaries and remove any residual direct infrastructure/mock dependencies from feature UI.
 5. Add mounted interaction and route-journey coverage after the user completes local verification and enables test execution for this workstream.
