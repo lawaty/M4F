@@ -17,6 +17,7 @@ import { TeamApplicationPanel } from "./team-application-panel";
 import { TeamReputationPanel } from "./team-reputation-panel";
 import { TeamOnboardingPanel } from "./team-onboarding-panel";
 import { useTeamApplicationActions } from "./use-team-application-actions";
+import { useTeamModerationActions } from "./use-team-moderation-actions";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
@@ -27,8 +28,8 @@ export function TeamPage() {
  const [evidence,setEvidence]=useState("");
  const [message,setMessage]=useState("");
  const applicationActions=useTeamApplicationActions({evidence,submit,resubmit,withdraw,addReviewerNote,reviewApplication,onMessage:setMessage});
+ const moderationActions=useTeamModerationActions({moderate,onMessage:setMessage});
  const { reputationDecisions, setReputationDecisions, roster, setRoster, rosterAudits, setRosterAudits, rosterReady, loadError: governanceLoadError, saveError: governanceSaveError, retry: retryGovernance } = useTeamGovernanceData(teamGovernance,membership,setMessage);
- const [moderationReasons,setModerationReasons]=useState<Record<string,string>>({});
  const [reputationReason,setReputationReason]=useState("");
 const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
 const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
@@ -110,9 +111,9 @@ const [reputationEvidence,setReputationEvidence]=useState("");
   {can(principal,"content:moderate")&&<TeamModerationQueue
    reports={reports}
    decisions={moderationDecisions}
-   reasons={moderationReasons}
-   onReasonChange={(id,value)=>setModerationReasons(current=>({...current,[id]:value}))}
-   onDecision={(id,action,reason)=>{try{moderate(id,action,reason);setModerationReasons(current=>({...current,[id]:""}));setMessage(action==="dismiss"?"تم حفظ قرار إغلاق البلاغ.":action==="remove"?"تم حفظ قرار الإزالة.":"تم حفظ قرار التنبيه.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تنفيذ القرار.");}}}
+   reasons={moderationActions.reasons}
+   onReasonChange={moderationActions.setReason}
+   onDecision={moderationActions.decide}
   />}
   {can(principal,"reputation:review")&&!governanceLoadError&&<TeamReputationPanel
    memberId={reputationMemberId}
