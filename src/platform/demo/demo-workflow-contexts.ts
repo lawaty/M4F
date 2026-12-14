@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, type Context } from "react";
-import type { DemoScenario } from "./demo-scenarios";
 import type { Principal, TeamCapability } from "@/modules/team/domain/capabilities";
 import type { TeamApplication } from "@/modules/team/domain/application";
 import type { MembershipAudit, TeamMembership } from "@/modules/team/domain/membership";
@@ -23,9 +22,7 @@ import type { TeamGovernanceRepository } from "@/modules/team/application/team-g
 import type { DiscoveryPreferencesRepository } from "@/modules/discovery/application/discovery-preferences-repository";
 
 export interface DemoWorkflowShape {
-  scenario: DemoScenario;
   principal: Principal;
-  selectScenario(value: DemoScenario): void;
   application: TeamApplication;
   applications: TeamApplication[];
   submit(evidence: string[]): void;
@@ -73,7 +70,7 @@ export interface DemoWorkflowShape {
 }
 
 export type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
-  | "scenario" | "principal" | "selectScenario"
+  | "principal"
   | "application" | "applications" | "submit" | "decide" | "reviewApplication"
   | "addReviewerNote" | "resubmit" | "withdraw"
   | "membership" | "membershipAudits" | "teamOnboardedMemberIds" | "teamWorkflowLoadError" | "teamWorkflowSaveError" | "retryTeamWorkflow"
@@ -81,7 +78,7 @@ export type TeamDemoWorkflowShape = Pick<DemoWorkflowShape,
   | "teamGovernance"
 >;
 export type GuideDemoWorkflowShape = Pick<DemoWorkflowShape,
-  | "scenario" | "principal" | "selectScenario" | "guide" | "saveGuideDraft" | "submitGuideDraft"
+  | "principal" | "guide" | "saveGuideDraft" | "submitGuideDraft"
   | "reviewGuideDraft" | "publishApprovedGuide" | "retirePublishedGuide"
   | "guideRequests" | "guideWorkspace" | "notifications"
 >;
@@ -110,7 +107,7 @@ function useRequiredContext<T>(context: Context<T | null>, name: string): T {
 }
 
 export function useTeamWorkflows(): TeamDemoWorkflowShape {
-  return useRequiredContext(TeamWorkflowContext, "DemoWorkflowProvider");
+  return useRequiredContext(TeamWorkflowContext, "MockApplicationProvider");
 }
 export function useGuideWorkflows(): GuideDemoWorkflowShape {
   return useRequiredContext(GuideWorkflowContext, "DemoWorkflowProvider");

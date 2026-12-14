@@ -81,8 +81,8 @@ export function useDemoWorkflows(): DemoWorkflowShape {
   };
 }
 
-export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
-  const [scenario, setScenario] = useState<DemoScenario>("visitor");
+export function MockApplicationProvider({ children }: { children: ReactNode }) {
+  const [identityState, setIdentityState] = useState<DemoScenario>("visitor");
   const [hydrated, setHydrated] = useState(false);
   const [repositories] = useState(() => createDemoRepositories());
 
@@ -132,7 +132,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const syncScenario = () => {
-      setScenario(
+      setIdentityState(
         repositories.session.hasActiveSession() ? "member" : "visitor",
       );
     };
@@ -147,7 +147,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const principal = useMemo<Principal>(() => {
-    const base = demoScenarios[scenario];
+    const base = demoScenarios[identityState];
 
     if (base.memberId === membership.memberId) {
       if (!hydrated) {
@@ -168,7 +168,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     }
 
     return base;
-  }, [scenario, membership, hydrated, teamOnboardedMemberIds]);
+  }, [identityState, membership, hydrated, teamOnboardedMemberIds]);
 
   const activeApplication =
     applications.find((item) => item.applicantId === principal.memberId) ||
@@ -229,9 +229,7 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   );
 
   const teamValue = useMemo(() => ({
-    scenario,
     principal,
-    selectScenario: setScenario,
     application: can(principal, "application:review")
       ? activeApplication
       : applicantApplicationView(activeApplication),
@@ -245,7 +243,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
     retryTeamWorkflow,
     ...teamActions,
   }), [
-    scenario,
     principal,
     activeApplication,
     visibleApplications,
@@ -260,7 +257,6 @@ export function DemoWorkflowProvider({ children }: { children: ReactNode }) {
   ]);
 
   const guideValue = useMemo(() => ({
-    scenario,
     principal,
     selectScenario: setScenario,
     guide,

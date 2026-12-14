@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { DataProvider } from "@/platform/data/provider-context";
 import { WorkspaceShell } from "@/platform/ui/workspace-shell";
-import { DemoWorkflowProvider } from "@/platform/demo/demo-workflows";
+import { MockApplicationProvider } from "@/platform/demo/demo-workflows";
 import "./globals.css";
 import "./application.css";
 
@@ -20,9 +20,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body>
         <DataProvider>
-          <DemoWorkflowProvider>
+          <MockApplicationProvider>
             <WorkspaceShell>{children}</WorkspaceShell>
-          </DemoWorkflowProvider>
+          </MockApplicationProvider>
         </DataProvider>
       </body>
     </html>
