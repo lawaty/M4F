@@ -71,7 +71,7 @@ The code references below are starting points, not an assertion that the story i
 | [US-B05](../specifications/user-stories-and-journeys.md#us-b05) | Complete onboarding progressively | J05 | `src/modules/identity/domain/onboarding.ts`, `src/app/onboarding/page.tsx` | Partial |
 | [US-B06](../specifications/user-stories-and-journeys.md#us-b06) | Resume onboarding | J05 | `src/modules/identity/infrastructure/browser-onboarding-repository.ts`, onboarding workflow | Partial |
 | [US-B07](../specifications/user-stories-and-journeys.md#us-b07) | Manage profile | J18 | `src/modules/identity/domain/profile-privacy.ts`, `src/modules/identity/ui/profile-page.tsx`, `use-profile-settings.ts` | Partial |
-| [US-C01](../specifications/user-stories-and-journeys.md#us-c01) | Browse a visual social feed | J06 | `src/modules/community/ui/community-page.tsx`, `community-post-card.tsx` | Partial |
+| [US-C01](../specifications/user-stories-and-journeys.md#us-c01) | Browse a visual social feed | J06 | `community-page.tsx`, `community-composer.tsx`, `community-feed-controls.tsx`, `community-post-card.tsx` | Partial |
 | [US-C02](../specifications/user-stories-and-journeys.md#us-c02) | Filter by content category | J06 | `src/modules/community/ui/community-page.tsx`, `community-options.ts` | Partial |
 | [US-C03](../specifications/user-stories-and-journeys.md#us-c03) | Create text, image, video, or mixed post | J06 | `src/modules/community/domain/social-post.ts`, `media-upload.ts`, `use-community-composer.ts` | Partial |
 | [US-C04](../specifications/user-stories-and-journeys.md#us-c04) | Choose content category and interaction intent independently | J06 | `social-post.ts`, `use-community-composer.ts`, `community-options.ts` | Partial |
@@ -84,7 +84,7 @@ The code references below are starting points, not an assertion that the story i
 | [US-D04](../specifications/user-stories-and-journeys.md#us-d04) | Request and contribute analysis | J07 | `src/modules/community/domain/analysis-request.ts`, post detail | Partial |
 | [US-D05](../specifications/user-stories-and-journeys.md#us-d05) | Discuss and share analysis | J07 | `social-post-detail.tsx`, comment/action hooks | Partial |
 | [US-E01](../specifications/user-stories-and-journeys.md#us-e01) | Discover and follow canonical topics | J08 | `src/modules/discovery/domain/topic.ts`, `explore-page.tsx`, `topic-detail-page.tsx` | Partial |
-| [US-E02](../specifications/user-stories-and-journeys.md#us-e02) | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, public-member projection | Partial |
+| [US-E02](../specifications/user-stories-and-journeys.md#us-e02) | Search content and people | J08 | `src/modules/discovery/ui/explore-page.tsx`, `explore-results.tsx`, public-member projection | Partial |
 | [US-E03](../specifications/user-stories-and-journeys.md#us-e03) | Manage saved content | J09 | `src/modules/discovery/ui/saved-page.tsx`, saved repositories | Partial |
 | [US-F01](../specifications/user-stories-and-journeys.md#us-f01) | Browse and read official guides | J01, J09 | `src/modules/knowledge/domain/guide.ts`, `guide-library.tsx`, `guide-reader-dialog.tsx` | Partial |
 | [US-F02](../specifications/user-stories-and-journeys.md#us-f02) | Create and edit guide drafts | J10 | `guide.ts`, `use-guide-authoring-actions.ts`, `use-guide-workspace-state.ts` | Partial |
@@ -93,7 +93,7 @@ The code references below are starting points, not an assertion that the story i
 | [US-F05](../specifications/user-stories-and-journeys.md#us-f05) | Request a guide | J09 | `src/modules/knowledge/domain/guide-request.ts`, `use-guide-request-workflow.ts` | Partial |
 | [US-G01](../specifications/user-stories-and-journeys.md#us-g01) | Understand team eligibility and benefits | J11, J13 | `src/modules/team/domain/application.ts`, `src/modules/benefits/domain/entitlement.ts` | Partial |
 | [US-G02](../specifications/user-stories-and-journeys.md#us-g02) | Submit a team application | J11 | `src/modules/team/domain/application.ts`, team application workflow | Partial |
-| [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-panel.tsx`, `team-application-review-queue.tsx` | Partial |
+| [US-G03](../specifications/user-stories-and-journeys.md#us-g03) | Review team applications | J11 | `application.ts`, `team-application-panel.tsx`, `team-application-review-queue.tsx`, `team-reputation-panel.tsx` | Partial |
 | [US-G04](../specifications/user-stories-and-journeys.md#us-g04) | Accept team membership and onboard member | J12 | `src/modules/team/domain/membership.ts`, `team-page.tsx`, `team-application-panel.tsx` | Partial |
 | [US-G05](../specifications/user-stories-and-journeys.md#us-g05) | Manage team membership | J12 | `membership.ts`, `capabilities.ts`, `use-team-governance-actions.ts` | Partial |
 | [US-G06](../specifications/user-stories-and-journeys.md#us-g06) | Work in a capability-scoped team workspace | J12 | `capabilities.ts`, `team-page.tsx`, governance panels | Partial |
