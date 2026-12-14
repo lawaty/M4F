@@ -70,7 +70,7 @@ Each feature owns its repository/service ports. Current mock implementations pro
 - Model loading, empty, partial, denied, conflict, and failure states explicitly.
 - A missing browser-storage key means first use; inaccessible storage and malformed persisted records are errors. Adapters must surface those failures rather than silently substituting empty state or swallowing failed writes. This applies across Identity, Profile, Notifications, Appearance, Community, Discovery, Knowledge, Team, Coaching, and Store persistence. Narrow display-name fallback is permitted only for non-critical labels; privacy and workflow restoration must fail closed.
 - Browser storage is not shared persistence or a security boundary. The current synchronous `BrowserStorage` seam has no transaction, compare-and-swap, or cross-tab locking guarantee; concurrent writes can overwrite one another. Do not claim conflict-safe multi-tab behavior from localStorage alone.
-- A production adapter that requires concurrent editing must add server-issued revisions/ETags or another explicit concurrency protocol and map stale writes to a conflict result.
+- `platform/application/versioned-repository.ts` defines the production conditional-write port: opaque server-issued revision/ETag, expected-revision save/delete, and explicit conflict outcomes. Browser-local mocks cannot implement this atomically and must not claim conflict safety; production API adapters adopt this port when concurrent editing is introduced.
 - Do not represent mock email, payment, booking, fulfillment, verification, or media hosting as real.
 - Replacing an adapter should not require changing domain rules or page composition.
 
