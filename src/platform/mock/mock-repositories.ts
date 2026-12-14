@@ -19,9 +19,9 @@ import { BrowserCommunityInteractionRepository } from "@/modules/community/infra
 import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastructure/browser-guide-workspace-repository";
 import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
 import { mockBrowserStorage } from "@/platform/data/mock-storage";
+import type { BrowserStorage } from "@/platform/data/storage";
 
-export function createMockRepositories() {
-  const storage = mockBrowserStorage;
+export function createMockRepositories(storage: BrowserStorage = mockBrowserStorage) {
   return {
     onboarding: new BrowserOnboardingRepository(storage),
     session: new BrowserSessionRepository(storage),
