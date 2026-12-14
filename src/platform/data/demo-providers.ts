@@ -122,4 +122,4 @@ export function createDemoProviders(
   };
 }
 
-export const demoProviders: M4FDataProviders = createDemoProviders();
+export const mockProviders: M4FDataProviders = createDemoProviders();

@@ -57,7 +57,7 @@ import { useMockGuideState } from "./use-demo-guide-state";
 import { useMockModerationState } from "./use-demo-moderation-state";
 
 
-export function useApplicationWorkflows(): DemoWorkflowShape {
+export function useApplicationWorkflows(): ApplicationWorkflowShape {
   const team = useTeamWorkflows();
   const guide = useGuideWorkflows();
   const moderation = useModerationWorkflows();

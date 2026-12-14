@@ -6,7 +6,7 @@ import type { TeamMembership, MembershipAudit } from "@/modules/team/domain/memb
 import type { MockRepositories } from "./demo-repositories";
 import { useTeamWorkflowPersistence } from "./use-team-workflow-persistence";
 
-export function useMockTeamState(repositories: DemoRepositories, hydrated: boolean) {
+export function useMockTeamState(repositories: MockRepositories, hydrated: boolean) {
   const [application, setApplication] = useState<TeamApplication>({
     id: "demo-application",
     applicantId: "demo-member",
