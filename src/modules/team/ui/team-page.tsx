@@ -63,7 +63,7 @@ const [reputationEvidence,setReputationEvidence]=useState("");
 
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
-  {governanceLoadError&&<WorkspaceError message="تعذر استعادة سجل عضوية الفريق أو قرارات السمعة. لم يتم عرض سجل فارغ أو السماح بتعديله." onRetry={retryGovernance}/>}
+  {governanceLoadError&&(can(principal,"team:manage")||can(principal,"reputation:review"))&&<WorkspaceError message="تعذر استعادة سجل عضوية الفريق أو قرارات السمعة. لم يتم عرض سجل فارغ أو السماح بتعديله." onRetry={retryGovernance}/>}
   <section className="workspace-feature"><h2>الخبرة مسؤولية، والعضوية موافقة تنظيمية.</h2><p>الخبرة والأعمال السابقة تؤهلك للتقديم، لكنها لا تضمن القبول. كل طلب يخضع لمراجعة بشرية يدوية. عضوية الفريق لا تمنح تلقائياً صلاحية كتابة الأدلة أو مراجعتها أو نشرها أو إدارة الفريق.</p></section>
   {canViewApplication&&<TeamApplicationPanel
    application={application}
