@@ -25,7 +25,7 @@
 - No production backend, shared database, cross-device persistence, secure server session, server-side authorization, or real payment/booking/shipping integration is included.
 - Domain rules and application ports remain independent of mock implementations.
 - The root layout explicitly injects mock data and workflow providers. The neutral data context has no implicit mock fallback, and feature workflow consumers use contracts/hooks from `src/platform/application`.
-- Feature UI modules use application-facing workflow contexts and identity profile ports; feature-owned mock read providers and workflow persistence hooks live in their feature infrastructure, while `platform/mock` handles cross-feature composition.
+- Feature UI modules use application-facing workflow contexts and identity profile ports; feature-owned mock read providers and workflow persistence hooks live in their feature infrastructure, while `platform/mock` handles cross-feature composition. A source audit across 52 production feature UI files found no direct imports from `platform/mock` or feature infrastructure.
 - Team application and reputation presentation, Store catalogue/quote/order-list presentation, Community composer/feed controls, and Explore filters/results are separated into focused feature UI components. The Store order restore-error state is explicit; Store quote/order orchestration remains in the page. Guide request/review presentation is also a focused component. Identity auth is split into four route-level modules plus shared UI/helpers, with the existing route export facade preserved. SSR presentation tests have been added but not run.
 - A conditional revision-based `VersionedRepository<T>` application port now specifies production save/delete conflict semantics. Current browser-local mocks remain explicitly last-write-wins.
 
@@ -49,8 +49,8 @@ Authored tests are not evidence that they pass. No current claim is made that th
 
 ## Next engineering priorities
 
-1. Adopt `VersionedRepository<T>` in production API adapters for concurrent editing; browser-local mocks remain last-write-wins.
+1. Defer `VersionedRepository<T>` adoption until production API adapters and concurrent-edit workflows are introduced; browser-local mocks remain last-write-wins.
 2. Continue decomposing high-density page components into reusable presentation components and focused feature workflow hooks.
 3. Reconcile the story/route matrix with implementation whenever a journey's actual behavior changes; do not invent unresolved product policy.
 4. Add mounted interaction and route-journey coverage when test execution is authorized.
-5. Keep new feature UI dependent on application-facing contracts rather than concrete infrastructure modules.
+5. Keep new feature UI dependent on application-facing contracts rather than concrete infrastructure modules; the current 52-file source UI audit found no direct infrastructure/mock imports.
