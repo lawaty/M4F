@@ -14,6 +14,7 @@ interface CommunityFeedProps {
   saved: string[];
   comments: Record<string, CommunityComment[]>;
   actions: ReturnType<typeof useCommunityFeedActions>;
+  readOnly?: boolean;
 }
 
 export function CommunityFeed({
@@ -24,8 +25,9 @@ export function CommunityFeed({
   saved,
   comments,
   actions,
+  readOnly = false,
 }: CommunityFeedProps) {
-  return <div className="community-feed">{items.map(item=><CommunityPostCard
+  return <div className="community-feed">{items.map(item=>readOnly?<article className="community-post" key={item.id}><div className="community-post-head"><span className="workspace-avatar">{item.author.avatarInitials}</span><div className="community-author"><b>{item.author.displayName}</b><small>{item.author.membershipLabel} · {item.publishedAt}</small></div></div>{item.title&&<h3>{item.title}</h3>}{item.excerpt&&<p className="community-post-copy">{item.excerpt}</p>}{item.mediaUrl&&(item.isVideo?<p className="workspace-muted">الوسائط متاحة عند استعادة التفاعلات.</p>:<img className="community-composer-preview" src={item.mediaUrl} alt={item.mediaAlt||"محتوى مشارك من المجتمع"}/>)}<div className="community-post-meta"><span>#{item.topic}</span><span>{item.intent}</span></div></article>:<CommunityPostCard
    key={item.id}
    item={item}
    principal={principal}
