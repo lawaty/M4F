@@ -77,7 +77,7 @@ export function useProfileSettings(
       setDraft({ ...draft, displayName: draft.displayName.trim() });
       window.dispatchEvent(new Event("m4f:profile-changed"));
       setEditing(false);
-      setMessage("تم حفظ التغييرات في ملف العرض التجريبي.");
+      setMessage("تم حفظ التغييرات محلياً في هذا المتصفح.");
     } catch {
       setMessage("تعذر حفظ التغييرات على هذا المتصفح.");
     }
@@ -89,7 +89,7 @@ export function useProfileSettings(
       window.dispatchEvent(new Event("m4f:session-changed"));
       router.push("/login");
     } catch {
-      setMessage("تعذر إنهاء الجلسة التجريبية على هذا المتصفح.");
+      setMessage("تعذر إنهاء الجلسة المحلية على هذا المتصفح.");
     }
   }
 
@@ -142,14 +142,14 @@ export function useProfileSettings(
   function closeAccount(): void {
     if (loadError) { setCloseError("أعد تحميل إعدادات الحساب قبل حذف البيانات."); return; }
     if (closeConfirmation !== "حذف حسابي") {
-      setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات العرض التجريبي.");
+      setCloseError("اكتب «حذف حسابي» لتأكيد حذف بيانات الحساب المحلية.");
       return;
     }
     try {
       profileSettings.clearLocalAccount();
       window.location.assign("/register");
     } catch {
-      setCloseError("تعذر حذف بيانات العرض التجريبي من هذا المتصفح. تحقق من إعدادات التخزين وحاول مرة أخرى.");
+      setCloseError("تعذر حذف بيانات الحساب المحلية من هذا المتصفح. تحقق من إعدادات التخزين وحاول مرة أخرى.");
     }
   }
 
