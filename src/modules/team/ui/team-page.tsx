@@ -30,7 +30,7 @@ export function TeamPage() {
 const [reversalReasons,setReversalReasons]=useState<Record<string,string>>({});
 const [applicationReviewReasons,setApplicationReviewReasons]=useState<Record<string,string>>({});
 const [reputationEvidence,setReputationEvidence]=useState("");
- const [reputationMemberId,setReputationMemberId]=useState("mock-member");
+ const [reputationMemberId,setReputationMemberId]=useState(membership.memberId);
  const [membershipReason,setMembershipReason]=useState("");
  const [newMemberId,setNewMemberId]=useState("");
  const [selectedRosterMemberId,setSelectedRosterMemberId]=useState("mock-member");
@@ -57,7 +57,7 @@ const [reputationEvidence,setReputationEvidence]=useState("");
  useEffect(()=>{setEvidence(application.evidence.join("\n"));},[application.evidence]);
 
 
- function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم إرسال الطلب للمراجعة في بيئة العرض التجريبية.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
+ function apply(){try{submit(evidence.split("\n").map(x=>x.trim()).filter(Boolean));setMessage("تم حفظ طلبك في مساحة التشغيل المحلية وإرساله إلى قائمة المراجعة.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إرسال الطلب.");}}
 
  return <>
   <header className="workspace-page-header"><div><span className="workspace-eyebrow">M4F EXPERT TEAM</span><h1>فريق خبراء M4F</h1><p>العضوية اعتماد تنظيمي، والصلاحيات تُمنح بشكل مستقل حسب المسؤولية.</p></div></header>
@@ -78,7 +78,7 @@ const [reputationEvidence,setReputationEvidence]=useState("");
    onAddReviewerNote={(id,body)=>{try{addReviewerNote(id,body);setReviewerNoteDrafts(current=>({...current,[id]:""}));setMessage("تم حفظ الملاحظة الداخلية للمراجعين.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر حفظ الملاحظة.");}}}
    onReview={(id,action,reviewReason)=>{try{reviewApplication(id,action,reviewReason);setApplicationReviewReasons(current=>({...current,[id]:""}));setMessage("تم تسجيل القرار وإشعار صاحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}
   />}
-  {isApplicant&&application.status==="approved"&&!teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>مرحباً بك في فريق M4F</h2><p>تمت الموافقة على طلبك. قبل تفعيل عضويتك، راجع مسؤوليات الفريق وقواعد السلوك. ستبدأ عضويتك بصلاحيات محددة فقط، ويمكن منح صلاحيات إضافية عند الحاجة.</p><ul><li>المساهمة باحترام وشفافية.</li><li>الالتزام بمراجعة المحتوى والأدلة عند تكليفك.</li><li>عدم مشاركة بيانات الأعضاء أو معلومات المراجعة الخاصة.</li></ul><label className="auth-check"><input type="checkbox" checked={acceptedConduct} onChange={event=>setAcceptedConduct(event.target.checked)}/> أوافق على قواعد السلوك ومسؤوليات فريق M4F.</label><button className="workspace-button" disabled={!acceptedConduct} onClick={()=>{try{completeTeamOnboarding(acceptedConduct);setMessage("تم تفعيل عضويتك التجريبية. لا توجد صلاحيات خاصة ممنوحة تلقائياً.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إكمال تهيئة العضوية.");}}}>تفعيل العضوية</button></section>}
+  {isApplicant&&application.status==="approved"&&!teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>مرحباً بك في فريق M4F</h2><p>تمت الموافقة على طلبك. قبل تفعيل عضويتك، راجع مسؤوليات الفريق وقواعد السلوك. ستبدأ عضويتك بصلاحيات محددة فقط، ويمكن منح صلاحيات إضافية عند الحاجة.</p><ul><li>المساهمة باحترام وشفافية.</li><li>الالتزام بمراجعة المحتوى والأدلة عند تكليفك.</li><li>عدم مشاركة بيانات الأعضاء أو معلومات المراجعة الخاصة.</li></ul><label className="auth-check"><input type="checkbox" checked={acceptedConduct} onChange={event=>setAcceptedConduct(event.target.checked)}/> أوافق على قواعد السلوك ومسؤوليات فريق M4F.</label><button className="workspace-button" disabled={!acceptedConduct} onClick={()=>{try{completeTeamOnboarding(acceptedConduct);setMessage("تم تفعيل العضوية في مساحة التشغيل المحلية. لا توجد صلاحيات خاصة ممنوحة تلقائياً.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إكمال تهيئة العضوية.");}}}>تفعيل العضوية</button></section>}
   {isApplicant&&teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>أهلاً بك كعضو في فريق M4F</h2><p>عضويتك مفعّلة. لا توجد صلاحيات خاصة ممنوحة تلقائياً؛ تُدار كل صلاحية بصورة مستقلة.</p><span className="workspace-tag">عضو فريق نشط</span></section>}
   {can(principal,"team:manage")&&<TeamRosterPanel
    roster={roster}
