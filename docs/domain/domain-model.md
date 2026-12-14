@@ -26,7 +26,7 @@ The current code separates Discovery topics from Knowledge guides (`modules/disc
 - M4F Expert Team Member: member with an approved, active team membership.
 - Reviewer/Administrator: explicitly assigned review or administration capabilities.
 
-Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The application's identity selector (not part of the application UI) simulates principals and is not an authentication boundary.
+Expertise is assessed as an eligibility criterion for team application. It is not a separate public role and does not automatically grant membership. Team application approval is manual and auditable. Team permissions are scoped; not every team member automatically receives every administrative capability. The mock identity adapter supplies the current principal. Alternate principals are test fixtures and are not selectable in the application UI.
 
 ## Identity and onboarding
 Conceptual lifecycle: Visitor → Registration started → Account created → Contact verification pending → Active member → optional team application → approved team member.
@@ -74,6 +74,8 @@ Community feedback is an input to review, not an authoritative verdict. Only aut
 Benefits owns definitions, grants, eligibility rules, effective entitlement resolution, and configured expiry/usage limits. Grant sources may include engagement level and explicit team membership. Store and Coaching consume resolved entitlements; they do not recalculate reputation or progression. The current application intentionally returns unconfigured benefits; no amounts, thresholds, discounts, or usage caps should be fabricated.
 
 ## Team application and membership
+
+Community and Knowledge contribution are one operational team responsibility for the current organization. The same approved member may hold the capabilities needed to review community content, report content requiring attention, author lessons, and contribute to official guides. These are scoped assignments, not separate account types or team memberships.
 Applications support submission, review, request-information, applicant revision/withdrawal, decision history, reviewer-only internal notes, and approved-applicant conduct acceptance before local membership activation. Membership and capabilities are separate. Roster operations require reasons and produce local audit history. Suspension/revocation removes privileged actions; reinstatement is explicit.
 
 ## Coaching and Store
@@ -85,4 +87,4 @@ Store supports quote requests, numeric Player ID/Server ID, owner correction bef
 Notifications are in-app records surfaced through the shared header popover. The application supports unread count, All/Unread filters, mark-one/mark-all, event-triggered refresh, retry, safe internal destinations, and per-kind notification preferences. Delivery is browser-local; no push/email delivery exists.
 
 ## Persistence and security boundary
-Feature-owned browser repositories persist mock state behind an injected BrowserStorage abstraction. This provides continuity within the current browser profile only. It is not a shared database, secure authentication, server-side authorization, or cross-device synchronization. mock identity fixture switching is not production identity.
+Feature-owned browser repositories persist mock state behind an injected BrowserStorage abstraction. This provides continuity within the current browser profile only. It is not a shared database, secure authentication, server-side authorization, or cross-device synchronization. The mock identity adapter is not production authentication or authorization.

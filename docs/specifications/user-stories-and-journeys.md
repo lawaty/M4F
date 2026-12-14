@@ -22,7 +22,7 @@ This document is the traceable inventory of actors, journeys, acceptance criteri
 8. Benefits are computed by a central Benefits Engine. Store, Coaching, and other features consume entitlements; they do not independently calculate reputation discounts.
 9. Do not invent numeric reputation thresholds, benefit amounts, eligibility rules, stock, prices, or commercial terms.
 10. Arabic-first RTL is implemented; English/LTR parity is a deferred product goal; responsive desktop/mobile; Light/Dark/System theme.
-11. The initial app is one application with a shared shell. Fake adapters simulate external systems; they must not replace domain rules with UI-only state.
+11. The initial app is one application with a shared shell. Mock adapters simulate external systems; they must not replace domain rules with UI-only state.
 
 ## 2. Actors and authorization model
 
@@ -43,7 +43,7 @@ Authorization must be evaluated from the authenticated principal and explicit ca
 | Team/application reviewer | Explicitly authorized reviewer | Review team applications and record decisions |
 | Platform administrator | Explicitly authorized high-privilege operator | Manage team membership, capability grants, platform configuration, and exceptional interventions |
 
-A person may hold multiple capabilities. Team status and capabilities are separate concepts. The UI may hide unavailable actions for clarity, but every operation must enforce authorization in its application/domain boundary and have negative tests.
+A person may hold multiple capabilities. Team status and capabilities are separate concepts. Community and Knowledge contribution are one operational team responsibility for now: the same approved member may receive both community-content and guide/lesson contribution capabilities. These assignments do not create separate account types or memberships. The UI may hide unavailable actions for clarity, but every operation must enforce authorization in its application/domain boundary and have negative tests.
 
 ## 3. Journey map
 
