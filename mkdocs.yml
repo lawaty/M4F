@@ -59,14 +59,14 @@ markdown_extensions:
       custom_checkbox: true
 
 extra_css:
-  - reference/legacy/stylesheets/diagram-zoom.css
-  - reference/legacy/stylesheets/headings.css
+  - stylesheets/diagram-zoom.css
+  - stylesheets/headings.css
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
-  - reference/legacy/javascripts/mermaid-config.js
+  - javascripts/mermaid-config.js
   - javascripts/mermaid-init.js
-  - reference/legacy/javascripts/diagram-zoom.js
+  - javascripts/diagram-zoom.js
 
 nav:
   - Home: index.md
