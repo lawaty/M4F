@@ -1,8 +1,8 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useState} from "react";
 import {useDiscoveryWorkflows,useCommunityWorkflows,useIdentityWorkflows,useGuideWorkflows} from "@/platform/application/workflow-contexts";
 import {useM4FData} from "@/platform/data/provider-context";
-import {searchTopics,type Topic} from "../domain/topic";
+import type { Topic } from "../domain/topic";
 import { canViewProfile } from "@/modules/identity/domain/profile-privacy";
 import { useGuideWorkspaceState } from "@/modules/knowledge/ui/use-guide-workspace-state";
 import { projectPublishedGuides } from "@/modules/knowledge/application/published-guide-projection";
@@ -10,6 +10,7 @@ import type {CommunityFeedItem,CommunityIntent,OfficialGuide} from "@/platform/d
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { ExploreResults } from "./explore-results";
 import { ExploreFilters } from "./explore-filters";
+import { useExploreSearch } from "./use-explore-search";
 export function ExplorePage(){
  const {topics:repository,principal,discoveryPreferences}=useDiscoveryWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
@@ -37,14 +38,21 @@ export function ExplorePage(){
  const [retry,setRetry]=useState(0);
  const [actionError,setActionError]=useState("");
  useEffect(()=>{let live=true;setLoading(true);setError(false);Promise.all([repository.list(),community.feed(),guides.publishedGuides(),identity.directory(),Promise.resolve().then(()=>discoveryPreferences.followedTopicIds(principal.memberId))]).then(([topics,feed,publishedGuides,members,followedTopicIds])=>{if(live){const own=communityInteractions.ownPosts();const removed=new Set(contentVisibility.hiddenContentIds());setItems(topics);setPosts([...own,...feed].filter(item=>!removed.has(item.id)));setGuideItems(publishedGuides);setDirectory(members.filter(member=>{const profile=memberProfiles.publicProfile(member.id);const privacy=memberProfiles.privacy(member.id,profile?.privacy??null);return canViewProfile(privacy,principal.memberId,member.id);}));setFollowed(followedTopicIds);setLoading(false)}}).catch(()=>{if(live){setError(true);setLoading(false)}});return()=>{live=false}},[repository,community,guides,identity,principal.memberId,discoveryPreferences,communityInteractions,contentVisibility,memberProfiles,retry]);
- const visible=useMemo(()=>searchTopics(items,query).filter(topic=>topicCategoryFilter==="all"||topic.category===topicCategoryFilter),[items,query,topicCategoryFilter]);
- const postTopics=useMemo(()=>[...new Set(posts.flatMap(post=>[post.topic,...(post.topics||[])].filter(Boolean)))].sort(),[posts]);
- const guideHeroes=useMemo(()=>[...new Set(publicGuides.map(guide=>guide.hero).filter((value):value is string=>Boolean(value)))].sort(),[publicGuides]);
- const guideRoles=useMemo(()=>[...new Set(publicGuides.map(guide=>guide.role).filter((value):value is string=>Boolean(value)))].sort(),[publicGuides]);
- const guidePatches=useMemo(()=>[...new Set(publicGuides.map(guide=>guide.patchVersion).filter((value):value is string=>Boolean(value)))].sort(),[publicGuides]);
- const matchingPosts=useMemo(()=>{const q=query.trim().toLocaleLowerCase();if(!q&&activeTab!=="posts"&&activeTab!=="all")return [];return posts.filter(post=>(!q||[post.title,post.excerpt,post.author.displayName,post.author.handle,post.topic,...(post.topics||[]),post.hero,post.rank].filter(Boolean).join(" ").toLocaleLowerCase().includes(q))&&(postIntentFilter==="all"||post.intent===postIntentFilter)&&(postTopicFilter==="all"||post.topic===postTopicFilter||(post.topics||[]).includes(postTopicFilter)));},[posts,query,postIntentFilter,postTopicFilter,activeTab]);
- const matchingMembers=useMemo(()=>{const q=query.trim().toLocaleLowerCase();if(!q&&activeTab!=="members"&&activeTab!=="all")return [];const members=new Map(directory.map(member=>[member.id,member]));return [...members.values()].filter(member=>(!q||[member.displayName,member.handle,member.membershipLabel].join(" ").toLocaleLowerCase().includes(q)));},[directory,query,activeTab]);
- const matchingGuides=useMemo(()=>{const q=query.trim().toLocaleLowerCase();if(!q&&activeTab!=="guides"&&activeTab!=="all")return [];return publicGuides.filter(guide=>(!q||[guide.title,guide.summary,guide.category,guide.hero,guide.role,guide.patchVersion,...(guide.topics||[])].filter(Boolean).join(" ").toLocaleLowerCase().includes(q))&&(guideHeroFilter==="all"||guide.hero===guideHeroFilter)&&(guideRoleFilter==="all"||guide.role===guideRoleFilter)&&(guidePatchFilter==="all"||guide.patchVersion===guidePatchFilter));},[publicGuides,query,guideHeroFilter,guideRoleFilter,guidePatchFilter,activeTab]);
+ const {visible,postTopics,guideHeroes,guideRoles,guidePatches,matchingPosts,matchingMembers,matchingGuides}=useExploreSearch({
+  items,
+  posts,
+  publicGuides,
+  directory,
+  query,
+  activeTab,
+  postIntentFilter,
+  postTopicFilter,
+  topicCategoryFilter,
+  guideHeroFilter,
+  guideRoleFilter,
+  guidePatchFilter,
+ });
+
  function toggle(id:string){if(!principal.authenticated||principal.verified===false)return;const next=followed.includes(id)?followed.filter(x=>x!==id):[...followed,id];try{discoveryPreferences.saveFollowedTopicIds(principal.memberId,next);setFollowed(next);setActionError("");}catch{setActionError("تعذر حفظ متابعة الموضوع على هذا المتصفح. حاول مرة أخرى.");}}
  return <>
   <header className="workspace-page-header">
