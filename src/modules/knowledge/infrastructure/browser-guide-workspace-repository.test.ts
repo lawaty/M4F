@@ -39,6 +39,14 @@ describe("browser guide workspace repository", () => {
     expect(() => new BrowserGuideWorkspaceRepository(storage).loadDrafts()).toThrow("guide_workspace_storage_corrupt");
   });
 
+  it("rejects structurally invalid guides and saved-guide identifiers", () => {
+    const storage = memoryStorage();
+    storage.set("m4f:guide-authoring:v1", JSON.stringify([{ id: "guide-1", status: "draft" }]));
+    expect(() => new BrowserGuideWorkspaceRepository(storage).loadDrafts()).toThrow("guide_workspace_storage_corrupt");
+    storage.set("m4f:guides:saved:member:v1", JSON.stringify(["guide-1", 7]));
+    expect(() => new BrowserGuideWorkspaceRepository(storage).savedGuideIds("member")).toThrow("guide_workspace_storage_corrupt");
+  });
+
   it("surfaces unavailable storage rather than overwriting the workspace", () => {
     const storage = {
       ...memoryStorage(),
