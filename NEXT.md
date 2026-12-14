@@ -2,11 +2,11 @@
 
 ## Direction
 
-Continue building the M4F frontend application with mock adapters. Do not introduce a separate prototype mode, journey/story selector, or user-facing persona switcher. Product journeys are normal application routes and interactions.
+Continue building the M4F frontend application with mock adapters. Do not introduce a separate separate demonstration mode, journey/story selector, or user-facing persona switcher. Product journeys are normal application routes and interactions.
 
 ## Priorities
 
-1. Replace remaining demo-oriented composition terminology with mock-adapter terminology.
+1. Replace remaining mock-adapter-oriented composition terminology with mock-adapter terminology.
 2. Keep one mock current identity in application composition. Use tests to exercise alternate identity and permission states.
 3. Ensure each feature depends on application ports/contracts rather than concrete mock implementations.
 4. Add adapter contract tests for persistence, failures, empty results, conflicts, and authorization.

@@ -1,8 +1,8 @@
 # M4F Story & Journey Review Matrix
 
 **Decision status:** Accepted product baseline  
-**Implementation status:** Broad local-demo journey coverage; incomplete acceptance/verification evidence.  
-**Purpose:** Use this index to inspect every agreed journey and user story against the current implementation. The [Application Implementation Baseline](current-application-baseline.md) records what the code currently does and where the boundaries remain.
+**Implementation status:** Broad application journey coverage; incomplete acceptance/verification evidence.  
+**Purpose:** Use this index to inspect every agreed journey and user story against the current implementation. The [Application Implementation Baseline](application-implementation-baseline.md) records what the code currently does and where the boundaries remain.
 
 ## How to review a story
 
@@ -18,7 +18,7 @@ For each story:
 
 The previous matrix used **Partial** for every story because the full Definition of Done has not been demonstrated. That label could incorrectly suggest that most user-facing journeys are absent. The more accurate current summary is:
 
-- Most story groups have a meaningful connected local-demo path, with domain/application workflows and browser-local persistence.
+- Most story groups have a meaningful connected application path, with domain/application workflows and browser-local persistence.
 - Some paths are substantially implemented but still lack mounted UI/E2E coverage or manual review.
 - Benefits remains domain/configuration-only.
 - Topic-suggestion governance and moderation appeals are policy-blocked.
@@ -26,7 +26,7 @@ The previous matrix used **Partial** for every story because the full Definition
 - Production identity, shared persistence, media hosting, notifications, coaching booking, payment, inventory and fulfillment remain backend/provider work.
 - No story is **verified complete** until its applicable checks and journey are actually run.
 
-**Status meanings in the table:** `Partial` means one or more applicable acceptance criteria, UI/journey tests, runtime checks, or production boundaries remain incomplete. It does not necessarily mean the primary local-demo path is missing. `Domain only` means the user-facing capability is not a complete flow. Verification remains outstanding for all stories.
+**Status meanings in the table:** `Partial` means one or more applicable acceptance criteria, UI/journey tests, runtime checks, or production boundaries remain incomplete. It does not necessarily mean the primary local-mock path is missing. `Domain only` means the user-facing capability is not a complete flow. Verification remains outstanding for all stories.
 
 ## Journey index
 
@@ -34,7 +34,7 @@ The previous matrix used **Partial** for every story because the full Definition
 |---|---|---|---|---|
 | [J01 — Discover M4F](../specifications/user-stories-and-journeys.md#j01) | Understand the community and browse public content before joining. | US-A01–A03, US-F01 | `/`, `/explore`, `/guides`, shared application shell | Checklist §1 |
 | [J02 — Create account](../specifications/user-stories-and-journeys.md#j02) | Register with validated account details. | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | `/register` | Checklist §1 |
-| [J03 — Verify contact](../specifications/user-stories-and-journeys.md#j03) | Activate the account using the demo verification flow. | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | `/verify` | Checklist §1 |
+| [J03 — Verify contact](../specifications/user-stories-and-journeys.md#j03) | Activate the account using the mock verification flow. | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | `/verify` | Checklist §1 |
 | [J04 — Sign in / recover](../specifications/user-stories-and-journeys.md#j04) | Sign in, sign out, or recover access without leaking account existence. | US-B03–B04 | `/login`, `/forgot-password` | Checklist §1 |
 | [J05 — Complete onboarding](../specifications/user-stories-and-journeys.md#j05) | Complete or resume player profile setup and discovery preferences. | US-B05–B06 | `/onboarding` | Checklist §1 |
 | [J06 — Participate in community](../specifications/user-stories-and-journeys.md#j06) | Browse, publish, react, comment, save, share, and follow. | US-C01–C07 | `/`, `/posts/:postId` (`/community` redirects to `/`) | Checklist §3 |
@@ -53,7 +53,7 @@ The previous matrix used **Partial** for every story because the full Definition
 
 ## Current implementation reading guide
 
-The application now contains substantial local workflow paths across the 18 journey groups. See [Application Implementation Baseline](current-application-baseline.md) for concrete behavior in Identity, Community, Discovery, Guides, Team, Moderation, Coaching, Store, and Notifications. Do not equate broad coverage with completed production delivery or verified acceptance.
+The application now contains substantial local workflow paths across the 18 journey groups. See [Application Implementation Baseline](application-implementation-baseline.md) for concrete behavior in Identity, Community, Discovery, Guides, Team, Moderation, Coaching, Store, and Notifications. Do not equate broad coverage with completed production delivery or verified acceptance.
 
 ## Story-to-code review matrix
 
@@ -61,9 +61,9 @@ The code references below are starting points, not an assertion that the story i
 
 | Story | Story | Journey | Primary code to inspect | Current evidence |
 |---|---|---|---|---|
-| [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/demo-providers.ts` | Partial |
+| [US-A01](../specifications/user-stories-and-journeys.md#us-a01) | Explore public community | J01 | `src/modules/community/ui/community-page.tsx`, `src/platform/data/mock-providers.ts` | Partial |
 | [US-A02](../specifications/user-stories-and-journeys.md#us-a02) | Navigate a consistent responsive application | J01, J16 | `src/app/layout.tsx`, `src/app/application.css`, shared shell | Partial |
-| [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/demo-providers.ts`, feature page state hooks | Partial |
+| [US-A03](../specifications/user-stories-and-journeys.md#us-a03) | Understand empty, loading, and failure states | All | `src/platform/data/mock-providers.ts`, feature page state hooks | Partial |
 | [US-B01](../specifications/user-stories-and-journeys.md#us-b01) | Register | J02 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
 | [US-B02](../specifications/user-stories-and-journeys.md#us-b02) | Verify contact | J03 | `src/modules/identity/domain/account.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
 | [US-B03](../specifications/user-stories-and-journeys.md#us-b03) | Sign in and sign out | J04 | `src/modules/identity/domain/account.ts`, `src/modules/identity/domain/login-throttle.ts`, `src/modules/identity/ui/auth-pages.tsx` | Partial |
@@ -124,5 +124,5 @@ The code references below are starting points, not an assertion that the story i
 - [Product Screen & Interaction Specification](../specifications/product-interaction-specification.md) — screen-by-screen behavior and interaction states.
 - [Story-to-Test Coverage](test-coverage.md) — exact tests and implementation evidence.
 - [Manual Verification Checklist](manual-verification-checklist.md) — browser walkthrough.
-- [Application Scope](application-scope.md) — demo/backend boundaries.
+- [Application Scope](application-scope.md) — mock/backend boundaries.
 - [Current Status](https://github.com/lawaty/M4F/blob/main/STATUS.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md) — delivery state and remaining tasks.

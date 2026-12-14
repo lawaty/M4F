@@ -18,7 +18,7 @@ This document supersedes the earlier route-and-feature checklist. It describes l
 
 
 ### 1.2 Desktop shell
-The current shell is a unified workspace for visitor and demo-member personas:
+The current shell is a unified workspace for visitor and mock-member personas:
 1. Header: M4F mark, Explore search entry, shared user-facing identity/persona selector, notification popover, and profile/sign-in entry.
 2. Main navigation: Community, Explore, Saved, Guides, Benefits, Coaching, Store, and Team.
 3. Main content region with route-level loading/error states and a navigation progress/skeleton overlay.
@@ -74,7 +74,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - Invalid/expired code remains on page with explanation and retry.
 - Resend shows confirmation and restarts cooldown.
 - Successful verification activates account and routes to /onboarding.
-- “Use demo code” may appear only in clearly marked development/demo mode.
+- “Use mock code” may appear only in clearly marked development/mock mode.
 
 ### 2.3 Sign in — `/login`
 - Centered form panel: email, password, show/hide password, remember-me only if supported, Sign in.
@@ -135,7 +135,7 @@ ApplicationHeader, MobileBottomNav, PageHeader, Breadcrumbs, Tabs, SearchInput, 
 - A first-visit welcome card was an earlier screen concept. The current Community page does not render this panel; do not count it as implemented.
 
 ### 3.3 Own profile — `/profile`
-- Current screen: display name and bio, self-reported MLBB Player ID/rank, profile edit/save, notification-kind preferences, public/private visibility, independent Player ID/rank visibility, Light/Dark/System theme, accent preset, Arabic-only language availability notice, sign-out, and local demo-data closure.
+- Current screen: display name and bio, self-reported MLBB Player ID/rank, profile edit/save, notification-kind preferences, public/private visibility, independent Player ID/rank visibility, Light/Dark/System theme, accent preset, Arabic-only language availability notice, sign-out, and local mock-data closure.
 - No profile activity tabs, saved-content tab, Benefits summary, or team-application card are currently rendered here. Saved content is on `/saved`; Benefits is on `/benefits`; Team application is on `/team`.
 
 ### 3.4 Public member profile — `/members/:memberId`
@@ -440,7 +440,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 ### 9.7 Team governance surfaces — capability-scoped panels within `/team`
 - The current Team page composes applicant status, application review queue, approved-member conduct acceptance, roster/capability management, moderation queue, and reputation decisions on one route.
-- Panels/actions appear only for the current demo principal’s capabilities. There is no separate Team workspace route, sidebar, or multi-page queue navigation.
+- Panels/actions appear only for the current mock principal’s capabilities. There is no separate Team workspace route, sidebar, or multi-page queue navigation.
 - Team membership alone does not grant every permission.
 
 ### 9.8 Community review case — moderation queue within `/team`
@@ -475,7 +475,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 ### 11.2 Account & security — Profile surface
 - Sign out action is available from the Profile screen.
-- Registration, verification, sign-in, and password recovery are separate local demo flows under `/register`, `/verify`, `/login`, and `/forgot-password`.
+- Registration, verification, sign-in, and password recovery are separate local mock flows under `/register`, `/verify`, `/login`, and `/forgot-password`.
 - The Profile screen does not expose email/password management or active-session/device management. No secure server session exists.
 
 ### 11.3 Preferences — Profile surface
@@ -512,7 +512,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 | Analysis request | Own lifecycle; never show accepted-answer UI |
 | Moderation | Separate content moderation state from response lifecycle |
 | Benefits | Show resolved source/value; omit unconfigured values |
-| External simulation | Persistent “Demo” label near the simulated action and result |
+| External simulation | Persistent “mock” label near the simulated action and result |
 | Direction | Arabic RTL is implemented; English/LTR is deferred and no locale switch is exposed |
 | Mobile | No hover-only actions; dialogs become sheets/pages; controls remain reachable |
 
@@ -520,7 +520,7 @@ Current page shows the member’s requests or provider queue in a single list, w
 
 The table below reflects route files currently present under `src/app`. Some headings earlier in this document describe conceptual screens or steps inside a feature page/dialog; they are not separate routes unless listed here.
 
-| Route | Current screen / behavior | Visitor | Demo member / scoped persona |
+| Route | Current screen / behavior | Visitor | mock member / scoped persona |
 |---|---|---|---|
 | `/` | Community feed and application landing | Public read | Feed and gated interactions |
 | `/community` | Redirect to `/` | Redirect | Redirect |
@@ -529,7 +529,7 @@ The table below reflects route files currently present under `src/app`. Some hea
 | `/topics/:slug` | Topic detail and related content | Public read | Follow/unfollow |
 | `/posts/:postId` | Post detail, comments, Q&A/analysis, report actions | Public read where available | Author/member/moderator actions by lifecycle/capability |
 | `/members/:memberId` | Public member profile | Public fields only | Public fields and authorized own-profile controls |
-| `/register`, `/verify`, `/login`, `/forgot-password` | Local demo account lifecycle | Available | Account recovery/sign-in as applicable |
+| `/register`, `/verify`, `/login`, `/forgot-password` | Local mock account lifecycle | Available | Account recovery/sign-in as applicable |
 | `/onboarding` | Resumable profile setup | Sign-in/verification flow | Own onboarding |
 | `/profile` | Own profile, privacy and preferences | Sign-in gate | Own profile/settings |
 | `/guides` | Published library, reader dialog, requests and authorized guide workspace | Published reading | Save/request and capability-scoped author/reviewer/publisher actions |
@@ -557,7 +557,7 @@ When a deferred capability is essential to a flow, show a clearly labelled mock-
 ## 15. Builder implementation guidance
 
 ### 15.1 Original build sequence (historical, not a remaining-work plan)
-The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. Most of these journey groups now have connected browser-local demo paths. Current implementation detail and remaining gaps are tracked in [Application Implementation Baseline](../delivery/current-application-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured demo entitlements” as current behavior.
+The initial vertical-slice order was global shell and identity, Community/Discovery, response lifecycles, Guides, Team, Benefits, Coaching, Store, then Notifications/settings. These journeys are implemented through the normal application routes and mock adapters. Current implementation detail and remaining gaps are tracked in [Application Implementation Baseline](../delivery/application-implementation-baseline.md) and [Next Work](https://github.com/lawaty/M4F/blob/main/NEXT.md). Benefits remains unconfigured; do not treat the original phrase “configured mock entitlements” as current behavior.
 
 ### 15.2 Definition of done for each screen
 - Layout follows the regions and order defined here.
@@ -566,7 +566,7 @@ The initial vertical-slice order was global shell and identity, Community/Discov
 - Responsive desktop and mobile behavior is checked.
 - Arabic RTL is the current direction. English/LTR parity remains deferred until explicitly reactivated.
 - Domain rules are enforced outside presentation components.
-- Demo-only integrations are visibly labelled.
+- mock-only integrations are visibly labelled.
 - Tests cover important state transitions and authorization rules.
 - Update this document when a product decision changes; do not silently invent a new flow.
 
@@ -596,8 +596,8 @@ The actual route-to-module mapping is:
 | `/team` | `modules/team/ui/team-page.tsx`, composed with Moderation surfaces |
 | `/notifications` | Redirect alias to `/`; `modules/notifications/ui/notifications-popover.tsx` is mounted in the shared header |
 
-The shared application shell is `platform/ui/workspace-shell.tsx`. Root composition is `app/layout.tsx`, which mounts `DataProvider`, `MockApplicationProvider`, and `WorkspaceShell`. Read-model fixtures/contracts live under `platform/data`; mock repository and workflow composition live under `platform/demo`.
+The shared application shell is `platform/ui/workspace-shell.tsx`. Root composition is `app/layout.tsx`, which mounts `DataProvider`, `MockApplicationProvider`, and `WorkspaceShell`. Read-model fixtures/contracts live under `platform/data`; mock repository and workflow composition live under `platform/mock`.
 
-The current implementation uses feature-scoped workflow contexts and browser-backed repositories behind injected BrowserStorage. See [UI Architecture](../architecture/ui-architecture.md) for ownership and dependency direction, and [Application Implementation Baseline](../delivery/current-application-baseline.md) for concrete behavior by journey.
+The current implementation uses feature-scoped workflow contexts and browser-backed repositories behind injected BrowserStorage. See [UI Architecture](../architecture/ui-architecture.md) for ownership and dependency direction, and [Application Implementation Baseline](../delivery/application-implementation-baseline.md) for concrete behavior by journey.
 
-The route mapping establishes where the current flows live; it does not imply every acceptance criterion is complete or runtime-verified. The local demo is not production identity, shared persistence, email, media hosting, payment, coaching booking, or fulfillment.
+The route mapping establishes where the current flows live; it does not imply every acceptance criterion is complete or runtime-verified. The local mock is not production identity, shared persistence, email, media hosting, payment, coaching booking, or fulfillment.

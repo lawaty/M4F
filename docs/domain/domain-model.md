@@ -6,7 +6,7 @@
 
 | Context | Owns |
 |---|---|
-| Identity & Player Profile | Demo account lifecycle, authentication/session concepts, player profile, game identity claims, privacy and account preferences |
+| Identity & Player Profile | mock account lifecycle, authentication/session concepts, player profile, game identity claims, privacy and account preferences |
 | Community | Social posts, comments, reactions, answers, analysis contributions, response tracking, content visibility, reports and member follows |
 | Discovery | Canonical topic catalog/aliases, topic follows, feed/search projections, related content and saved-content discovery |
 | Knowledge | Official guides, guide requests, authoring drafts, immutable revisions, review/publication/retirement and saved-guide projection |
@@ -31,7 +31,7 @@ Expertise is assessed as an eligibility criterion for team application. It is no
 ## Identity and onboarding
 Conceptual lifecycle: Visitor → Registration started → Account created → Contact verification pending → Active member → optional team application → approved team member.
 
-Registration and contact verification are distinct. The demo supports local duplicate checks, displayed verification/reset codes, resend cooldown, email correction, login throttling, safe return paths, and resumable onboarding. These are browser-local simulations; no email is delivered and no secure server session exists.
+Registration and contact verification are distinct. The mock supports local duplicate checks, displayed verification/reset codes, resend cooldown, email correction, login throttling, safe return paths, and resumable onboarding. These are browser-local simulations; no email is delivered and no secure server session exists.
 
 Onboarding progress is resumable by member identity. Only optional game-profile/experience steps may be skipped. Profile fields and interests can be edited later. A game account link is optional; Player ID/rank are self-reported and can be hidden from public profile.
 
@@ -51,7 +51,7 @@ A post may contain text, image, or remote image/video URL. The application suppo
 - A comment is not an answer. Ordinary comments do not automatically transition a question to Answered. Content moderation state is separate from response state.
 
 ## Topics and discovery
-Canonical topic records are owned by Discovery in the current code. Topics have stable IDs/slugs, localized labels in the domain model, category/aliases, relationships, and active state. Posts and guides reference canonical topic IDs. Members can follow topics. Search currently covers loaded demo posts, topic fixtures, published guide projections, and visible public member profiles; it is not a production search index or complete member directory.
+Canonical topic records are owned by Discovery in the current code. Topics have stable IDs/slugs, localized labels in the domain model, category/aliases, relationships, and active state. Posts and guides reference canonical topic IDs. Members can follow topics. Search currently covers loaded mock posts, topic fixtures, published guide projections, and visible public member profiles; it is not a production search index or complete member directory.
 
 Topic-suggestion governance is unresolved: who may submit, approve, merge, rename, archive, or reject suggestions, what capability is required, and how duplicates are handled. Do not infer these permissions from moderation or general administration.
 

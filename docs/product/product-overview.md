@@ -1,7 +1,7 @@
 # M4F Product Overview
 
 **Status:** Accepted product direction, reconciled with the current frontend application on 2026-12-13.  
-**Current implementation baseline:** [Application Implementation Baseline](../delivery/current-application-baseline.md).
+**Current implementation baseline:** [Application Implementation Baseline](../delivery/application-implementation-baseline.md).
 
 ## Purpose
 M4F is an Arabic-first, RTL-first Mobile Legends: Bang Bang player community and improvement platform. It connects community knowledge, official guides, personalized coaching, Store, player identity, progression, and platform-wide benefits.
@@ -56,7 +56,7 @@ Personalized tutoring and team-led guidance, not a generic course marketplace. T
 The product domain owns catalogue, orders, payment orchestration, fulfilment, wallet/ledger, treasury/cost accounting, workers, and financial audit history. The application currently demonstrates a browser-local quote/order/payment-simulation/fulfillment lifecycle. It does not integrate real payment, inventory, shipping, or distributor services.
 
 ## Current navigation
-The shared shell exposes Community, Explore, Saved Library, Official Guides, Benefits, Coaching, Store, and Team. Profile/sign-in is in the header; notifications use the header popover; search opens Explore. Exact implemented routes are listed in the [Application Implementation Baseline](../delivery/current-application-baseline.md).
+The shared shell exposes Community, Explore, Saved Library, Official Guides, Benefits, Coaching, Store, and Team. Profile/sign-in is in the header; notifications use the header popover; search opens Explore. Exact implemented routes are listed in the [Application Implementation Baseline](../delivery/application-implementation-baseline.md).
 
 ## Unresolved configuration and integration
-Do not invent progression thresholds, reputation formulas, discount values, coaching prices/packaging, verification provider, team evidence requirements/SLA, notification providers, or final taxonomy breadth. Use clearly labelled demo configuration behind one source of truth until decisions are made. Browser-local simulations must never be described as production integrations.
+Do not invent progression thresholds, reputation formulas, discount values, coaching prices/packaging, verification provider, team evidence requirements/SLA, notification providers, or final taxonomy breadth. Use clearly labelled mock configuration behind one source of truth until decisions are made. Browser-local simulations must never be described as production integrations.

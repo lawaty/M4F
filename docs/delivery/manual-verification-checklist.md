@@ -1,6 +1,6 @@
 # M4F Manual Verification Checklist
 
-**Purpose:** A practical browser walkthrough for the local demo application. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Application Implementation Baseline](current-application-baseline.md) for the actual route map and implemented behavior.
+**Purpose:** A practical browser walkthrough for the local mock application. This is a checklist, not evidence that any journey has passed. Run it on the product owner's machine after installing dependencies and building the static export (`npm run build`) and serving `out/` with the deployment static host (OpenLiteSpeed). See [Application Implementation Baseline](application-implementation-baseline.md) for the actual route map and implemented behavior.
 
 ## Before starting
 
@@ -15,10 +15,10 @@
 - [ ] As a visitor, open the Community feed, Explore, Guides, and a public member profile.
 - [ ] Try to like, comment, follow, save, or publish while signed out. Confirm the UI gates the action and preserves the intended route where sign-in is required.
 - [ ] Register with a display name, email, and password. Try mismatched passwords, a duplicate email, and a duplicate display name.
-- [ ] On Verify, use the displayed demo code. Try an incorrect code, wait for expiry in a separate run, and exercise resend cooldown and email correction.
+- [ ] On Verify, use the displayed mock code. Try an incorrect code, wait for expiry in a separate run, and exercise resend cooldown and email correction.
 - [ ] Complete onboarding. Refresh midway through and confirm the last incomplete step resumes. Skip only optional steps.
 - [ ] Sign out and sign in again. Confirm the app restores the pending destination after onboarding is complete.
-- [ ] Exercise forgot-password using the displayed demo reset code. Confirm the updated password works and the old local session is invalidated.
+- [ ] Exercise forgot-password using the displayed mock reset code. Confirm the updated password works and the old local session is invalidated.
 
 ## 2. Profile and preferences
 
@@ -125,7 +125,7 @@ Use the shared user-facing identity/persona selector in the application header:
 
 - [ ] Open Explore with an empty query. Confirm All shows browseable posts, players, topics, and guides; then search and confirm results narrow across tabs.
 - [ ] Save a guide authored in the local Guide Workspace after it is published. Confirm it appears in Saved alongside seeded official guides.
-- [ ] In Saved, remove a post and a guide; reload and confirm each removal persisted for the current demo member.
+- [ ] In Saved, remove a post and a guide; reload and confirm each removal persisted for the current mock member.
 - [ ] Edit only the caption/body of a post from both feed and detail. Confirm its separate title remains unchanged.
 - [ ] Change the pending registration email using a valid address, an address containing whitespace, and an invalid domain. Confirm registration and email correction apply the same validation.
 - [ ] Mark one notification read, then simulate blocked/unavailable browser storage if testing that adapter. Confirm a failed save does not leave the item visually marked as successfully read.

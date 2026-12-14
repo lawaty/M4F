@@ -12,7 +12,7 @@ Organize feature code by module and responsibility:
 src/modules/<feature>/
   domain/          # entities, value objects, policies, pure transitions
   application/     # use cases, orchestration contracts, repository ports
-  infrastructure/ # browser/demo/API implementations of ports
+  infrastructure/ # browser/mock/API implementations of ports
   ui/              # route screens, presentation components, UI hooks
 ```
 
@@ -40,7 +40,7 @@ Not every module needs every directory. Add a layer when it has a real responsib
 
 - Define provider/repository interfaces in the application layer or a platform contract when genuinely cross-cutting.
 - Name interfaces by capability, not implementation (for example, `MemberProfileRepository`, not `LocalStorageMemberProfileRepository`).
-- Put demo/browser persistence in infrastructure. Keep serialization, key migration, malformed-data handling, and storage failures out of JSX.
+- Put mock/browser persistence in infrastructure. Keep serialization, key migration, malformed-data handling, and storage failures out of JSX.
 - Do not expose database/ORM records directly to UI. Map them to stable read models.
 - mock data and local browser state are not production identity, authorization, or shared persistence.
 - Avoid storing duplicate representations of the same state unless a migration or explicit projection requires it.
@@ -68,7 +68,7 @@ Not every module needs every directory. Add a layer when it has a real responsib
 - Do not mark a journey verified without actual passing evidence.
 - Tests should cover domain invariants and important application workflows; UI journey tests should cover critical user paths.
 - During the current application phase, source changes may be committed without running local validation at the product owner's request. In that case, explicitly report that builds, lint, typecheck, tests, and browser verification were not run.
-- Do not add backend behavior, production security claims, or real-world commercial outcomes to browser-local demo flows.
+- Do not add backend behavior, production security claims, or real-world commercial outcomes to browser-local mock flows.
 
 
 ### Browser storage access

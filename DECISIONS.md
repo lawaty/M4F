@@ -10,7 +10,7 @@
 
 ## D-003 — Vertical slices
 **Decision:** Implement end-to-end product capabilities with real domain behavior and testable rules.
-**Reason:** The application is the working foundation, not a disconnected screen demo.
+**Reason:** The application is the working foundation, not a disconnected screen mock.
 
 ## D-004 — Human-reviewed reputation penalties
 **Decision:** Feedback is an input for review, not an automatic penalty. Only authorized reviewers may issue penalties after manual review.

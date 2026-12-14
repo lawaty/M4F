@@ -1,6 +1,6 @@
 # M4F User Stories & Journey Catalogue
 
-**Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Application Implementation Baseline](../delivery/current-application-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
+**Status:** Accepted product baseline. For current implemented behavior and route mapping, see [Application Implementation Baseline](../delivery/application-implementation-baseline.md); implementation evidence is tracked in [Story & Journey Review Matrix](../delivery/story-journey-review-matrix.md) and [Story-to-Test Coverage](../delivery/test-coverage.md).
 **Source of truth:** This catalogue + `product-interaction-specification.md` + accepted domain decisions  
 **Rule:** Every implemented story must have domain/application tests, UI tests for its user-visible behavior, and a mounted fake adapter. A screen is not complete because it renders.
 
@@ -213,7 +213,7 @@ As a visitor, I want to create an account using display name, email, and passwor
 As a registered user, I want to verify my contact address to activate my account.
 - Correct, incorrect, expired, and already-used codes have distinct safe outcomes.
 - Resend obeys cooldown; changing email invalidates prior verification code.
-- Delivery and codes are explicitly marked simulated in demo mode.
+- Delivery and codes are explicitly marked simulated in mock mode.
 - Tests: verification state transitions, expiry/cooldown, resend, UI retry paths.
 
 #### US-B03 — Sign in and sign out {#us-b03}
@@ -270,7 +270,7 @@ As a member, I want to browse Funny/Memes, Gameplay, Highlights, Guides/Tips, an
 #### US-C03 — Create text, image, video, or mixed post {#us-c03}
 As a member, I want to share moments from my games in the format that fits.
 - Body-only, media-only (if product policy permits), and mixed posts follow validation rules.
-- Media kind and content category are explicit; media URLs are validated in demo mode.
+- Media kind and content category are explicit; media URLs are validated in mock mode.
 - Upload limits, supported formats, processing, and moderation states are explicit; no fake upload success.
 - Tests: post factory validation, image/video/mixed posts, invalid URL/type/size, upload adapter pending/failure/success.
 
@@ -495,7 +495,7 @@ As a member, I want to browse products and see accurate pricing/availability.
 As a member, I want to place an order and track its actual status.
 - Checkout validates selected product/quantity and shows final price before confirmation.
 - Payment, order, and fulfillment statuses are separate.
-- Demo payment is explicitly simulated; failed/unknown result never appears as success.
+- mock payment is explicitly simulated; failed/unknown result never appears as success.
 - Tests: order lifecycle, idempotency, payment failure, fulfillment pending/failure.
 
 ### EPIC J — Notifications, preferences, and account controls
@@ -541,11 +541,11 @@ Every list and detail feature must cover applicable states:
 
 ## 6. Required fake-adapter strategy
 
-- Each bounded context owns application ports/interfaces; feature UI depends on application-facing contracts, not on demo fixture details.
+- Each bounded context owns application ports/interfaces; feature UI depends on application-facing contracts, not on mock fixture details.
 - Provide deterministic in-memory fake adapters with seeded scenarios and controllable outcomes: success, empty, delayed/pending, recoverable error, permission denied, conflict, and partial data.
-- Use a shared demo composition root to mount all fake adapters. UI must use the same application operations as future production adapters.
+- Use a shared mock composition root to mount all fake adapters. UI must use the same application operations as future production adapters.
 - Do not put domain decisions inside React components or fake adapters. Fake adapters persist state and simulate external boundaries; application/domain code validates and decides.
-- Browser persistence is allowed for demo continuity, but wrap it behind a repository/session adapter and handle malformed storage.
+- Browser persistence is allowed for mock continuity, but wrap it behind a repository/session adapter and handle malformed storage.
 - Seed distinct principals/scenarios: visitor, unverified member, new member, established member, content author, team member with guide-author capability only, reviewer, publisher, reputation reviewer, application reviewer, and administrator. Do not make every team member a superuser.
 - Include deterministic media fixtures for image, video, mixed media, missing media, and failed media.
 - Never silently switch from an adapter error to an empty list.
