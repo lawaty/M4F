@@ -38,11 +38,25 @@ describe("browser team workflow repository", () => {
     expect(() => new BrowserTeamWorkflowRepository(storage).load()).toThrow("team_workflow_storage_corrupt");
   });
 
+  it("rejects structurally invalid applications and memberships", () => {
+    const storage = memoryStorage();
+    storage.set("m4f:team-workflow:v2", JSON.stringify({
+      application: { id: "a", applicantId: "member", evidence: [], status: "unknown" },
+      membership: { memberId: "member", status: "active", capabilities: [], contributionHistoryRetained: true },
+    }));
+    expect(() => new BrowserTeamWorkflowRepository(storage).load()).toThrow("team_workflow_storage_corrupt");
+  });
+
   it("surfaces unavailable storage instead of falling back to defaults", () => {
     const storage = {
       ...memoryStorage(),
       assertAvailable: () => { throw new Error("storage_blocked"); },
     };
     expect(() => new BrowserTeamWorkflowRepository(storage).load()).toThrow("storage_blocked");
+  });
+
+  it("surfaces write failures instead of reporting a successful save", () => {
+    const storage = { ...memoryStorage(), set: () => { throw new Error("quota_exceeded"); } };
+    expect(() => new BrowserTeamWorkflowRepository(storage).save(snapshot)).toThrow("quota_exceeded");
   });
 });
