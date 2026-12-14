@@ -1,14 +1,12 @@
 "use client";
 
 import type { CommunityContentType } from "@/platform/data/contracts";
-import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import { contentTypes, intents, intentLabels, typeLabels } from "./community-options";
 import { useCommunityComposer } from "./use-community-composer";
 
 interface CommunityComposerProps {
   composer: ReturnType<typeof useCommunityComposer>;
-  principal: Principal;
   memberDisplayName: string;
   availableTopics: Topic[];
   error: string;
@@ -16,7 +14,6 @@ interface CommunityComposerProps {
 
 export function CommunityComposer({
   composer,
-  principal,
   memberDisplayName,
   availableTopics,
   error,
