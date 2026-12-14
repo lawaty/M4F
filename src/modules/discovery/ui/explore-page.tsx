@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {useDiscoveryWorkflows,useCommunityWorkflows,useIdentityWorkflows,useGuideWorkflows} from "@/platform/mock/application-workflows";
+import {useDiscoveryWorkflows,useCommunityWorkflows,useIdentityWorkflows,useGuideWorkflows} from "@/platform/application/workflow-contexts";
 import {readMockDisplayName} from "@/platform/mock/member-profile";
 import {useM4FData} from "@/platform/data/provider-context";
 import {searchTopics,type Topic} from "../domain/topic";
