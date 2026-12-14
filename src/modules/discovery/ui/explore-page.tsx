@@ -9,6 +9,7 @@ import { projectPublishedGuides } from "@/modules/knowledge/application/publishe
 import type {CommunityFeedItem,CommunityIntent,OfficialGuide} from "@/platform/data/contracts";
 import {WorkspaceError} from "@/platform/ui/workspace-error";
 import { ExploreResults } from "./explore-results";
+import { ExploreFilters } from "./explore-filters";
 export function ExplorePage(){
  const {topics:repository,principal,discoveryPreferences}=useDiscoveryWorkflows();
  const {communityInteractions,contentVisibility}=useCommunityWorkflows();
@@ -59,17 +60,26 @@ export function ExplorePage(){
   <nav className="explore-tabs" role="tablist" aria-label="نوع نتائج البحث">
    {(["all","posts","topics","guides","members"] as const).map(tab=><button key={tab} type="button" role="tab" aria-selected={activeTab===tab} className={activeTab===tab?"selected":""} onClick={()=>setActiveTab(tab)}>{({all:"الكل",posts:"المنشورات",topics:"المواضيع",guides:"الأدلة",members:"اللاعبون"} as const)[tab]}</button>)}
   </nav>
-  {activeTab==="posts"&&<section className="workspace-card explore-filter-panel">
-   <label>نوع المشاركة<select value={postIntentFilter} onChange={event=>setPostIntentFilter(event.target.value as "all"|CommunityIntent)}><option value="all">كل أنواع المشاركة</option><option value="general">مشاركة</option><option value="question">سؤال</option><option value="discussion">نقاش</option><option value="analysis_request">طلب تحليل</option><option value="analysis_share">تحليل</option></select></label>
-   <label>الموضوع<select value={postTopicFilter} onChange={event=>setPostTopicFilter(event.target.value)}><option value="all">كل المواضيع</option>{postTopics.map(topic=><option key={topic}>{topic}</option>)}</select></label>
-  </section>}
-  {activeTab==="topics"&&<section className="workspace-card explore-filter-panel"><label>تصنيف الموضوع<select value={topicCategoryFilter} onChange={event=>setTopicCategoryFilter(event.target.value)}><option value="all">كل التصنيفات</option>{[...new Set(items.map(topic=>topic.category))].sort().map(category=><option key={category}>{category}</option>)}</select></label></section>}
-  {activeTab==="guides"&&<section className="workspace-card explore-filter-panel">
-   <label>البطل<select value={guideHeroFilter} onChange={event=>setGuideHeroFilter(event.target.value)}><option value="all">كل الأبطال</option>{guideHeroes.map(hero=><option key={hero}>{hero}</option>)}</select></label>
-   <label>المركز<select value={guideRoleFilter} onChange={event=>setGuideRoleFilter(event.target.value)}><option value="all">كل المراكز</option>{guideRoles.map(role=><option key={role}>{role}</option>)}</select></label>
-   <label>إصدار اللعبة<select value={guidePatchFilter} onChange={event=>setGuidePatchFilter(event.target.value)}><option value="all">كل الإصدارات</option>{guidePatches.map(patch=><option key={patch}>{patch}</option>)}</select></label>
-  </section>}
-  {actionError&&<p role="alert" className="auth-error">{actionError}</p>}{guideWorkspaceMessage&&<p role="alert" className="auth-error">{guideWorkspaceMessage}</p>}{guideWorkspaceLoadError&&<WorkspaceError message="تعذر استعادة الأدلة المنشورة من مساحة العمل المحلية." onRetry={retryGuideWorkspace}/>}
+  <ExploreFilters
+   activeTab={activeTab}
+   postIntentFilter={postIntentFilter}
+   onPostIntentFilterChange={setPostIntentFilter}
+   postTopicFilter={postTopicFilter}
+   onPostTopicFilterChange={setPostTopicFilter}
+   postTopics={postTopics}
+   topicCategoryFilter={topicCategoryFilter}
+   onTopicCategoryFilterChange={setTopicCategoryFilter}
+   topicCategories={[...new Set(items.map(topic=>topic.category))].sort()}
+   guideHeroFilter={guideHeroFilter}
+   onGuideHeroFilterChange={setGuideHeroFilter}
+   guideHeroes={guideHeroes}
+   guideRoleFilter={guideRoleFilter}
+   onGuideRoleFilterChange={setGuideRoleFilter}
+   guideRoles={guideRoles}
+   guidePatchFilter={guidePatchFilter}
+   onGuidePatchFilterChange={setGuidePatchFilter}
+   guidePatches={guidePatches}
+  />  {actionError&&<p role="alert" className="auth-error">{actionError}</p>}{guideWorkspaceMessage&&<p role="alert" className="auth-error">{guideWorkspaceMessage}</p>}{guideWorkspaceLoadError&&<WorkspaceError message="تعذر استعادة الأدلة المنشورة من مساحة العمل المحلية." onRetry={retryGuideWorkspace}/>}
   <ExploreResults
    loading={loading}
    error={error}
