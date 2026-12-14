@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useM4FData} from "@/platform/data/provider-context";
-import {useStoreWorkflows} from "@/platform/mock/application-workflows";
+import {useStoreWorkflows} from "@/platform/application/workflow-contexts";
 
 import { calculateOrderTotal } from "../domain/order";
 import {WorkspaceSkeleton} from "@/platform/ui/workspace-skeleton";
