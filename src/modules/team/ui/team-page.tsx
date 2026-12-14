@@ -15,6 +15,7 @@ import { TeamApplicationReviewQueue } from "./team-application-review-queue";
 import { TeamModerationQueue } from "./team-moderation-queue";
 import { TeamApplicationPanel } from "./team-application-panel";
 import { TeamReputationPanel } from "./team-reputation-panel";
+import { TeamOnboardingPanel } from "./team-onboarding-panel";
 export function TeamPage() {
  const { team } = useM4FData();
  const { principal, application, applications, reviewApplication, addReviewerNote, submit, resubmit, withdraw, membership, teamOnboardedMemberIds, completeTeamOnboarding, teamGovernance, teamWorkflowSaveError } = useTeamWorkflows();
@@ -84,9 +85,12 @@ const [reputationEvidence,setReputationEvidence]=useState("");
    onAddReviewerNote={(id,body)=>{try{addReviewerNote(id,body);setReviewerNoteDrafts(current=>({...current,[id]:""}));setMessage("تم حفظ الملاحظة الداخلية للمراجعين.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر حفظ الملاحظة.");}}}
    onReview={(id,action,reviewReason)=>{try{reviewApplication(id,action,reviewReason);setApplicationReviewReasons(current=>({...current,[id]:""}));setMessage("تم تسجيل القرار وإشعار صاحب الطلب.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر تسجيل القرار.");}}}
   />}
-  {isApplicant&&application.status==="approved"&&!teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>مرحباً بك في فريق M4F</h2><p>تمت الموافقة على طلبك. قبل تفعيل عضويتك، راجع مسؤوليات الفريق وقواعد السلوك. ستبدأ عضويتك بصلاحيات محددة فقط، ويمكن منح صلاحيات إضافية عند الحاجة.</p><ul><li>المساهمة باحترام وشفافية.</li><li>الالتزام بمراجعة المحتوى والأدلة عند تكليفك.</li><li>عدم مشاركة بيانات الأعضاء أو معلومات المراجعة الخاصة.</li></ul><label className="auth-check"><input type="checkbox" checked={acceptedConduct} onChange={event=>setAcceptedConduct(event.target.checked)}/> أوافق على قواعد السلوك ومسؤوليات فريق M4F.</label><button className="workspace-button" disabled={!acceptedConduct} onClick={()=>{try{completeTeamOnboarding(acceptedConduct);setMessage("تم تفعيل العضوية في مساحة التشغيل المحلية. لا توجد صلاحيات خاصة ممنوحة تلقائياً.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إكمال تهيئة العضوية.");}}}>تفعيل العضوية</button></section>}
-  {isApplicant&&teamOnboardedMemberIds.includes(principal.memberId)&&<section className="workspace-card"><h2>أهلاً بك كعضو في فريق M4F</h2><p>عضويتك مفعّلة. لا توجد صلاحيات خاصة ممنوحة تلقائياً؛ تُدار كل صلاحية بصورة مستقلة.</p><span className="workspace-tag">عضو فريق نشط</span></section>}
-  {can(principal,"team:manage")&&!governanceLoadError&&<TeamRosterPanel
+  {isApplicant&&application.status==="approved"&&<TeamOnboardingPanel
+   active={teamOnboardedMemberIds.includes(principal.memberId)}
+   acceptedConduct={acceptedConduct}
+   onAcceptedConductChange={setAcceptedConduct}
+   onActivate={()=>{try{completeTeamOnboarding(acceptedConduct);setMessage("تم تفعيل العضوية في مساحة التشغيل المحلية. لا توجد صلاحيات خاصة ممنوحة تلقائياً.");}catch(error){setMessage(error instanceof Error?error.message:"تعذر إكمال تهيئة العضوية.");}}}
+  />}  {can(principal,"team:manage")&&!governanceLoadError&&<TeamRosterPanel
    roster={roster}
    rosterAudits={rosterAudits}
    rosterReady={rosterReady}
