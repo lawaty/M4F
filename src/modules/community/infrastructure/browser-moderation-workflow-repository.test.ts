@@ -32,11 +32,25 @@ describe("browser moderation workflow repository", () => {
     expect(() => new BrowserModerationWorkflowRepository(storage).load()).toThrow("moderation_storage_corrupt");
   });
 
+  it("rejects records with invalid domain fields", () => {
+    const storage = memoryStorage();
+    storage.set("m4f:moderation-workflow:v1", JSON.stringify({
+      reports: [{ id: "r1", reporterId: "m1", targetId: "post-1", reason: "spam", status: "unknown" }],
+      decisions: [],
+    }));
+    expect(() => new BrowserModerationWorkflowRepository(storage).load()).toThrow("moderation_storage_corrupt");
+  });
+
   it("surfaces unavailable browser storage", () => {
     const storage = {
       ...memoryStorage(),
       assertAvailable: () => { throw new Error("storage_blocked"); },
     };
     expect(() => new BrowserModerationWorkflowRepository(storage).load()).toThrow("storage_blocked");
+  });
+
+  it("surfaces write failures", () => {
+    const storage = { ...memoryStorage(), set: () => { throw new Error("quota_exceeded"); } };
+    expect(() => new BrowserModerationWorkflowRepository(storage).save(snapshot)).toThrow("quota_exceeded");
   });
 });
