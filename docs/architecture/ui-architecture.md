@@ -29,7 +29,13 @@ src/platform/
   ui/                              shared shell and cross-feature presentation
 ```
 
-Route files remain thin and select feature screens. Feature modules own page composition and workflows. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout.
+Route files remain thin and select feature screens. Feature modules own page composition and workflows. `src/app/layout.tsx` mounts `MockApplicationHarness`, the single replaceable composition root for the current fake-adapter runtime. It composes the adapter-neutral `DataProvider` and `ApplicationWorkflowProvider`; production composition can replace the mock root while keeping route and feature UI consumers stable. The application shell contains navigation, account entry, notifications, themes, route feedback, and responsive layout.
+
+## Runtime composition and fake-adapter replacement
+
+`DataProvider` accepts the `M4FDataProviders` contract. `ApplicationWorkflowProvider` accepts the feature-scoped workflow values used by route screens. The mock composition root supplies these through `MockDataProvider` and `MockApplicationProvider`. `createMockProviders(outcomes, storage)` and `createMockRepositories(storage)` support deterministic fake outcomes and isolated storage for integration fixtures. The harness accepts complete provider and repository replacements, so tests need not import mock infrastructure from feature UI.
+
+When backend APIs are ready, replace the mock composition root with an API-backed composition that implements the same data-provider, repository, and workflow contracts. Do not rewrite route pages merely to change adapters. Browser-local mock storage is not the production persistence model.
 
 ## Dependency direction
 
