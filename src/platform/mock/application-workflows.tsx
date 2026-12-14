@@ -16,15 +16,7 @@ import { projectTeamApplications } from "@/modules/team/application/project-team
 import { createMockRepositories, type MockRepositories } from "./mock-repositories";
 import { mockPrincipals, type MockIdentityState } from "./mock-principals";
 import {
-  TeamWorkflowContext,
-  GuideWorkflowContext,
-  ModerationWorkflowContext,
-  CommunityWorkflowContext,
-  DiscoveryWorkflowContext,
-  CoachingWorkflowContext,
-  IdentityWorkflowContext,
-  NotificationWorkflowContext,
-  StoreWorkflowContext,
+  ApplicationWorkflowProvider,
   useTeamWorkflows,
   useGuideWorkflows,
   useModerationWorkflows,
@@ -296,25 +288,18 @@ export function MockApplicationProvider({ children, repositories: suppliedReposi
   }), [principal, notifications, storeRepository]);
 
   return (
-      <TeamWorkflowContext.Provider value={teamValue}>
-        <GuideWorkflowContext.Provider value={guideValue}>
-          <ModerationWorkflowContext.Provider value={moderationValue}>
-            <DiscoveryWorkflowContext.Provider value={discoveryValue}>
-              <CoachingWorkflowContext.Provider value={coachingValue}>
-                <IdentityWorkflowContext.Provider value={identityValue}>
-                  <NotificationWorkflowContext.Provider value={notificationValue}>
-                    <StoreWorkflowContext.Provider value={storeValue}>
-                      <CommunityWorkflowContext.Provider value={communityValue}>
-                        {children}
-                      </CommunityWorkflowContext.Provider>
-                    </StoreWorkflowContext.Provider>
-                  </NotificationWorkflowContext.Provider>
-                </IdentityWorkflowContext.Provider>
-              </CoachingWorkflowContext.Provider>
-            </DiscoveryWorkflowContext.Provider>
-          </ModerationWorkflowContext.Provider>
-        </GuideWorkflowContext.Provider>
-      </TeamWorkflowContext.Provider>
-  );
+    <ApplicationWorkflowProvider values={{
+      team: teamValue,
+      guide: guideValue,
+      moderation: moderationValue,
+      community: communityValue,
+      discovery: discoveryValue,
+      coaching: coachingValue,
+      identity: identityValue,
+      notifications: notificationValue,
+      store: storeValue,
+    }}>
+      {children}
+    </ApplicationWorkflowProvider>
 }
 
