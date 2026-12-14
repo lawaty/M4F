@@ -21,7 +21,7 @@ import type { TopicRepository } from "@/modules/discovery/application/topic-repo
 import type { TeamGovernanceRepository } from "@/modules/team/application/team-governance-repository";
 import type { DiscoveryPreferencesRepository } from "@/modules/discovery/application/discovery-preferences-repository";
 
-export interface ApplicationWorkflowShape {
+interface ApplicationWorkflowShape {
   principal: Principal;
   application: TeamApplication;
   applications: TeamApplication[];
