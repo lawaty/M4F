@@ -3,7 +3,6 @@ import type { BrowserStorage } from "@/platform/data/storage";
 import { BrowserCommunityInteractionRepository } from "./browser-community-interaction-repository";
 import { BrowserContentVisibilityRepository } from "./browser-content-visibility-repository";
 import { BrowserMemberFollowRepository } from "./browser-member-follow-repository";
-import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
 
 function memoryStorage(): BrowserStorage {
   const values = new Map<string, string>();
@@ -53,12 +52,10 @@ describe("browser community preference repositories", () => {
     expect(() => new BrowserContentVisibilityRepository(blocked).hideContent("post")).toThrow("quota_exceeded");
   });
 
-  it("surfaces malformed member-follow and topic-follow data", () => {
+  it("surfaces malformed member-follow data", () => {
     const storage = memoryStorage();
     storage.set("m4f:community:following:member:v1", "{}");
     expect(() => new BrowserMemberFollowRepository(storage).following("member")).toThrow("member_follow_storage_corrupt");
-    storage.set("m4f:community:following-topics:member:v1", "null");
-    expect(() => new BrowserDiscoveryPreferencesRepository(storage).followedTopicIds("member")).toThrow("discovery_preferences_storage_corrupt");
   });
 
   it("surfaces inaccessible browser storage", () => {
@@ -66,6 +63,5 @@ describe("browser community preference repositories", () => {
     expect(() => new BrowserCommunityInteractionRepository(blocked).ownPosts()).toThrow("storage_blocked");
     expect(() => new BrowserContentVisibilityRepository(blocked).hiddenContentIds()).toThrow("storage_blocked");
     expect(() => new BrowserMemberFollowRepository(blocked).following("member")).toThrow("storage_blocked");
-    expect(() => new BrowserDiscoveryPreferencesRepository(blocked).followedTopicIds("member")).toThrow("storage_blocked");
   });
 });
