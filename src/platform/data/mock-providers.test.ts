@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createMockProviders } from "./mock-providers";
 
-describe("demo data provider scenarios", () => {
+describe("mock data provider outcomes", () => {
   it("[US-A03] mounts populated deterministic fixtures by default", async () => {
     const providers = createMockProviders();
 
@@ -36,8 +36,8 @@ describe("demo data provider scenarios", () => {
   it("[US-A03] preserves adapter failures instead of converting them into empty data", async () => {
     const providers = createMockProviders({ community: "error", benefits: "denied" });
 
-    await expect(providers.community.feed()).rejects.toThrow("demo_adapter_unavailable");
-    await expect(providers.benefits.summary()).rejects.toThrow("demo_adapter_access_denied");
+    await expect(providers.community.feed()).rejects.toThrow("mock_adapter_unavailable");
+    await expect(providers.benefits.summary()).rejects.toThrow("mock_adapter_access_denied");
   });
 
   it("[US-A03] supports delayed responses for loading-state journeys", async () => {

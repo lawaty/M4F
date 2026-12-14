@@ -617,10 +617,6 @@
 
 
 /* Shared actor control makes every demo persona reachable from every journey. */
-.workspace-demo-actor{display:flex;align-items:center;gap:6px;color:var(--w-muted-strong);font-size:10px;white-space:nowrap}
-.workspace-demo-actor select{max-width:150px;min-width:0;height:34px;padding:0 8px;border:1px solid var(--w-line);border-radius:8px;background:var(--w-input-bg);color:var(--w-text);font:11px 'Cairo',sans-serif}
-.workspace-demo-actor select:focus-visible{outline:2px solid var(--w-accent);outline-offset:2px}
-@media(max-width:680px){.workspace-demo-actor span{display:none}.workspace-demo-actor select{max-width:112px;height:32px;font-size:10px;padding:0 5px}}
 
 .community-post-actions a{color:var(--w-muted-strong);font-size:12px;padding:3px}
 .community-post-actions a:hover{color:var(--w-accent)}

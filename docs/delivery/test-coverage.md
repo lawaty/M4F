@@ -6,7 +6,7 @@
 
 | Story | Current domain/adapter test | UI/application coverage | Status |
 |---|---|---|---|
-| US-A01–A03 Public shell and shared states | `src/platform/data/mock-providers.test.ts`, `src/platform/demo/mock-scenarios.test.ts` | `| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
+| US-A01–A03 Public shell and shared states | `src/platform/data/mock-providers.test.ts`, `src/platform/demo/demo-scenarios.test.ts` | `| US-B01 Registration | `src/modules/identity/domain/account.test.ts` | Registration uses domain validation; no component test | Partial |
 | US-B02 Verification | `src/modules/identity/domain/account.test.ts` | Randomized browser-local mock code with expiry and resend; no UI test or real email delivery | Partial |
 | US-B03 Sign in/out | `src/modules/identity/domain/return-path.test.ts`, `src/modules/identity/domain/login-throttle.test.ts` (internal destination allowlist, encoded redirect rejection, malformed escape and auth-loop rejection authored; not run) | mock login, sign-out, and intended-route restoration through registration/onboarding; no secure session/route-guard tests | Partial |
 | US-B04 Recovery | `src/modules/identity/domain/account.test.ts` | Neutral request response, expiring mock reset challenge, password update; no real email/token | Partial |
@@ -50,7 +50,7 @@
 - Application domain tests cover reviewer-only notes and applicant-safe projections; multi-applicant queue UI remains unverified.\n\n## Contextual notifications\n- `src/modules/notifications/domain/destination.test.ts` covers direct internal destinations, rejection of external/protocol-relative paths, and feature defaults for legacy notifications. Reply, comment, analysis, and accepted-answer notifications include their originating post path. Tests are authored but not run.\n
 
 ## Fake adapter outcome coverage
-- `src/platform/data/mock-providers.ts` exports `createDemoProviders(outcomes)`; the default application mounts seeded success fixtures, while tests/preview harnesses can inject per-provider `empty`, `partial`, `delayed`, `error`, and `denied` read outcomes. The shared `DataProvider` already accepts an injected `M4FDataProviders` instance.
+- `src/platform/data/mock-providers.ts` exports `createMockProviders(outcomes)`; the default application mounts seeded success fixtures, while tests can inject per-provider `empty`, `partial`, `delayed`, `error`, and `denied` read outcomes. The shared `DataProvider` already accepts an injected `M4FDataProviders` instance.
 - `src/platform/data/mock-providers.test.ts` documents the supported outcomes. These tests are authored, not run.
 - Store and Coaching local workflow repositories now fail visibly on malformed/unavailable persisted data. Their screens offer retry and do not silently save an empty replacement after a failed restore.
 - Onboarding restore failures now have an explicit retry screen; save failures remain visible while preserving the current form state.
