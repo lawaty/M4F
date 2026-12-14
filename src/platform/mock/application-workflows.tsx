@@ -46,9 +46,9 @@ export {
   useNotificationWorkflows,
   useStoreWorkflows,
 } from "../application/workflow-contexts";
-import { useMockTeamState } from "./use-team-state";
-import { useMockGuideState } from "./use-guide-state";
-import { useMockModerationState } from "./use-moderation-state";
+import { useMockTeamState } from "@/modules/team/infrastructure/use-mock-team-state";
+import { useMockGuideState } from "@/modules/knowledge/infrastructure/use-mock-guide-state";
+import { useMockModerationState } from "@/modules/community/infrastructure/use-mock-moderation-state";
 
 
 
@@ -88,8 +88,8 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     loadError: teamWorkflowLoadError,
     saveError: teamWorkflowSaveError,
     retry: retryTeamWorkflow,
-  } = useMockTeamState(repositories, hydrated);
-  const { guide, setGuide } = useMockGuideState(repositories, hydrated);
+  } = useMockTeamState(repositories.teamWorkflows, hydrated);
+  const { guide, setGuide } = useMockGuideState(repositories.guideWorkflows, hydrated);
   const {
     moderationRepository,
     reports,
@@ -99,7 +99,7 @@ export function MockApplicationProvider({ children }: { children: ReactNode }) {
     loadError: moderationWorkflowLoadError,
     saveError: moderationWorkflowSaveError,
     retry: retryModerationWorkflow,
-  } = useMockModerationState(repositories, hydrated);
+  } = useMockModerationState(repositories.moderation, repositories.moderationWorkflows, hydrated);
 
   useEffect(() => {
     const syncIdentity = () => {
