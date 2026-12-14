@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type {
-  CommunityFeedItem,
-} from "@/platform/data/contracts";
-import type { CommunityDataProvider } from "@/platform/data/contracts";
+import type { CommunityFeedItem, CommunityDataProvider } from "@/platform/data/contracts";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import type { TopicRepository } from "@/modules/discovery/application/topic-repository";
@@ -49,6 +46,8 @@ export function useCommunityFeedState({
   const [comments, setComments] = useState<Record<string, CommunityComment[]>>({});
   const [ready, setReady] = useState(false);
   const [interactionLoadedFor, setInteractionLoadedFor] = useState<string | null>(null);
+  const [interactionLoadError, setInteractionLoadError] = useState(false);
+  const [interactionRetry, setInteractionRetry] = useState(0);
 
   useEffect(() => {
     let live = true;
@@ -58,10 +57,10 @@ export function useCommunityFeedState({
     Promise.all([community.feed(), socialPosts.list(), topics.list()])
       .then(([feed, repositoryPosts, topicItems]) => {
         if (!live) return;
-        setAvailableTopics(topicItems);
         const own = interactions.ownPosts();
         const hidden = new Set(visibility.hiddenContentIds());
         const authored = own.length ? own : repositoryPosts.map(toFeedItem);
+        setAvailableTopics(topicItems);
         setItems([...authored, ...feed].filter(item => !hidden.has(item.id)));
         setLoading(false);
         setReady(true);
@@ -78,10 +77,9 @@ export function useCommunityFeedState({
   }, [community, socialPosts, topics, interactions, visibility, toFeedItem, feedRetry]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || interactionLoadError || interactionLoadedFor !== principal.memberId) return;
     try {
       interactions.saveOwnPosts(items.filter(item => item.id.startsWith("mock:")));
-      if (interactionLoadedFor !== principal.memberId) return;
       interactions.saveMemberInteractions(principal.memberId, { liked, saved });
       memberFollows.saveFollowing(principal.memberId, following);
       interactions.saveComments(comments);
@@ -96,6 +94,7 @@ export function useCommunityFeedState({
     following,
     comments,
     interactionLoadedFor,
+    interactionLoadError,
     principal.memberId,
     interactions,
     memberFollows,
@@ -104,20 +103,22 @@ export function useCommunityFeedState({
 
   useEffect(() => {
     setInteractionLoadedFor(null);
+    setInteractionLoadError(false);
     try {
       const memberInteractions = interactions.memberInteractions(principal.memberId);
+      const nextFollowing = memberFollows.following(principal.memberId);
+      const nextComments = interactions.comments();
       setLiked(memberInteractions.liked);
       setSaved(memberInteractions.saved);
-      setFollowing(memberFollows.following(principal.memberId));
-      setComments(interactions.comments());
+      setFollowing(nextFollowing);
+      setComments(nextComments);
+      setInteractionLoadedFor(principal.memberId);
     } catch {
-      setLiked([]);
-      setSaved([]);
-      setFollowing([]);
-      setComments({});
+      // Do not replace inaccessible/corrupt persisted interactions with empty
+      // collections: doing so would make a later save destructive.
+      setInteractionLoadError(true);
     }
-    setInteractionLoadedFor(principal.memberId);
-  }, [principal.memberId, interactions, memberFollows]);
+  }, [principal.memberId, interactions, memberFollows, interactionRetry]);
 
   return {
     items,
@@ -136,5 +137,7 @@ export function useCommunityFeedState({
     comments,
     setComments,
     ready,
+    interactionLoadError,
+    retryInteractions: () => setInteractionRetry(value => value + 1),
   };
 }
