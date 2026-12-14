@@ -23,6 +23,8 @@ describe("browser community preference repositories", () => {
     expect(repository.comments()).toEqual({});
     storage.set("m4f:community:posts:v2", "{}");
     expect(() => repository.ownPosts()).toThrow("community_posts_storage_corrupt");
+    storage.set("m4f:community:posts:v2", JSON.stringify([{ id: "post-1", intent: "unknown" }]));
+    expect(() => repository.ownPosts()).toThrow("community_posts_storage_corrupt");
   });
 
   it("preserves legacy string comments while rejecting malformed comment collections", () => {
@@ -38,6 +40,8 @@ describe("browser community preference repositories", () => {
     const storage = memoryStorage();
     const repository = new BrowserCommunityInteractionRepository(storage);
     storage.set("m4f:community:workflows:v1", "[]");
+    expect(() => repository.workflow("post")).toThrow("community_workflow_storage_corrupt");
+    storage.set("m4f:community:workflows:v1", JSON.stringify({ post: { question: { id: "q", status: "invalid" } } }));
     expect(() => repository.workflow("post")).toThrow("community_workflow_storage_corrupt");
     expect(() => repository.saveWorkflow("post", {})).toThrow("community_workflow_storage_corrupt");
   });
