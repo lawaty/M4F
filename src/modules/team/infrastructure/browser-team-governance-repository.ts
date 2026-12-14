@@ -57,11 +57,13 @@ export class BrowserTeamGovernanceRepository implements TeamGovernanceRepository
     if (saved === null) return { members: [fallback], audits: [], persisted: false };
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error("team_governance_storage_corrupt");
     const value = saved as Record<string, unknown>;
-    if (!Array.isArray(value.members) || !value.members.every(isMembership)
-      || !Array.isArray(value.audits ?? []) || !(value.audits ?? []).every(isAudit)) {
+    const members = value.members;
+    const audits = value.audits ?? [];
+    if (!Array.isArray(members) || !members.every(isMembership)
+      || !Array.isArray(audits) || !audits.every(isAudit)) {
       throw new Error("team_governance_storage_corrupt");
     }
-    return { members: value.members, audits: value.audits ?? [], persisted: value.members.length > 0 };
+    return { members, audits, persisted: members.length > 0 };
   }
 
   saveRoster(members: TeamMembership[], audits: MembershipAudit[]): void {
