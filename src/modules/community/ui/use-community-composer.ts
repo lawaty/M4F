@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { CommunityContentType, CommunityFeedItem, CommunityIntent } from "@/platform/data/contracts";
-import { useM4FData } from "@/platform/data/provider-context";
-import { readMockDisplayName } from "@/platform/mock/member-profile";
+import { useIdentityWorkflows } from "@/platform/application/workflow-contexts";
 import type { Principal } from "@/modules/team/domain/capabilities";
 import type { Topic } from "@/modules/discovery/domain/topic";
 import type { SocialPostRepository } from "../application/social-post-repository";
@@ -32,7 +31,7 @@ export function useCommunityComposer({
   setFeedMode,
   onError,
 }: UseCommunityComposerInput) {
-  const { storage } = useM4FData();
+  const { memberProfiles } = useIdentityWorkflows();
   const [composerOpen, setComposerOpen] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [body, setBody] = useState("");
@@ -101,7 +100,7 @@ export function useCommunityComposer({
       await socialPosts.save(result.post);
     } catch {
       setPublishing(false);
-      onError("تعذر حفظ المنشور في مساحة العرض المحلية. تحقق من المساحة المتاحة ثم حاول مجدداً.");
+      onError("تعذر حفظ المنشور في المساحة المحلية. تحقق من المساحة المتاحة ثم حاول مجدداً.");
       return;
     }
     setPublishing(false);
@@ -114,7 +113,7 @@ export function useCommunityComposer({
       excerpt: result.post.caption,
       author: {
         id: principal.memberId,
-        displayName: readMockDisplayName(principal.memberId, storage, principal.memberId === "mock-member" ? "Lawaty" : principal.memberId),
+        displayName: memberProfiles.displayName(principal.memberId, principal.memberId === "mock-member" ? "Lawaty" : principal.memberId),
         handle: "@" + principal.memberId,
         avatarInitials: principal.memberId.slice(0, 1).toUpperCase(),
         membershipLabel: principal.teamMember ? "M4F Expert Team Member" : "عضو جديد",
@@ -155,7 +154,7 @@ export function useCommunityComposer({
       resetInput?.();
       onError(
         validation.error === "file_too_large"
-          ? "حجم الصورة يجب ألا يتجاوز 2MB في النسخة التجريبية."
+          ? "حجم الصورة يجب ألا يتجاوز 2MB في هذا التطبيق."
           : validation.error === "invalid_file_size"
             ? "ملف الصورة فارغ أو غير صالح."
             : "الصيغ المدعومة: PNG وJPEG وWebP وGIF.",
