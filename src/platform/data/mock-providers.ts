@@ -1,4 +1,4 @@
-import { demoBrowserStorage } from "./demo-storage";
+import { mockBrowserStorage } from "./mock-storage";
 import { BrowserProfileSettingsRepository } from "@/modules/identity/infrastructure/browser-profile-settings-repository";
 import { BrowserIdentityAuthRepository } from "@/modules/identity/infrastructure/browser-identity-auth-repository";
 import { BrowserNotificationPreferencesRepository } from "@/modules/notifications/infrastructure/browser-notification-preferences-repository";

@@ -18,7 +18,7 @@ import { BrowserTeamGovernanceRepository } from "@/modules/team/infrastructure/b
 import { BrowserCommunityInteractionRepository } from "@/modules/community/infrastructure/browser-community-interaction-repository";
 import { BrowserGuideWorkspaceRepository } from "@/modules/knowledge/infrastructure/browser-guide-workspace-repository";
 import { BrowserDiscoveryPreferencesRepository } from "@/modules/discovery/infrastructure/browser-discovery-preferences-repository";
-import { demoBrowserStorage } from "@/platform/data/demo-storage";
+import { mockBrowserStorage } from "@/platform/data/mock-storage";
 
 export function createMockRepositories() {
   const storage = demoBrowserStorage;
